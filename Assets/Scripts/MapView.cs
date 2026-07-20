@@ -29,6 +29,10 @@ public class MapView : MonoBehaviour
     public float nodeSize = 0.55f;
     [Tooltip("Taille des pastilles de chemin (plus petites)")]
     public float pathNodeSize = 0.3f;
+    [Tooltip("Rayon cliquable minimum (unites monde), independant de la taille " +
+             "visuelle des pastilles : reste facile a cliquer meme quand elles " +
+             "sont petites/discretes sur l'illustration")]
+    public float clickRadius = 0.5f;
 
     [Header("Rendu avec illustration")]
     [Tooltip("Quand une illustration est utilisee : pastilles translucides " +
@@ -49,8 +53,10 @@ public class MapView : MonoBehaviour
     [Range(0f, 1f)] public float backgroundOpacity = 1f;
 
     [Header("Camera")]
-    [Tooltip("Marge autour du graphe (1.0 = ajuste au plus juste)")]
-    public float cameraMargin = 1.42f;
+    [Tooltip("Marge autour du graphe (1.0 = ajuste au plus juste). " +
+             "Avec une illustration de fond, le cadrage couvre toute son " +
+             "etendue : une grande marge agrandit surtout les bords vides.")]
+    public float cameraMargin = 1.05f;
     [Tooltip("Etirement horizontal du graphe pour remplir une zone large")]
     public float horizontalStretch = 1.15f;
     public Color backgroundColor = new Color(0.05f, 0.06f, 0.09f);

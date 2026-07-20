@@ -18,8 +18,8 @@ MonoBehaviour:
   entryCost: 2
   isCitadelle: 0
   isFaille: 0
-  mapX: 1.43
-  mapY: 5.9
+  mapX: 1.2
+  mapY: 9.55
   neighbors:
   - {fileID: 11400000, guid: 747a5a0bdf5be47b5aa45b4d5c860eaa, type: 2}
   - {fileID: 11400000, guid: 2a3957458719e4df09c313dcbe024502, type: 2}

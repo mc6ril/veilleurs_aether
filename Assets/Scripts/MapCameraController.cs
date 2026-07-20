@@ -28,6 +28,21 @@ public class MapCameraController
             if (p.y > maxY) maxY = p.y;
         }
 
+        // L'illustration est centree en (0,0) : on s'assure que le cadrage
+        // couvre toute son etendue, pas seulement les noeuds du graphe
+        // (sinon l'image deborde du cadre et ses bords sont inaccessibles).
+        if (view.backgroundImage != null)
+        {
+            float halfW = view.backgroundWidth * 0.5f;
+            float spriteAspect = view.backgroundImage.bounds.size.y / view.backgroundImage.bounds.size.x;
+            float halfH = halfW * spriteAspect;
+
+            minX = Mathf.Min(minX, -halfW);
+            maxX = Mathf.Max(maxX, halfW);
+            minY = Mathf.Min(minY, -halfH);
+            maxY = Mathf.Max(maxY, halfH);
+        }
+
         float graphW = maxX - minX;
         float graphH = maxY - minY;
         float cx = (minX + maxX) * 0.5f;

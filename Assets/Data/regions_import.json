@@ -15,8 +15,8 @@
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": 0,
-      "mapY": 0
+      "mapX": 0.02,
+      "mapY": 3.88
     },
     {
       "id": "p_nord_1",
@@ -31,8 +31,8 @@
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": -1.46,
-      "mapY": 3.13
+      "mapX": -3.04,
+      "mapY": 5.62
     },
     {
       "id": "hauts_plateaux",
@@ -50,8 +50,8 @@
         "potion_aether"
       ],
       "spawnCreatureIds": [],
-      "mapX": -6.45,
-      "mapY": 4.92
+      "mapX": -7.75,
+      "mapY": 9.45
     },
     {
       "id": "p_sud_1",
@@ -66,8 +66,8 @@
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": -1.41,
-      "mapY": -3.13
+      "mapX": -0.26,
+      "mapY": -2.66
     },
     {
       "id": "jardins_oublies",
@@ -83,8 +83,8 @@
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": -2.25,
-      "mapY": -8.14
+      "mapX": -2.37,
+      "mapY": -11.84
     },
     {
       "id": "p_ouest_1",
@@ -99,8 +99,8 @@
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": -4.3,
-      "mapY": 0.98
+      "mapX": -3.56,
+      "mapY": -0.84
     },
     {
       "id": "foret_verre",
@@ -118,8 +118,8 @@
       "spawnCreatureIds": [
         "rampant"
       ],
-      "mapX": -9.53,
-      "mapY": -3.93
+      "mapX": -9.64,
+      "mapY": -3.76
     },
     {
       "id": "p_est_1",
@@ -134,8 +134,8 @@
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": 4.1,
-      "mapY": 0.64
+      "mapX": 3.9,
+      "mapY": -0.89
     },
     {
       "id": "desert_echos",
@@ -153,8 +153,8 @@
       "spawnCreatureIds": [
         "rampant"
       ],
-      "mapX": 7.23,
-      "mapY": -7.07
+      "mapX": 7.56,
+      "mapY": -7.32
     },
     {
       "id": "p_jo_fv_1",
@@ -169,8 +169,8 @@
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": -7.46,
-      "mapY": -6.05
+      "mapX": -4.67,
+      "mapY": -5.24
     },
     {
       "id": "p_jo_de_1",
@@ -185,8 +185,8 @@
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": 3.42,
-      "mapY": -8.2
+      "mapX": 4.0,
+      "mapY": -8.68
     },
     {
       "id": "p_hp_lab_1",
@@ -201,8 +201,8 @@
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": -6.39,
-      "mapY": 2.93
+      "mapX": -7.2,
+      "mapY": 5.57
     },
     {
       "id": "p_hp_lab_2",
@@ -217,8 +217,8 @@
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": -8.3,
-      "mapY": 1.07
+      "mapX": -8.78,
+      "mapY": 0.6
     },
     {
       "id": "p_fv_lab_1",
@@ -233,8 +233,8 @@
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": -10.94,
-      "mapY": -2.73
+      "mapX": -10.1,
+      "mapY": -1.22
     },
     {
       "id": "labos_dechus",
@@ -253,8 +253,8 @@
       "spawnCreatureIds": [
         "sentinelle"
       ],
-      "mapX": -9.9,
-      "mapY": -0.02
+      "mapX": -10.55,
+      "mapY": 1.32
     },
     {
       "id": "p_hp_cb_1",
@@ -269,8 +269,8 @@
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": -4.3,
-      "mapY": 4.69
+      "mapX": -4.76,
+      "mapY": 7.63
     },
     {
       "id": "p_hp_cb_2",
@@ -285,8 +285,8 @@
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": -1.5,
-      "mapY": 5.82
+      "mapX": -1.75,
+      "mapY": 9.07
     },
     {
       "id": "couronne_brisee",
@@ -301,8 +301,8 @@
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": 1.43,
-      "mapY": 5.9
+      "mapX": 1.2,
+      "mapY": 9.55
     },
     {
       "id": "p_cb_to_1",
@@ -317,8 +317,8 @@
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": 3.91,
-      "mapY": 5.37
+      "mapX": 4.19,
+      "mapY": 8.59
     },
     {
       "id": "p_cb_to_2",
@@ -333,8 +333,8 @@
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": 5.82,
-      "mapY": 4.69
+      "mapX": 7.92,
+      "mapY": 1.7
     },
     {
       "id": "terres_oxydees",
@@ -352,8 +352,8 @@
         "rampant",
         "sentinelle"
       ],
-      "mapX": 10.59,
-      "mapY": -1.07
+      "mapX": 11.32,
+      "mapY": 1.46
     },
     {
       "id": "p_de_go_1",
@@ -368,8 +368,8 @@
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": 8.07,
-      "mapY": -4.3
+      "mapX": 6.2,
+      "mapY": -3.37
     },
     {
       "id": "p_de_go_2",
@@ -384,8 +384,8 @@
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": 9.57,
-      "mapY": -2.7
+      "mapX": 11.32,
+      "mapY": -2.27
     },
     {
       "id": "p_to_go_1",
@@ -400,8 +400,8 @@
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": 10.25,
-      "mapY": 2.93
+      "mapX": 9.26,
+      "mapY": 4.0
     },
     {
       "id": "gouffres_corrompus",
@@ -419,8 +419,8 @@
         "rampant",
         "sentinelle"
       ],
-      "mapX": 7.48,
-      "mapY": 3.77
+      "mapX": 10.74,
+      "mapY": 8.44
     }
   ]
 }
