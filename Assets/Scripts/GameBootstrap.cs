@@ -223,7 +223,8 @@ public class GameBootstrap : MonoBehaviour
 
     private void StartInteractiveGame()
     {
-        var map = gameObject.AddComponent<MapView>();
+        var map = GetComponent<MapView>();
+        if (map == null) map = gameObject.AddComponent<MapView>();
         map.BuildMap(regionAssets, chronicle.citadelleId);
 
         if (useUIToolkit)
