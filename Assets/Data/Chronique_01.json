@@ -1,0 +1,111 @@
+{
+  "chronicle": {
+    "id": "chronique_01",
+    "title": "La Première Lueur",
+    "subtitle": "Chronique d'introduction",
+
+    "settings": {
+      "startRegionId": "hauts_plateaux",
+      "citadelleId": "coeur_citadelle",
+      "cyclesPerDay": 6,
+      "bonusCyclesPerDay": 3,
+      "rustStartLevel": 0,
+      "rustLossThreshold": 12,
+      "rustPerNight": 1,
+      "rustPerBreach": 1,
+      "rustPerKill": 1
+    },
+
+    "startingObjective": "Explorez les Jardins Oubliés et la Forêt de Verre.",
+
+    "victory": {
+      "itemId": "relic_coeur",
+      "regionId": "coeur_citadelle"
+    },
+
+    "heroes": [
+      {
+        "id": "lame",
+        "displayName": "La Lame",
+        "range": "Melee",
+        "numDice": 3,
+        "dieMax": 6,
+        "willpower": 8
+      },
+      {
+        "id": "archere",
+        "displayName": "L'Archère-Traqueuse",
+        "range": "Ranged",
+        "numDice": 2,
+        "dieMax": 6,
+        "willpower": 6
+      }
+    ],
+
+    "initialCreatures": [],
+
+    "events": [
+      {
+        "id": "evt_jardins",
+        "trigger": "EnterRegion",
+        "triggerRegionId": "jardins_oublies",
+        "once": true,
+        "effects": [
+          {
+            "type": "ShowNarrative",
+            "narrativeText": "Parmi les fleurs fossilisées, une fiole d'Æther intacte scintille. Vous la glissez dans votre sac."
+          },
+          { "type": "GiveItem", "itemId": "fiole_aether" },
+          { "type": "SetFlag", "flag": "jardins_visites" }
+        ]
+      },
+      {
+        "id": "evt_foret",
+        "trigger": "EnterRegion",
+        "triggerRegionId": "foret_verre",
+        "once": true,
+        "effects": [
+          {
+            "type": "ShowNarrative",
+            "narrativeText": "Une carte gravée dans le verre : la Relique du Cœur dort aux Laboratoires Déchus."
+          },
+          { "type": "SetFlag", "flag": "carte_trouvee" }
+        ]
+      },
+      {
+        "id": "evt_sentinelle",
+        "trigger": "FlagsSet",
+        "requiredFlags": ["jardins_visites", "carte_trouvee"],
+        "once": true,
+        "effects": [
+          {
+            "type": "ShowNarrative",
+            "narrativeText": "Aux Laboratoires Déchus, une Sentinelle Rouillée s'éveille pour garder la Relique."
+          },
+          { "type": "SpawnCreature", "creatureTypeId": "sentinelle", "regionId": "labos_dechus" },
+          {
+            "type": "SetObjective",
+            "objectiveText": "Rejoignez les Laboratoires Déchus et terrassez la Sentinelle Rouillée."
+          }
+        ]
+      },
+      {
+        "id": "evt_relique",
+        "trigger": "CreatureKilled",
+        "triggerCreatureTypeId": "sentinelle",
+        "once": true,
+        "effects": [
+          {
+            "type": "ShowNarrative",
+            "narrativeText": "La machine s'effondre. Dans ses entrailles brille la Relique du Cœur."
+          },
+          { "type": "PlaceItem", "itemId": "relic_coeur", "regionId": "labos_dechus" },
+          {
+            "type": "SetObjective",
+            "objectiveText": "Emparez-vous de la Relique du Cœur et rapportez-la au Cœur-Citadelle."
+          }
+        ]
+      }
+    ]
+  }
+}

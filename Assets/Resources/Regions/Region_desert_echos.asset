@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30e58a5a64ffb438d8a1392411fa7ef2, type: 3}
+  m_Name: Region_desert_echos
+  m_EditorClassIdentifier: Assembly-CSharp::RegionData
+  id: desert_echos
+  displayName: "Le D\xE9sert des \xC9chos"
+  type: 1
+  entryCost: 2
+  isCitadelle: 0
+  isFaille: 0
+  mapX: 7.23
+  mapY: -7.07
+  neighbors:
+  - {fileID: 11400000, guid: e45ac4cc5a0434c5980cdd3ba3b8a999, type: 2}
+  - {fileID: 11400000, guid: 7d8d0327e1a014448813a8b1a698779d, type: 2}
+  - {fileID: 11400000, guid: ddcbc6b89ba4b43f183ee99ba59e881b, type: 2}
+  containsItemIds: []
+  spawnCreatureIds:
+  - rampant

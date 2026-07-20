@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30e58a5a64ffb438d8a1392411fa7ef2, type: 3}
+  m_Name: Region_jardins_oublies
+  m_EditorClassIdentifier: Assembly-CSharp::RegionData
+  id: jardins_oublies
+  displayName: "Les Jardins Oubli\xE9s"
+  type: 3
+  entryCost: 1
+  isCitadelle: 0
+  isFaille: 0
+  mapX: -2.25
+  mapY: -8.14
+  neighbors:
+  - {fileID: 11400000, guid: 711afb72897c14539ab44e66ecffb675, type: 2}
+  - {fileID: 11400000, guid: f75ce926c8f8044a4a373b2c1910eafb, type: 2}
+  - {fileID: 11400000, guid: 7d8d0327e1a014448813a8b1a698779d, type: 2}
+  containsItemIds: []
+  spawnCreatureIds: []

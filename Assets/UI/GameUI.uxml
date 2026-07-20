@@ -1,0 +1,69 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/GameUI.uss?fileID=7433441132597879392&amp;guid=31bd34e0a12cf4a6588cc6882ad3990a&amp;type=3#GameUI"/>
+    <ui:VisualElement name="root" class="root">
+        <ui:VisualElement name="aether-bar" class="aether-bar">
+            <ui:Label text="ÆTHER" class="bar-label aether-title"/>
+            <ui:VisualElement name="aether-track" class="aether-track"/>
+            <ui:VisualElement name="aether-tokens" class="aether-tokens"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="rust-column" class="rust-column">
+            <ui:Label text="ROUILLE" class="rust-title"/>
+            <ui:VisualElement name="rust-track" class="rust-track"/>
+            <ui:Label name="rust-value" text="0/12" class="rust-value"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="heroes-panel" class="heroes-panel">
+            <ui:VisualElement class="heroes-header">
+                <ui:Label name="day-label" text="JOUR 1" class="day-label"/>
+                <ui:Label name="phase-label" text="JOUR" class="phase-label"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="heroes-list" class="heroes-list"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="bottom-bar" class="bottom-bar">
+            <ui:VisualElement name="objective-row" class="objective-row">
+                <ui:VisualElement class="objective-marker"/>
+                <ui:Label name="objective-text" text="" class="objective-text"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="action-row" class="action-row">
+                <ui:Label name="action-context" text="" class="action-context"/>
+                <ui:VisualElement name="action-buttons" class="action-buttons"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="overlay" class="overlay hidden">
+            <ui:VisualElement name="narrative-card" class="modal narrative-card hidden">
+                <ui:VisualElement class="narrative-glow"/>
+                <ui:Label name="narrative-title" text="CHRONIQUE" class="modal-title"/>
+                <ui:Label name="narrative-text" text="" class="narrative-text"/>
+                <ui:Button name="narrative-continue" text="Poursuivre" class="btn btn-primary"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="participation-modal" class="modal hidden">
+                <ui:Label name="participation-title" text="COMBAT" class="modal-title modal-title-danger"/>
+                <ui:Label name="participation-text" text="" class="modal-text"/>
+                <ui:VisualElement class="modal-actions">
+                    <ui:Button name="btn-join" text="Combattre" class="btn btn-danger"/>
+                    <ui:Button name="btn-decline" text="Rester en retrait" class="btn"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="combat-modal" class="modal combat-modal hidden">
+                <ui:Label name="combat-title" text="" class="modal-title modal-title-danger"/>
+                <ui:VisualElement name="enemy-block" class="enemy-block">
+                    <ui:Label name="enemy-name" text="" class="enemy-name"/>
+                    <ui:VisualElement class="hp-bar-bg">
+                        <ui:VisualElement name="enemy-hp" class="hp-bar-fill"/>
+                    </ui:VisualElement>
+                    <ui:Label name="enemy-hp-text" text="" class="hp-text"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="combat-heroes" class="combat-heroes"/>
+                <ui:Label name="combat-log" text="" class="combat-log"/>
+                <ui:VisualElement name="combat-decision" class="modal-actions hidden">
+                    <ui:Button name="btn-bonus" text="Puiser dans la nuit" class="btn btn-warning"/>
+                    <ui:Button name="btn-retire" text="Se retirer" class="btn"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="gameover-modal" class="modal gameover-modal hidden">
+                <ui:Label name="gameover-title" text="" class="gameover-title"/>
+                <ui:Label name="gameover-text" text="" class="modal-text"/>
+                <ui:Label name="gameover-stats" text="" class="gameover-stats"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 0}
+  m_Name: Event_evt_relique
+  m_EditorClassIdentifier: Assembly-CSharp::ChronicleEventData
+  id: evt_relique
+  trigger: 2
+  atRustLevel: 0
+  triggerRegionId: 
+  triggerCreatureTypeId: sentinelle
+  requiredFlags: []
+  alsoRequiresFlags: []
+  effects:
+  - type: 0
+    narrativeText: "La machine s'effondre. Dans ses entrailles brille la Relique
+      du C\u0153ur."
+    creatureTypeId: 
+    itemId: 
+    regionId: 
+    flag: 
+    ruleKey: 
+    ruleValue: 0
+    objectiveText: 
+  - type: 2
+    narrativeText: 
+    creatureTypeId: 
+    itemId: relic_coeur
+    regionId: labos_dechus
+    flag: 
+    ruleKey: 
+    ruleValue: 0
+    objectiveText: 
+  - type: 7
+    narrativeText: 
+    creatureTypeId: 
+    itemId: 
+    regionId: 
+    flag: 
+    ruleKey: 
+    ruleValue: 0
+    objectiveText: "Emparez-vous de la Relique du C\u0153ur et rapportez-la au C\u0153ur-Citadelle."
+  once: 1

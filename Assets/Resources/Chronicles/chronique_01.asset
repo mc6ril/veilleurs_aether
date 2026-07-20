@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 0}
+  m_Name: chronique_01
+  m_EditorClassIdentifier: Assembly-CSharp::ChronicleData
+  id: chronique_01
+  title: "La Premi\xE8re Lueur"
+  subtitle: Chronique d'introduction
+  startRegionId: hauts_plateaux
+  citadelleId: coeur_citadelle
+  cyclesPerDay: 6
+  bonusCyclesPerDay: 3
+  rustStartLevel: 0
+  rustLossThreshold: 12
+  rustPerNight: 1
+  rustPerBreach: 1
+  rustPerKill: 1
+  startingObjective: "Explorez les Jardins Oubli\xE9s et la For\xEAt de Verre."
+  victoryItemId: relic_coeur
+  victoryRegionId: coeur_citadelle
+  heroes:
+  - id: lame
+    displayName: La Lame
+    range: 0
+    numDice: 3
+    dieMax: 6
+    willpower: 8
+  - id: archere
+    displayName: "L'Arch\xE8re-Traqueuse"
+    range: 1
+    numDice: 2
+    dieMax: 6
+    willpower: 6
+  initialCreatures: []
+  events:
+  - {fileID: 11400000, guid: 7e340aefda0a9408a97d1a363a3847fd, type: 2}
+  - {fileID: 11400000, guid: 4b1baac9e380740539bafefa9ee3fa1a, type: 2}
+  - {fileID: 11400000, guid: 175e42c0d5d2848068dc356598f514f0, type: 2}
+  - {fileID: 11400000, guid: 034f55410af6b4251bc72e41b252ec92, type: 2}

@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 0}
+  m_Name: Event_evt_foret
+  m_EditorClassIdentifier: Assembly-CSharp::ChronicleEventData
+  id: evt_foret
+  trigger: 1
+  atRustLevel: 0
+  triggerRegionId: foret_verre
+  triggerCreatureTypeId: 
+  requiredFlags: []
+  alsoRequiresFlags: []
+  effects:
+  - type: 0
+    narrativeText: "Une carte grav\xE9e dans le verre : la Relique du C\u0153ur dort
+      aux Laboratoires D\xE9chus."
+    creatureTypeId: 
+    itemId: 
+    regionId: 
+    flag: 
+    ruleKey: 
+    ruleValue: 0
+    objectiveText: 
+  - type: 4
+    narrativeText: 
+    creatureTypeId: 
+    itemId: 
+    regionId: 
+    flag: carte_trouvee
+    ruleKey: 
+    ruleValue: 0
+    objectiveText: 
+  once: 1

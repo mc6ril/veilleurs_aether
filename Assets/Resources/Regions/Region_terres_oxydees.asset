@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30e58a5a64ffb438d8a1392411fa7ef2, type: 3}
+  m_Name: Region_terres_oxydees
+  m_EditorClassIdentifier: Assembly-CSharp::RegionData
+  id: terres_oxydees
+  displayName: "Les Terres Oxyd\xE9es"
+  type: 4
+  entryCost: 2
+  isCitadelle: 0
+  isFaille: 1
+  mapX: 10.59
+  mapY: -1.07
+  neighbors:
+  - {fileID: 11400000, guid: 59e927004ca1d4ba8b751a01ab0739ec, type: 2}
+  - {fileID: 11400000, guid: 7a91af8462b334ad3b26d99609e5ef18, type: 2}
+  containsItemIds: []
+  spawnCreatureIds:
+  - rampant
+  - sentinelle
