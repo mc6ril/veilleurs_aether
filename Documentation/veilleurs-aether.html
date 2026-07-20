@@ -1,0 +1,1846 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Les Veilleurs d'Æther — Document de référence</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Spectral:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --void: #080a12;
+                --deep: #0e1220;
+                --panel: #141a2c;
+                --edge: #222b45;
+                --aether: #5fd4e8;
+                --aether-dim: #2d7f92;
+                --rust: #d97038;
+                --rust-deep: #8f3d18;
+                --faille: #9b6dd6;
+                --parchment: #e8e3d5;
+                --muted: #8d93a8;
+                --gold: #e0b552;
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                background: var(--void);
+                color: var(--parchment);
+                font-family: "Spectral", Georgia, serif;
+                font-weight: 300;
+                font-size: 17px;
+                line-height: 1.75;
+                overflow-x: hidden;
+            }
+
+            /* -- Ambient starfield ---------------------------------- */
+            .stars {
+                position: fixed;
+                inset: 0;
+                pointer-events: none;
+                z-index: 0;
+                background-image:
+                    radial-gradient(1px 1px at 20% 30%, rgba(95, 212, 232, 0.5), transparent), radial-gradient(1px 1px at 60% 70%, rgba(155, 109, 214, 0.4), transparent),
+                    radial-gradient(1px 1px at 80% 20%, rgba(232, 227, 213, 0.3), transparent), radial-gradient(1px 1px at 35% 85%, rgba(95, 212, 232, 0.35), transparent),
+                    radial-gradient(1px 1px at 90% 55%, rgba(232, 227, 213, 0.25), transparent);
+                background-size: 100% 100%;
+            }
+
+            .wrap {
+                position: relative;
+                z-index: 1;
+                max-width: 1080px;
+                margin: 0 auto;
+                padding: 0 28px;
+            }
+
+            /* -- Hero -------------------------------------------------- */
+            .hero {
+                min-height: 82vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                position: relative;
+                padding: 80px 0 60px;
+            }
+            .hero::before {
+                content: "";
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: min(680px, 90vw);
+                aspect-ratio: 1;
+                transform: translate(-50%, -58%);
+                background: radial-gradient(circle, rgba(95, 212, 232, 0.14) 0%, rgba(95, 212, 232, 0.05) 38%, transparent 68%);
+                border-radius: 50%;
+                pointer-events: none;
+                animation: pulse 7s ease-in-out infinite;
+            }
+            @keyframes pulse {
+                0%,
+                100% {
+                    opacity: 0.55;
+                    transform: translate(-50%, -58%) scale(1);
+                }
+                50% {
+                    opacity: 1;
+                    transform: translate(-50%, -58%) scale(1.06);
+                }
+            }
+
+            .eyebrow {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 11px;
+                letter-spacing: 0.42em;
+                text-transform: uppercase;
+                color: var(--aether-dim);
+                margin-bottom: 32px;
+                position: relative;
+            }
+            h1 {
+                font-family: "Cinzel", serif;
+                font-weight: 600;
+                font-size: clamp(2.6rem, 7.5vw, 5.2rem);
+                line-height: 1.02;
+                letter-spacing: 0.01em;
+                position: relative;
+                background: linear-gradient(178deg, var(--parchment) 20%, var(--aether) 130%);
+                -webkit-background-clip: text;
+                background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+            .hero .sub {
+                font-style: italic;
+                font-size: 1.1rem;
+                color: var(--muted);
+                margin-top: 26px;
+                max-width: 33ch;
+                position: relative;
+            }
+            .hero .meta {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 11px;
+                letter-spacing: 0.16em;
+                color: var(--aether-dim);
+                margin-top: 52px;
+                position: relative;
+                text-transform: uppercase;
+            }
+
+            /* -- Sections ------------------------------------------------ */
+            section {
+                padding: 76px 0;
+                border-top: 1px solid var(--edge);
+            }
+            section:first-of-type {
+                border-top: none;
+            }
+
+            .sec-head {
+                display: flex;
+                align-items: baseline;
+                gap: 18px;
+                margin-bottom: 14px;
+            }
+            .sec-num {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 12px;
+                color: var(--rust);
+                letter-spacing: 0.1em;
+            }
+            h2 {
+                font-family: "Cinzel", serif;
+                font-weight: 600;
+                font-size: clamp(1.5rem, 3.4vw, 2.15rem);
+                color: var(--parchment);
+                letter-spacing: 0.015em;
+            }
+            .sec-lede {
+                color: var(--muted);
+                font-style: italic;
+                margin-bottom: 38px;
+                max-width: 62ch;
+            }
+
+            h3 {
+                font-family: "Cinzel", serif;
+                font-weight: 500;
+                font-size: 1.16rem;
+                color: var(--aether);
+                margin: 38px 0 14px;
+                letter-spacing: 0.02em;
+            }
+            h4 {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 11px;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                color: var(--muted);
+                margin: 26px 0 10px;
+            }
+            p {
+                margin-bottom: 16px;
+                max-width: 70ch;
+            }
+            strong {
+                color: var(--parchment);
+                font-weight: 600;
+            }
+            em {
+                color: var(--aether);
+                font-style: italic;
+            }
+
+            /* -- Lore quote ------------------------------------------------ */
+            .lore {
+                border-left: 2px solid var(--aether-dim);
+                padding: 8px 0 8px 26px;
+                margin: 30px 0;
+                font-size: 1.16rem;
+                line-height: 1.85;
+                color: #c9d4e0;
+                font-style: italic;
+            }
+            .lore .accent {
+                color: var(--rust);
+                font-style: normal;
+                font-weight: 600;
+            }
+
+            /* -- Callouts -------------------------------------------------- */
+            .note {
+                background: linear-gradient(100deg, rgba(95, 212, 232, 0.07), transparent 65%);
+                border-left: 3px solid var(--aether);
+                padding: 20px 24px;
+                margin: 26px 0;
+                border-radius: 0 4px 4px 0;
+            }
+            .note.warn {
+                background: linear-gradient(100deg, rgba(217, 112, 56, 0.09), transparent 65%);
+                border-left-color: var(--rust);
+            }
+            .note.crit {
+                background: linear-gradient(100deg, rgba(155, 109, 214, 0.09), transparent 65%);
+                border-left-color: var(--faille);
+            }
+            .note p:last-child {
+                margin-bottom: 0;
+            }
+            .note-label {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 10px;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                color: var(--aether);
+                display: block;
+                margin-bottom: 8px;
+            }
+            .note.warn .note-label {
+                color: var(--rust);
+            }
+            .note.crit .note-label {
+                color: var(--faille);
+            }
+
+            /* -- Tables ------------------------------------------------------ */
+            .tbl {
+                overflow-x: auto;
+                margin: 24px 0;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 15px;
+            }
+            th {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 10px;
+                letter-spacing: 0.16em;
+                text-transform: uppercase;
+                color: var(--muted);
+                text-align: left;
+                padding: 11px 14px;
+                border-bottom: 1px solid var(--edge);
+                font-weight: 600;
+                white-space: nowrap;
+            }
+            td {
+                padding: 12px 14px;
+                border-bottom: 1px solid rgba(34, 43, 69, 0.5);
+                vertical-align: top;
+            }
+            tr:last-child td {
+                border-bottom: none;
+            }
+            tbody tr {
+                transition: background 0.18s;
+            }
+            tbody tr:hover {
+                background: rgba(95, 212, 232, 0.04);
+            }
+            td .num {
+                font-family: "JetBrains Mono", monospace;
+                color: var(--gold);
+                font-size: 14px;
+            }
+
+            /* -- Veilleur cards ------------------------------------------- */
+            .veilleurs {
+                display: grid;
+                gap: 14px;
+                grid-template-columns: repeat(auto-fit, minmax(228px, 1fr));
+                margin: 26px 0;
+            }
+            .vcard {
+                background: var(--panel);
+                border: 1px solid var(--edge);
+                padding: 22px;
+                border-radius: 3px;
+                position: relative;
+                overflow: hidden;
+                transition:
+                    border-color 0.22s,
+                    transform 0.22s;
+            }
+            .vcard:hover {
+                border-color: var(--aether-dim);
+                transform: translateY(-2px);
+            }
+            .vcard::after {
+                content: "";
+                position: absolute;
+                top: 0;
+                right: 0;
+                width: 3px;
+                height: 100%;
+                background: var(--melee, var(--rust));
+            }
+            .vcard.ranged {
+                --melee: var(--aether);
+            }
+            .vcard h5 {
+                font-family: "Cinzel", serif;
+                font-size: 1.05rem;
+                font-weight: 600;
+                color: var(--parchment);
+                margin-bottom: 5px;
+            }
+            .vcard .cls {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 10px;
+                letter-spacing: 0.14em;
+                text-transform: uppercase;
+                color: var(--muted);
+            }
+            .vcard .role {
+                font-size: 14px;
+                color: #a9b2c4;
+                margin-top: 12px;
+                line-height: 1.6;
+            }
+            .tag {
+                display: inline-block;
+                font-family: "JetBrains Mono", monospace;
+                font-size: 9px;
+                letter-spacing: 0.14em;
+                text-transform: uppercase;
+                padding: 3px 9px;
+                border-radius: 2px;
+                margin-top: 12px;
+            }
+            .tag.m {
+                background: rgba(217, 112, 56, 0.16);
+                color: var(--rust);
+            }
+            .tag.r {
+                background: rgba(95, 212, 232, 0.14);
+                color: var(--aether);
+            }
+
+            /* -- Two-track diagram ------------------------------------------ */
+            .tracks {
+                display: grid;
+                gap: 16px;
+                grid-template-columns: 1fr 1fr;
+                margin: 30px 0;
+            }
+            @media (max-width: 720px) {
+                .tracks {
+                    grid-template-columns: 1fr;
+                }
+            }
+            .track {
+                background: var(--panel);
+                border: 1px solid var(--edge);
+                padding: 26px;
+                border-radius: 3px;
+            }
+            .track.rust {
+                border-color: rgba(217, 112, 56, 0.34);
+            }
+            .track h5 {
+                font-family: "Cinzel", serif;
+                font-size: 1.1rem;
+                color: var(--aether);
+                margin-bottom: 4px;
+            }
+            .track.rust h5 {
+                color: var(--rust);
+            }
+            .track .scope {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 10px;
+                letter-spacing: 0.16em;
+                text-transform: uppercase;
+                color: var(--muted);
+                margin-bottom: 16px;
+            }
+            .track p {
+                font-size: 15px;
+                margin-bottom: 10px;
+            }
+            .track ul {
+                list-style: none;
+                font-size: 14.5px;
+            }
+            .track li {
+                padding: 6px 0 6px 18px;
+                position: relative;
+                color: #a9b2c4;
+            }
+            .track li::before {
+                content: "▸";
+                position: absolute;
+                left: 0;
+                color: var(--aether-dim);
+                font-size: 8px;
+                top: 11px;
+            }
+            .track.rust li::before {
+                color: var(--rust-deep);
+            }
+
+            /* -- Rust gauge --------------------------------------------------- */
+            .gauge {
+                margin: 28px 0;
+            }
+            .gauge-bar {
+                display: flex;
+                gap: 3px;
+                margin-bottom: 10px;
+            }
+            .gauge-cell {
+                flex: 1;
+                height: 26px;
+                border-radius: 2px;
+                background: linear-gradient(180deg, rgba(217, 112, 56, 0.12), rgba(217, 112, 56, 0.05));
+                border: 1px solid rgba(217, 112, 56, 0.22);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-family: "JetBrains Mono", monospace;
+                font-size: 10px;
+                color: var(--rust-deep);
+            }
+            .gauge-cell.evt {
+                background: linear-gradient(180deg, rgba(217, 112, 56, 0.4), rgba(143, 61, 24, 0.28));
+                border-color: var(--rust);
+                color: var(--parchment);
+            }
+            .gauge-cell.end {
+                background: rgba(155, 109, 214, 0.3);
+                border-color: var(--faille);
+                color: var(--parchment);
+            }
+            .gauge-cap {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 10.5px;
+                letter-spacing: 0.1em;
+                color: var(--muted);
+                text-transform: uppercase;
+            }
+
+            /* -- Map figure ------------------------------------------------- */
+            .map-figures {
+                display: grid;
+                gap: 20px;
+                grid-template-columns: 1fr 1fr;
+                margin: 34px 0;
+            }
+            @media (max-width: 820px) {
+                .map-figures {
+                    grid-template-columns: 1fr;
+                }
+            }
+            .map-figures figure {
+                margin: 0;
+            }
+            figure {
+                margin: 34px 0;
+            }
+            figure img {
+                width: 100%;
+                height: auto;
+                display: block;
+                border-radius: 3px;
+                border: 1px solid var(--edge);
+            }
+            figcaption {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 10.5px;
+                letter-spacing: 0.12em;
+                color: var(--muted);
+                text-align: center;
+                margin-top: 12px;
+                text-transform: uppercase;
+            }
+            .img-missing {
+                padding: 60px 28px;
+                text-align: center;
+                background: var(--panel);
+                border: 1px dashed var(--edge);
+                border-radius: 3px;
+                color: var(--muted);
+                font-family: "JetBrains Mono", monospace;
+                font-size: 12px;
+                line-height: 2;
+            }
+
+            /* -- Scenario steps -------------------------------------------- */
+            .steps {
+                margin: 30px 0;
+                position: relative;
+                padding-left: 34px;
+            }
+            .steps::before {
+                content: "";
+                position: absolute;
+                left: 9px;
+                top: 12px;
+                bottom: 12px;
+                width: 1px;
+                background: linear-gradient(180deg, var(--aether-dim), var(--rust));
+            }
+            .step {
+                position: relative;
+                padding-bottom: 34px;
+            }
+            .step:last-child {
+                padding-bottom: 0;
+            }
+            .step::before {
+                content: "";
+                position: absolute;
+                left: -30px;
+                top: 8px;
+                width: 11px;
+                height: 11px;
+                border-radius: 50%;
+                background: var(--deep);
+                border: 2px solid var(--aether);
+            }
+            .step.combat::before {
+                border-color: var(--rust);
+            }
+            .step.win::before {
+                border-color: var(--gold);
+                background: var(--gold);
+            }
+            .step h5 {
+                font-family: "Cinzel", serif;
+                font-size: 1.06rem;
+                color: var(--parchment);
+                margin-bottom: 7px;
+            }
+            .step .obj {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 11px;
+                color: var(--gold);
+                margin-top: 10px;
+                padding: 9px 13px;
+                background: rgba(224, 181, 82, 0.07);
+                border-left: 2px solid rgba(224, 181, 82, 0.4);
+                line-height: 1.6;
+            }
+            .step p {
+                font-size: 15px;
+                color: #a9b2c4;
+                margin-bottom: 0;
+            }
+
+            /* -- Architecture ------------------------------------------------ */
+            .arch {
+                display: grid;
+                gap: 14px;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                margin: 24px 0;
+            }
+            .layer {
+                background: var(--panel);
+                border: 1px solid var(--edge);
+                padding: 20px;
+                border-radius: 3px;
+            }
+            .layer h5 {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 10px;
+                letter-spacing: 0.18em;
+                text-transform: uppercase;
+                color: var(--aether);
+                margin-bottom: 14px;
+            }
+            .layer.pure h5 {
+                color: var(--gold);
+            }
+            .layer.unity h5 {
+                color: var(--faille);
+            }
+            .layer ul {
+                list-style: none;
+                font-size: 14px;
+            }
+            .layer li {
+                padding: 5px 0;
+                color: #a9b2c4;
+                display: flex;
+                gap: 9px;
+            }
+            .layer code {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 12.5px;
+                color: var(--parchment);
+                white-space: nowrap;
+            }
+
+            /* -- Params --------------------------------------------------------- */
+            .params {
+                display: grid;
+                gap: 2px;
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                margin: 24px 0;
+            }
+            .param {
+                background: var(--panel);
+                padding: 16px 18px;
+                border: 1px solid var(--edge);
+            }
+            .param .k {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 10.5px;
+                color: var(--muted);
+                letter-spacing: 0.06em;
+            }
+            .param .v {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 1.7rem;
+                color: var(--gold);
+                line-height: 1.3;
+                margin-top: 5px;
+            }
+            .param .d {
+                font-size: 12.5px;
+                color: var(--muted);
+                margin-top: 3px;
+                line-height: 1.5;
+            }
+
+            /* -- Footer ----------------------------------------------------------- */
+            footer {
+                padding: 60px 0 80px;
+                border-top: 1px solid var(--edge);
+                font-size: 13.5px;
+                color: var(--muted);
+            }
+            footer p {
+                max-width: 70ch;
+                margin-bottom: 12px;
+            }
+
+            @media (max-width: 640px) {
+                body {
+                    font-size: 16px;
+                }
+                section {
+                    padding: 56px 0;
+                }
+                .steps {
+                    padding-left: 26px;
+                }
+                .step::before {
+                    left: -23px;
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                * {
+                    animation: none !important;
+                    transition: none !important;
+                }
+            }
+
+            /* -- Reading progress ------------------------------------------------- */
+            .progress {
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 2px;
+                width: 0%;
+                background: linear-gradient(90deg, var(--aether-dim), var(--aether), var(--faille));
+                z-index: 60;
+                transition: width 0.1s linear;
+            }
+
+            /* -- Side navigation (desktop) ---------------------------------------- */
+            .sitenav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 100vh;
+                width: 252px;
+                padding: 38px 26px;
+                z-index: 50;
+                border-right: 1px solid var(--edge);
+                background: rgba(8, 10, 18, 0.72);
+                backdrop-filter: blur(6px);
+                display: flex;
+                flex-direction: column;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            .sitenav.open {
+                transform: translateX(0);
+            }
+            .sitenav-brand {
+                font-family: "Cinzel", serif;
+                font-weight: 600;
+                font-size: 1rem;
+                color: var(--parchment);
+                letter-spacing: 0.02em;
+                margin-bottom: 2px;
+                text-decoration: none;
+            }
+            .sitenav-brand span {
+                display: block;
+                font-family: "JetBrains Mono", monospace;
+                font-size: 9.5px;
+                letter-spacing: 0.24em;
+                text-transform: uppercase;
+                color: var(--aether-dim);
+                margin-top: 8px;
+                font-weight: 400;
+            }
+            .sitenav-list {
+                list-style: none;
+                margin-top: 38px;
+                overflow-y: auto;
+                flex: 1;
+            }
+            .sitenav-list a {
+                display: flex;
+                gap: 12px;
+                align-items: baseline;
+                padding: 9px 4px;
+                text-decoration: none;
+                font-family: "Spectral", serif;
+                font-size: 14.5px;
+                color: var(--muted);
+                border-left: 2px solid transparent;
+                padding-left: 12px;
+                margin-left: -14px;
+                transition:
+                    color 0.18s,
+                    border-color 0.18s;
+            }
+            .sitenav-list .n {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 10px;
+                color: var(--rust);
+                min-width: 16px;
+            }
+            .sitenav-list a:hover {
+                color: var(--parchment);
+            }
+            .sitenav-list a.active {
+                color: var(--aether);
+                border-left-color: var(--aether);
+            }
+            .sitenav-list a.active .n {
+                color: var(--aether);
+            }
+            .navtoggle {
+                position: fixed;
+                top: 18px;
+                left: 18px;
+                z-index: 70;
+                width: 42px;
+                height: 42px;
+                border-radius: 3px;
+                background: rgba(20, 26, 44, 0.9);
+                border: 1px solid var(--edge);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 4px;
+                cursor: pointer;
+            }
+            .navtoggle span {
+                width: 18px;
+                height: 1px;
+                background: var(--parchment);
+                display: block;
+            }
+            .navscrim {
+                position: fixed;
+                inset: 0;
+                background: rgba(4, 5, 10, 0.55);
+                z-index: 45;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.25s;
+            }
+            .navscrim.show {
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            @media (min-width: 1300px) {
+                .sitenav {
+                    transform: translateX(0);
+                }
+                .navtoggle,
+                .navscrim {
+                    display: none;
+                }
+                .wrap {
+                    margin-left: 252px;
+                    max-width: 1080px;
+                }
+                .hero {
+                    align-items: center;
+                }
+            }
+
+            .totop {
+                position: fixed;
+                bottom: 26px;
+                right: 26px;
+                z-index: 55;
+                width: 44px;
+                height: 44px;
+                border-radius: 50%;
+                background: rgba(20, 26, 44, 0.88);
+                border: 1px solid var(--edge);
+                color: var(--aether);
+                font-size: 16px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-decoration: none;
+                opacity: 0;
+                pointer-events: none;
+                transform: translateY(8px);
+                transition:
+                    opacity 0.25s,
+                    transform 0.25s,
+                    border-color 0.2s;
+            }
+            .totop.show {
+                opacity: 1;
+                pointer-events: auto;
+                transform: translateY(0);
+            }
+            .totop:hover {
+                border-color: var(--aether-dim);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="stars"></div>
+        <div class="progress" id="progress"></div>
+
+        <button class="navtoggle" id="navtoggle" aria-label="Ouvrir la navigation"><span></span><span></span><span></span></button>
+        <div class="navscrim" id="navscrim"></div>
+
+        <nav class="sitenav" id="sitenav">
+            <a href="#top" class="sitenav-brand">Les Veilleurs d'Æther<span>Document de référence</span></a>
+            <ul class="sitenav-list">
+                <li>
+                    <a href="#sec-1"><span class="n">I</span>L'univers</a>
+                </li>
+                <li>
+                    <a href="#sec-2"><span class="n">II</span>Les deux pistes</a>
+                </li>
+                <li>
+                    <a href="#sec-3"><span class="n">III</span>La boucle de jeu</a>
+                </li>
+                <li>
+                    <a href="#sec-4"><span class="n">IV</span>Le combat</a>
+                </li>
+                <li>
+                    <a href="#sec-5"><span class="n">V</span>La carte de Théra</a>
+                </li>
+                <li>
+                    <a href="#sec-6"><span class="n">VI</span>Chronique 1</a>
+                </li>
+                <li>
+                    <a href="#sec-7"><span class="n">VII</span>Architecture</a>
+                </li>
+                <li>
+                    <a href="#sec-8"><span class="n">VIII</span>Équilibrage</a>
+                </li>
+                <li>
+                    <a href="#sec-9"><span class="n">IX</span>Prochaines étapes</a>
+                </li>
+            </ul>
+        </nav>
+
+        <a href="#top" class="totop" id="totop" aria-label="Retour en haut">↑</a>
+
+        <header class="hero" id="top">
+            <div class="wrap">
+                <div class="eyebrow">Chronique première · Théra</div>
+                <h1>Les Veilleurs<br />d'Æther</h1>
+                <p class="sub">Jeu de plateau coopératif science-fantasy. Document de référence.</p>
+                <div class="meta">Unity 6.5 · C# · Chronique 1 jouable</div>
+            </div>
+        </header>
+
+        <div class="wrap">
+            <!-- == 1. UNIVERS == -->
+            <section id="sec-1">
+                <div class="sec-head">
+                    <span class="sec-num">I</span>
+                    <h2>L'univers</h2>
+                </div>
+
+                <div class="lore">
+                    Sur la planète-anneau <strong>Théra</strong>, une civilisation disparue a laissé des ruines technomagiques. L'<strong>Æther</strong> y circule comme le sang du monde, nourrissant
+                    la vie, la magie et les machines.<br /><br />
+                    Mais depuis les Failles, la <span class="accent">Rouille</span> s'étend, dévorant et corrompant tout sur son passage.
+                </div>
+
+                <p>Vous êtes les derniers Veilleurs. Protégez le Cœur. Empêchez la chute.</p>
+
+                <h3>Le ton</h3>
+                <p>
+                    Science-fantasy assumée : épées <em>et</em> reliques énergétiques, créatures organiques <em>et</em> drones corrompus, sorts <em>et</em> technologie ancienne. Les tours cristallines
+                    montent de ruines industrielles ; l'Æther bleu irradie du Cœur ; les Failles violettes flottent en orbite comme des trous noirs.
+                </p>
+
+                <h3>Les quatre Veilleurs</h3>
+                <div class="veilleurs">
+                    <div class="vcard">
+                        <h5>La Lame</h5>
+                        <div class="cls">Guerrière</div>
+                        <p class="role">Encaisse les coups. Forte au corps-à-corps.</p>
+                        <span class="tag m">Mêlée</span>
+                    </div>
+                    <div class="vcard ranged">
+                        <h5>L'Archère-Traqueuse</h5>
+                        <div class="cls">Archère</div>
+                        <p class="role">Frappe sans s'exposer. Protégée tant qu'un mêlée tient.</p>
+                        <span class="tag r">Distance</span>
+                    </div>
+                    <div class="vcard ranged">
+                        <h5>Le Tisseur d'Æther</h5>
+                        <div class="cls">Mage</div>
+                        <p class="role">Manipule l'énergie ancienne.</p>
+                        <span class="tag r">Distance</span>
+                    </div>
+                    <div class="vcard">
+                        <h5>Le Forgeron-Nain</h5>
+                        <div class="cls">Nain</div>
+                        <p class="role">Robuste. Répare et améliore l'équipement.</p>
+                        <span class="tag m">Mêlée</span>
+                    </div>
+                </div>
+
+                <h3>Les menaces</h3>
+                <div class="tbl">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Créature</th>
+                                <th>Nature</th>
+                                <th>Dés</th>
+                                <th>Volonté</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Rampant</strong></td>
+                                <td>Créature corrompue, rapide et nombreuse</td>
+                                <td><span class="num">2</span></td>
+                                <td><span class="num">6</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sentinelle Rouillée</strong></td>
+                                <td>Machine ancienne dévoyée, lente mais redoutable</td>
+                                <td><span class="num">3</span></td>
+                                <td><span class="num">10</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- == 2. LES DEUX PISTES == -->
+            <section id="sec-2">
+                <div class="sec-head">
+                    <span class="sec-num">II</span>
+                    <h2>Les deux pistes</h2>
+                </div>
+                <p class="sec-lede">Le cœur du système. Deux compteurs distincts qu'il ne faut jamais confondre : l'un mesure ce que vous pouvez faire, l'autre le temps qu'il vous reste.</p>
+
+                <div class="tracks">
+                    <div class="track">
+                        <h5>Cycles d'Æther</h5>
+                        <div class="scope">Individuel · par héros</div>
+                        <p>Le temps dont dispose chaque Veilleur pour agir dans la journée.</p>
+                        <ul>
+                            <li>6 Cycles par jour, rechargés à l'aube</li>
+                            <li>Se déplacer coûte le prix de la région d'arrivée</li>
+                            <li>Chaque round de combat coûte 1 Cycle par héros engagé</li>
+                        </ul>
+                    </div>
+                    <div class="track rust">
+                        <h5>La Rouille</h5>
+                        <div class="scope">Collectif · piste narrative</div>
+                        <p>À la fois compte à rebours et narrateur du jeu.</p>
+                        <ul>
+                            <li>Avance toujours d'un cran à la fois, jamais par saut</li>
+                            <li>Certaines positions déclenchent des événements</li>
+                            <li>À 12 : défaite immédiate</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Les heures de la nuit</h3>
+                <p>Quand un héros épuise ses Cycles normaux, il dispose de <strong>3 Cycles bonus</strong>, rechargés chaque nuit.</p>
+
+                <div class="note crit">
+                    <span class="note-label">Règle</span>
+                    <p>Chaque Cycle bonus consommé coûte <strong>1 point de Volonté</strong>. C'est un choix tactique assumé : continuer d'agir au prix de sa santé.</p>
+                </div>
+
+                <p>Les bonus étant rechargeables, <strong>la Volonté devient le vrai compteur d'usure</strong> de la partie. Un héros qui puise chaque nuit s'épuise inexorablement.</p>
+
+                <h3>Ce qui fait avancer la Rouille</h3>
+                <div class="tbl">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cause</th>
+                                <th>Progression</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Chaque nuit</td>
+                                <td><span class="num">+1</span></td>
+                            </tr>
+                            <tr>
+                                <td>Une créature atteint le Cœur-Citadelle</td>
+                                <td><span class="num">+1</span> — et elle disparaît</td>
+                            </tr>
+                            <tr>
+                                <td>Les héros tuent une créature</td>
+                                <td><span class="num">+1</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="gauge">
+                    <div class="gauge-bar">
+                        <div class="gauge-cell">0</div>
+                        <div class="gauge-cell">1</div>
+                        <div class="gauge-cell evt">2</div>
+                        <div class="gauge-cell">3</div>
+                        <div class="gauge-cell evt">4</div>
+                        <div class="gauge-cell">5</div>
+                        <div class="gauge-cell evt">6</div>
+                        <div class="gauge-cell">7</div>
+                        <div class="gauge-cell">8</div>
+                        <div class="gauge-cell evt">9</div>
+                        <div class="gauge-cell">10</div>
+                        <div class="gauge-cell">11</div>
+                        <div class="gauge-cell end">12</div>
+                    </div>
+                    <div class="gauge-cap">Cases sombres : événements scénarisés · Case violette : défaite</div>
+                </div>
+
+                <div class="note warn">
+                    <span class="note-label">Le dilemme central</span>
+                    <p>
+                        Combattre n'est jamais gratuit. Tuer une créature qui menace la Citadelle accélère aussi la piste narrative. <strong>Éviter, contourner, laisser passer</strong> — tout devient
+                        une stratégie viable.
+                    </p>
+                </div>
+            </section>
+
+            <!-- == 3. BOUCLE DE JEU == -->
+            <section id="sec-3">
+                <div class="sec-head">
+                    <span class="sec-num">III</span>
+                    <h2>La boucle de jeu</h2>
+                </div>
+
+                <h3>Le jour — ordre libre</h3>
+                <p>
+                    N'importe quel héros peut agir, dans l'ordre choisi par les joueurs. <strong>La coordination est le cœur du gameplay coopératif</strong> : qui dépense son temps maintenant, qui le
+                    garde pour plus tard ?
+                </p>
+
+                <div class="tbl">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Action</th>
+                                <th>Effet</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Se déplacer</strong></td>
+                                <td>Vers une région adjacente. Coûte les Cycles d'entrée.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Attaquer</strong></td>
+                                <td>Une créature présente sur sa région.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ramasser</strong></td>
+                                <td>Un objet au sol. Geste explicite.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Passer</strong></td>
+                                <td>Déclarer qu'il ne fera plus rien aujourd'hui.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>Entrer dans une région occupée par une créature <strong>ne déclenche pas</strong> le combat. On peut traverser sans se battre.</p>
+
+                <h3>La nuit</h3>
+                <p>Elle tombe quand <strong>plus aucun héros ne peut ou ne veut agir</strong> — soit ils n'ont plus rien à dépenser, soit ils ont tous passé. Les joueurs contrôlent donc le rythme.</p>
+
+                <h4>Séquence nocturne</h4>
+                <div class="tbl">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ordre</th>
+                                <th>Événement</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="num">1</span></td>
+                                <td>La Rouille progresse de 1 — événements déclenchés au passage</td>
+                            </tr>
+                            <tr>
+                                <td><span class="num">2</span></td>
+                                <td>Les créatures se déplacent vers le Cœur-Citadelle</td>
+                            </tr>
+                            <tr>
+                                <td><span class="num">3</span></td>
+                                <td>Vérification des conditions de défaite</td>
+                            </tr>
+                            <tr>
+                                <td><span class="num">4</span></td>
+                                <td>L'aube : Cycles et bonus rechargés pour tous</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Le déplacement nocturne des créatures</h3>
+                <p>Les créatures avancent <strong>une par une</strong>, triées par leur ordre de déplacement. Chacune vise le voisin le plus proche du Cœur.</p>
+
+                <div class="note crit">
+                    <span class="note-label">Règle de cascade</span>
+                    <p>
+                        Deux créatures ne peuvent pas occuper la même case. Si la case visée est occupée, la créature <strong>saute à la suivante</strong> sur le chemin, et ainsi de suite. Si la
+                        cascade la mène au Cœur-Citadelle, elle disparaît et la Rouille avance.
+                    </p>
+                </div>
+
+                <p>Effet émergent : plus il y a de créatures sur un même axe, plus elles se poussent et accélèrent collectivement. <em>Un embouteillage de monstres devient une avalanche.</em></p>
+            </section>
+
+            <!-- == 4. COMBAT == -->
+            <section id="sec-4">
+                <div class="sec-head">
+                    <span class="sec-num">IV</span>
+                    <h2>Le combat</h2>
+                </div>
+                <p class="sec-lede">Combat de groupe, round par round. Le nombre fait la force — et c'est mathématique.</p>
+
+                <h3>Résolution d'un round</h3>
+                <div class="tbl">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Étape</th>
+                                <th>Résolution</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="num">1</span></td>
+                                <td>Chaque héros engagé lance ses dés et retient son <strong>meilleur dé</strong></td>
+                            </tr>
+                            <tr>
+                                <td><span class="num">2</span></td>
+                                <td>On <strong>additionne</strong> ces meilleurs dés — total du camp héros</td>
+                            </tr>
+                            <tr>
+                                <td><span class="num">3</span></td>
+                                <td>La créature lance ses dés et retient son meilleur</td>
+                            </tr>
+                            <tr>
+                                <td><span class="num">4</span></td>
+                                <td>Le perdant du round encaisse la valeur du gagnant. Égalité : les deux encaissent.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="note">
+                    <span class="note-label">Le multijoueur est vital</span>
+                    <p>
+                        Un héros seul contre une Sentinelle : <strong>~20 %</strong> de victoire. À deux : <strong>~99 %</strong>. L'addition des meilleurs dés rend le groupe spectaculairement plus
+                        fort que la somme des individus.
+                    </p>
+                </div>
+
+                <h3>La portée — qui encaisse</h3>
+                <p>Caractéristique fixe de chaque héros. Les dégâts vont <strong>d'abord aux héros au contact</strong>, répartis équitablement, le surplus impair allant au plus robuste.</p>
+
+                <p>
+                    Les héros à distance sont <strong>épargnés tant qu'il reste un mêlée actif</strong>. S'il n'y en a plus, ils encaissent à leur tour. Un héros à distance contribue à l'attaque même
+                    protégé.
+                </p>
+
+                <div class="note warn">
+                    <span class="note-label">Composition d'équipe</span>
+                    <p>Une équipe entièrement composée d'archers et de mages n'a personne pour encaisser. C'est un vrai levier stratégique.</p>
+                </div>
+
+                <h3>Participation, retrait, fuite</h3>
+                <div class="tbl">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mécanique</th>
+                                <th>Règle</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Participation</strong></td>
+                                <td>Chaque héros présent <em>choisit</em> de combattre ou de rester en retrait. Les non-participants ne subissent rien et ne dépensent rien.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Retrait</strong></td>
+                                <td>Un héros quitte le combat entre deux rounds, sans pénalité. Il reste sur la région. <strong>Définitif</strong> pour ce combat.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fuite</strong></td>
+                                <td>Pas une action distincte : c'est le cas où <em>tous</em> les héros ont quitté. La créature <strong>récupère toute sa Volonté</strong>.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Le coût du temps</h3>
+                <p>Chaque round coûte 1 Cycle à chaque héros engagé. Plus un combat traîne, plus le groupe brûle son temps.</p>
+
+                <div class="note crit">
+                    <span class="note-label">Le choix le plus tendu du jeu</span>
+                    <p>
+                        Quand un héros n'a plus de Cycle normal en début de round, le jeu s'arrête et lui demande : <strong>puiser dans un Cycle bonus (−1 Volonté) et rester ? ou se retirer ?</strong>
+                    </p>
+                </div>
+            </section>
+
+            <!-- == 5. CARTE == -->
+            <section id="sec-5">
+                <div class="sec-head">
+                    <span class="sec-num">V</span>
+                    <h2>La carte de Théra</h2>
+                </div>
+                <p class="sec-lede">25 régions en anneaux concentriques autour du Cœur-Citadelle. Neuf lieux nommés, seize cases de chemin.</p>
+
+                <div class="map-figures">
+                    <figure>
+                        <img
+                            src="carte_thera.png"
+                            alt="Carte illustrée de Théra : la planète-anneau vue d'en haut, le Cœur-Citadelle au centre, les zones corrompues en périphérie"
+                            onerror="this.outerHTML = '&lt;div class=&quot;img-missing&quot;&gt;carte_thera.png&lt;br&gt;Placez le fichier image à côté de cette page&lt;/div&gt;'"
+                        />
+                        <figcaption>Théra v1 — vue d'ensemble</figcaption>
+                    </figure>
+                    <figure>
+                        <img
+                            src="carte_thera_reseau.png"
+                            alt="Carte de Théra avec le tracé du Réseau d'Éther : liaisons sûres, corrompues et passages de Faille entre les neuf lieux"
+                            onerror="this.outerHTML = '&lt;div class=&quot;img-missing&quot;&gt;carte_thera_reseau.png&lt;br&gt;Placez le fichier image à côté de cette page&lt;/div&gt;'"
+                        />
+                        <figcaption>Théra v2 - Le Réseau d'Éther — routes et légende</figcaption>
+                    </figure>
+                </div>
+
+                <p>
+                    La distinction lieux / chemins est essentielle : les chemins donnent de la <strong>profondeur topologique</strong> sans multiplier les lieux à concevoir. Une créature aux Terres
+                    Oxydées met plusieurs nuits à menacer le Cœur.
+                </p>
+
+                <h3>Les neuf lieux</h3>
+                <div class="tbl">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Lieu</th>
+                                <th>Type</th>
+                                <th>Coût</th>
+                                <th>Distance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Cœur-Citadelle</strong></td>
+                                <td>Objectif</td>
+                                <td><span class="num">1</span></td>
+                                <td><span class="num">0</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Les Hauts-Plateaux</strong></td>
+                                <td>Départ</td>
+                                <td><span class="num">1</span></td>
+                                <td><span class="num">2</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Les Jardins Oubliés</strong></td>
+                                <td>Allié</td>
+                                <td><span class="num">1</span></td>
+                                <td><span class="num">2</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>La Forêt de Verre</strong></td>
+                                <td>Sauvage</td>
+                                <td><span class="num">1</span></td>
+                                <td><span class="num">2</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Le Désert des Échos</strong></td>
+                                <td>Sauvage</td>
+                                <td><span class="num">2</span></td>
+                                <td><span class="num">2</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Les Laboratoires Déchus</strong></td>
+                                <td>Ruines</td>
+                                <td><span class="num">2</span></td>
+                                <td><span class="num">4</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>La Couronne Brisée</strong></td>
+                                <td>Sauvage</td>
+                                <td><span class="num">2</span></td>
+                                <td><span class="num">5</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Les Gouffres Corrompus</strong></td>
+                                <td>Corrompu · Faille</td>
+                                <td><span class="num">2</span></td>
+                                <td><span class="num">5</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Les Terres Oxydées</strong></td>
+                                <td>Corrompu · Faille</td>
+                                <td><span class="num">2</span></td>
+                                <td><span class="num">7</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Coût du voyage depuis la Citadelle</h4>
+                <div class="tbl">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Destination</th>
+                                <th>Cases</th>
+                                <th>Cycles</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Hauts-Plateaux · Jardins · Forêt</td>
+                                <td><span class="num">2</span></td>
+                                <td><span class="num">2</span></td>
+                            </tr>
+                            <tr>
+                                <td>Désert des Échos</td>
+                                <td><span class="num">2</span></td>
+                                <td><span class="num">3</span></td>
+                            </tr>
+                            <tr>
+                                <td>Laboratoires Déchus</td>
+                                <td><span class="num">4</span></td>
+                                <td><span class="num">5</span></td>
+                            </tr>
+                            <tr>
+                                <td>Couronne Brisée</td>
+                                <td><span class="num">5</span></td>
+                                <td><span class="num">6</span></td>
+                            </tr>
+                            <tr>
+                                <td>Gouffres Corrompus</td>
+                                <td><span class="num">5</span></td>
+                                <td><span class="num">7</span></td>
+                            </tr>
+                            <tr>
+                                <td>Terres Oxydées</td>
+                                <td><span class="num">7</span></td>
+                                <td><span class="num">10</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="note">
+                    <span class="note-label">Note d'équilibrage</span>
+                    <p>
+                        Avec 6 Cycles par jour, les zones lointaines demandent deux jours de voyage à l'aller. <strong>C'est volontaire</strong> : ça force les joueurs à arbitrer entre intercepter une
+                        menace et explorer un lieu.
+                    </p>
+                </div>
+            </section>
+
+            <!-- == 6. CHRONIQUE 1 == -->
+            <section id="sec-6">
+                <div class="sec-head">
+                    <span class="sec-num">VI</span>
+                    <h2>Chronique 1 — La Première Lueur</h2>
+                </div>
+                <p class="sec-lede">
+                    Tutoriel. Ressenti visé : exploration prudente. Carte vierge au départ, aucune créature. Enseigne chaque mécanique dans l'ordre : déplacement, potentiel des lieux, combat,
+                    transport d'objet, retour.
+                </p>
+
+                <div class="steps">
+                    <div class="step">
+                        <h5>Explorer les deux lieux</h5>
+                        <p>Aux <strong>Jardins Oubliés</strong>, les héros trouvent une fiole d'Æther. À la <strong>Forêt de Verre</strong>, une carte gravée révèle l'emplacement de la Relique.</p>
+                        <div class="obj">Objectif — Explorez les Jardins Oubliés et la Forêt de Verre.</div>
+                    </div>
+
+                    <div class="step combat">
+                        <h5>La Sentinelle s'éveille</h5>
+                        <p>Une fois les <em>deux</em> lieux visités, une Sentinelle Rouillée apparaît aux Laboratoires Déchus pour garder la Relique.</p>
+                        <div class="obj">Objectif — Rejoignez les Laboratoires Déchus et terrassez la Sentinelle Rouillée.</div>
+                    </div>
+
+                    <div class="step combat">
+                        <h5>Le combat</h5>
+                        <p>Les héros voyagent jusqu'aux Laboratoires — 5 Cycles depuis la Citadelle. À la mort de la Sentinelle, la Relique du Cœur apparaît dans ses entrailles.</p>
+                        <div class="obj">Objectif — Emparez-vous de la Relique et rapportez-la au Cœur-Citadelle.</div>
+                    </div>
+
+                    <div class="step win">
+                        <h5>Le retour</h5>
+                        <p>Un héros ramasse la Relique et la rapporte au Cœur-Citadelle. <strong>Victoire.</strong></p>
+                    </div>
+                </div>
+
+                <h3>Conditions de fin</h3>
+                <div class="tbl">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Issue</th>
+                                <th>Condition</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Victoire</strong></td>
+                                <td>La Relique du Cœur est portée par un héros présent au Cœur-Citadelle</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Défaite</strong></td>
+                                <td>La Rouille atteint 12</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Défaite</strong></td>
+                                <td>Tous les Veilleurs sont tombés</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- == 7. ARCHITECTURE == -->
+            <section id="sec-7">
+                <div class="sec-head">
+                    <span class="sec-num">VII</span>
+                    <h2>Architecture technique</h2>
+                </div>
+
+                <div class="note">
+                    <span class="note-label">Principes directeurs</span>
+                    <p><strong>Logique pure séparée de l'affichage</strong> — toute la logique de jeu est en C# sans dépendance à Unity, donc testable en isolation.</p>
+                    <p><strong>Dirigé par les données</strong> — écrire une nouvelle Chronique ne demande aucune ligne de code.</p>
+                </div>
+
+                <div class="arch">
+                    <div class="layer">
+                        <h5>Données · ScriptableObjects</h5>
+                        <ul>
+                            <li><code>RegionData</code></li>
+                            <li><code>CreatureData</code></li>
+                            <li><code>ItemData</code></li>
+                            <li><code>HeroData</code></li>
+                            <li><code>ChronicleEventData</code></li>
+                        </ul>
+                    </div>
+                    <div class="layer pure">
+                        <h5>Logique · C# pur</h5>
+                        <ul>
+                            <li><code>GameState</code></li>
+                            <li><code>HeroState</code></li>
+                            <li><code>CombatResolver</code></li>
+                            <li><code>CombatController</code></li>
+                            <li><code>TurnController</code></li>
+                            <li><code>ChronicleEventEngine</code></li>
+                        </ul>
+                    </div>
+                    <div class="layer unity">
+                        <h5>Unity · MonoBehaviour</h5>
+                        <ul>
+                            <li><code>GameBootstrap</code></li>
+                            <li><code>MapView</code></li>
+                            <li><code>GameUI</code></li>
+                            <li><code>RegionImporter</code></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Le moteur d'événements</h3>
+                <p>Quatre déclencheurs, neuf effets. Tout se déclare en données.</p>
+
+                <div class="tbl">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Déclencheur</th>
+                                <th>Se déclenche quand</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>RustLevel</code></td>
+                                <td>La piste de Rouille atteint une position</td>
+                            </tr>
+                            <tr>
+                                <td><code>EnterRegion</code></td>
+                                <td>Un héros entre dans une région</td>
+                            </tr>
+                            <tr>
+                                <td><code>CreatureKilled</code></td>
+                                <td>Une créature d'un type donné est vaincue</td>
+                            </tr>
+                            <tr>
+                                <td><code>FlagsSet</code></td>
+                                <td>Tous les drapeaux listés sont posés — permet les cascades</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Effets disponibles</h4>
+                <p>
+                    <code>ShowNarrative</code> · <code>SpawnCreature</code> · <code>PlaceItem</code> · <code>GiveItem</code> · <code>SetFlag</code> · <code>RevealRegion</code> ·
+                    <code>ModifyRule</code> · <code>SetObjective</code> · <code>WinChronicle</code>
+                </p>
+
+                <h3>Chargement des données</h3>
+                <p>
+                    Les régions sont importées depuis un JSON via le menu <strong>Veilleurs &gt; Import Regions from JSON</strong>, qui génère les assets dans <code>Assets/Resources/Regions</code>.
+                    L'import est <strong>idempotent</strong> : il nettoie le dossier avant chaque exécution. Le bootstrap les charge ensuite automatiquement — aucun glisser-déposer.
+                </p>
+            </section>
+
+            <!-- == 8. ÉQUILIBRAGE == -->
+            <section id="sec-8">
+                <div class="sec-head">
+                    <span class="sec-num">VIII</span>
+                    <h2>Équilibrage</h2>
+                </div>
+                <p class="sec-lede">Tous ces paramètres sont réglables dans l'Inspecteur du GameBootstrap, sans recompiler.</p>
+
+                <div class="params">
+                    <div class="param">
+                        <div class="k">cyclesPerDay</div>
+                        <div class="v">6</div>
+                        <div class="d">Budget quotidien</div>
+                    </div>
+                    <div class="param">
+                        <div class="k">bonusCyclesPerDay</div>
+                        <div class="v">3</div>
+                        <div class="d">Heures de la nuit</div>
+                    </div>
+                    <div class="param">
+                        <div class="k">rustLossThreshold</div>
+                        <div class="v">12</div>
+                        <div class="d">Seuil de défaite</div>
+                    </div>
+                    <div class="param">
+                        <div class="k">rustPerNight</div>
+                        <div class="v">1</div>
+                        <div class="d">Progression auto</div>
+                    </div>
+                    <div class="param">
+                        <div class="k">rustPerBreach</div>
+                        <div class="v">1</div>
+                        <div class="d">Créature au Cœur</div>
+                    </div>
+                    <div class="param">
+                        <div class="k">rustPerKill</div>
+                        <div class="v">1</div>
+                        <div class="d">Créature vaincue</div>
+                    </div>
+                </div>
+
+                <h3>Budget d'une partie</h3>
+                <p>Avec un seuil à 12, le budget se répartit entre le temps qui passe, les combats gagnés et les créatures qui percent.</p>
+
+                <div class="tbl">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Style de jeu</th>
+                                <th>Limite atteinte à</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Explorateur prudent</td>
+                                <td>8 nuits + 3 combats</td>
+                            </tr>
+                            <tr>
+                                <td>Chasseur agressif</td>
+                                <td>5 nuits + 6 combats</td>
+                            </tr>
+                            <tr>
+                                <td>Évitement total</td>
+                                <td>11 nuits sans combattre</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="note warn">
+                    <span class="note-label">Si la Chronique s'avère ingagnable</span>
+                    <p>Monter le seuil de Rouille à 16-20 plutôt que de toucher aux règles.</p>
+                </div>
+
+                <h3>Points d'équilibrage identifiés</h3>
+
+                <h4>Le saut 1 → 2 héros</h4>
+                <p>
+                    Un héros seul contre une Sentinelle : ~20 % de victoire. À deux : ~99 %. L'écart est brutal, avec peu d'entre-deux. Inhérent à la règle d'addition ; se gère en calibrant combien de
+                    héros le scénario suppose face à chaque ennemi.
+                </p>
+
+                <h4>Le coût des zones lointaines</h4>
+                <p>
+                    Les Terres Oxydées à 10 Cycles aller demandent deux jours de voyage. Voulu pour la Chronique 1 dont l'objectif est aux Laboratoires, à 5 Cycles. À surveiller pour les Chroniques
+                    suivantes.
+                </p>
+            </section>
+
+            <!-- == 9. SUITE == -->
+            <section id="sec-9">
+                <div class="sec-head">
+                    <span class="sec-num">IX</span>
+                    <h2>Prochaines étapes</h2>
+                </div>
+
+                <div class="tbl">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Chantier</th>
+                                <th>État</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <strong>Économie</strong><br /><span style="color: var(--muted); font-size: 14px"
+                                        >Or individuel gagné en combat. Marchands (objets, améliorations permanentes). Puits de soin.</span
+                                    >
+                                </td>
+                                <td style="color: var(--rust)">Spécifié, non implémenté</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Chronique 2</strong><br /><span style="color: var(--muted); font-size: 14px">Possible sans écrire de code, uniquement en déclarant des événements.</span>
+                                </td>
+                                <td style="color: var(--aether)">Prêt</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Habillage visuel</strong><br /><span style="color: var(--muted); font-size: 14px"
+                                        >Carte v2 illustrée en cours d'intégration (nœuds + tracé des routes recalés sur l'art).</span
+                                    >
+                                </td>
+                                <td style="color: var(--aether)">En cours</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Rouille sur les routes &amp; Brèches</strong><br /><span style="color: var(--muted); font-size: 14px"
+                                        >Coloration dynamique des liaisons et nouveau point d'entrée pour les créatures. Détails ci-dessous.</span
+                                    >
+                                </td>
+                                <td style="color: var(--muted)">À l'étude</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Multijoueur</strong><br /><span style="color: var(--muted); font-size: 14px"
+                                        >Architecture prête pour du hotseat local. Le réseau reste une décision ouverte.</span
+                                    >
+                                </td>
+                                <td style="color: var(--muted)">Décision ouverte</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Rouille sur les routes &amp; Brèches (à l'étude)</h3>
+                <p>
+                    Piste de gameplay en réflexion, née de la refonte visuelle de la carte : la Rouille pourrait ne plus être qu'une jauge abstraite, mais une force qui envahit visiblement les
+                    liaisons entre régions.
+                </p>
+
+                <div class="note crit">
+                    <span class="note-label">État de la réflexion — rien n'est encore tranché ni codé</span>
+                    <p>
+                        <strong>La Rouille sur les routes</strong> (<code>is_rouille</code>) est distincte de <code>isFaille</code> : <code>isFaille</code> reste une propriété de design permanente et
+                        jamais nettoyée (Gouffres Corrompus, Terres Oxydées). <code>is_rouille</code> est un état de partie, propagé dynamiquement, et nettoyable.
+                    </p>
+                    <p>Règles envisagées :</p>
+                    <p>
+                        1. La Rouille avance de +1 à la fin de chaque journée (mécanisme déjà en place). Chaque +1 se propage vers <strong>une route aléatoire</strong> adjacente à une route déjà
+                        rouillée.
+                    </p>
+                    <p>2. Les créatures « portent » la Rouille : leurs déplacements font aussi avancer la Rouille sur les routes qu'elles empruntent.</p>
+                    <p>
+                        3. Tuer une créature sur une route/région rouillée peut nettoyer <code>is_rouille</code> à cet endroit — sauf si la source est <code>isFaille</code>, qui reste corrompue en
+                        permanence.
+                    </p>
+                    <p>
+                        4. Idée séparée, non liée à la Rouille : si une créature atteint la Citadelle, une <strong>Brèche</strong> pourrait s'ouvrir sur une région et devenir un nouveau point d'entrée
+                        pour d'autres créatures.
+                    </p>
+                    <p>
+                        5. Effets de gameplay évoqués mais non arbitrés : une route orange coûterait <strong>1 Æther supplémentaire</strong> à traverser pour un héros ; une route violette (Faille)
+                        permettrait à une créature qui l'emprunte d'<strong>avancer d'une case en plus</strong>.
+                    </p>
+                </div>
+
+                <p>
+                    Prochaine étape concrète : fixer précisément la règle de propagation (rythme, portée) avant toute implémentation — c'est elle qui pilote à la fois le rendu visuel et le rythme de
+                    difficulté.
+                </p>
+            </section>
+
+            <footer>
+                <p>
+                    <strong>Propriété intellectuelle</strong> — Les mécaniques de jeu ne sont pas protégeables par le droit d'auteur : elles peuvent être reprises et adaptées librement. L'univers, les
+                    noms, les textes et les illustrations des Veilleurs d'Æther sont des créations originales, distinctes de toute œuvre existante.
+                </p>
+                <p style="margin-top: 24px; font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--aether-dim); text-transform: uppercase">
+                    Théra · Chronique première
+                </p>
+            </footer>
+        </div>
+
+        <script>
+            (function () {
+                var progress = document.getElementById("progress");
+                var totop = document.getElementById("totop");
+                var navtoggle = document.getElementById("navtoggle");
+                var navscrim = document.getElementById("navscrim");
+                var sitenav = document.getElementById("sitenav");
+                var links = Array.prototype.slice.call(document.querySelectorAll(".sitenav-list a"));
+                var sections = links.map(function (a) {
+                    return document.getElementById(a.getAttribute("href").slice(1));
+                });
+
+                function onScroll() {
+                    var doc = document.documentElement;
+                    var scrollTop = window.scrollY || doc.scrollTop;
+                    var height = doc.scrollHeight - doc.clientHeight;
+                    var pct = height > 0 ? (scrollTop / height) * 100 : 0;
+                    progress.style.width = pct + "%";
+
+                    totop.classList.toggle("show", scrollTop > 500);
+
+                    var current = sections[0];
+                    for (var i = 0; i < sections.length; i++) {
+                        if (sections[i] && sections[i].getBoundingClientRect().top - 140 <= 0) {
+                            current = sections[i];
+                        }
+                    }
+                    links.forEach(function (a) {
+                        a.classList.remove("active");
+                    });
+                    if (current) {
+                        var match = links.find(function (a) {
+                            return a.getAttribute("href").slice(1) === current.id;
+                        });
+                        if (match) match.classList.add("active");
+                    }
+                }
+
+                window.addEventListener("scroll", onScroll, { passive: true });
+                onScroll();
+
+                function openNav() {
+                    sitenav.classList.add("open");
+                    navscrim.classList.add("show");
+                }
+                function closeNav() {
+                    sitenav.classList.remove("open");
+                    navscrim.classList.remove("show");
+                }
+
+                navtoggle.addEventListener("click", function () {
+                    sitenav.classList.contains("open") ? closeNav() : openNav();
+                });
+                navscrim.addEventListener("click", closeNav);
+                links.forEach(function (a) {
+                    a.addEventListener("click", closeNav);
+                });
+            })();
+        </script>
+    </body>
+</html>
