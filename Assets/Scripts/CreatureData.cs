@@ -24,8 +24,8 @@ public class CreatureData : ScriptableObject
     public int moveOrder = 10;
  
     [Header("Recompense")]
-    [Tooltip("Cycles d'Aether gagnes en la vainquant")]
-    public int aetherReward = 1;
+    [Tooltip("Or gagne en la vainquant")]
+    public int goldReward = 1;
  
     [TextArea]
     public string description;

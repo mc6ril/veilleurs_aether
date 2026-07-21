@@ -150,6 +150,57 @@ public class TurnController
         return r;
     }
 
+    // Action : deplacer un heros vers une region non forcement adjacente.
+    // Il avance region par region le long du chemin le moins cher, en
+    // depensant ses Cycles a chaque entree, et s'arrete des qu'il n'a plus
+    // de quoi payer la case suivante (meme s'il n'a pas atteint la cible).
+    public ActionResult MoveHeroTowards(string heroId, string targetRegionId)
+    {
+        if (phase != GamePhase.Day)
+            return ActionResult.Fail("Ce n'est pas le jour.");
+
+        HeroState h = state.GetHero(heroId);
+        if (h == null) return ActionResult.Fail($"Heros '{heroId}' introuvable.");
+        if (!CanHeroAct(h)) return ActionResult.Fail($"{heroId} ne peut plus agir aujourd'hui.");
+        if (h.currentRegionId == targetRegionId) return ActionResult.Fail("Deja sur place.");
+
+        List<string> path = state.FindPath(h.currentRegionId, targetRegionId);
+        if (path == null || path.Count == 0)
+            return ActionResult.Fail($"Aucun chemin vers '{targetRegionId}'.");
+
+        string lastReached = h.currentRegionId;
+        int steps = 0;
+
+        foreach (string step in path)
+        {
+            ActionResult r = state.MoveHero(heroId, step);
+            if (!r.success) break;
+
+            log.Add(r.message);
+            lastReached = step;
+            steps++;
+
+            if (eventEngine != null)
+                foreach (string m in eventEngine.OnHeroEnterRegion(heroId, step))
+                    log.Add(m);
+
+            CheckVictory();
+            if (phase == GamePhase.GameOver) break;
+        }
+
+        CheckNightFalls();
+
+        if (steps == 0)
+            return ActionResult.Fail($"Pas assez de Cycles pour avancer vers '{targetRegionId}'.");
+
+        if (lastReached == targetRegionId)
+            return ActionResult.Ok($"{heroId} rejoint {targetRegionId} en {steps} deplacement(s).");
+
+        return ActionResult.Ok(
+            $"{heroId} avance vers {targetRegionId} et s'arrete a {lastReached} " +
+            $"({steps} deplacement(s), plus assez de Cycles pour continuer).");
+    }
+
     // Action : un heros declare qu'il ne fera plus rien aujourd'hui.
     public ActionResult PassHero(string heroId)
     {
@@ -184,9 +235,17 @@ public class TurnController
         CreatureState target = creatures.FirstOrDefault(c => c.instanceId == creatureInstanceId && !c.IsDown);
         if (target == null) return ActionResult.Fail("Creature introuvable.");
 
-        // Heros presents sur la meme region, vivants, encore capables d'agir
+        var nearby = adjacency.ContainsKey(target.currentRegionId)
+            ? adjacency[target.currentRegionId]
+            : new HashSet<string>();
+
+        // Heros presents sur la meme region, vivants, encore capables d'agir,
+        // + heros a distance de tir (Ranged) dans une region adjacente : ils
+        // soutiennent le combat sans s'y deplacer (pas de Cycle depense).
         var eligible = state.heroes
-            .Where(h => h.currentRegionId == target.currentRegionId && CanHeroAct(h))
+            .Where(h => CanHeroAct(h) && (
+                h.currentRegionId == target.currentRegionId ||
+                (nearby.Contains(h.currentRegionId) && GetHeroRange(h) == CombatRange.Ranged)))
             .Select(h => h.heroId)
             .ToList();
 

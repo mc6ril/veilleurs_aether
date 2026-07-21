@@ -73,34 +73,16 @@ public class GameUI : MonoBehaviour
         RefreshView();
     }
 
-    // La camera ne dessine que dans la zone centrale libre.
-    // Unity gere alors tout seul le cadrage : plus aucun risque
-    // qu'un element d'interface recouvre la carte.
+    // La camera occupe tout l'ecran : la carte remplit le viewport en entier.
+    // Les bandes d'interface (RUST/AETHER/JOURNAL/bas) se dessinent donc
+    // maintenant PAR-DESSUS la carte plutot que dans une zone reservee.
+    // A retravailler en overlays (fond transparent, ancrage) pour bien
+    // s'integrer visuellement avec l'illustration en dessous.
     private void ApplyCameraViewport()
     {
         if (Camera.main == null) return;
 
-        // On raisonne en PIXELS, puis on convertit en fractions.
-        // Camera.rect attend des valeurs 0-1 avec l'origine en BAS a gauche,
-        // alors qu'OnGUI a son origine en HAUT a gauche : d'ou l'inversion.
-        float sw = Screen.width;
-        float sh = Screen.height;
-
-        float left   = RUST_W + PAD;
-        float right  = JOURNAL_W + PAD;
-        float top    = AETHER_H + PAD;
-        float bottom = BOTTOM_H;
-
-        float wpx = sw - left - right;
-        float hpx = sh - top - bottom;
-
-        if (wpx < 50f || hpx < 50f) return;   // fenetre trop petite
-
-        Camera.main.rect = new Rect(
-            left / sw,
-            bottom / sh,          // origine en bas
-            wpx / sw,
-            hpx / sh);
+        Camera.main.rect = new Rect(0f, 0f, 1f, 1f);
 
         map.FrameToViewport();
     }
@@ -123,7 +105,7 @@ public class GameUI : MonoBehaviour
         HeroState h = state.GetHero(selectedHeroId);
         if (h == null || h.currentRegionId == regionId) return;
 
-        ActionResult r = turns.MoveHero(selectedHeroId, regionId);
+        ActionResult r = turns.MoveHeroTowards(selectedHeroId, regionId);
         if (!r.success) AddLog($"· {r.message}");
 
         RefreshView();
@@ -142,12 +124,8 @@ public class GameUI : MonoBehaviour
         HeroState h = selectedHeroId != null ? state.GetHero(selectedHeroId) : null;
         if (h == null) { map.HighlightReachable(null); return; }
 
-        var adj = state.GetAdjacency();
-        var reachable = new HashSet<string> { h.currentRegionId };
-        if (adj.ContainsKey(h.currentRegionId))
-            foreach (string n in adj[h.currentRegionId]) reachable.Add(n);
-
-        map.HighlightReachable(reachable);
+        int budget = h.cyclesRemaining + h.bonusCyclesLeft;
+        map.HighlightReachable(state.ReachableWithinBudget(h.currentRegionId, budget));
     }
 
     private void FlushTurnLog()

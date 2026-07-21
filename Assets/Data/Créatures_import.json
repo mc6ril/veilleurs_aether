@@ -1,24 +1,24 @@
 {
-  "creatures": [
-    {
-      "id": "rampant",
-      "displayName": "Rampant",
-      "numDice": 2,
-      "dieMax": 6,
-      "willpower": 6,
-      "moveOrder": 1,
-      "goldReward": 1,
-      "description": "Créature corrompue, rapide et nombreuse. Se déplace en premier la nuit."
-    },
-    {
-      "id": "sentinelle",
-      "displayName": "Sentinelle Rouillée",
-      "numDice": 3,
-      "dieMax": 6,
-      "willpower": 10,
-      "moveOrder": 2,
-      "goldReward": 3,
-      "description": "Machine ancienne dévoyée, lente mais redoutable."
-    }
-  ]
+    "creatures": [
+        {
+            "id": "rampant",
+            "displayName": "Rampant",
+            "numDice": 2,
+            "dieMax": 6,
+            "willpower": 6,
+            "moveOrder": 1,
+            "goldReward": 3,
+            "description": "Créature corrompue, rapide et nombreuse. Se déplace en premier la nuit."
+        },
+        {
+            "id": "sentinelle",
+            "displayName": "Sentinelle Rouillée",
+            "numDice": 3,
+            "dieMax": 6,
+            "willpower": 10,
+            "moveOrder": 2,
+            "goldReward": 5,
+            "description": "Machine ancienne dévoyée, lente mais redoutable."
+        }
+    ]
 }

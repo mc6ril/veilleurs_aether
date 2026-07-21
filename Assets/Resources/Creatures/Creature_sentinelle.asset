@@ -18,5 +18,5 @@ MonoBehaviour:
   dieMax: 6
   willpower: 10
   moveOrder: 2
-  aetherReward: 3
+  goldReward: 5
   description: "Machine ancienne d\xE9voy\xE9e, lente mais redoutable."

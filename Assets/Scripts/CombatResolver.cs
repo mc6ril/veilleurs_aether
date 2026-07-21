@@ -36,9 +36,13 @@ public interface IDamageable
 public static class CombatMath
 {
     // Lance N des et renvoie le meilleur.
-    // Delegue aux utilitaires partages
     public static int BestOf(IDiceRoller dice, int numDice, int dieMax)
-        => CombatMath.BestOf(dice, numDice, dieMax);
+    {
+        int best = 0;
+        for (int i = 0; i < numDice; i++)
+            best = Math.Max(best, dice.Roll(dieMax));
+        return best;
+    }
 
     // Repartit 'total' degats equitablement entre les cibles.
     // Le surplus impair va aux plus robustes (protege les faibles).

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 // C# PUR : aucune dependance a UnityEngine.
@@ -112,6 +113,75 @@ public class GameState
     }
 
     public HeroState GetHero(string heroId) => heroes.Find(h => h.heroId == heroId);
+
+    // Dijkstra depuis 'fromRegionId' : le cout d'un chemin est la somme des
+    // couts d'entree des regions traversees (le cout depend de la region
+    // qu'on rejoint, pas de celle qu'on quitte -- meme regle que MoveHero).
+    private Dictionary<string, int> DijkstraFrom(string fromRegionId, out Dictionary<string, string> prev)
+    {
+        prev = new Dictionary<string, string>();
+        var dist = new Dictionary<string, int>();
+        if (!regions.ContainsKey(fromRegionId)) return dist;
+
+        dist[fromRegionId] = 0;
+        var visited = new HashSet<string>();
+        var frontier = new SortedSet<(int cost, string id)>(
+            Comparer<(int cost, string id)>.Create((a, b) =>
+                a.cost != b.cost ? a.cost.CompareTo(b.cost) : string.CompareOrdinal(a.id, b.id)));
+        frontier.Add((0, fromRegionId));
+
+        while (frontier.Count > 0)
+        {
+            var (d, u) = frontier.Min;
+            frontier.Remove(frontier.Min);
+            if (!visited.Add(u)) continue;
+            if (!regions.ContainsKey(u)) continue;
+
+            foreach (string n in regions[u].neighbors)
+            {
+                if (!regions.ContainsKey(n)) continue;
+                int cand = d + regions[n].entryCost;
+                if (!dist.TryGetValue(n, out int cur) || cand < cur)
+                {
+                    dist[n] = cand;
+                    prev[n] = u;
+                    frontier.Add((cand, n));
+                }
+            }
+        }
+
+        return dist;
+    }
+
+    // Chemin le moins cher (en Cycles) vers 'targetRegionId', region par
+    // region. Renvoie une liste vide si deja sur place, null si inaccessible.
+    public List<string> FindPath(string fromRegionId, string targetRegionId)
+    {
+        if (fromRegionId == targetRegionId) return new List<string>();
+
+        var dist = DijkstraFrom(fromRegionId, out var prev);
+        if (!dist.ContainsKey(targetRegionId)) return null;
+
+        var path = new List<string>();
+        string node = targetRegionId;
+        while (node != fromRegionId)
+        {
+            path.Add(node);
+            if (!prev.TryGetValue(node, out node)) return null;
+        }
+        path.Reverse();
+        return path;
+    }
+
+    // Toutes les regions atteignables depuis 'fromRegionId' pour un budget
+    // de Cycles donne (inclut la region de depart).
+    public HashSet<string> ReachableWithinBudget(string fromRegionId, int budget)
+    {
+        var result = new HashSet<string> { fromRegionId };
+        foreach (var kv in DijkstraFrom(fromRegionId, out _))
+            if (kv.Value <= budget) result.Add(kv.Key);
+        return result;
+    }
 
     // --- ACTION : deplacer un heros vers une region voisine ---
     public ActionResult MoveHero(string heroId, string targetRegionId)

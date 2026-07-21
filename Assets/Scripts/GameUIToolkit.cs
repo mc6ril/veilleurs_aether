@@ -581,7 +581,7 @@ public class GameUIToolkit : MonoBehaviour
         HeroState h = state.GetHero(selectedHeroId);
         if (h == null || h.currentRegionId == regionId) return;
 
-        ActionResult r = turns.MoveHero(selectedHeroId, regionId);
+        ActionResult r = turns.MoveHeroTowards(selectedHeroId, regionId);
         if (!r.success) Debug.Log($"[Veilleurs] {r.message}");
 
         RefreshAll();
@@ -592,12 +592,8 @@ public class GameUIToolkit : MonoBehaviour
         HeroState h = selectedHeroId != null ? state.GetHero(selectedHeroId) : null;
         if (h == null) { map.HighlightReachable(null); return; }
 
-        var adj = state.GetAdjacency();
-        var reachable = new HashSet<string> { h.currentRegionId };
-        if (adj.ContainsKey(h.currentRegionId))
-            foreach (string n in adj[h.currentRegionId]) reachable.Add(n);
-
-        map.HighlightReachable(reachable);
+        int budget = h.cyclesRemaining + h.bonusCyclesLeft;
+        map.HighlightReachable(state.ReachableWithinBudget(h.currentRegionId, budget));
     }
 
     // ═══════════════ UTILITAIRES ═══════════════

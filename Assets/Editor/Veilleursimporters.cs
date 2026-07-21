@@ -156,7 +156,7 @@ public static class VeilleursImporters
             c.dieMax = dto.dieMax;
             c.willpower = dto.willpower;
             c.moveOrder = dto.moveOrder;
-            c.aetherReward = dto.goldReward;
+            c.goldReward = dto.goldReward;
             c.description = dto.description;
 
             AssetDatabase.CreateAsset(c, $"{CreaturesFolder}/Creature_{dto.id}.asset");

@@ -18,6 +18,6 @@ MonoBehaviour:
   dieMax: 6
   willpower: 6
   moveOrder: 1
-  aetherReward: 1
+  goldReward: 3
   description: "Cr\xE9ature corrompue, rapide et nombreuse. Se d\xE9place en premier
     la nuit."
