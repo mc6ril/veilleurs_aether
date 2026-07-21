@@ -26,7 +26,7 @@ public class MapView : MonoBehaviour
     [Tooltip("Distance entre deux anneaux")]
     public float ringSpacing = 2.2f;
     [Tooltip("Taille des pastilles de region")]
-    public float nodeSize = 0.55f;
+    public float nodeSize = 0.8f;
     [Tooltip("Taille des pastilles de chemin (plus petites)")]
     public float pathNodeSize = 0.3f;
     [Tooltip("Rayon cliquable minimum (unites monde), independant de la taille " +

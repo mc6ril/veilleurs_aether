@@ -17,6 +17,15 @@ MonoBehaviour:
   subtitle: Chronique d'introduction
   startRegionId: hauts_plateaux
   citadelleId: coeur_citadelle
+  heroStarts:
+  - heroId: archere
+    regionId: hauts_plateaux
+  - heroId: tisseur
+    regionId: coeur_citadelle
+  - heroId: forgeron
+    regionId: desert_echos
+  - heroId: lame
+    regionId: couronne_brisee
   cyclesPerDay: 6
   bonusCyclesPerDay: 3
   rustStartLevel: 0

@@ -468,7 +468,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapView
   ringSpacing: 2.2
-  nodeSize: 0.55
+  nodeSize: 0.8
   pathNodeSize: 0.3
   clickRadius: 0.5
   subtleOverlay: 1
@@ -498,7 +498,7 @@ MonoBehaviour:
   colorHero: {r: 0.35, g: 0.78, b: 1, a: 1}
   colorHeroSelected: {r: 1, g: 0.92, b: 0.45, a: 1}
   colorCreature: {r: 1, g: 0.32, b: 0.28, a: 1}
-  tokenSize: 0.34
+  tokenSize: 0.8
   tokenSpread: 0.34
   selectedHeroId: 
 --- !u!1 &500000001

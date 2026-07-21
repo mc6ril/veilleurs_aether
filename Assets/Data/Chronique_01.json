@@ -25,6 +25,13 @@
 
     "heroIds": ["lame", "archere", "tisseur", "forgeron"],
 
+    "heroStarts": [
+      { "heroId": "archere", "regionId": "hauts_plateaux" },
+      { "heroId": "tisseur", "regionId": "coeur_citadelle" },
+      { "heroId": "forgeron", "regionId": "desert_echos" },
+      { "heroId": "lame", "regionId": "couronne_brisee" }
+    ],
+
     "initialCreatures": [],
 
     "events": [

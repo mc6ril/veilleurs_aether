@@ -22,7 +22,6 @@ MonoBehaviour:
   startingWillpower: 7
   cyclesPerDay: 6
   ability: 4
-  startRegionId: hauts_plateaux
   tokenColor: {r: 1, g: 0.78039217, b: 0.41960785, a: 1}
   avatar: {fileID: 0}
   description: "Robuste. R\xE9pare et am\xE9liore l'\xE9quipement. Coup renforc\xE9

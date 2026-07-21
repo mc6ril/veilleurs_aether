@@ -115,6 +115,13 @@ public class VictoryDTO
 }
 
 [System.Serializable]
+public class HeroStartDTO
+{
+    public string heroId;
+    public string regionId;
+}
+
+[System.Serializable]
 public class ChronicleDTO
 {
     public string id;
@@ -124,6 +131,7 @@ public class ChronicleDTO
     public string startingObjective;
     public VictoryDTO victory;
     public List<string> heroIds;
+    public List<HeroStartDTO> heroStarts;
     public List<CreatureSpawnDTO> initialCreatures;
     public List<EventDTO> events;
 }
@@ -286,6 +294,20 @@ public static class VeilleursImporters
 
         // --- Les heros : simples references au catalogue (Resources/Heroes) ---
         chronicle.heroIds = dto.heroIds ?? new List<string>();
+
+        // --- Points de depart specifiques (optionnel, sinon startRegionId) ---
+        chronicle.heroStarts = new List<ChronicleHeroStart>();
+        if (dto.heroStarts != null)
+        {
+            foreach (var s in dto.heroStarts)
+            {
+                chronicle.heroStarts.Add(new ChronicleHeroStart
+                {
+                    heroId = s.heroId,
+                    regionId = s.regionId
+                });
+            }
+        }
 
         // --- Les creatures presentes au depart ---
         chronicle.initialCreatures = new List<ChronicleSpawnEntry>();

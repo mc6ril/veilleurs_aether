@@ -180,10 +180,7 @@ public class GameBootstrap : MonoBehaviour
                 continue;
             }
 
-            string start = string.IsNullOrEmpty(chronicle.startRegionId)
-                ? "hauts_plateaux" : chronicle.startRegionId;
-
-            game.AddHero(new HeroState(data.id, start, chronicle.cyclesPerDay, data.startingWillpower));
+            game.AddHero(new HeroState(data.id, StartRegionFor(data.id), chronicle.cyclesPerDay, data.startingWillpower));
             turns.RegisterHeroData(data.id, data);
         }
 
@@ -206,6 +203,16 @@ public class GameBootstrap : MonoBehaviour
 
         Debug.Log($"Partie prete : {game.heroes.Count} heros, {turns.creatures.Count} creatures, " +
                   $"{chronicle.events.Count} evenements.");
+    }
+
+    // Region de depart d'un heros : celle de heroStarts si la chronique en
+    // definit une pour lui, sinon le defaut commun (startRegionId).
+    private string StartRegionFor(string heroId)
+    {
+        var over = chronicle.heroStarts?.FirstOrDefault(s => s.heroId == heroId);
+        if (over != null && !string.IsNullOrEmpty(over.regionId)) return over.regionId;
+
+        return string.IsNullOrEmpty(chronicle.startRegionId) ? "hauts_plateaux" : chronicle.startRegionId;
     }
 
     // Fabrique de creatures : lit les stats depuis les assets CreatureData.

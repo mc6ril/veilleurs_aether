@@ -36,9 +36,6 @@ public class HeroData : ScriptableObject
     [Tooltip("La caracteristique distinctive de ce Veilleur (regle de combat)")]
     public HeroAbility ability = HeroAbility.None;
 
-    [Header("Depart")]
-    public string startRegionId = "hauts_plateaux";
-
     [Header("Presentation")]
     [Tooltip("Couleur du pion sur la carte et de la fiche dans l'interface")]
     public Color tokenColor = new Color(0.55f, 0.6f, 0.7f);

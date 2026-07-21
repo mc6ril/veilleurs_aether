@@ -22,7 +22,6 @@ MonoBehaviour:
   startingWillpower: 7
   cyclesPerDay: 6
   ability: 1
-  startRegionId: hauts_plateaux
   tokenColor: {r: 0.41960785, g: 0.78039217, b: 1, a: 1}
   avatar: {fileID: 0}
   description: "Encaisse les coups. Forte au corps-\xE0-corps. Rempart : r\xE9duit

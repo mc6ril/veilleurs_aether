@@ -22,7 +22,6 @@ MonoBehaviour:
   startingWillpower: 7
   cyclesPerDay: 6
   ability: 2
-  startRegionId: hauts_plateaux
   tokenColor: {r: 0.54901963, g: 0.8784314, b: 0.54901963, a: 1}
   avatar: {fileID: 0}
   description: "Frappe sans s'exposer. Prot\xE9g\xE9e tant qu'un m\xEAl\xE9e tient.

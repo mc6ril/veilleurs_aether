@@ -13,6 +13,15 @@ public class ChronicleSpawnEntry
     public string regionId;
 }
 
+// Point de depart specifique d'un heros pour cette chronique. Un heros
+// absent de cette liste demarre a 'startRegionId' (le defaut commun).
+[System.Serializable]
+public class ChronicleHeroStart
+{
+    public string heroId;
+    public string regionId;
+}
+
 [CreateAssetMenu(fileName = "NewChronicle", menuName = "Veilleurs/Chronicle")]
 public class ChronicleData : ScriptableObject
 {
@@ -22,8 +31,12 @@ public class ChronicleData : ScriptableObject
     public string subtitle;
 
     [Header("Carte")]
+    [Tooltip("Region de depart par defaut, utilisee pour tout heros sans entree dans heroStarts")]
     public string startRegionId = "hauts_plateaux";
     public string citadelleId = "coeur_citadelle";
+
+    [Tooltip("Points de depart specifiques : un heros liste ici ignore startRegionId")]
+    public List<ChronicleHeroStart> heroStarts = new List<ChronicleHeroStart>();
 
     [Header("Regles")]
     public int cyclesPerDay = 6;
