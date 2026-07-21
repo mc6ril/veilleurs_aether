@@ -85,7 +85,7 @@ public class MapView : MonoBehaviour
     public Color colorHeroSelected = new Color(1f, 0.92f, 0.45f);
     public Color colorCreature = new Color(1f, 0.32f, 0.28f);
     [Tooltip("Taille des pions")]
-    public float tokenSize = 0.34f;
+    public float tokenSize = 0.8f;
     [Tooltip("Distance entre plusieurs pions sur une meme region")]
     public float tokenSpread = 0.34f;
 
