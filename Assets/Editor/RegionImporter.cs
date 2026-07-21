@@ -20,6 +20,7 @@ public class RegionImportDTO
     public List<string> neighbors;
     public List<string> containsItemIds;
     public List<string> spawnCreatureIds;
+    public float clickRadiusOverride;
 }
 
 [System.Serializable]
@@ -87,6 +88,7 @@ public static class RegionImporter
             region.mapY = dto.mapY;
             region.isCitadelle = dto.isCitadelle;
             region.isFaille = dto.isFaille;
+            region.clickRadiusOverride = dto.clickRadiusOverride;
             region.containsItemIds = dto.containsItemIds ?? new List<string>();
             region.spawnCreatureIds = dto.spawnCreatureIds ?? new List<string>();
             region.neighbors = new List<RegionData>(); // rempli en passe 2

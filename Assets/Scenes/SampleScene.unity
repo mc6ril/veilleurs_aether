@@ -470,11 +470,12 @@ MonoBehaviour:
   ringSpacing: 2.2
   nodeSize: 0.55
   pathNodeSize: 0.3
+  clickRadius: 0.5
   subtleOverlay: 1
   nodeOpacityOnImage: 0.55
   linkOpacityOnImage: 0.3
   hideLabelsOnImage: 1
-  backgroundImage: {fileID: -374120548246761742, guid: 55e66492520244f3fbc32257dc583215, type: 3}
+  backgroundImage: {fileID: 21300000, guid: 55e66492520244f3fbc32257dc583215, type: 3}
   backgroundWidth: 30
   backgroundOpacity: 1
   cameraMargin: 1.42
