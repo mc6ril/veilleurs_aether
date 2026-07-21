@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30e58a5a64ffb438d8a1392411fa7ef2, type: 3}
+  m_Name: Region_porte_citadelle_desert_echos
+  m_EditorClassIdentifier: Assembly-CSharp::RegionData
+  id: porte_citadelle_desert_echos
+  displayName: 
+  type: 6
+  entryCost: 1
+  isCitadelle: 0
+  isFaille: 0
+  mapX: 3.3353157
+  mapY: -1.230679
+  clickRadiusOverride: 0.8
+  neighbors:
+  - {fileID: 11400000, guid: c8e940dda86bd414a82d893ab84620ab, type: 2}
+  - {fileID: 11400000, guid: f857f1c1c528e48b088802a40712751c, type: 2}
+  - {fileID: 11400000, guid: f354d1d44b7ff40debc55df9f6812a72, type: 2}
+  - {fileID: 11400000, guid: 5ecf902f0e0a04e8db4db5358cd4e843, type: 2}
+  containsItemIds: []
+  spawnCreatureIds: []

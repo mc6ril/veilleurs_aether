@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30e58a5a64ffb438d8a1392411fa7ef2, type: 3}
+  m_Name: Region_porte_foret_verre
+  m_EditorClassIdentifier: Assembly-CSharp::RegionData
+  id: porte_foret_verre
+  displayName: 
+  type: 6
+  entryCost: 1
+  isCitadelle: 0
+  isFaille: 0
+  mapX: -6.0463734
+  mapY: -3.3709877
+  clickRadiusOverride: 0.8
+  neighbors:
+  - {fileID: 11400000, guid: 63775fd4b1dea4c739db5594f91dc15f, type: 2}
+  - {fileID: 11400000, guid: aa6a0006ebf0d493f9153cbae0d7c219, type: 2}
+  - {fileID: 11400000, guid: 4291c40a83d7b4bd28b7770c9febb9ce, type: 2}
+  - {fileID: 11400000, guid: e6bcd2172a22143f0b6bd71b3ce4f603, type: 2}
+  containsItemIds: []
+  spawnCreatureIds: []

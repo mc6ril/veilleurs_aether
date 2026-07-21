@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30e58a5a64ffb438d8a1392411fa7ef2, type: 3}
+  m_Name: Region_node_desert_echos_terres_oxydees_2
+  m_EditorClassIdentifier: Assembly-CSharp::RegionData
+  id: node_desert_echos_terres_oxydees_2
+  displayName: 
+  type: 6
+  entryCost: 1
+  isCitadelle: 0
+  isFaille: 0
+  mapX: 7.758621
+  mapY: -0.12485194
+  clickRadiusOverride: 0.8
+  neighbors:
+  - {fileID: 11400000, guid: 820798def05fb4846a1c9f220d0a2548, type: 2}
+  - {fileID: 11400000, guid: 735875f7575e9417b8ddbf81a0f4b4dd, type: 2}
+  containsItemIds: []
+  spawnCreatureIds: []

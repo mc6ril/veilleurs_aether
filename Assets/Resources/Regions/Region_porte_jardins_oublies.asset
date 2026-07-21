@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30e58a5a64ffb438d8a1392411fa7ef2, type: 3}
+  m_Name: Region_porte_jardins_oublies
+  m_EditorClassIdentifier: Assembly-CSharp::RegionData
+  id: porte_jardins_oublies
+  displayName: 
+  type: 6
+  entryCost: 1
+  isCitadelle: 0
+  isFaille: 0
+  mapX: -0.017835991
+  mapY: -6.0107026
+  clickRadiusOverride: 0.8
+  neighbors:
+  - {fileID: 11400000, guid: c15108c6f08594828900752d70fd5ad8, type: 2}
+  - {fileID: 11400000, guid: 23fe496e5cda5458d808fe50673da4b4, type: 2}
+  - {fileID: 11400000, guid: 2bec583f1d7b246f2a4af7abe91c1131, type: 2}
+  - {fileID: 11400000, guid: df401f49e57d24a118739fa1ae4d8a54, type: 2}
+  containsItemIds: []
+  spawnCreatureIds: []

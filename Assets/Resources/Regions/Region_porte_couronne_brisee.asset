@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30e58a5a64ffb438d8a1392411fa7ef2, type: 3}
+  m_Name: Region_porte_couronne_brisee
+  m_EditorClassIdentifier: Assembly-CSharp::RegionData
+  id: porte_couronne_brisee
+  displayName: 
+  type: 6
+  entryCost: 1
+  isCitadelle: 0
+  isFaille: 0
+  mapX: -0.089178495
+  mapY: 8.793103
+  clickRadiusOverride: 0.8
+  neighbors:
+  - {fileID: 11400000, guid: 5347d243a643f4fe2b07d430d2483556, type: 2}
+  - {fileID: 11400000, guid: 6b5a1436137ea4115881d8526f753bd1, type: 2}
+  - {fileID: 11400000, guid: c00bb3d9df6a943628c2f2e6aa2558ce, type: 2}
+  - {fileID: 11400000, guid: 3d43e5e42129d40d991683a930da31e7, type: 2}
+  containsItemIds: []
+  spawnCreatureIds: []

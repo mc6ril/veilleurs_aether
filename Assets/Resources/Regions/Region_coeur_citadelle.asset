@@ -18,12 +18,17 @@ MonoBehaviour:
   entryCost: 1
   isCitadelle: 1
   isFaille: 0
-  mapX: 0.02
-  mapY: 3.88
+  mapX: -0.16052246
+  mapY: 1.8727703
+  clickRadiusOverride: 3.7
   neighbors:
-  - {fileID: 11400000, guid: bd9710c26528345f4b1be08d82b0c773, type: 2}
-  - {fileID: 11400000, guid: 711afb72897c14539ab44e66ecffb675, type: 2}
-  - {fileID: 11400000, guid: deb98022864514d10aacb089a5bc9cc0, type: 2}
-  - {fileID: 11400000, guid: e45ac4cc5a0434c5980cdd3ba3b8a999, type: 2}
+  - {fileID: 11400000, guid: 5ecf902f0e0a04e8db4db5358cd4e843, type: 2}
+  - {fileID: 11400000, guid: e6bcd2172a22143f0b6bd71b3ce4f603, type: 2}
+  - {fileID: 11400000, guid: 756ae85cf88264afaaed9489c2acd3fc, type: 2}
+  - {fileID: 11400000, guid: a633011c1eaba49a3b3356d456eb40e5, type: 2}
+  - {fileID: 11400000, guid: f354d1d44b7ff40debc55df9f6812a72, type: 2}
+  - {fileID: 11400000, guid: ace25214c2fab44b885470f58f0714e5, type: 2}
+  - {fileID: 11400000, guid: 3d43e5e42129d40d991683a930da31e7, type: 2}
+  - {fileID: 11400000, guid: c6301bddba14542b18a3b8b3307b8679, type: 2}
   containsItemIds: []
   spawnCreatureIds: []

@@ -30,6 +30,10 @@ public class RegionData : ScriptableObject
     public float mapX;
     public float mapY;
 
+    [Tooltip("Rayon cliquable pour CETTE region, en unites monde. " +
+             "0 = utilise MapView.clickRadius (le reglage par defaut).")]
+    public float clickRadiusOverride;
+
     [Header("Liaisons du graphe")]
     // La liste des régions voisines. On les référence directement
     // par d'autres RegionData (pas par des strings) : Unity te laisse

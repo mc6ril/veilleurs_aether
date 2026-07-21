@@ -73,9 +73,11 @@ public class MapGraphRenderer
         go.transform.localScale = Vector3.one * size;
 
         // Collider pour le clic : rayon en unites monde, decouple de la taille
-        // visuelle (sinon les pastilles de chemin, minuscules, sont injouables)
+        // visuelle (sinon les pastilles de chemin, minuscules, sont injouables).
+        // clickRadiusOverride permet d'elargir/reduire la zone au cas par cas.
+        float effectiveClickRadius = region.clickRadiusOverride > 0f ? region.clickRadiusOverride : view.clickRadius;
         var col = go.AddComponent<CircleCollider2D>();
-        col.radius = Mathf.Max(0.5f, view.clickRadius / size);
+        col.radius = Mathf.Max(0.5f, effectiveClickRadius / size);
 
         // Le composant qui saura quelle region a ete cliquee
         var click = go.AddComponent<RegionClickable>();
