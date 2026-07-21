@@ -14,6 +14,8 @@ public class CreatureData : ScriptableObject
     public int numDice = 2;
     [Tooltip("Faces du de (6 = d6)")]
     public int dieMax = 6;
+    [Tooltip("Force d'attaque : bonus fixe ajoute au meilleur de lance")]
+    public int attackPower = 1;
     [Tooltip("Points de volonte : degats encaisses avant de tomber")]
     public int willpower = 6;
  

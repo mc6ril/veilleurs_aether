@@ -20,6 +20,11 @@ public class HeroData : ScriptableObject
     [Tooltip("Faces du de (6 = d6)")]
     public int dieMax = 6;
 
+    [Tooltip("Force d'attaque : bonus fixe ajoute au meilleur de lance " +
+             "(ex: de a 6 + 2 de force = 8 degats). Ne pas confondre avec " +
+             "la volonte ci-dessous, qui encaisse les degats.")]
+    public int attackPower = 2;
+
     [Header("Ressources")]
     [Tooltip("Points de volonte de depart")]
     public int startingWillpower = 7;
@@ -27,8 +32,19 @@ public class HeroData : ScriptableObject
     [Tooltip("Cycles d'Aether par jour")]
     public int cyclesPerDay = 6;
 
+    [Header("Aptitude")]
+    [Tooltip("La caracteristique distinctive de ce Veilleur (regle de combat)")]
+    public HeroAbility ability = HeroAbility.None;
+
     [Header("Depart")]
     public string startRegionId = "hauts_plateaux";
+
+    [Header("Presentation")]
+    [Tooltip("Couleur du pion sur la carte et de la fiche dans l'interface")]
+    public Color tokenColor = new Color(0.55f, 0.6f, 0.7f);
+
+    [Tooltip("Portrait du heros (a venir)")]
+    public Sprite avatar;
 
     [TextArea]
     public string description;

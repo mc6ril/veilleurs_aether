@@ -33,7 +33,8 @@ public class MapTokenRenderer
             if (h.IsDown) continue;
             bool isSel = h.heroId == view.selectedHeroId;
             Vector3 p = TokenPosition(h.currentRegionId, occupancy);
-            MakeToken(p, isSel ? view.colorHeroSelected : view.colorHero, h.heroId, view.tokenSize, isSel);
+            Color heroColor = view.ColorForHero(h.heroId);
+            MakeToken(p, heroColor, h.heroId, view.tokenSize, isSel, isSel ? view.colorHeroSelected : heroColor);
         }
     }
 
@@ -57,7 +58,9 @@ public class MapTokenRenderer
 
     // Un pion = un cercle sombre (bordure) + un cercle colore par-dessus.
     // La bordure le detache du fond et des pastilles de region.
-    private void MakeToken(Vector3 pos, Color color, string label, float size, bool highlighted)
+    // 'haloColor' est le halo de selection : distinct de 'color' (l'identite
+    // du heros) pour que la couleur du pion reste visible meme selectionne.
+    private void MakeToken(Vector3 pos, Color color, string label, float size, bool highlighted, Color? haloColor = null)
     {
         // Bordure
         var border = new GameObject($"TokenBorder_{label}");
@@ -79,9 +82,10 @@ public class MapTokenRenderer
             halo.transform.position = pos + new Vector3(0, 0, 0.02f);
             halo.transform.localScale = Vector3.one * (size * 2.1f);
 
+            Color halo2 = haloColor ?? color;
             var hsr = halo.AddComponent<SpriteRenderer>();
             hsr.sprite = view.circleSprite;
-            hsr.color = new Color(color.r, color.g, color.b, 0.28f);
+            hsr.color = new Color(halo2.r, halo2.g, halo2.b, 0.28f);
             hsr.sortingOrder = 3;
             tokenObjects.Add(halo);
         }

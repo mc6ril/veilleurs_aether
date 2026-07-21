@@ -1,0 +1,217 @@
+/* ═══════════════════════════════════════════════════════════
+   LES VEILLEURS D'ÆTHER — menu principal
+   Meme langage visuel que GameUI.uss (verre depoli, cyan/or).
+   ═══════════════════════════════════════════════════════════ */
+
+.menu-root {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(7, 9, 15);
+}
+
+.screen {
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(11, 15, 25, 0.88);
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-left-color: rgba(95, 212, 232, 0.15);
+    border-right-color: rgba(95, 212, 232, 0.15);
+    border-top-color: rgba(95, 212, 232, 0.25);
+    border-bottom-color: rgba(95, 212, 232, 0.08);
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    padding-left: 56px;
+    padding-right: 56px;
+    padding-top: 44px;
+    padding-bottom: 44px;
+    min-width: 480px;
+}
+
+.hidden { display: none; }
+
+/* ── Accueil ─────────────────────────────── */
+.game-title {
+    font-size: 30px;
+    -unity-font-style: bold;
+    color: rgb(95, 212, 232);
+    letter-spacing: 6px;
+    -unity-text-align: middle-center;
+    margin-bottom: 10px;
+}
+
+.game-subtitle {
+    font-size: 14px;
+    color: rgba(224, 228, 236, 0.65);
+    -unity-font-style: italic;
+    -unity-text-align: middle-center;
+    margin-bottom: 34px;
+}
+
+/* ── Configuration de partie ─────────────────────────────── */
+.screen-title {
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: rgba(95, 212, 232, 0.9);
+    letter-spacing: 4px;
+    margin-bottom: 28px;
+}
+
+.setup-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 380px;
+    margin-bottom: 6px;
+}
+
+.setup-label {
+    font-size: 14px;
+    color: rgb(224, 228, 236);
+}
+
+.setup-field { width: 220px; }
+
+.setup-hint {
+    font-size: 11px;
+    color: rgba(224, 228, 236, 0.4);
+    -unity-font-style: italic;
+    width: 380px;
+    -unity-text-align: upper-right;
+    margin-bottom: 18px;
+}
+
+.setup-section-label {
+    width: 380px;
+    margin-top: 4px;
+    margin-bottom: 8px;
+}
+
+.hero-select-list {
+    width: 380px;
+    margin-bottom: 6px;
+}
+
+.hero-chip {
+    flex-direction: row;
+    align-items: center;
+    background-color: rgba(32, 42, 62, 0.7);
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-left-color: rgba(95, 212, 232, 0.15);
+    border-right-color: rgba(95, 212, 232, 0.15);
+    border-top-color: rgba(95, 212, 232, 0.2);
+    border-bottom-color: rgba(95, 212, 232, 0.1);
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    margin-bottom: 6px;
+    transition-property: background-color, border-color;
+    transition-duration: 0.12s;
+}
+
+.hero-chip:hover { background-color: rgba(42, 54, 78, 0.85); }
+
+.hero-chip-selected {
+    background-color: rgba(30, 84, 100, 0.55);
+    border-top-color: rgba(95, 212, 232, 0.55);
+    border-left-color: rgba(95, 212, 232, 0.3);
+    border-right-color: rgba(95, 212, 232, 0.3);
+}
+
+.hero-chip-dot {
+    width: 14px;
+    height: 14px;
+    border-top-left-radius: 7px;
+    border-top-right-radius: 7px;
+    border-bottom-left-radius: 7px;
+    border-bottom-right-radius: 7px;
+    margin-right: 10px;
+    opacity: 0.35;
+}
+
+.hero-chip-selected .hero-chip-dot { opacity: 1; }
+
+.hero-chip-name {
+    font-size: 14px;
+    color: rgb(224, 228, 236);
+    flex-grow: 1;
+}
+
+.hero-chip-class {
+    font-size: 11px;
+    color: rgba(224, 228, 236, 0.45);
+    -unity-font-style: italic;
+}
+
+.hero-chip-check {
+    font-size: 14px;
+    color: rgb(95, 212, 232);
+    width: 18px;
+    -unity-text-align: middle-center;
+    opacity: 0;
+}
+
+.hero-chip-selected .hero-chip-check { opacity: 1; }
+
+.setup-actions {
+    flex-direction: row;
+    margin-top: 24px;
+}
+
+/* ══════════ BOUTONS (repris de GameUI.uss) ══════════ */
+.btn {
+    font-size: 14px;
+    color: rgb(224, 228, 236);
+    background-color: rgba(32, 42, 62, 0.92);
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-left-color: rgba(95, 212, 232, 0.25);
+    border-right-color: rgba(95, 212, 232, 0.25);
+    border-top-color: rgba(95, 212, 232, 0.35);
+    border-bottom-color: rgba(95, 212, 232, 0.15);
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    margin-left: 5px;
+    margin-right: 5px;
+    transition-property: background-color, scale;
+    transition-duration: 0.15s;
+}
+
+.btn:hover { background-color: rgba(52, 68, 96, 0.96); scale: 1.03 1.03; }
+.btn:active { scale: 0.97 0.97; }
+.btn:disabled { opacity: 0.35; }
+
+.btn-primary {
+    background-color: rgba(30, 84, 100, 0.92);
+    border-top-color: rgba(95, 212, 232, 0.55);
+}
+.btn-primary:hover { background-color: rgba(42, 112, 132, 0.96); }
+
+.btn-large {
+    font-size: 16px;
+    padding-left: 32px;
+    padding-right: 32px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+}

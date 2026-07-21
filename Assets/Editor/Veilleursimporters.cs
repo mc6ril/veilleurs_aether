@@ -21,6 +21,7 @@ public class CreatureImportDTO
     public string displayName;
     public int numDice;
     public int dieMax;
+    public int attackPower;
     public int willpower;
     public int moveOrder;
     public int goldReward;
@@ -61,15 +62,28 @@ public class EventDTO
     public List<EffectDTO> effects;
 }
 
+// DTO du catalogue des heros (Resources/Heroes, "comme les creatures") :
+// une fiche complete par Veilleur, independante des chroniques.
 [System.Serializable]
 public class HeroImportDTO
 {
     public string id;
     public string displayName;
+    public string className;
     public string range;
     public int numDice;
     public int dieMax;
-    public int willpower;
+    public int attackPower;       // bonus fixe ajoute au meilleur de (force d'attaque)
+    public int willpower;         // volonte de depart (reserve encaissee en combat)
+    public string ability;
+    public string tokenColor;     // hex, ex: "#6BC7FF"
+    public string description;
+}
+
+[System.Serializable]
+public class HeroImportWrapper
+{
+    public List<HeroImportDTO> heroes;
 }
 
 [System.Serializable]
@@ -109,7 +123,7 @@ public class ChronicleDTO
     public ChronicleSettingsDTO settings;
     public string startingObjective;
     public VictoryDTO victory;
-    public List<HeroImportDTO> heroes;
+    public List<string> heroIds;
     public List<CreatureSpawnDTO> initialCreatures;
     public List<EventDTO> events;
 }
@@ -125,6 +139,7 @@ public class ChronicleWrapper
 public static class VeilleursImporters
 {
     private const string CreaturesFolder = "Assets/Resources/Creatures";
+    private const string HeroesFolder = "Assets/Resources/Heroes";
     private const string ChroniclesFolder = "Assets/Resources/Chronicles";
 
     // ===================== CREATURES =====================
@@ -154,6 +169,7 @@ public static class VeilleursImporters
             c.displayName = dto.displayName;
             c.numDice = dto.numDice;
             c.dieMax = dto.dieMax;
+            c.attackPower = dto.attackPower;
             c.willpower = dto.willpower;
             c.moveOrder = dto.moveOrder;
             c.goldReward = dto.goldReward;
@@ -165,6 +181,49 @@ public static class VeilleursImporters
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
         Debug.Log($"OK : {data.creatures.Count} creatures importees dans {CreaturesFolder}");
+    }
+
+    // ===================== HEROS =====================
+
+    [MenuItem("Veilleurs/Import Heroes from JSON")]
+    public static void ImportHeroes()
+    {
+        string path = EditorUtility.OpenFilePanel("Choisir heroes_import.json", Application.dataPath, "json");
+        if (string.IsNullOrEmpty(path)) return;
+
+        string json = File.ReadAllText(path);
+        HeroImportWrapper data = JsonUtility.FromJson<HeroImportWrapper>(json);
+
+        if (data == null || data.heroes == null || data.heroes.Count == 0)
+        {
+            Debug.LogError("JSON de heros vide ou mal forme.");
+            return;
+        }
+
+        EnsureFolder(HeroesFolder);
+        ClearFolder<HeroData>(HeroesFolder);
+
+        foreach (var dto in data.heroes)
+        {
+            var h = ScriptableObject.CreateInstance<HeroData>();
+            h.id = dto.id;
+            h.displayName = dto.displayName;
+            h.className = dto.className;
+            h.range = ParseRange(dto.range);
+            h.numDice = dto.numDice;
+            h.dieMax = dto.dieMax;
+            h.attackPower = dto.attackPower;
+            h.startingWillpower = dto.willpower;
+            h.ability = ParseAbility(dto.ability);
+            h.tokenColor = ParseColor(dto.tokenColor);
+            h.description = dto.description;
+
+            AssetDatabase.CreateAsset(h, $"{HeroesFolder}/Hero_{dto.id}.asset");
+        }
+
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+        Debug.Log($"OK : {data.heroes.Count} heros importes dans {HeroesFolder}");
     }
 
     // ===================== CHRONIQUES =====================
@@ -225,23 +284,8 @@ public static class VeilleursImporters
             chronicle.victoryRegionId = dto.victory.regionId;
         }
 
-        // --- Les heros ---
-        chronicle.heroes = new List<ChronicleHeroEntry>();
-        if (dto.heroes != null)
-        {
-            foreach (var h in dto.heroes)
-            {
-                chronicle.heroes.Add(new ChronicleHeroEntry
-                {
-                    id = h.id,
-                    displayName = h.displayName,
-                    range = ParseRange(h.range),
-                    numDice = h.numDice,
-                    dieMax = h.dieMax,
-                    willpower = h.willpower
-                });
-            }
-        }
+        // --- Les heros : simples references au catalogue (Resources/Heroes) ---
+        chronicle.heroIds = dto.heroIds ?? new List<string>();
 
         // --- Les creatures presentes au depart ---
         chronicle.initialCreatures = new List<ChronicleSpawnEntry>();
@@ -328,10 +372,12 @@ public static class VeilleursImporters
         CheckFolder("Assets/Resources");
         CheckFolder("Assets/Resources/Regions");
         CheckFolder("Assets/Resources/Creatures");
+        CheckFolder("Assets/Resources/Heroes");
         CheckFolder("Assets/Resources/Chronicles");
 
         CountAssets<RegionData>("RegionData");
         CountAssets<CreatureData>("CreatureData");
+        CountAssets<HeroData>("HeroData");
         CountAssets<ChronicleData>("ChronicleData");
         CountAssets<ChronicleEventData>("ChronicleEventData");
 
@@ -349,7 +395,7 @@ public static class VeilleursImporters
             Debug.Log($"  CHRONIQUE '{c.id}' -- \"{c.title}\"\n" +
                       $"    chemin : {path}\n" +
                       $"    evenements lies : {linked}/{total}\n" +
-                      $"    heros : {(c.heroes != null ? c.heroes.Count : 0)}\n" +
+                      $"    heros : {(c.heroIds != null ? c.heroIds.Count : 0)}\n" +
                       $"    victoire : {c.victoryItemId} -> {c.victoryRegionId}");
         }
 
@@ -373,6 +419,21 @@ public static class VeilleursImporters
     private static CombatRange ParseRange(string s)
     {
         return System.Enum.TryParse(s, out CombatRange r) ? r : CombatRange.Melee;
+    }
+
+    private static HeroAbility ParseAbility(string s)
+    {
+        if (string.IsNullOrEmpty(s)) return HeroAbility.None;
+        if (System.Enum.TryParse(s, out HeroAbility a)) return a;
+        Debug.LogWarning($"Aptitude inconnue : '{s}', 'None' utilisee par defaut.");
+        return HeroAbility.None;
+    }
+
+    private static Color ParseColor(string hex)
+    {
+        if (!string.IsNullOrEmpty(hex) && ColorUtility.TryParseHtmlString(hex, out Color c)) return c;
+        Debug.LogWarning($"Couleur de pion invalide : '{hex}', gris par defaut.");
+        return new Color(0.55f, 0.6f, 0.7f);
     }
 
     private static TriggerType ParseTrigger(string s)

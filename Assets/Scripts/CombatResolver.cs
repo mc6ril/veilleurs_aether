@@ -21,6 +21,17 @@ using System.Linq;
 
 public enum CombatRange { Melee, Ranged }
 
+// L'aptitude distinctive de chaque Veilleur (voir HeroData.ability).
+// Chacune modifie une seule regle de combat, de facon deterministe et
+// testable sans Unity.
+public enum HeroAbility
+{
+    None,
+    WarriorShield,  // La Lame       : encaisse 1 degat de moins (plancher 0)
+    ArcherReroll,   // L'Archere     : un de a 1 est aussitot relance
+    MageFlip,       // Le Tisseur    : un de a 1 devient un succes maximal
+    DwarfFloor      // Le Forgeron   : un de ne descend jamais sous la moitie du max
+}
 
 // Interface minimale pour tout ce qui peut encaisser des degats.
 // Permet de partager la logique de repartition entre Combatant
@@ -29,23 +40,43 @@ public interface IDamageable
 {
     string Name { get; }
     int Willpower { get; set; }
+    HeroAbility Ability { get; }
 }
 
 // Utilitaires de combat partages : une seule implementation des regles
 // de des et de repartition des degats, utilisee partout.
 public static class CombatMath
 {
-    // Lance N des et renvoie le meilleur.
-    public static int BestOf(IDiceRoller dice, int numDice, int dieMax)
+    // Lance N des et renvoie le meilleur, en appliquant l'aptitude du
+    // heros a chaque de individuellement.
+    public static int BestOf(IDiceRoller dice, int numDice, int dieMax, HeroAbility ability = HeroAbility.None)
     {
         int best = 0;
         for (int i = 0; i < numDice; i++)
-            best = Math.Max(best, dice.Roll(dieMax));
+            best = Math.Max(best, ApplyAbilityToRoll(dice.Roll(dieMax), dieMax, dice, ability));
         return best;
+    }
+
+    // Une seule regle par aptitude, appliquee au moment du jet.
+    private static int ApplyAbilityToRoll(int roll, int dieMax, IDiceRoller dice, HeroAbility ability)
+    {
+        switch (ability)
+        {
+            case HeroAbility.MageFlip:
+                return roll == 1 ? dieMax : roll;
+            case HeroAbility.ArcherReroll:
+                return roll == 1 ? dice.Roll(dieMax) : roll;
+            case HeroAbility.DwarfFloor:
+                int floor = (dieMax + 1) / 2;
+                return Math.Max(roll, floor);
+            default:
+                return roll;
+        }
     }
 
     // Repartit 'total' degats equitablement entre les cibles.
     // Le surplus impair va aux plus robustes (protege les faibles).
+    // WarriorShield reduit d'1 les degats individuels encaisses (plancher 0).
     public static List<string> Distribute<T>(List<T> targets, int total) where T : IDamageable
     {
         var hit = new List<string>();
@@ -58,6 +89,7 @@ public static class CombatMath
         {
             int dmg = baseDmg;
             if (remainder > 0) { dmg += 1; remainder--; }
+            if (t.Ability == HeroAbility.WarriorShield) dmg = Math.Max(0, dmg - 1);
             if (dmg > 0)
             {
                 t.Willpower -= dmg;
@@ -87,12 +119,15 @@ public class Combatant : IDamageable
 {
     public string Name => name;
     public int Willpower { get => willpower; set => willpower = value; }
+    public HeroAbility Ability => ability;
 
     public string name;
     public int numDice;
     public int dieMax;
+    public int attackPower;       // bonus fixe ajoute au meilleur de
     public int willpower;
     public CombatRange range;
+    public HeroAbility ability = HeroAbility.None;
     public bool retired;          // s'est retire du combat en cours
 
     public Combatant(string name, int numDice, int dieMax, int willpower, CombatRange range)
@@ -129,8 +164,8 @@ public class CombatResult
 public static class CombatResolver
 {
     // Delegue aux utilitaires partages
-    public static int BestOf(IDiceRoller dice, int numDice, int dieMax)
-        => CombatMath.BestOf(dice, numDice, dieMax);
+    public static int BestOf(IDiceRoller dice, int numDice, int dieMax, HeroAbility ability = HeroAbility.None)
+        => CombatMath.BestOf(dice, numDice, dieMax, ability);
 
     // Repartit "total" degats entre les cibles, equitablement.
     // Le surplus impair va aux plus robustes (plus haute volonte).
@@ -153,9 +188,9 @@ public static class CombatResolver
 
         int heroTotal = 0;
         foreach (var h in active)
-            heroTotal += BestOf(dice, h.numDice, h.dieMax);
+            heroTotal += BestOf(dice, h.numDice, h.dieMax, h.ability) + h.attackPower;
 
-        int enemyBest = BestOf(dice, enemy.numDice, enemy.dieMax);
+        int enemyBest = BestOf(dice, enemy.numDice, enemy.dieMax) + enemy.attackPower;
 
         var log = new RoundLog { heroTotal = heroTotal, enemyBestDie = enemyBest };
 

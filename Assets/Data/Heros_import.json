@@ -1,0 +1,56 @@
+{
+    "heroes": [
+        {
+            "id": "lame",
+            "displayName": "La Lame",
+            "className": "Guerrière",
+            "range": "Melee",
+            "numDice": 3,
+            "dieMax": 6,
+            "attackPower": 2,
+            "willpower": 7,
+            "ability": "WarriorShield",
+            "tokenColor": "#6BC7FF",
+            "description": "Encaisse les coups. Forte au corps-à-corps. Rempart : réduit d'1 les dégâts qu'elle encaisse."
+        },
+        {
+            "id": "archere",
+            "displayName": "L'Archère-Traqueuse",
+            "className": "Archère",
+            "range": "Ranged",
+            "numDice": 5,
+            "dieMax": 6,
+            "attackPower": 2,
+            "willpower": 7,
+            "ability": "ArcherReroll",
+            "tokenColor": "#8CE08C",
+            "description": "Frappe sans s'exposer. Protégée tant qu'un mêlée tient. Tir de précision : relance aussitôt un dé raté (1)."
+        },
+        {
+            "id": "tisseur",
+            "displayName": "Le Tisseur d'Æther",
+            "className": "Mage",
+            "range": "Ranged",
+            "numDice": 1,
+            "dieMax": 6,
+            "attackPower": 2,
+            "willpower": 7,
+            "ability": "MageFlip",
+            "tokenColor": "#E099F2",
+            "description": "Manipule l'énergie ancienne. Inversion : un dé qui affiche 1 se retourne en valeur maximale."
+        },
+        {
+            "id": "forgeron",
+            "displayName": "Le Forgeron-Nain",
+            "className": "Nain",
+            "range": "Melee",
+            "numDice": 3,
+            "dieMax": 6,
+            "attackPower": 2,
+            "willpower": 7,
+            "ability": "DwarfFloor",
+            "tokenColor": "#FFC76B",
+            "description": "Robuste. Répare et améliore l'équipement. Coup renforcé : ses dés ne descendent jamais sous la moitié du maximum."
+        }
+    ]
+}

@@ -16,6 +16,7 @@ MonoBehaviour:
   displayName: Rampant
   numDice: 2
   dieMax: 6
+  attackPower: 1
   willpower: 6
   moveOrder: 1
   goldReward: 3

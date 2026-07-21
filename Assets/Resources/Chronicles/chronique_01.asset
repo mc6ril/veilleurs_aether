@@ -27,19 +27,11 @@ MonoBehaviour:
   startingObjective: "Explorez les Jardins Oubli\xE9s et la For\xEAt de Verre."
   victoryItemId: relic_coeur
   victoryRegionId: coeur_citadelle
-  heroes:
-  - id: lame
-    displayName: La Lame
-    range: 0
-    numDice: 3
-    dieMax: 6
-    willpower: 8
-  - id: archere
-    displayName: "L'Arch\xE8re-Traqueuse"
-    range: 1
-    numDice: 2
-    dieMax: 6
-    willpower: 6
+  heroIds:
+  - lame
+  - archere
+  - tisseur
+  - forgeron
   initialCreatures: []
   events:
   - {fileID: 11400000, guid: 7e340aefda0a9408a97d1a363a3847fd, type: 2}

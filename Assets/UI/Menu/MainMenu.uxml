@@ -1,0 +1,34 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Menu/MainMenu.uss?fileID=7433441132597879392&amp;guid=3c0c46ad2e5146a38f4d394fe86b55bb&amp;type=3#MainMenu"/>
+    <ui:VisualElement name="menu-root" class="menu-root">
+        <ui:VisualElement name="home-screen" class="screen">
+            <ui:Label text="LES VEILLEURS D'ÆTHER" class="game-title"/>
+            <ui:Label text="Une chronique coopérative à Théra" class="game-subtitle"/>
+            <ui:Button name="btn-new-game" text="Nouvelle partie" class="btn btn-primary btn-large"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="setup-screen" class="screen hidden">
+            <ui:Label text="NOUVELLE PARTIE" class="screen-title"/>
+
+            <ui:VisualElement name="setup-row-scenario" class="setup-row">
+                <ui:Label text="Scénario" class="setup-label"/>
+                <ui:DropdownField name="scenario-dropdown" class="setup-field"/>
+            </ui:VisualElement>
+            <ui:Label name="scenario-subtitle" text="" class="setup-hint"/>
+
+            <ui:Label text="Héros" class="setup-label setup-section-label"/>
+            <ui:VisualElement name="hero-select-list" class="hero-select-list"/>
+            <ui:Label name="hero-select-hint" text="" class="setup-hint"/>
+
+            <ui:VisualElement name="setup-row-difficulty" class="setup-row">
+                <ui:Label text="Difficulté" class="setup-label"/>
+                <ui:DropdownField name="difficulty-dropdown" class="setup-field"/>
+            </ui:VisualElement>
+            <ui:Label text="Bientôt disponible" class="setup-hint"/>
+
+            <ui:VisualElement name="setup-actions" class="setup-actions">
+                <ui:Button name="btn-back" text="Retour" class="btn"/>
+                <ui:Button name="btn-launch" text="Lancer la partie" class="btn btn-primary btn-large"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

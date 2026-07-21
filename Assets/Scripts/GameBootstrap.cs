@@ -10,11 +10,15 @@ public class GameBootstrap : MonoBehaviour
     [Header("Chargement")]
     public string regionsPath = "Regions";
     public string creaturesPath = "Creatures";
+    public string heroesPath = "Heroes";
     [Tooltip("Identifiant de la chronique a jouer, ex: chronique_01")]
     public string chronicleId = "chronique_01";
 
     [Header("Mode de jeu")]
     public bool interactiveMode = true;
+
+    [Tooltip("Ids des heros a jouer, choisis au menu. Vide = tous ceux de la chronique.")]
+    public List<string> selectedHeroIds = new List<string>();
 
     [Header("Reproductibilite")]
     [Tooltip("Graine des des : une meme graine rejoue la meme partie. 0 = aleatoire")]
@@ -23,6 +27,7 @@ public class GameBootstrap : MonoBehaviour
     [Header("Debug (lecture seule)")]
     public int loadedRegionCount;
     public int loadedCreatureCount;
+    public int loadedHeroCount;
     public string loadedChronicleTitle;
 
     private GameState game;
@@ -30,6 +35,7 @@ public class GameBootstrap : MonoBehaviour
 
     private RegionData[] regionAssets;
     private Dictionary<string, CreatureData> creatureTypes = new Dictionary<string, CreatureData>();
+    private Dictionary<string, HeroData> heroTypes = new Dictionary<string, HeroData>();
     private ChronicleData chronicle;
 
     void Start()
@@ -65,6 +71,17 @@ public class GameBootstrap : MonoBehaviour
         if (creatureTypes.Count == 0)
             Debug.LogWarning($"Aucune CreatureData dans Resources/{creaturesPath}. " +
                              "Lance : Veilleurs > Import Creatures from JSON");
+
+        // --- Heros ---
+        HeroData[] heroAssets = Resources.LoadAll<HeroData>(heroesPath);
+        heroTypes = heroAssets
+            .Where(h => h != null && !string.IsNullOrEmpty(h.id))
+            .ToDictionary(h => h.id, h => h);
+        loadedHeroCount = heroTypes.Count;
+
+        if (heroTypes.Count == 0)
+            Debug.LogWarning($"Aucune HeroData dans Resources/{heroesPath}. " +
+                             "Lance : Veilleurs > Import Heroes from JSON");
 
         // --- Chronique ---
         // Chargement direct par chemin exact : le plus fiable.
@@ -103,7 +120,7 @@ public class GameBootstrap : MonoBehaviour
                              "dans la chronique -- reimporte le JSON.");
 
         Debug.Log($"Charge : {loadedRegionCount} regions, {loadedCreatureCount} types de creatures, " +
-                  $"chronique \"{chronicle.title}\" ({validEvents} evenements).");
+                  $"{loadedHeroCount} heros, chronique \"{chronicle.title}\" ({validEvents} evenements).");
         return true;
     }
 
@@ -146,23 +163,28 @@ public class GameBootstrap : MonoBehaviour
             ? new SystemDiceRoller()
             : new SystemDiceRoller(diceSeed));
 
-        // --- Les heros, depuis la Chronique ---
-        foreach (var h in chronicle.heroes)
+        // --- Les heros, references par id depuis la Chronique, fiches
+        // completes lues dans le catalogue (Resources/Heroes) ---
+        // selectedHeroIds permet de ne jouer qu'un sous-ensemble des heros
+        // proposes par la chronique (choix des heros au menu). On garde
+        // l'ordre de la chronique, pas celui du clic dans le menu.
+        IEnumerable<string> activeHeroIds = selectedHeroIds != null && selectedHeroIds.Count > 0
+            ? chronicle.heroIds.Where(id => selectedHeroIds.Contains(id))
+            : chronicle.heroIds;
+
+        foreach (string heroId in activeHeroIds)
         {
+            if (!heroTypes.TryGetValue(heroId, out HeroData data))
+            {
+                Debug.LogWarning($"Heros inconnu : '{heroId}'.");
+                continue;
+            }
+
             string start = string.IsNullOrEmpty(chronicle.startRegionId)
                 ? "hauts_plateaux" : chronicle.startRegionId;
 
-            game.AddHero(new HeroState(h.id, start, chronicle.cyclesPerDay, h.willpower));
-
-            var data = ScriptableObject.CreateInstance<HeroData>();
-            data.id = h.id;
-            data.displayName = h.displayName;
-            data.range = h.range;
-            data.numDice = h.numDice;
-            data.dieMax = h.dieMax;
-            data.startingWillpower = h.willpower;
-
-            turns.RegisterHeroData(h.id, data);
+            game.AddHero(new HeroState(data.id, start, chronicle.cyclesPerDay, data.startingWillpower));
+            turns.RegisterHeroData(data.id, data);
         }
 
         // --- Le moteur d'evenements, alimente par la Chronique ---
@@ -204,7 +226,8 @@ public class GameBootstrap : MonoBehaviour
             willpower = data.willpower,
             maxWillpower = data.willpower,
             numDice = data.numDice,
-            dieMax = data.dieMax
+            dieMax = data.dieMax,
+            attackPower = data.attackPower
         };
     }
 

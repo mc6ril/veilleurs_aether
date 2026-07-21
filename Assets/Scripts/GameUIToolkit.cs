@@ -72,6 +72,12 @@ public class GameUIToolkit : MonoBehaviour
         selectedHeroId = state.heroes.Count > 0 ? state.heroes[0].heroId : null;
         map.onRegionClicked += OnRegionClicked;
 
+        foreach (var h in state.heroes)
+        {
+            var data = turns.GetHeroData(h.heroId);
+            if (data != null) map.heroColors[h.heroId] = data.tokenColor;
+        }
+
         var doc = GetComponent<UIDocument>();
         root = doc.rootVisualElement;
 
@@ -331,7 +337,7 @@ public class GameUIToolkit : MonoBehaviour
 
             var token = new VisualElement();
             token.AddToClassList("aether-token");
-            token.style.backgroundColor = h.IsDown ? Color.gray : HeroColor(i);
+            token.style.backgroundColor = h.IsDown ? Color.gray : HeroColorFor(i, h.heroId);
 
             // Position en pourcentage de la piste
             float pct = (slot + 0.5f) / total * 100f;
@@ -360,7 +366,7 @@ public class GameUIToolkit : MonoBehaviour
 
             var dot = new VisualElement();
             dot.AddToClassList("hero-dot");
-            dot.style.backgroundColor = HeroColor(i);
+            dot.style.backgroundColor = HeroColorFor(i, h.heroId);
             row.Add(dot);
 
             var name = new Label(h.heroId);
@@ -605,4 +611,12 @@ public class GameUIToolkit : MonoBehaviour
     }
 
     public static Color HeroColor(int i) => HERO_COLORS[i % HERO_COLORS.Length];
+
+    // Couleur d'identite d'un heros : celle de sa fiche HeroData (pion sur
+    // la carte compris) si disponible, sinon repli sur la palette fixe.
+    private Color HeroColorFor(int index, string heroId)
+    {
+        var data = turns.GetHeroData(heroId);
+        return data != null ? data.tokenColor : HeroColor(index);
+    }
 }

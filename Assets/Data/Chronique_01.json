@@ -23,24 +23,7 @@
       "regionId": "coeur_citadelle"
     },
 
-    "heroes": [
-      {
-        "id": "lame",
-        "displayName": "La Lame",
-        "range": "Melee",
-        "numDice": 3,
-        "dieMax": 6,
-        "willpower": 8
-      },
-      {
-        "id": "archere",
-        "displayName": "L'Archère-Traqueuse",
-        "range": "Ranged",
-        "numDice": 2,
-        "dieMax": 6,
-        "willpower": 6
-      }
-    ],
+    "heroIds": ["lame", "archere", "tisseur", "forgeron"],
 
     "initialCreatures": [],
 

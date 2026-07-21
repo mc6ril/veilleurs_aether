@@ -92,6 +92,13 @@ public class MapView : MonoBehaviour
     // Heros actuellement selectionne (mis en evidence)
     [HideInInspector] public string selectedHeroId;
 
+    // Couleur de pion par heros, renseignee au demarrage depuis les fiches
+    // HeroData (GameUIToolkit.Init). Repli sur colorHero si absente.
+    public Dictionary<string, Color> heroColors = new Dictionary<string, Color>();
+
+    public Color ColorForHero(string heroId) =>
+        heroColors.TryGetValue(heroId, out Color c) ? c : colorHero;
+
     // Position ecran de chaque region, par id
     public Dictionary<string, Vector3> regionPositions = new Dictionary<string, Vector3>();
 

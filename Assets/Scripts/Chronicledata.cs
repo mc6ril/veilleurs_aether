@@ -7,17 +7,6 @@ using UnityEngine;
 // jamais en code.
 
 [System.Serializable]
-public class ChronicleHeroEntry
-{
-    public string id;
-    public string displayName;
-    public CombatRange range = CombatRange.Melee;
-    public int numDice = 2;
-    public int dieMax = 6;
-    public int willpower = 7;
-}
-
-[System.Serializable]
 public class ChronicleSpawnEntry
 {
     public string creatureTypeId;
@@ -54,7 +43,9 @@ public class ChronicleData : ScriptableObject
     public string victoryRegionId;
 
     [Header("Contenu")]
-    public List<ChronicleHeroEntry> heroes = new List<ChronicleHeroEntry>();
+    [Tooltip("Identifiants des Veilleurs jouables (catalogue Resources/Heroes), " +
+             "dans l'ordre propose au menu.")]
+    public List<string> heroIds = new List<string>();
     public List<ChronicleSpawnEntry> initialCreatures = new List<ChronicleSpawnEntry>();
     public List<ChronicleEventData> events = new List<ChronicleEventData>();
 }

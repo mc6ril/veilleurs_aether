@@ -28,6 +28,7 @@ public class CreatureState
     public int maxWillpower;      // pour la regeneration apres une fuite
     public int numDice;
     public int dieMax;
+    public int attackPower;       // bonus fixe ajoute au meilleur de
 
     public bool IsDown => willpower <= 0;
 }
@@ -278,10 +279,12 @@ public class TurnController
                 name = h.heroId,
                 numDice = GetHeroNumDice(h),
                 dieMax = GetHeroDieMax(h),
+                attackPower = GetHeroAttackPower(h),
                 willpower = h.willpower,
                 cyclesRemaining = h.cyclesRemaining,
                 bonusCyclesLeft = h.bonusCyclesLeft,
                 range = GetHeroRange(h),
+                ability = GetHeroAbility(h),
                 retired = false
             };
             combatParticipants.Add(ch);
@@ -327,6 +330,7 @@ public class TurnController
             name = combatTarget.displayName,
             numDice = combatTarget.numDice,
             dieMax = combatTarget.dieMax,
+            attackPower = combatTarget.attackPower,
             willpower = combatTarget.willpower,
             maxWillpower = combatTarget.maxWillpower
         };
@@ -456,12 +460,21 @@ public class TurnController
     private Dictionary<string, HeroData> heroDataById = new Dictionary<string, HeroData>();
     public void RegisterHeroData(string heroId, HeroData data) => heroDataById[heroId] = data;
 
+    // Fiche complete d'un heros (portrait, couleur de pion, aptitude...).
+    // Utilisee par l'interface, sans dupliquer les donnees.
+    public HeroData GetHeroData(string heroId) =>
+        heroDataById.TryGetValue(heroId, out var d) ? d : null;
+
     private int GetHeroNumDice(HeroState h) =>
         heroDataById.TryGetValue(h.heroId, out var d) ? d.numDice : 2;
     private int GetHeroDieMax(HeroState h) =>
         heroDataById.TryGetValue(h.heroId, out var d) ? d.dieMax : 6;
+    private int GetHeroAttackPower(HeroState h) =>
+        heroDataById.TryGetValue(h.heroId, out var d) ? d.attackPower : 2;
     private CombatRange GetHeroRange(HeroState h) =>
         heroDataById.TryGetValue(h.heroId, out var d) ? d.range : CombatRange.Melee;
+    private HeroAbility GetHeroAbility(HeroState h) =>
+        heroDataById.TryGetValue(h.heroId, out var d) ? d.ability : HeroAbility.None;
 
 
     // ===================== OBJETS =====================

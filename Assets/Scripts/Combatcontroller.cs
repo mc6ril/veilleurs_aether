@@ -24,14 +24,17 @@ public class CombatHero : IDamageable
 {
     public string Name => name;
     public int Willpower { get => willpower; set => willpower = value; }
+    public HeroAbility Ability => ability;
 
     public string name;
     public int numDice;
     public int dieMax;
+    public int attackPower;       // bonus fixe ajoute au meilleur de
     public int willpower;
     public int cyclesRemaining;
     public int bonusCyclesLeft;
     public CombatRange range;
+    public HeroAbility ability = HeroAbility.None;
     public bool retired;
 
     public bool IsDown => willpower <= 0;
@@ -45,6 +48,7 @@ public class CombatEnemy
     public string name;
     public int numDice;
     public int dieMax;
+    public int attackPower;       // bonus fixe ajoute au meilleur de
     public int willpower;
     public int maxWillpower;
 
@@ -188,9 +192,9 @@ public class CombatController
 
         int heroTotal = 0;
         foreach (var h in active)
-            heroTotal += CombatMath.BestOf(dice, h.numDice, h.dieMax);
+            heroTotal += CombatMath.BestOf(dice, h.numDice, h.dieMax, h.ability) + h.attackPower;
 
-        int enemyBest = CombatMath.BestOf(dice, enemy.numDice, enemy.dieMax);
+        int enemyBest = CombatMath.BestOf(dice, enemy.numDice, enemy.dieMax) + enemy.attackPower;
 
         if (heroTotal > enemyBest)
         {

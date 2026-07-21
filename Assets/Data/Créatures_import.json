@@ -5,6 +5,7 @@
             "displayName": "Rampant",
             "numDice": 2,
             "dieMax": 6,
+            "attackPower": 1,
             "willpower": 6,
             "moveOrder": 1,
             "goldReward": 3,
@@ -13,8 +14,9 @@
         {
             "id": "sentinelle",
             "displayName": "Sentinelle Rouillée",
-            "numDice": 3,
+            "numDice": 2,
             "dieMax": 6,
+            "attackPower": 3,
             "willpower": 10,
             "moveOrder": 2,
             "goldReward": 5,
