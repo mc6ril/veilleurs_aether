@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 // =====================================================================
@@ -60,6 +61,7 @@ public class GameUIToolkit : MonoBehaviour
     private Label enemyName, enemyHpText, combatLogLabel;
     private VisualElement enemyHpFill, combatHeroesList, combatDecision;
     private Label gameoverTitle, gameoverText, gameoverStats;
+    private Button restartBtn, quitBtn;
 
     private List<VisualElement> rustCells = new List<VisualElement>();
 
@@ -157,6 +159,8 @@ public class GameUIToolkit : MonoBehaviour
         gameoverTitle    = root.Q<Label>("gameover-title");
         gameoverText     = root.Q<Label>("gameover-text");
         gameoverStats    = root.Q<Label>("gameover-stats");
+        restartBtn       = root.Q<Button>("btn-restart");
+        quitBtn          = root.Q<Button>("btn-quit");
     }
 
     private void WireButtons()
@@ -195,6 +199,20 @@ public class GameUIToolkit : MonoBehaviour
             string hero = c?.pendingDecisions.FirstOrDefault();
             if (hero != null) turns.CombatRetire(hero);
             RefreshAll();
+        };
+
+        // Fin de partie : on recharge la scene entiere pour repartir d'un
+        // etat totalement propre (aucun etat de partie ne survit).
+        restartBtn.clicked += () =>
+        {
+            MainMenuController.openSetupOnLoad = true;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        };
+
+        quitBtn.clicked += () =>
+        {
+            MainMenuController.openSetupOnLoad = false;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         };
     }
 
@@ -327,21 +345,32 @@ public class GameUIToolkit : MonoBehaviour
         aetherTokens.Clear();
 
         int total = turns.cyclesPerDay + turns.bonusCyclesPerDay;
+        var slotOccupancy = new Dictionary<int, int>();
 
-        for (int i = 0; i < state.heroes.Count; i++)
+        // Le heros selectionne est traite en dernier : quand plusieurs pions
+        // se superposent au meme cran (cycles identiques), le sien reste
+        // au-dessus et son halo de selection reste visible.
+        var ordered = state.heroes
+            .Select((h, i) => (hero: h, index: i))
+            .OrderBy(t => t.hero.heroId == selectedHeroId ? 1 : 0);
+
+        foreach (var (h, i) in ordered)
         {
-            HeroState h = state.heroes[i];
-
             int remaining = h.cyclesRemaining + h.bonusCyclesLeft;
             int slot = Mathf.Clamp(total - remaining, 0, total - 1);
+
+            slotOccupancy.TryGetValue(slot, out int stackIndex);
+            slotOccupancy[slot] = stackIndex + 1;
 
             var token = new VisualElement();
             token.AddToClassList("aether-token");
             token.style.backgroundColor = h.IsDown ? Color.gray : HeroColorFor(i, h.heroId);
 
-            // Position en pourcentage de la piste
+            // Position en pourcentage de la piste ; un leger decalage vertical
+            // separe les pions qui partagent le meme cran.
             float pct = (slot + 0.5f) / total * 100f;
             token.style.left = Length.Percent(pct);
+            token.style.top = stackIndex * 4f;
 
             if (h.heroId == selectedHeroId)
                 token.AddToClassList("aether-token-selected");

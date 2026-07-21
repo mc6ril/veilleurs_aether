@@ -32,6 +32,10 @@ public class MainMenuController : MonoBehaviour
     private Dictionary<string, HeroData> heroCatalog = new Dictionary<string, HeroData>();
     private HashSet<string> selectedHeroIds = new HashSet<string>();
 
+    // Statique : survit au rechargement de scene (Rejouer/Quitter depuis
+    // l'ecran de fin) pour savoir sur quel ecran atterrir au redemarrage.
+    public static bool openSetupOnLoad;
+
     void Awake()
     {
         root = GetComponent<UIDocument>().rootVisualElement;
@@ -41,7 +45,15 @@ public class MainMenuController : MonoBehaviour
         LoadChronicles();
         WireButtons();
 
-        ShowHome();
+        if (openSetupOnLoad)
+        {
+            openSetupOnLoad = false;
+            ShowSetup();
+        }
+        else
+        {
+            ShowHome();
+        }
     }
 
     private void CacheElements()

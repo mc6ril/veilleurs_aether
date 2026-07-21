@@ -63,6 +63,10 @@
                 <ui:Label name="gameover-title" text="" class="gameover-title"/>
                 <ui:Label name="gameover-text" text="" class="modal-text"/>
                 <ui:Label name="gameover-stats" text="" class="gameover-stats"/>
+                <ui:VisualElement class="modal-actions">
+                    <ui:Button name="btn-quit" text="Quitter" class="btn"/>
+                    <ui:Button name="btn-restart" text="Rejouer" class="btn btn-primary"/>
+                </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
