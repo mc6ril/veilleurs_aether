@@ -15,7 +15,7 @@ MonoBehaviour:
   id: gouffres_corrompus
   displayName: Les Gouffres Corrompus
   type: 4
-  entryCost: 2
+  entryCost: 1
   isCitadelle: 0
   isFaille: 1
   mapX: 6.472868

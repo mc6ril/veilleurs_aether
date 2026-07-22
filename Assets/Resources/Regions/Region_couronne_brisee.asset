@@ -15,7 +15,7 @@ MonoBehaviour:
   id: couronne_brisee
   displayName: "La Couronne Bris\xE9e"
   type: 1
-  entryCost: 2
+  entryCost: 1
   isCitadelle: 0
   isFaille: 0
   mapX: 0.24547741

@@ -18,7 +18,7 @@ internal class CombatModals
     private readonly VisualElement enemyHpFill;
     private readonly Label enemyHpText;
     private readonly VisualElement combatHeroesList;
-    private readonly Label combatLogLabel;
+    private readonly ScrollView combatLog;
     private readonly VisualElement gameoverModal;
     private readonly Label gameoverTitle;
     private readonly Label gameoverText;
@@ -36,7 +36,7 @@ internal class CombatModals
         enemyHpFill      = ui.root.Q<VisualElement>("enemy-hp");
         enemyHpText      = ui.root.Q<Label>("enemy-hp-text");
         combatHeroesList = ui.root.Q<VisualElement>("combat-heroes");
-        combatLogLabel   = ui.root.Q<Label>("combat-log");
+        combatLog        = ui.root.Q<ScrollView>("combat-log");
         gameoverModal    = ui.root.Q<VisualElement>("gameover-modal");
         gameoverTitle    = ui.root.Q<Label>("gameover-title");
         gameoverText     = ui.root.Q<Label>("gameover-text");
@@ -148,8 +148,25 @@ internal class CombatModals
             combatHeroesList.Add(row);
         }
 
-        // Dernier evenement du combat
-        combatLogLabel.text = c.log.Count > 0 ? c.log[c.log.Count - 1] : "";
+        // Journal complet du combat (jets de des detailles par combattant,
+        // resultat de chaque round) : cf. Combatcontroller.RollRound pour
+        // le format des lignes.
+        combatLog.Clear();
+        foreach (string line in c.log)
+        {
+            var lbl = new Label(line);
+            lbl.AddToClassList("combat-log-line");
+
+            if (line.StartsWith("---")) lbl.AddToClassList("combat-log-round");
+            else if (line.StartsWith("  ")) lbl.AddToClassList("combat-log-detail");
+            else if (line.Contains(" contre ")) lbl.AddToClassList("combat-log-outcome");
+
+            combatLog.Add(lbl);
+        }
+
+        // Defile jusqu'au dernier evenement (layout pas encore resolu dans
+        // la meme frame que l'ajout des lignes, d'ou le schedule).
+        combatLog.schedule.Execute(() => combatLog.scrollOffset = new Vector2(0, float.MaxValue));
     }
 
     private void FillGameOver()

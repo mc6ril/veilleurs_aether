@@ -15,6 +15,8 @@ internal class AetherTrackPanel
     {
         this.ui = ui;
         aetherTokens = ui.root.Q<VisualElement>("aether-tokens");
+        // Purement decoratif : ne doit jamais intercepter un clic sur la carte.
+        if (aetherTokens != null) aetherTokens.pickingMode = PickingMode.Ignore;
     }
 
     // Le conteneur des pions est cale pour que sa case i (sur 6, cf.

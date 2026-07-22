@@ -48,12 +48,18 @@ public interface IDamageable
 public static class CombatMath
 {
     // Lance N des et renvoie le meilleur, en appliquant l'aptitude du
-    // heros a chaque de individuellement.
-    public static int BestOf(IDiceRoller dice, int numDice, int dieMax, HeroAbility ability = HeroAbility.None)
+    // heros a chaque de individuellement. 'rolls', si fourni, recoit la
+    // valeur effective (post-aptitude) de chaque de lance -- pour pouvoir
+    // l'afficher dans le journal de combat.
+    public static int BestOf(IDiceRoller dice, int numDice, int dieMax, HeroAbility ability = HeroAbility.None, List<int> rolls = null)
     {
         int best = 0;
         for (int i = 0; i < numDice; i++)
-            best = Math.Max(best, ApplyAbilityToRoll(dice.Roll(dieMax), dieMax, dice, ability));
+        {
+            int r = ApplyAbilityToRoll(dice.Roll(dieMax), dieMax, dice, ability);
+            rolls?.Add(r);
+            best = Math.Max(best, r);
+        }
         return best;
     }
 

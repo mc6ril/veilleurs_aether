@@ -28,7 +28,7 @@
       "id": "couronne_brisee",
       "displayName": "La Couronne Brisée",
       "type": "Wild",
-      "entryCost": 2,
+      "entryCost": 1,
       "isCitadelle": false,
       "isFaille": false,
       "neighbors": [
@@ -46,7 +46,7 @@
       "id": "desert_echos",
       "displayName": "Le Désert des Échos",
       "type": "Wild",
-      "entryCost": 2,
+      "entryCost": 1,
       "isCitadelle": false,
       "isFaille": false,
       "neighbors": [
@@ -82,7 +82,7 @@
       "id": "gouffres_corrompus",
       "displayName": "Les Gouffres Corrompus",
       "type": "Corrupted",
-      "entryCost": 2,
+      "entryCost": 1,
       "isCitadelle": false,
       "isFaille": true,
       "neighbors": [
@@ -137,7 +137,7 @@
       "id": "labos_dechus",
       "displayName": "Les Laboratoires Déchus",
       "type": "Ruins",
-      "entryCost": 2,
+      "entryCost": 1,
       "isCitadelle": false,
       "isFaille": false,
       "neighbors": [
@@ -157,7 +157,7 @@
       "id": "terres_oxydees",
       "displayName": "Les Terres Oxydées",
       "type": "Corrupted",
-      "entryCost": 2,
+      "entryCost": 1,
       "isCitadelle": false,
       "isFaille": true,
       "neighbors": [

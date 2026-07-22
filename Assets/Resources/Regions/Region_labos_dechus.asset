@@ -15,7 +15,7 @@ MonoBehaviour:
   id: labos_dechus
   displayName: "Les Laboratoires D\xE9chus"
   type: 2
-  entryCost: 2
+  entryCost: 1
   isCitadelle: 0
   isFaille: 0
   mapX: -7.687339

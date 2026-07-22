@@ -15,7 +15,7 @@ MonoBehaviour:
   id: desert_echos
   displayName: "Le D\xE9sert des \xC9chos"
   type: 1
-  entryCost: 2
+  entryCost: 1
   isCitadelle: 0
   isFaille: 0
   mapX: 6.524547

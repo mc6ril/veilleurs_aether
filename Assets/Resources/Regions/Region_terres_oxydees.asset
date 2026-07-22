@@ -15,7 +15,7 @@ MonoBehaviour:
   id: terres_oxydees
   displayName: "Les Terres Oxyd\xE9es"
   type: 4
-  entryCost: 2
+  entryCost: 1
   isCitadelle: 0
   isFaille: 1
   mapX: 8.875968

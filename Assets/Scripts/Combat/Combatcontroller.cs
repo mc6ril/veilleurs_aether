@@ -146,16 +146,27 @@ public class CombatController
             return;
         }
 
+        log.Add("--- Round ---");
+
         int heroTotal = 0;
         foreach (var h in active)
-            heroTotal += CombatMath.BestOf(dice, h.numDice, h.dieMax, h.ability) + h.attackPower;
+        {
+            var rolls = new List<int>();
+            int best = CombatMath.BestOf(dice, h.numDice, h.dieMax, h.ability, rolls);
+            int contribution = best + h.attackPower;
+            heroTotal += contribution;
+            log.Add($"  {h.name} : des [{string.Join(", ", rolls)}] -> meilleur {best} +{h.attackPower} = {contribution}");
+        }
 
-        int enemyBest = CombatMath.BestOf(dice, enemy.numDice, enemy.dieMax) + enemy.attackPower;
+        var enemyRolls = new List<int>();
+        int enemyBestDie = CombatMath.BestOf(dice, enemy.numDice, enemy.dieMax, HeroAbility.None, enemyRolls);
+        int enemyBest = enemyBestDie + enemy.attackPower;
+        log.Add($"  {enemy.name} : des [{string.Join(", ", enemyRolls)}] -> meilleur {enemyBestDie} +{enemy.attackPower} = {enemyBest}");
 
         if (heroTotal > enemyBest)
         {
             enemy.willpower -= heroTotal;
-            log.Add($"Round: {heroTotal} vs {enemyBest} -> {enemy.name} -{heroTotal} (reste {System.Math.Max(0, enemy.willpower)})");
+            log.Add($"{heroTotal} contre {enemyBest} : {enemy.name} encaisse {heroTotal} (reste {System.Math.Max(0, enemy.willpower)})");
         }
         else
         {
@@ -163,7 +174,8 @@ public class CombatController
             var receivers = melee.Count > 0 ? melee : active.Where(h => h.range == CombatRange.Ranged).ToList();
             var hit = CombatMath.Distribute(receivers, enemyBest);
             if (heroTotal == enemyBest) enemy.willpower -= heroTotal;
-            log.Add($"Round: {heroTotal} vs {enemyBest} -> {string.Join("+", hit)} encaissent {enemyBest}");
+            string names = hit.Count > 0 ? string.Join(" + ", hit) : "personne";
+            log.Add($"{heroTotal} contre {enemyBest} : {names} encaisse{(hit.Count > 1 ? "nt" : "")} {enemyBest}");
         }
 
         if (enemy.IsDown)

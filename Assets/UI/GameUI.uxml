@@ -16,6 +16,7 @@
                 <ui:VisualElement name="action-buttons" class="action-buttons"/>
             </ui:VisualElement>
         </ui:VisualElement>
+        <ui:Button name="toggle-bottom-bar" text="▾" class="ui-toggle ui-toggle-bottom"/>
         <ui:VisualElement name="overlay" class="overlay hidden">
             <ui:VisualElement name="intro-card" class="modal narrative-card hidden">
                 <ui:VisualElement class="narrative-glow"/>
@@ -47,7 +48,7 @@
                     <ui:Label name="enemy-hp-text" text="" class="hp-text"/>
                 </ui:VisualElement>
                 <ui:VisualElement name="combat-heroes" class="combat-heroes"/>
-                <ui:Label name="combat-log" text="" class="combat-log"/>
+                <ui:ScrollView name="combat-log" class="combat-log" mode="Vertical"/>
             </ui:VisualElement>
             <ui:VisualElement name="gameover-modal" class="modal gameover-modal hidden">
                 <ui:Label name="gameover-title" text="" class="gameover-title"/>

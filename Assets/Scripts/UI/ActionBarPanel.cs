@@ -13,6 +13,9 @@ internal class ActionBarPanel
     private readonly Label actionContext;
     private readonly VisualElement actionButtons;
 
+    private readonly Button toggleButton;
+    private bool bottomBarVisible = true;
+
     public ActionBarPanel(GameUIToolkit ui)
     {
         this.ui = ui;
@@ -23,13 +26,35 @@ internal class ActionBarPanel
         actionBar     = ui.root.Q<VisualElement>("action-bar");
         actionContext = ui.root.Q<Label>("action-context");
         actionButtons = ui.root.Q<VisualElement>("action-buttons");
+
+        toggleButton = ui.root.Q<Button>("toggle-bottom-bar");
+        if (toggleButton != null) toggleButton.clicked += ToggleBottomBar;
+
+        // Tant que ce panneau est visible, la carte ignore tous les clics
+        // (cf. GameUIToolkit.IsPointerOverUI) : il faut le cacher pour agir
+        // sur la carte. Visible par defaut au demarrage.
+        GameUIToolkit.SetBlockingPanelVisible(bottomBarVisible);
     }
 
     public void ApplyDimensions()
     {
         if (bottomBar == null) return;
         bottomBar.style.width = Length.Percent(ui.bottomBarWidthPercent);
+        // Centre a la main (pas de "left:50%+translate:-50%") : worldBound,
+        // utilise pour bloquer les clics carte sous ce panneau, ne reflete
+        // pas fiablement un decalage pose via translate.
+        bottomBar.style.left = Length.Percent((100f - ui.bottomBarWidthPercent) / 2f);
         bottomBar.style.bottom = ui.panelMargin;
+    }
+
+    // Montrer/cacher le bandeau du bas (objectif + actions) sans toucher au
+    // reste de l'UI : utile pour degager la vue sur la carte a la demande.
+    private void ToggleBottomBar()
+    {
+        bottomBarVisible = !bottomBarVisible;
+        ui.Show(bottomBar, bottomBarVisible);
+        toggleButton.text = bottomBarVisible ? "▾" : "▴";
+        GameUIToolkit.SetBlockingPanelVisible(bottomBarVisible);
     }
 
     public void RefreshObjective()

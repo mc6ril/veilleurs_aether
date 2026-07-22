@@ -34,6 +34,10 @@ public class RegionClickable : UnityEngine.MonoBehaviour
 
     void OnMouseDown()
     {
+        // Le clic Physics2D (OnMouseDown) est totalement independant de
+        // l'UI Toolkit : sans ce garde-fou, cliquer un bouton pose par-dessus
+        // une region declenche AUSSI un deplacement sur la region en dessous.
+        if (GameUIToolkit.IsPointerOverUI()) return;
         if (mapView != null) mapView.NotifyRegionClicked(regionId);
     }
 }

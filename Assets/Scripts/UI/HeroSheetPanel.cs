@@ -17,6 +17,11 @@ internal class HeroSheetPanel
     {
         this.ui = ui;
         heroesList = ui.root.Q<VisualElement>("heroes-list");
+
+        // Le conteneur couvre tout l'ecran par commodite de layout (cf.
+        // .heroes-list) : lui seul doit laisser passer les clics vers la
+        // carte en dessous, les cartes qu'il contient restent cliquables.
+        if (heroesList != null) heroesList.pickingMode = PickingMode.Ignore;
     }
 
     // Repositionne les cartes deja construites sur leurs 4 cases : appele

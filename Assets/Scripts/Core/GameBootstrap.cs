@@ -297,10 +297,11 @@ public class GameBootstrap : MonoBehaviour
         ui.Init(game, turns, map);
 
         // TEMPORAIRE : la carte plein ecran est calee, on reintroduit l'UI
-        // element par element. Pour l'instant : pions d'Aether + marqueur de
-        // Rouille seulement ; le reste (cartes heros, bandeau du bas) attend
-        // son tour.
-        foreach (string name in new[] { "heroes-list", "bottom-bar", "phase-label" })
+        // element par element. Pions d'Aether, marqueur de Rouille, cartes
+        // heros et bandeau du bas (overlay flottant, pas d'encart dans
+        // l'illustration pour ca) sont branches ; seul le libelle JOUR/NUIT
+        // attend encore son tour.
+        foreach (string name in new[] { "phase-label" })
         {
             var el = ui.root.Q<VisualElement>(name);
             if (el != null) el.style.display = DisplayStyle.None;

@@ -113,6 +113,7 @@ public class GameUIToolkit : MonoBehaviour
 
         overlay    = root.Q<VisualElement>("overlay");
         phaseLabel = root.Q<Label>("phase-label");
+        phaseLabel.pickingMode = PickingMode.Ignore;
 
         rustPanel   = new RustTrackPanel(this);
         aetherPanel = new AetherTrackPanel(this);
@@ -248,4 +249,14 @@ public class GameUIToolkit : MonoBehaviour
         var data = turns.GetHeroData(heroId);
         return data != null ? data.tokenColor : HeroColor(index);
     }
+
+    // Tant qu'un panneau bloquant (le bandeau du bas) est visible, TOUS les
+    // clics carte sont ignores, quelle que soit la position du pointeur :
+    // plus simple et fiable que de detecter precisement le survol (essaye
+    // et rate deux fois). Il faut cacher le panneau (bouton toggle) pour
+    // pouvoir cliquer la carte.
+    internal static bool IsPointerOverUI() => blockingPanelVisible;
+    private static bool blockingPanelVisible;
+
+    internal static void SetBlockingPanelVisible(bool visible) => blockingPanelVisible = visible;
 }

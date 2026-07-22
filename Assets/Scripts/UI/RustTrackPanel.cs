@@ -18,6 +18,10 @@ internal class RustTrackPanel
 
         rustMarker = ui.root.Q<VisualElement>("rust-marker");
         rustEvents = ui.root.Q<VisualElement>("rust-events");
+
+        // Purement decoratifs : ne doivent jamais intercepter un clic sur la carte.
+        if (rustMarker != null) rustMarker.pickingMode = PickingMode.Ignore;
+        if (rustEvents != null) rustEvents.pickingMode = PickingMode.Ignore;
     }
 
     // Reperes exprimes en % de l'illustration (ui.mapScreenRect), pas de
