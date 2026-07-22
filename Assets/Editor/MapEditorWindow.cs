@@ -219,7 +219,8 @@ public class MapEditorWindow : EditorWindow
 
         Handles.BeginGUI();
 
-        // Liaisons (une ligne par paire, meme logique que MapGraphRenderer.DrawLinks).
+        // Liaisons (une ligne par paire) : visibles uniquement ici, dans l'editeur
+        // de carte. En jeu, seule l'illustration de fond montre les routes.
         // Un contour sombre epais d'abord, puis la ligne claire par-dessus :
         // reste lisible quelle que soit la couleur de l'illustration en dessous.
         var drawn = new HashSet<string>();

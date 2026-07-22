@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Dessine le graphe de la carte : liaisons, pastilles de region et etiquettes.
+// Dessine le graphe de la carte : pastilles de region et etiquettes.
+// Les liaisons entre regions ne sont dessinees qu'en editeur (MapEditorWindow).
 public class MapGraphRenderer
 {
     private readonly MapView view;
@@ -10,46 +11,6 @@ public class MapGraphRenderer
     public MapGraphRenderer(MapView view)
     {
         this.view = view;
-    }
-
-    public void DrawLinks(Dictionary<string, RegionData> byId)
-    {
-        var drawn = new HashSet<string>();
-
-        foreach (var kv in byId)
-        {
-            RegionData a = kv.Value;
-            if (!view.regionPositions.ContainsKey(a.id)) continue;
-
-            foreach (var b in a.neighbors)
-            {
-                if (b == null || !view.regionPositions.ContainsKey(b.id)) continue;
-
-                // Une seule ligne par paire
-                string key = string.CompareOrdinal(a.id, b.id) < 0
-                    ? a.id + "|" + b.id : b.id + "|" + a.id;
-                if (drawn.Contains(key)) continue;
-                drawn.Add(key);
-
-                var go = new GameObject($"Link_{key}");
-                go.transform.SetParent(view.mapRoot, false);
-
-                var lr = go.AddComponent<LineRenderer>();
-                lr.useWorldSpace = true;
-                lr.positionCount = 2;
-                lr.SetPosition(0, view.regionPositions[a.id]);
-                lr.SetPosition(1, view.regionPositions[b.id]);
-                lr.startWidth = view.linkWidth;
-                lr.endWidth = view.linkWidth;
-                lr.material = new Material(Shader.Find("Sprites/Default"));
-                Color lc = view.colorLink;
-                if (view.backgroundImage != null && view.subtleOverlay)
-                    lc.a = view.linkOpacityOnImage;
-                lr.startColor = lc;
-                lr.endColor = lc;
-                lr.sortingOrder = -1;
-            }
-        }
     }
 
     public void CreateNode(RegionData region)

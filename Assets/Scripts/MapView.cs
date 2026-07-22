@@ -6,8 +6,10 @@ using UnityEngine;
 // AFFICHAGE PLACEHOLDER DE LA CARTE
 // Genere tout par code : pas d'assets graphiques necessaires.
 //  - chaque region = un cercle (sprite genere)
-//  - chaque liaison = une ligne (LineRenderer)
 //  - positions calculees en anneaux concentriques depuis la Citadelle
+//  - les liaisons entre regions ne sont dessinees que dans l'editeur de
+//    carte (Assets/Editor/MapEditorWindow.cs) ; en jeu, l'illustration
+//    de fond (Assets/Art/Carte.png) montre deja les routes.
 //
 // Facade fine : la config (champs [Header]) et l'etat partage
 // (regionPositions, mapRoot, circleSprite) restent ici pour rester
@@ -15,7 +17,7 @@ using UnityEngine;
 // Le travail est delegue aux sous-classes :
 //  - MapLayoutSolver      : calcul des positions
 //  - MapBackgroundRenderer: illustration de fond
-//  - MapGraphRenderer     : pastilles de region + liaisons + etiquettes
+//  - MapGraphRenderer     : pastilles de region + etiquettes
 //  - MapTokenRenderer     : pions (heros / creatures)
 //  - MapCameraController  : cadrage camera
 //  - MapInteraction       : clic sur une region + surbrillance
@@ -35,11 +37,10 @@ public class MapView : MonoBehaviour
     public float clickRadius = 0.5f;
 
     [Header("Rendu avec illustration")]
-    [Tooltip("Quand une illustration est utilisee : pastilles translucides " +
-             "et liaisons discretes, pour ne pas masquer le dessin")]
+    [Tooltip("Quand une illustration est utilisee : pastilles translucides, " +
+             "pour ne pas masquer le dessin")]
     public bool subtleOverlay = true;
     [Range(0f, 1f)] public float nodeOpacityOnImage = 0.55f;
-    [Range(0f, 1f)] public float linkOpacityOnImage = 0.30f;
 
     [Tooltip("Masquer les noms de lieux (l'illustration les affiche deja)")]
     public bool hideLabelsOnImage = true;
@@ -76,9 +77,6 @@ public class MapView : MonoBehaviour
     public Color colorRuins = new Color(0.6f, 0.55f, 0.75f);
     public Color colorCorrupted = new Color(0.85f, 0.4f, 0.25f);
     public Color colorDefault = new Color(0.55f, 0.6f, 0.7f);
-    public Color colorLink = new Color(0.42f, 0.47f, 0.60f, 0.95f);
-    [Tooltip("Epaisseur des chemins")]
-    public float linkWidth = 0.11f;
 
     [Header("Pions")]
     public Color colorHero = new Color(0.35f, 0.78f, 1f);
@@ -143,9 +141,9 @@ public class MapView : MonoBehaviour
 
         layoutSolver.ComputeLayout(byId, citadelleId);
 
-        // Les liaisons d'abord (pour qu'elles passent derriere les pastilles)
-        graphRenderer.DrawLinks(byId);
-
+        // Les liaisons ne sont dessinees que dans l'editeur de carte
+        // (MapEditorWindow) ; en jeu, seule l'illustration de la carte
+        // (Assets/Art/Carte.png) montre les routes.
         foreach (var kv in byId)
             graphRenderer.CreateNode(kv.Value);
 

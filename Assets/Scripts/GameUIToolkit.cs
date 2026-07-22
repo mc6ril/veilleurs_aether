@@ -190,6 +190,7 @@ public class GameUIToolkit : MonoBehaviour
         {
             string next = turns.pendingParticipants.FirstOrDefault();
             if (next != null) turns.SetParticipation(next, true);
+            AdvanceIfSpent();
             RefreshAll();
         };
 
@@ -197,6 +198,7 @@ public class GameUIToolkit : MonoBehaviour
         {
             string next = turns.pendingParticipants.FirstOrDefault();
             if (next != null) turns.SetParticipation(next, false);
+            AdvanceIfSpent();
             RefreshAll();
         };
 
@@ -411,6 +413,37 @@ public class GameUIToolkit : MonoBehaviour
         }
     }
 
+    // Si le heros selectionne vient d'epuiser tous ses Cycles (deplacement,
+    // combat...), inutile d'attendre un clic sur "Passer le tour" : on
+    // avance directement sur le prochain qui peut encore agir.
+    private void AdvanceIfSpent()
+    {
+        HeroState h = selectedHeroId != null ? state.GetHero(selectedHeroId) : null;
+        if (h != null && !turns.CanHeroAct(h))
+            SelectNextActingHero();
+    }
+
+    // Passe au prochain Veilleur qui peut encore agir aujourd'hui (vivant,
+    // n'a pas passe, a de quoi depenser). Si personne ne peut plus agir,
+    // la selection ne change pas (la nuit va tomber via CheckNightFalls).
+    private void SelectNextActingHero()
+    {
+        if (state.heroes.Count == 0) return;
+
+        int idx = state.heroes.FindIndex(h => h.heroId == selectedHeroId);
+        if (idx < 0) idx = 0;
+
+        for (int step = 1; step <= state.heroes.Count; step++)
+        {
+            HeroState candidate = state.heroes[(idx + step) % state.heroes.Count];
+            if (turns.CanHeroAct(candidate))
+            {
+                selectedHeroId = candidate.heroId;
+                return;
+            }
+        }
+    }
+
     private void RefreshObjective()
     {
         string obj = turns.eventEngine != null ? turns.eventEngine.currentObjective : "";
@@ -449,7 +482,12 @@ public class GameUIToolkit : MonoBehaviour
                 anyAction = true;
             }
 
-            var pass = new Button(() => { turns.PassHero(selectedHeroId); RefreshAll(); })
+            var pass = new Button(() =>
+            {
+                turns.PassHero(selectedHeroId);
+                AdvanceIfSpent();
+                RefreshAll();
+            })
             { text = "Passer le tour" };
             pass.AddToClassList("btn");
             actionButtons.Add(pass);
@@ -593,6 +631,7 @@ public class GameUIToolkit : MonoBehaviour
         ActionResult r = turns.MoveHeroTowards(selectedHeroId, regionId);
         if (!r.success) Debug.Log($"[Veilleurs] {r.message}");
 
+        AdvanceIfSpent();
         RefreshAll();
     }
 
