@@ -408,6 +408,13 @@ public static class VeilleursImporters
         CountAssets<ChronicleData>("ChronicleData");
         CountAssets<ChronicleEventData>("ChronicleEventData");
 
+        // Un .asset dont le lien vers son script est casse (m_Script:
+        // {fileID: 0}) devient invisible pour AssetDatabase.FindAssets et
+        // Resources.LoadAll<T> : il n'apparait dans AUCUN des comptages
+        // ci-dessus, ce qui rend le probleme invisible sans ce controle
+        // explicite (source du bug "Aucune chronique dans Resources/...").
+        CheckBrokenScriptLinks("Assets/Resources/Chronicles");
+
         // Detail des chroniques trouvees
         string[] guids = AssetDatabase.FindAssets("t:ChronicleData");
         foreach (string g in guids)
@@ -433,6 +440,36 @@ public static class VeilleursImporters
     {
         bool ok = AssetDatabase.IsValidFolder(path);
         Debug.Log($"  {(ok ? "OK  " : "MANQUANT")} : {path}");
+    }
+
+    // Un .asset dont le lien vers son script est casse ne peut pas etre
+    // charge du tout (AssetDatabase.LoadAssetAtPath renvoie null), donc il
+    // n'apparait ni dans les comptages t:XXX ni dans Resources.LoadAll.
+    // Seule une lecture directe du fichier le detecte.
+    private static void CheckBrokenScriptLinks(string folder)
+    {
+        if (!AssetDatabase.IsValidFolder(folder)) return;
+
+        string[] guids = AssetDatabase.FindAssets("", new[] { folder });
+        var broken = new List<string>();
+
+        foreach (string g in guids)
+        {
+            string path = AssetDatabase.GUIDToAssetPath(g);
+            if (!path.EndsWith(".asset")) continue;
+
+            if (AssetDatabase.LoadAssetAtPath<Object>(path) == null)
+                broken.Add(path);
+        }
+
+        if (broken.Count > 0)
+        {
+            Debug.LogError(
+                $"LIEN DE SCRIPT CASSE sur {broken.Count} asset(s) dans {folder} -- " +
+                "invisibles pour Resources.LoadAll (m_Script invalide dans le .asset, " +
+                "probablement cree/edite hors de l'importateur Unity) :\n  " +
+                string.Join("\n  ", broken));
+        }
     }
 
     private static void CountAssets<T>(string label) where T : Object
