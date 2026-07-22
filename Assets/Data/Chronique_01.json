@@ -1,100 +1,139 @@
 {
-  "chronicle": {
-    "id": "chronique_01",
-    "title": "La Première Lueur",
-    "subtitle": "Chronique d'introduction",
+    "chronicle": {
+        "id": "chronique_01",
+        "title": "La Première Lueur",
+        "subtitle": "Chronique d'introduction",
 
-    "settings": {
-      "startRegionId": "hauts_plateaux",
-      "citadelleId": "coeur_citadelle",
-      "cyclesPerDay": 6,
-      "rustStartLevel": 0,
-      "rustLossThreshold": 12,
-      "rustPerNight": 1,
-      "rustPerBreach": 1,
-      "rustPerKill": 1
-    },
+        "settings": {
+            "startRegionId": "hauts_plateaux",
+            "citadelleId": "coeur_citadelle",
+            "cyclesPerDay": 6,
+            "rustStartLevel": 0,
+            "rustLossThreshold": 12,
+            "rustPerNight": 1,
+            "rustPerBreach": 1,
+            "rustPerKill": 1
+        },
 
-    "startingObjective": "Explorez les Jardins Oubliés et la Forêt de Verre.",
+        "openingNarrative": "Théra se meurt lentement, rongée depuis des générations par la Rouille — une corruption sourde qui grignote la pierre, la chair et jusqu'au souvenir, sans que quiconque sache d'où elle vient ni ce qui pourrait l'arrêter. Le Cœur-Citadelle est tout ce qu'il reste d'un monde qui fut vaste, et il faiblit un peu plus à chaque saison.\n\nVous êtes des Veilleurs — parmi les derniers à porter ce nom. Ceux qui protègent le Cœur, contiennent la Rouille aux portes de la Citadelle, et partent fouiller les ruines de l'ancien monde pour trouver de quoi repousser encore l'échéance.\n\nDes éclaireurs ont repéré une trace ancienne du côté des Jardins Oubliés et de la Forêt de Verre : un vestige d'Æther pur, l'énergie d'avant la corruption. Elle pourrait mener à quelque chose capable de renforcer le Cœur. Il est temps de partir.",
 
-    "victory": {
-      "itemId": "relic_coeur",
-      "regionId": "coeur_citadelle"
-    },
+        "startingObjective": "Explorez les Jardins Oubliés.",
 
-    "heroIds": ["lame", "archere", "tisseur", "forgeron"],
+        "victory": {
+            "itemId": "relic_coeur",
+            "regionId": "coeur_citadelle",
+            "narrative": "La Relique du Cœur regagne enfin le Cœur-Citadelle, et sa lumière se fond dans les veines de pierre du sanctuaire. Un souffle profond traverse les murs — Théra respire encore, pour cette fois. Mais loin sous les fondations, quelque chose continue de ronger le monde en silence. La Rouille n'a pas dit son dernier mot."
+        },
 
-    "heroStarts": [
-      { "heroId": "archere", "regionId": "hauts_plateaux" },
-      { "heroId": "tisseur", "regionId": "coeur_citadelle" },
-      { "heroId": "forgeron", "regionId": "desert_echos" },
-      { "heroId": "lame", "regionId": "couronne_brisee" }
-    ],
+        "heroIds": ["lame", "archere", "tisseur", "forgeron"],
 
-    "initialCreatures": [],
+        "heroStarts": [
+            { "heroId": "archere", "regionId": "hauts_plateaux" },
+            { "heroId": "tisseur", "regionId": "coeur_citadelle" },
+            { "heroId": "forgeron", "regionId": "desert_echos" },
+            { "heroId": "lame", "regionId": "couronne_brisee" }
+        ],
 
-    "events": [
-      {
-        "id": "evt_jardins",
-        "trigger": "EnterRegion",
-        "triggerRegionId": "jardins_oublies",
-        "once": true,
-        "effects": [
-          {
-            "type": "ShowNarrative",
-            "narrativeText": "Parmi les fleurs fossilisées, une fiole d'Æther intacte scintille. Vous la glissez dans votre sac."
-          },
-          { "type": "GiveItem", "itemId": "fiole_aether" },
-          { "type": "SetFlag", "flag": "jardins_visites" }
+        "initialCreatures": [],
+
+        "events": [
+            {
+                "id": "evt_jardins",
+                "trigger": "EnterRegion",
+                "triggerRegionId": "jardins_oublies",
+                "once": true,
+                "effects": [
+                    {
+                        "type": "ShowNarrative",
+                        "narrativeText": "Les Jardins Oubliés n'ont plus de fleurs vivantes depuis longtemps — seulement leurs empreintes, figées dans une pierre tendre comme de la cendre. Au creux d'un calice fossilisé, une fiole d'Æther a pourtant survécu, intacte, scellée contre le temps. À peine vos doigts se referment dessus qu'une faible lueur bleutée s'en échappe et s'incline, comme attirée par quelque chose au loin — vers la Forêt de Verre."
+                    },
+                    { "type": "GiveItem", "itemId": "fiole_aether" },
+                    { "type": "SetFlag", "flag": "jardins_visites" },
+                    {
+                        "type": "SetObjective",
+                        "objectiveText": "Suivez la lueur de la fiole d'Æther jusqu'à la Forêt de Verre."
+                    }
+                ]
+            },
+            {
+                "id": "evt_foret",
+                "trigger": "EnterRegion",
+                "triggerRegionId": "foret_verre",
+                "requiredItemId": "fiole_aether",
+                "once": true,
+                "effects": [
+                    {
+                        "type": "ShowNarrative",
+                        "narrativeText": "La lueur de la fiole s'intensifie à mesure que vous avancez sous les frondaisons pétrifiées, jusqu'à devenir presque aveuglante devant un socle de verre sombre, taillé pour l'accueillir. Vous y déposez la fiole : une carte jusque-là invisible s'illumine dans la paroi — la Relique du Cœur repose encore aux Laboratoires Déchus, quelque part sous les décombres de ceux qui l'ont oubliée."
+                    },
+                    { "type": "SetFlag", "flag": "carte_trouvee" }
+                ]
+            },
+            {
+                "id": "evt_sentinelle",
+                "trigger": "FlagsSet",
+                "requiredFlags": ["jardins_visites", "carte_trouvee"],
+                "once": true,
+                "effects": [
+                    {
+                        "type": "ShowNarrative",
+                        "narrativeText": "Sous les Laboratoires Déchus, quelque chose remue. Un amas de rouages et de plaques rongées se redresse lentement, articulation par articulation — une Sentinelle, oubliée depuis des siècles, se réveille pour son unique devoir : garder la Relique jusqu'à la fin des temps, ou jusqu'à la vôtre."
+                    },
+                    { "type": "SpawnCreature", "creatureTypeId": "sentinelle", "regionId": "labos_dechus", "stationary": true },
+                    {
+                        "type": "SetObjective",
+                        "objectiveText": "Rejoignez les Laboratoires Déchus et terrassez la Sentinelle Rouillée."
+                    }
+                ]
+            },
+            {
+                "id": "evt_relique",
+                "trigger": "CreatureKilled",
+                "triggerCreatureTypeId": "sentinelle",
+                "once": true,
+                "effects": [
+                    {
+                        "type": "ShowNarrative",
+                        "narrativeText": "Dans un dernier grincement, la machine s'effondre sur elle-même, rouages figés. Ce qu'elle protégeait depuis si longtemps est enfin visible : nichée dans ses entrailles rouillées, la Relique du Cœur brille d'une lumière tranquille, intacte malgré les siècles."
+                    },
+                    { "type": "PlaceItem", "itemId": "relic_coeur", "regionId": "labos_dechus" },
+                    {
+                        "type": "SetObjective",
+                        "objectiveText": "Emparez-vous de la Relique du Cœur et rapportez-la au Cœur-Citadelle."
+                    }
+                ]
+            },
+            {
+                "id": "evt_rouille_faille",
+                "trigger": "RustLevel",
+                "atRustLevel": 3,
+                "once": true,
+                "effects": [
+                    {
+                        "type": "ShowNarrative",
+                        "narrativeText": "Aux Gouffres Corrompus, la terre se fissure et se soulève. Aux Terres Oxydées, un même frisson parcourt le sol. De ces blessures jumelles émergent des silhouettes rampantes, la carapace recouverte d'une croûte rougeâtre et suintante — et elles se tournent, sans hésiter, vers le Cœur-Citadelle."
+                    },
+                    { "type": "SpawnCreature", "creatureTypeId": "rampant", "regionId": "gouffres_corrompus" },
+                    { "type": "SpawnCreature", "creatureTypeId": "rampant", "regionId": "terres_oxydees" }
+                ]
+            },
+            {
+                "id": "evt_relique_purge",
+                "trigger": "ItemPickedUp",
+                "triggerItemId": "relic_coeur",
+                "once": true,
+                "effects": [
+                    {
+                        "type": "ShowNarrative",
+                        "narrativeText": "Au contact de vos mains, la Relique du Cœur s'éveille et irradie une onde d'Æther pur, ancienne et immense. Au loin, aux Gouffres comme aux Terres Oxydées, les Rampants se figent d'un coup, puis se désagrègent en poussière rouillée, comme si la lumière elle-même les avait désarmés."
+                    },
+                    { "type": "RemoveCreaturesOfType", "creatureTypeId": "rampant" },
+                    {
+                        "type": "SetObjective",
+                        "objectiveText": "Rapportez la Relique du Cœur au Cœur-Citadelle."
+                    }
+                ]
+            }
         ]
-      },
-      {
-        "id": "evt_foret",
-        "trigger": "EnterRegion",
-        "triggerRegionId": "foret_verre",
-        "once": true,
-        "effects": [
-          {
-            "type": "ShowNarrative",
-            "narrativeText": "Une carte gravée dans le verre : la Relique du Cœur dort aux Laboratoires Déchus."
-          },
-          { "type": "SetFlag", "flag": "carte_trouvee" }
-        ]
-      },
-      {
-        "id": "evt_sentinelle",
-        "trigger": "FlagsSet",
-        "requiredFlags": ["jardins_visites", "carte_trouvee"],
-        "once": true,
-        "effects": [
-          {
-            "type": "ShowNarrative",
-            "narrativeText": "Aux Laboratoires Déchus, une Sentinelle Rouillée s'éveille pour garder la Relique."
-          },
-          { "type": "SpawnCreature", "creatureTypeId": "sentinelle", "regionId": "labos_dechus" },
-          {
-            "type": "SetObjective",
-            "objectiveText": "Rejoignez les Laboratoires Déchus et terrassez la Sentinelle Rouillée."
-          }
-        ]
-      },
-      {
-        "id": "evt_relique",
-        "trigger": "CreatureKilled",
-        "triggerCreatureTypeId": "sentinelle",
-        "once": true,
-        "effects": [
-          {
-            "type": "ShowNarrative",
-            "narrativeText": "La machine s'effondre. Dans ses entrailles brille la Relique du Cœur."
-          },
-          { "type": "PlaceItem", "itemId": "relic_coeur", "regionId": "labos_dechus" },
-          {
-            "type": "SetObjective",
-            "objectiveText": "Emparez-vous de la Relique du Cœur et rapportez-la au Cœur-Citadelle."
-          }
-        ]
-      }
-    ]
-  }
+    }
 }

@@ -187,7 +187,10 @@ public class GameBootstrap : MonoBehaviour
         turns.eventEngine = new ChronicleEventEngine(chronicle.events, turns)
         {
             creatureFactory = MakeCreature,
-            currentObjective = chronicle.startingObjective
+            currentObjective = chronicle.startingObjective,
+            victoryNarrative = chronicle.victoryNarrative,
+            openingNarrative = chronicle.openingNarrative,
+            chronicleTitle = chronicle.title
         };
 
         // --- Les creatures presentes au depart ---
@@ -215,7 +218,9 @@ public class GameBootstrap : MonoBehaviour
     }
 
     // Fabrique de creatures : lit les stats depuis les assets CreatureData.
-    private CreatureState MakeCreature(string typeId, string regionId)
+    // 'stationary' est propre a cette instance (impose par la Chronique via
+    // l'effet SpawnCreature), pas a l'espece de creature.
+    private CreatureState MakeCreature(string typeId, string regionId, bool stationary = false)
     {
         if (!creatureTypes.TryGetValue(typeId, out CreatureData data))
         {
@@ -233,7 +238,8 @@ public class GameBootstrap : MonoBehaviour
             maxWillpower = data.willpower,
             numDice = data.numDice,
             dieMax = data.dieMax,
-            attackPower = data.attackPower
+            attackPower = data.attackPower,
+            stationary = stationary
         };
     }
 

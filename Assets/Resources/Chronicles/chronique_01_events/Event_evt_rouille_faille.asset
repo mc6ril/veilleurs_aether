@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 0}
+  m_Name: Event_evt_rouille_faille
+  m_EditorClassIdentifier: Assembly-CSharp::ChronicleEventData
+  id: evt_rouille_faille
+  trigger: 0
+  atRustLevel: 3
+  triggerRegionId: 
+  triggerCreatureTypeId: 
+  requiredFlags: []
+  triggerItemId: 
+  alsoRequiresFlags: []
+  requiredItemId: 
+  effects:
+  - type: 0
+    narrativeText: "Aux Gouffres Corrompus, la terre se fissure et se soul\xE8ve.
+      Aux Terres Oxyd\xE9es, un m\xEAme frisson parcourt le sol. De ces blessures
+      jumelles \xE9mergent des silhouettes rampantes, la carapace recouverte d'une
+      cro\xFBte rouge\xE2tre et suintante \u2014 et elles se tournent, sans h\xE9siter,
+      vers le C\u0153ur-Citadelle."
+    creatureTypeId: 
+    itemId: 
+    regionId: 
+    flag: 
+    stationary: 0
+    ruleKey: 
+    ruleValue: 0
+    objectiveText: 
+  - type: 1
+    narrativeText: 
+    creatureTypeId: rampant
+    itemId: 
+    regionId: gouffres_corrompus
+    flag: 
+    stationary: 0
+    ruleKey: 
+    ruleValue: 0
+    objectiveText: 
+  - type: 1
+    narrativeText: 
+    creatureTypeId: rampant
+    itemId: 
+    regionId: terres_oxydees
+    flag: 
+    stationary: 0
+    ruleKey: 
+    ruleValue: 0
+    objectiveText: 
+  once: 1

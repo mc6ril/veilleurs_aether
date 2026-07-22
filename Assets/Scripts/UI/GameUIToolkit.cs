@@ -65,6 +65,7 @@ public class GameUIToolkit : MonoBehaviour
     internal ActionBarPanel actionBar;
     internal NarrativePanel narrative;
     internal CombatModals modals;
+    internal IntroPanel intro;
 
     public void Init(GameState state, TurnController turns, MapView map)
     {
@@ -93,12 +94,14 @@ public class GameUIToolkit : MonoBehaviour
         actionBar   = new ActionBarPanel(this);
         narrative   = new NarrativePanel(this);
         modals      = new CombatModals(this);
+        intro       = new IntroPanel(this);
 
         ApplyDimensions();
         rustPanel.Build();
         aetherPanel.Build();
 
         RefreshAll();
+        intro.ShowIfNeeded();
     }
 
     // Applique les dimensions reglees dans l'Inspecteur.
@@ -139,6 +142,7 @@ public class GameUIToolkit : MonoBehaviour
     {
         if (turns.phase != GamePhase.Day || selectedHeroId == null) return;
         if (narrative.IsShowing) return;
+        if (intro.IsShowing) return;
 
         HeroState h = state.GetHero(selectedHeroId);
         if (h == null || h.currentRegionId == regionId) return;

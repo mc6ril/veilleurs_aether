@@ -30,6 +30,7 @@ public class CreatureState
     public int numDice;
     public int dieMax;
     public int attackPower;       // bonus fixe ajoute au meilleur de
+    public bool stationary;       // si vrai, ne se deplace jamais la nuit
 
     public bool IsDown => willpower <= 0;
 }

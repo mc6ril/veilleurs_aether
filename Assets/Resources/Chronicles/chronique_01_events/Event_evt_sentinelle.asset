@@ -20,15 +20,21 @@ MonoBehaviour:
   requiredFlags:
   - jardins_visites
   - carte_trouvee
+  triggerItemId: 
   alsoRequiresFlags: []
+  requiredItemId: 
   effects:
   - type: 0
-    narrativeText: "Aux Laboratoires D\xE9chus, une Sentinelle Rouill\xE9e s'\xE9veille
-      pour garder la Relique."
+    narrativeText: "Sous les Laboratoires D\xE9chus, quelque chose remue. Un amas
+      de rouages et de plaques rong\xE9es se redresse lentement, articulation par
+      articulation \u2014 une Sentinelle, oubli\xE9e depuis des si\xE8cles, se r\xE9veille
+      pour son unique devoir : garder la Relique jusqu'\xE0 la fin des temps, ou
+      jusqu'\xE0 la v\xF4tre."
     creatureTypeId: 
     itemId: 
     regionId: 
     flag: 
+    stationary: 0
     ruleKey: 
     ruleValue: 0
     objectiveText: 
@@ -38,6 +44,7 @@ MonoBehaviour:
     itemId: 
     regionId: labos_dechus
     flag: 
+    stationary: 1
     ruleKey: 
     ruleValue: 0
     objectiveText: 
@@ -47,6 +54,7 @@ MonoBehaviour:
     itemId: 
     regionId: 
     flag: 
+    stationary: 0
     ruleKey: 
     ruleValue: 0
     objectiveText: "Rejoignez les Laboratoires D\xE9chus et terrassez la Sentinelle

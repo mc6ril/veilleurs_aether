@@ -32,9 +32,26 @@ MonoBehaviour:
   rustPerNight: 1
   rustPerBreach: 1
   rustPerKill: 1
+  openingNarrative: "Th\xE9ra se meurt lentement, rong\xE9e depuis des g\xE9n\xE9rations
+    par la Rouille \u2014 une corruption sourde qui grignote la pierre, la chair
+    et jusqu'au souvenir, sans que quiconque sache d'o\xF9 elle vient ni ce qui pourrait
+    l'arr\xEAter. Le C\u0153ur-Citadelle est tout ce qu'il reste d'un monde qui fut
+    vaste, et il faiblit un peu plus \xE0 chaque saison.\n\nVous \xEAtes des Veilleurs
+    \u2014 parmi les derniers \xE0 porter ce nom. Ceux qui prot\xE8gent le C\u0153ur,
+    contiennent la Rouille aux portes de la Citadelle, et partent fouiller les ruines
+    de l'ancien monde pour trouver de quoi repousser encore l'\xE9ch\xE9ance.\n\nDes
+    \xE9claireurs ont rep\xE9r\xE9 une trace ancienne du c\xF4t\xE9 des Jardins Oubli\xE9s
+    et de la For\xEAt de Verre : un vestige d'\xC6ther pur, l'\xE9nergie d'avant
+    la corruption. Elle pourrait mener \xE0 quelque chose capable de renforcer le
+    C\u0153ur. Il est temps de partir."
   startingObjective: "Explorez les Jardins Oubli\xE9s et la For\xEAt de Verre."
   victoryItemId: relic_coeur
   victoryRegionId: coeur_citadelle
+  victoryNarrative: "La Relique du C\u0153ur regagne enfin le C\u0153ur-Citadelle,
+    et sa lumi\xE8re se fond dans les veines de pierre du sanctuaire. Un souffle
+    profond traverse les murs \u2014 Th\xE9ra respire encore, pour cette fois. Mais
+    loin sous les fondations, quelque chose continue de ronger le monde en silence.
+    La Rouille n'a pas dit son dernier mot."
   heroIds:
   - lame
   - archere
@@ -46,3 +63,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4b1baac9e380740539bafefa9ee3fa1a, type: 2}
   - {fileID: 11400000, guid: 175e42c0d5d2848068dc356598f514f0, type: 2}
   - {fileID: 11400000, guid: 034f55410af6b4251bc72e41b252ec92, type: 2}
+  - {fileID: 11400000, guid: 71d3df2a1b5d425b964b4009e5ba127f, type: 2}
+  - {fileID: 11400000, guid: f71393e1366245409030c32fee2c8bfe, type: 2}

@@ -18,15 +18,22 @@ MonoBehaviour:
   triggerRegionId: foret_verre
   triggerCreatureTypeId: 
   requiredFlags: []
+  triggerItemId: 
   alsoRequiresFlags: []
+  requiredItemId: fiole_aether
   effects:
   - type: 0
-    narrativeText: "Une carte grav\xE9e dans le verre : la Relique du C\u0153ur dort
-      aux Laboratoires D\xE9chus."
+    narrativeText: "La lueur de la fiole s'intensifie \xE0 mesure que vous avancez
+      sous les frondaisons p\xE9trifi\xE9es, jusqu'\xE0 devenir presque aveuglante
+      devant un socle de verre sombre, taill\xE9 pour l'accueillir. Vous y d\xE9posez
+      la fiole : une carte jusque-l\xE0 invisible s'illumine dans la paroi \u2014
+      la Relique du C\u0153ur repose encore aux Laboratoires D\xE9chus, quelque part
+      sous les d\xE9combres de ceux qui l'ont oubli\xE9e."
     creatureTypeId: 
     itemId: 
     regionId: 
     flag: 
+    stationary: 0
     ruleKey: 
     ruleValue: 0
     objectiveText: 
@@ -36,6 +43,7 @@ MonoBehaviour:
     itemId: 
     regionId: 
     flag: carte_trouvee
+    stationary: 0
     ruleKey: 
     ruleValue: 0
     objectiveText: 

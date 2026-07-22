@@ -34,6 +34,12 @@
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="overlay" class="overlay hidden">
+            <ui:VisualElement name="intro-card" class="modal narrative-card hidden">
+                <ui:VisualElement class="narrative-glow"/>
+                <ui:Label name="intro-title" text="" class="modal-title"/>
+                <ui:Label name="intro-text" text="" class="narrative-text"/>
+                <ui:Button name="intro-start" text="Commencer" class="btn btn-primary"/>
+            </ui:VisualElement>
             <ui:VisualElement name="narrative-card" class="modal narrative-card hidden">
                 <ui:VisualElement class="narrative-glow"/>
                 <ui:Label name="narrative-title" text="CHRONIQUE" class="modal-title"/>

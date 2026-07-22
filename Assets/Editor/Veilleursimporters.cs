@@ -46,6 +46,7 @@ public class EffectDTO
     public string ruleKey;
     public int ruleValue;
     public string objectiveText;
+    public bool stationary;
 }
 
 [System.Serializable]
@@ -56,8 +57,10 @@ public class EventDTO
     public int atRustLevel;
     public string triggerRegionId;
     public string triggerCreatureTypeId;
+    public string triggerItemId;
     public List<string> requiredFlags;
     public List<string> alsoRequiresFlags;
+    public string requiredItemId;
     public bool once;
     public List<EffectDTO> effects;
 }
@@ -111,6 +114,7 @@ public class VictoryDTO
 {
     public string itemId;
     public string regionId;
+    public string narrative;
 }
 
 [System.Serializable]
@@ -127,6 +131,7 @@ public class ChronicleDTO
     public string title;
     public string subtitle;
     public ChronicleSettingsDTO settings;
+    public string openingNarrative;
     public string startingObjective;
     public VictoryDTO victory;
     public List<string> heroIds;
@@ -277,6 +282,7 @@ public static class VeilleursImporters
         chronicle.id = dto.id;
         chronicle.title = dto.title;
         chronicle.subtitle = dto.subtitle;
+        chronicle.openingNarrative = dto.openingNarrative;
         chronicle.startingObjective = dto.startingObjective;
 
         if (dto.settings != null)
@@ -295,6 +301,7 @@ public static class VeilleursImporters
         {
             chronicle.victoryItemId = dto.victory.itemId;
             chronicle.victoryRegionId = dto.victory.regionId;
+            chronicle.victoryNarrative = dto.victory.narrative;
         }
 
         // --- Les heros : simples references au catalogue (Resources/Heroes) ---
@@ -343,8 +350,10 @@ public static class VeilleursImporters
                 evt.atRustLevel = e.atRustLevel;
                 evt.triggerRegionId = e.triggerRegionId;
                 evt.triggerCreatureTypeId = e.triggerCreatureTypeId;
+                evt.triggerItemId = e.triggerItemId;
                 evt.requiredFlags = e.requiredFlags ?? new List<string>();
                 evt.alsoRequiresFlags = e.alsoRequiresFlags ?? new List<string>();
+                evt.requiredItemId = e.requiredItemId;
                 evt.once = e.once;
                 evt.effects = new List<ChronicleEffect>();
 
@@ -362,7 +371,8 @@ public static class VeilleursImporters
                             flag = ef.flag,
                             ruleKey = ef.ruleKey,
                             ruleValue = ef.ruleValue,
-                            objectiveText = ef.objectiveText
+                            objectiveText = ef.objectiveText,
+                            stationary = ef.stationary
                         });
                     }
                 }

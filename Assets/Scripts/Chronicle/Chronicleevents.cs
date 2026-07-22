@@ -19,7 +19,8 @@ public enum TriggerType
     RustLevel,
     EnterRegion,
     CreatureKilled,
-    FlagsSet
+    FlagsSet,
+    ItemPickedUp
 }
 
 public enum EffectType
@@ -32,7 +33,8 @@ public enum EffectType
     RevealRegion,      // debloquer une zone
     ModifyRule,        // changer une valeur de regle
     SetObjective,      // definir l'objectif affiche au joueur
-    WinChronicle       // VICTOIRE
+    WinChronicle,      // VICTOIRE
+    RemoveCreaturesOfType // fait disparaitre toutes les creatures vivantes d'un type
 }
 
 [System.Serializable]
@@ -46,6 +48,10 @@ public class ChronicleEffect
     public string itemId;
     public string regionId;
     public string flag;
+
+    [Tooltip("SpawnCreature : si coche, cette instance ne se deplace jamais la nuit " +
+             "(specifique a cette Chronique, ex : une gardienne postee devant un objet)")]
+    public bool stationary;
 
     public string ruleKey;
     public int ruleValue;
@@ -75,9 +81,15 @@ public class ChronicleEventData : ScriptableObject
     [Tooltip("FlagsSet : tous ces drapeaux doivent etre poses")]
     public List<string> requiredFlags = new List<string>();
 
+    [Tooltip("ItemPickedUp : quel objet doit etre ramasse au sol")]
+    public string triggerItemId;
+
     [Header("Conditions supplementaires (optionnel)")]
     [Tooltip("Ces drapeaux doivent aussi etre poses pour que l'evenement se declenche")]
     public List<string> alsoRequiresFlags = new List<string>();
+
+    [Tooltip("EnterRegion : le heros declencheur doit porter cet objet dans son inventaire (optionnel)")]
+    public string requiredItemId;
 
     [Header("Effets")]
     public List<ChronicleEffect> effects = new List<ChronicleEffect>();
@@ -103,10 +115,20 @@ public class ChronicleEventEngine
     // effets SetObjective au fil du scenario.
     public string currentObjective = "";
 
+    // Texte affiche sur l'ecran de fin en cas de victoire (vient de ChronicleData.victoryNarrative)
+    public string victoryNarrative = "";
+
+    // Texte affiche a l'ouverture de la partie (vient de ChronicleData.openingNarrative)
+    public string openingNarrative = "";
+
+    // Titre de la Chronique (vient de ChronicleData.title), affiche sur l'ecran d'ouverture
+    public string chronicleTitle = "";
+
     private TurnController turns;
 
-    // Fabrique injectee : le moteur ne connait pas les stats des creatures
-    public System.Func<string, string, CreatureState> creatureFactory;
+    // Fabrique injectee : le moteur ne connait pas les stats des creatures.
+    // 3e parametre : stationary (specifique a l'instance, voir ChronicleEffect.stationary)
+    public System.Func<string, string, bool, CreatureState> creatureFactory;
 
     public ChronicleEventEngine(List<ChronicleEventData> events, TurnController turns)
     {
@@ -124,7 +146,9 @@ public class ChronicleEventEngine
     public List<string> OnHeroEnterRegion(string heroId, string regionId)
     {
         return Evaluate(
-            e => e.trigger == TriggerType.EnterRegion && e.triggerRegionId == regionId,
+            e => e.trigger == TriggerType.EnterRegion
+                 && e.triggerRegionId == regionId
+                 && (string.IsNullOrEmpty(e.requiredItemId) || HeroHasItem(heroId, e.requiredItemId)),
             heroId);
     }
 
@@ -133,6 +157,19 @@ public class ChronicleEventEngine
         return Evaluate(
             e => e.trigger == TriggerType.CreatureKilled && e.triggerCreatureTypeId == creatureTypeId,
             null, regionId);
+    }
+
+    public List<string> OnItemPickedUp(string itemId, string heroId)
+    {
+        return Evaluate(
+            e => e.trigger == TriggerType.ItemPickedUp && e.triggerItemId == itemId,
+            heroId);
+    }
+
+    private bool HeroHasItem(string heroId, string itemId)
+    {
+        HeroState h = turns?.state.GetHero(heroId);
+        return h != null && h.inventory.Contains(itemId);
     }
 
     // ---------- MOTEUR ----------
@@ -204,7 +241,7 @@ public class ChronicleEventEngine
                 if (creatureFactory != null && turns != null)
                 {
                     spawnCounter++;
-                    CreatureState c = creatureFactory(eff.creatureTypeId, eff.regionId);
+                    CreatureState c = creatureFactory(eff.creatureTypeId, eff.regionId, eff.stationary);
                     if (c != null)
                     {
                         c.instanceId = $"{eff.creatureTypeId}_evt{spawnCounter}";
@@ -262,6 +299,16 @@ public class ChronicleEventEngine
             case EffectType.WinChronicle:
                 chronicleWon = true;
                 msgs.Add("  *** CHRONIQUE ACCOMPLIE ***");
+                break;
+
+            case EffectType.RemoveCreaturesOfType:
+                if (turns != null)
+                {
+                    var toRemove = turns.creatures.Where(c => c.typeId == eff.creatureTypeId).ToList();
+                    foreach (var c in toRemove) turns.creatures.Remove(c);
+                    if (toRemove.Count > 0)
+                        msgs.Add($"  {toRemove.Count} creature(s) de type '{eff.creatureTypeId}' bannie(s)");
+                }
                 break;
         }
 

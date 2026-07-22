@@ -18,15 +18,22 @@ MonoBehaviour:
   triggerRegionId: jardins_oublies
   triggerCreatureTypeId: 
   requiredFlags: []
+  triggerItemId: 
   alsoRequiresFlags: []
+  requiredItemId: 
   effects:
   - type: 0
-    narrativeText: "Parmi les fleurs fossilis\xE9es, une fiole d'\xC6ther intacte
-      scintille. Vous la glissez dans votre sac."
+    narrativeText: "Les Jardins Oubli\xE9s n'ont plus de fleurs vivantes depuis longtemps
+      \u2014 seulement leurs empreintes, fig\xE9es dans une pierre tendre comme de
+      la cendre. Au creux d'un calice fossilis\xE9, une fiole d'\xC6ther a pourtant
+      surv\xE9cu, intacte, scell\xE9e contre le temps. \xC0 peine vos doigts se referment
+      dessus qu'une faible lueur bleut\xE9e s'en \xE9chappe et s'incline, comme attir\xE9e
+      par quelque chose au loin \u2014 vers la For\xEAt de Verre."
     creatureTypeId: 
     itemId: 
     regionId: 
     flag: 
+    stationary: 0
     ruleKey: 
     ruleValue: 0
     objectiveText: 
@@ -36,6 +43,7 @@ MonoBehaviour:
     itemId: fiole_aether
     regionId: 
     flag: 
+    stationary: 0
     ruleKey: 
     ruleValue: 0
     objectiveText: 
@@ -45,7 +53,19 @@ MonoBehaviour:
     itemId: 
     regionId: 
     flag: jardins_visites
+    stationary: 0
     ruleKey: 
     ruleValue: 0
     objectiveText: 
+  - type: 7
+    narrativeText: 
+    creatureTypeId: 
+    itemId: 
+    regionId: 
+    flag: 
+    stationary: 0
+    ruleKey: 
+    ruleValue: 0
+    objectiveText: "Suivez la lueur de la fiole d'\xC6ther jusqu'\xE0 la For\xEAt
+      de Verre."
   once: 1

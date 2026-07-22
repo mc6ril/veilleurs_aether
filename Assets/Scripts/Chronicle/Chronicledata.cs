@@ -46,6 +46,10 @@ public class ChronicleData : ScriptableObject
     public int rustPerBreach = 1;
     public int rustPerKill = 1;
 
+    [Header("Ouverture")]
+    [Tooltip("Texte affiche a l'ouverture de la partie, avant que le joueur ne commence a jouer")]
+    [TextArea] public string openingNarrative;
+
     [Header("Objectif")]
     [TextArea] public string startingObjective;
 
@@ -53,6 +57,8 @@ public class ChronicleData : ScriptableObject
     [Tooltip("Cet objet doit se trouver dans cette region")]
     public string victoryItemId;
     public string victoryRegionId;
+    [Tooltip("Texte affiche sur l'ecran de fin quand la Chronique est accomplie")]
+    [TextArea] public string victoryNarrative;
 
     [Header("Contenu")]
     [Tooltip("Identifiants des Veilleurs jouables (catalogue Resources/Heroes), " +

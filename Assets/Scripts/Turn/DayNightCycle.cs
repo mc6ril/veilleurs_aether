@@ -4,10 +4,11 @@ using System.Linq;
 // LE JOUR : ordre libre. N'importe quel heros peut se deplacer, attaquer
 //   ou passer. Chaque action consomme des Cycles.
 // LA NUIT : tombe quand plus aucun heros ne peut ou ne veut agir. Elle
-//   enchaine automatiquement : Rouille +N, deplacement des creatures
+//   enchaine automatiquement : deplacement des creatures deja presentes
 //   (ordre croissant de moveOrder, saut des cases occupees, +N Rouille et
-//   disparition si elles atteignent la Citadelle), verification de defaite,
-//   puis rechargement des Cycles.
+//   disparition si elles atteignent la Citadelle), puis Rouille +N (une
+//   creature qui apparait a ce moment n'agira qu'a la nuit suivante),
+//   verification de defaite, puis rechargement des Cycles.
 internal class DayNightCycle
 {
     private readonly TurnController tc;
@@ -211,11 +212,15 @@ internal class DayNightCycle
 
         tc.log.Add($"=== NUIT {tc.day} ===");
 
-        // 1) La Rouille progresse (cran par cran, evenements compris)
-        AdvanceRust(tc.rustPerNight);
-
-        // 2) Les creatures avancent, ordre croissant de moveOrder
+        // 1) Les creatures deja presentes avancent, ordre croissant de moveOrder.
+        //    AVANT la progression de la Rouille : une creature qui vient d'apparaitre
+        //    (evenement declenche par le palier de Rouille ci-dessous) ne doit pas
+        //    bouger la nuit meme de son apparition, seulement la nuit suivante.
         MoveCreatures();
+
+        // 2) La Rouille progresse (cran par cran, evenements compris : c'est ici
+        //    qu'une nouvelle creature peut apparaitre pour la Chronique)
+        AdvanceRust(tc.rustPerNight);
 
         // 3) Conditions de defaite
         if (tc.state.rustLevel >= tc.state.rustLossThreshold)
@@ -256,6 +261,7 @@ internal class DayNightCycle
         foreach (var c in sorted)
         {
             if (breached.Contains(c)) continue;
+            if (c.stationary) continue; // garde son poste (ex : gardienne d'un objet)
 
             string cur = c.currentRegionId;
             int jumps = 0;

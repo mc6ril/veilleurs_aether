@@ -18,15 +18,20 @@ MonoBehaviour:
   triggerRegionId: 
   triggerCreatureTypeId: sentinelle
   requiredFlags: []
+  triggerItemId: 
   alsoRequiresFlags: []
+  requiredItemId: 
   effects:
   - type: 0
-    narrativeText: "La machine s'effondre. Dans ses entrailles brille la Relique
-      du C\u0153ur."
+    narrativeText: "Dans un dernier grincement, la machine s'effondre sur elle-m\xEAme,
+      rouages fig\xE9s. Ce qu'elle prot\xE9geait depuis si longtemps est enfin visible
+      : nich\xE9e dans ses entrailles rouill\xE9es, la Relique du C\u0153ur brille
+      d'une lumi\xE8re tranquille, intacte malgr\xE9 les si\xE8cles."
     creatureTypeId: 
     itemId: 
     regionId: 
     flag: 
+    stationary: 0
     ruleKey: 
     ruleValue: 0
     objectiveText: 
@@ -36,6 +41,7 @@ MonoBehaviour:
     itemId: relic_coeur
     regionId: labos_dechus
     flag: 
+    stationary: 0
     ruleKey: 
     ruleValue: 0
     objectiveText: 
@@ -45,6 +51,7 @@ MonoBehaviour:
     itemId: 
     regionId: 
     flag: 
+    stationary: 0
     ruleKey: 
     ruleValue: 0
     objectiveText: "Emparez-vous de la Relique du C\u0153ur et rapportez-la au C\u0153ur-Citadelle."

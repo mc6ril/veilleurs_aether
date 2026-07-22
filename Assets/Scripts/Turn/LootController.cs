@@ -44,6 +44,10 @@ internal class LootController
         h.inventory.Add(itemId);
         tc.log.Add($"{heroId} ramasse {itemId}.");
 
+        if (tc.eventEngine != null)
+            foreach (string m in tc.eventEngine.OnItemPickedUp(itemId, heroId))
+                tc.log.Add(m);
+
         tc.victory.CheckVictory();
         return ActionResult.Ok($"{itemId} ramasse.");
     }

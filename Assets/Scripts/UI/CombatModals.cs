@@ -159,11 +159,15 @@ internal class CombatModals
         gameoverTitle.text = win ? "CHRONIQUE ACCOMPLIE" : "LA ROUILLE L'EMPORTE";
         gameoverTitle.EnableInClassList("gameover-title-defeat", !win);
 
+        string victoryText = ui.turns.eventEngine != null && !string.IsNullOrEmpty(ui.turns.eventEngine.victoryNarrative)
+            ? ui.turns.eventEngine.victoryNarrative
+            : "La Relique rejoint le Cœur. Théra respire encore — pour cette fois.";
+
         gameoverText.text = win
-            ? "La Relique rejoint le Cœur. Théra respire encore — pour cette fois."
+            ? victoryText
             : ui.turns.endReason == GameEndReason.RustMax
-                ? "La corruption a submergé le Cœur-Citadelle."
-                : "Les derniers Veilleurs sont tombés.";
+                ? "La Rouille a fini par recouvrir chaque pierre du Cœur-Citadelle. Théra s'éteint, lentement, sans un bruit."
+                : "Les derniers Veilleurs sont tombés, et plus personne ne veille sur Théra.";
 
         gameoverStats.text = $"JOUR {ui.turns.day}  ·  ROUILLE {ui.state.rustLevel}/{ui.state.rustLossThreshold}";
     }

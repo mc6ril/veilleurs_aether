@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 0}
+  m_Name: Event_evt_relique_purge
+  m_EditorClassIdentifier: Assembly-CSharp::ChronicleEventData
+  id: evt_relique_purge
+  trigger: 4
+  atRustLevel: 0
+  triggerRegionId: 
+  triggerCreatureTypeId: 
+  requiredFlags: []
+  triggerItemId: relic_coeur
+  alsoRequiresFlags: []
+  requiredItemId: 
+  effects:
+  - type: 0
+    narrativeText: "Au contact de vos mains, la Relique du C\u0153ur s'\xE9veille
+      et irradie une onde d'\xC6ther pur, ancienne et immense. Au loin, aux Gouffres
+      comme aux Terres Oxyd\xE9es, les Rampants se figent d'un coup, puis se d\xE9sagr\xE8gent
+      en poussi\xE8re rouill\xE9e, comme si la lumi\xE8re elle-m\xEAme les avait
+      d\xE9sarm\xE9s."
+    creatureTypeId: 
+    itemId: 
+    regionId: 
+    flag: 
+    stationary: 0
+    ruleKey: 
+    ruleValue: 0
+    objectiveText: 
+  - type: 9
+    narrativeText: 
+    creatureTypeId: rampant
+    itemId: 
+    regionId: 
+    flag: 
+    stationary: 0
+    ruleKey: 
+    ruleValue: 0
+    objectiveText: 
+  - type: 7
+    narrativeText: 
+    creatureTypeId: 
+    itemId: 
+    regionId: 
+    flag: 
+    stationary: 0
+    ruleKey: 
+    ruleValue: 0
+    objectiveText: "Rapportez la Relique du C\u0153ur au C\u0153ur-Citadelle."
+  once: 1
