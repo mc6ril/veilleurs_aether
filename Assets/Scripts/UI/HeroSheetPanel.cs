@@ -1,86 +1,95 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-// La fiche detaillee du Veilleur selectionne (portrait, stats, inventaire)
-// et la navigation entre Veilleurs (fleches prev/next).
+// Les cartes des Veilleurs participants, posees dans les 4 cases
+// dessinees a gauche sur l'illustration de fond (Assets/Art/Carte.png) :
+// une carte illustree par heros engage dans la partie, cliquable pour
+// le selectionner. L'illustration ne prevoit que 4 cases ; au-dela, les
+// heros supplementaires n'ont pas de case et ne sont pas affiches.
 internal class HeroSheetPanel
 {
-    // Ratio largeur/hauteur de la maquette de fiche heros (HeroData.avatar).
-    // La hauteur du panneau en decoule pour ne jamais deformer l'illustration.
-    private const float HeroSheetAspect = 941f / 1672f;
-
     private readonly GameUIToolkit ui;
-
-    private readonly VisualElement heroSheetPanel;
-    private readonly Label heroSheetAttack, heroSheetWillpower, heroSheetInventory;
+    private readonly VisualElement heroesList;
+    private readonly List<VisualElement> cards = new List<VisualElement>();
 
     public HeroSheetPanel(GameUIToolkit ui)
     {
         this.ui = ui;
-
-        heroSheetPanel     = ui.root.Q<VisualElement>("hero-sheet-panel");
-        heroSheetAttack    = ui.root.Q<Label>("hero-sheet-attack");
-        heroSheetWillpower = ui.root.Q<Label>("hero-sheet-willpower");
-        heroSheetInventory = ui.root.Q<Label>("hero-sheet-inventory");
-
-        ui.root.Q<Button>("hero-sheet-prev").clicked += () => CycleHero(-1);
-        ui.root.Q<Button>("hero-sheet-next").clicked += () => CycleHero(1);
+        heroesList = ui.root.Q<VisualElement>("heroes-list");
     }
 
+    // Repositionne les cartes deja construites sur leurs 4 cases : appele
+    // au demarrage et a chaque redimensionnement (ui.mapScreenRect change).
     public void ApplyDimensions()
     {
-        if (heroSheetPanel == null) return;
-        heroSheetPanel.style.width = ui.heroSheetWidth;
-        heroSheetPanel.style.height = ui.heroSheetWidth * HeroSheetAspect;
-        heroSheetPanel.style.left = ui.panelMargin;
-    }
-
-    // Fiche detaillee du Veilleur actuellement selectionne. Les fleches
-    // de la fiche (hero-sheet-prev/next) permettent de changer de heros.
-    public void Refresh()
-    {
-        HeroState h = ui.selectedHeroId != null ? ui.state.GetHero(ui.selectedHeroId) : null;
-        HeroData data = ui.selectedHeroId != null ? ui.turns.GetHeroData(ui.selectedHeroId) : null;
-
-        bool show = h != null && data != null;
-        ui.Show(heroSheetPanel, show);
-        if (!show) return;
-
-        heroSheetAttack.text = $"{data.attackPower}";
-        heroSheetWillpower.text = $"{Mathf.Max(0, h.willpower)} / {data.startingWillpower}";
-
-        ui.Show(heroSheetInventory, h.inventory.Count > 0);
-        if (h.inventory.Count > 0) heroSheetInventory.text = $"◈{h.inventory.Count}";
-
-        heroSheetPanel.style.backgroundImage = data.avatar != null
-            ? new StyleBackground(data.avatar)
-            : new StyleBackground(StyleKeyword.None);
-    }
-
-    // Passe au Veilleur suivant/precedent (ignore ceux tombes). Remplace
-    // l'ancienne liste cliquable de heroes-panel : on cycle depuis la fiche.
-    private void CycleHero(int direction)
-    {
-        if (ui.state.heroes.Count == 0) return;
-
-        int idx = ui.state.heroes.FindIndex(hh => hh.heroId == ui.selectedHeroId);
-        if (idx < 0) idx = 0;
-
-        for (int step = 0; step < ui.state.heroes.Count; step++)
+        for (int i = 0; i < cards.Count; i++)
         {
-            idx = (idx + direction + ui.state.heroes.Count) % ui.state.heroes.Count;
-            if (!ui.state.heroes[idx].IsDown)
-            {
-                ui.selectedHeroId = ui.state.heroes[idx].heroId;
-                ui.RefreshAll();
-                return;
-            }
+            VisualElement card = cards[i];
+            card.style.left = ui.MapPercentXToPanel(ui.heroCardXPercent);
+            card.style.width = ui.MapPercentWidthToPanel(ui.heroCardWidthPercent);
+            card.style.top = ui.MapPercentYToPanel(ui.heroCardTopPercents[i]);
+            card.style.height = ui.MapPercentHeightToPanel(ui.heroCardHeightPercent);
         }
     }
 
+    // Une carte par heros participant (state.heroes), construite une seule
+    // fois au demarrage : la liste des participants ne change pas en cours
+    // de partie. Chaque carte est calee sur l'une des 4 cases fixes de
+    // l'illustration, dans l'ordre (position posee par ApplyDimensions).
+    public void Build()
+    {
+        heroesList.Clear();
+        cards.Clear();
+
+        int slots = ui.heroCardTopPercents.Length;
+        for (int i = 0; i < ui.state.heroes.Count && i < slots; i++)
+        {
+            HeroState h = ui.state.heroes[i];
+            HeroData data = ui.turns.GetHeroData(h.heroId);
+            if (data == null) continue;
+
+            var card = new VisualElement();
+            card.AddToClassList("hero-card");
+            card.style.backgroundImage = data.avatar != null
+                ? new StyleBackground(data.avatar)
+                : new StyleBackground(StyleKeyword.None);
+
+            string heroId = h.heroId;
+            card.RegisterCallback<ClickEvent>(_ => SelectHero(heroId));
+
+            heroesList.Add(card);
+            cards.Add(card);
+        }
+
+        ApplyDimensions();
+    }
+
+    // Surbrillance du Veilleur selectionne, estompage de ceux tombes.
+    public void Refresh()
+    {
+        for (int i = 0; i < heroesList.childCount && i < ui.state.heroes.Count; i++)
+        {
+            HeroState h = ui.state.heroes[i];
+            VisualElement card = heroesList[i];
+
+            card.EnableInClassList("hero-card-selected", h.heroId == ui.selectedHeroId);
+            card.EnableInClassList("hero-card-down", h.IsDown);
+        }
+    }
+
+    private void SelectHero(string heroId)
+    {
+        HeroState h = ui.state.GetHero(heroId);
+        if (h == null || h.IsDown) return;
+
+        ui.selectedHeroId = heroId;
+        ui.RefreshAll();
+    }
+
     // Si le heros selectionne vient d'epuiser tous ses Cycles (deplacement,
-    // combat...), inutile d'attendre un clic sur "Passer le tour" : on
-    // avance directement sur le prochain qui peut encore agir.
+    // combat...), inutile d'attendre un clic sur une autre carte : on avance
+    // directement sur le prochain qui peut encore agir.
     public void AdvanceIfSpent()
     {
         HeroState h = ui.selectedHeroId != null ? ui.state.GetHero(ui.selectedHeroId) : null;

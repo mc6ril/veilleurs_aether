@@ -1,26 +1,11 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <Style src="project://database/Assets/UI/GameUI.uss?fileID=7433441132597879392&amp;guid=31bd34e0a12cf4a6588cc6882ad3990a&amp;type=3#GameUI"/>
     <ui:VisualElement name="root" class="root">
-        <ui:VisualElement name="aether-bar" class="aether-bar">
-            <ui:VisualElement class="aether-header">
-                <ui:Label text="ÆTHER" class="bar-label aether-title"/>
-                <ui:Label name="phase-label" text="JOUR" class="phase-label"/>
-            </ui:VisualElement>
-            <ui:VisualElement name="aether-track" class="aether-track"/>
-            <ui:VisualElement name="aether-tokens" class="aether-tokens"/>
-        </ui:VisualElement>
-        <ui:VisualElement name="rust-column" class="rust-column">
-            <ui:Label text="ROUILLE" class="rust-title"/>
-            <ui:VisualElement name="rust-track" class="rust-track"/>
-            <ui:Label name="rust-value" text="0/12" class="rust-value"/>
-        </ui:VisualElement>
-        <ui:VisualElement name="hero-sheet-panel" class="hero-sheet-panel hidden">
-            <ui:Label name="hero-sheet-attack" text="" class="hero-sheet-attack-value"/>
-            <ui:Label name="hero-sheet-willpower" text="" class="hero-sheet-willpower-value"/>
-            <ui:Label name="hero-sheet-inventory" text="" class="hero-sheet-inventory hidden"/>
-            <ui:Button name="hero-sheet-prev" text="◀" class="hero-sheet-nav hero-sheet-nav-prev"/>
-            <ui:Button name="hero-sheet-next" text="▶" class="hero-sheet-nav hero-sheet-nav-next"/>
-        </ui:VisualElement>
+        <ui:Label name="phase-label" text="JOUR" class="phase-label"/>
+        <ui:VisualElement name="aether-tokens" class="aether-tokens"/>
+        <ui:VisualElement name="rust-marker" class="rust-marker"/>
+        <ui:VisualElement name="rust-events" class="rust-events"/>
+        <ui:VisualElement name="heroes-list" class="heroes-list"/>
         <ui:VisualElement name="bottom-bar" class="bottom-bar">
             <ui:VisualElement name="objective-row" class="objective-row">
                 <ui:VisualElement class="objective-marker"/>

@@ -477,7 +477,7 @@ MonoBehaviour:
   backgroundImage: {fileID: 21300000, guid: 55e66492520244f3fbc32257dc583215, type: 3}
   backgroundWidth: 30
   backgroundOpacity: 1
-  cameraMargin: 1.42
+  cameraMargin: 1
   horizontalStretch: 1.15
   backgroundColor: {r: 0.05, g: 0.06, b: 0.09, a: 1}
   layoutIterations: 600

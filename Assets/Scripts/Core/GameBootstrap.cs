@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 // Point d'entree du jeu.
 // Charge TOUT depuis les assets (Resources) : regions, creatures,
@@ -294,6 +295,16 @@ public class GameBootstrap : MonoBehaviour
             return;
         }
         ui.Init(game, turns, map);
+
+        // TEMPORAIRE : la carte plein ecran est calee, on reintroduit l'UI
+        // element par element. Pour l'instant : pions d'Aether + marqueur de
+        // Rouille seulement ; le reste (cartes heros, bandeau du bas) attend
+        // son tour.
+        foreach (string name in new[] { "heroes-list", "bottom-bar", "phase-label" })
+        {
+            var el = ui.root.Q<VisualElement>(name);
+            if (el != null) el.style.display = DisplayStyle.None;
+        }
 
         Debug.Log($"\"{chronicle.title}\" -- clique une region adjacente pour deplacer le heros selectionne.");
     }

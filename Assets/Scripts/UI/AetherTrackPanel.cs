@@ -3,49 +3,37 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-// Le bandeau d'Aether (haut) : les crans de Cycles restants et les pions
-// des Veilleurs positionnes dessus.
+// Les pions des Veilleurs sur les 6 cercles d'Aether dessines dans
+// l'illustration de fond (Assets/Art/Carte.png) : le decor (cercles,
+// numeros) est deja dans l'image, on ne pose ici que les pions.
 internal class AetherTrackPanel
 {
     private readonly GameUIToolkit ui;
-
-    private readonly VisualElement aetherBar;
-    private readonly VisualElement aetherTrack;
     private readonly VisualElement aetherTokens;
 
     public AetherTrackPanel(GameUIToolkit ui)
     {
         this.ui = ui;
-
-        aetherBar    = ui.root.Q<VisualElement>("aether-bar");
-        aetherTrack  = ui.root.Q<VisualElement>("aether-track");
         aetherTokens = ui.root.Q<VisualElement>("aether-tokens");
     }
 
+    // Le conteneur des pions est cale pour que sa case i (sur 6, cf.
+    // Refresh) tombe pile sur le centre du i-eme cercle de l'illustration :
+    // les bords du conteneur depassent donc legerement des cercles 1 et 6.
+    // Reperes exprimes en % de l'illustration (ui.mapScreenRect), pas de
+    // l'ecran entier : la carte n'occupe pas forcement tout l'ecran.
     public void ApplyDimensions()
     {
-        if (aetherBar == null) return;
-        aetherBar.style.width = Length.Percent(ui.aetherBarWidthPercent);
-        aetherBar.style.top = ui.panelMargin;
-    }
+        if (aetherTokens == null) return;
 
-    public void Build()
-    {
-        aetherTrack.Clear();
+        float x1 = ui.aetherRowX1Percent;
+        float x6 = ui.aetherRowX6Percent;
+        float widthPercent = (x6 - x1) / (5f / 6f);
+        float leftPercent = x1 - widthPercent / 6f * 0.5f;
 
-        int maxC = ui.turns.cyclesPerDay;
-
-        for (int i = 0; i < maxC; i++)
-        {
-            var c = new VisualElement();
-            c.AddToClassList("aether-cell");
-
-            var lbl = new Label((maxC - i).ToString());
-            lbl.AddToClassList("aether-cell-label");
-            c.Add(lbl);
-
-            aetherTrack.Add(c);
-        }
+        aetherTokens.style.left = ui.MapPercentXToPanel(leftPercent);
+        aetherTokens.style.width = ui.MapPercentWidthToPanel(widthPercent);
+        aetherTokens.style.top = ui.MapPercentYToPanel(ui.aetherRowYPercent);
     }
 
     public void Refresh()

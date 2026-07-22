@@ -1,84 +1,69 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-// La piste de Rouille (colonne de droite) : construction des cases et
-// rafraichissement de leur remplissage / etat critique / evenement.
+// Le marqueur de Rouille sur la piste 1-12 dessinee dans l'illustration
+// de fond (Assets/Art/Carte.png) : le decor (cercles, numeros) est deja
+// dans l'image, on ne pose ici que le marqueur du niveau courant et des
+// pastilles pour les niveaux porteurs d'un evenement scenarise.
 internal class RustTrackPanel
 {
     private readonly GameUIToolkit ui;
 
-    private readonly VisualElement rustColumn;
-    private readonly VisualElement rustTrack;
-    private readonly Label rustValue;
-
-    private readonly List<VisualElement> rustCells = new List<VisualElement>();
+    private readonly VisualElement rustMarker;
+    private readonly VisualElement rustEvents;
 
     public RustTrackPanel(GameUIToolkit ui)
     {
         this.ui = ui;
 
-        rustColumn = ui.root.Q<VisualElement>("rust-column");
-        rustTrack  = ui.root.Q<VisualElement>("rust-track");
-        rustValue  = ui.root.Q<Label>("rust-value");
+        rustMarker = ui.root.Q<VisualElement>("rust-marker");
+        rustEvents = ui.root.Q<VisualElement>("rust-events");
     }
 
+    // Reperes exprimes en % de l'illustration (ui.mapScreenRect), pas de
+    // l'ecran entier : la carte n'occupe pas forcement tout l'ecran.
     public void ApplyDimensions()
     {
-        if (rustColumn == null) return;
-        rustColumn.style.width = ui.rustColumnWidth;
-        rustColumn.style.right = ui.panelMargin;
-        rustColumn.style.top = ui.panelMargin;
-        rustColumn.style.bottom = ui.panelMargin;
-    }
-
-    public void Build()
-    {
-        rustTrack.Clear();
-        rustCells.Clear();
-
-        for (int i = 1; i <= ui.state.rustLossThreshold; i++)
-        {
-            var cell = new VisualElement();
-            cell.AddToClassList("rust-cell");
-
-            var lbl = new Label(i.ToString());
-            lbl.AddToClassList("rust-cell-label");
-            cell.Add(lbl);
-
-            rustTrack.Add(cell);
-            rustCells.Add(cell);
-        }
+        if (rustMarker == null) return;
+        rustMarker.style.left = ui.MapPercentXToPanel(ui.rustTrackXPercent);
     }
 
     public void Refresh()
     {
-        int cur = Mathf.Clamp(ui.state.rustLevel, 0, ui.state.rustLossThreshold);
         int max = ui.state.rustLossThreshold;
+        int cur = Mathf.Clamp(ui.state.rustLevel, 0, max);
 
-        for (int i = 0; i < rustCells.Count; i++)
+        rustMarker.style.top = ui.MapPercentYToPanel(LevelToYPercent(cur, max));
+
+        rustMarker.RemoveFromClassList("rust-marker-critical");
+        rustMarker.RemoveFromClassList("rust-marker-final");
+        if (cur >= max)
+            rustMarker.AddToClassList("rust-marker-final");
+        else if (cur > max * 0.66f)
+            rustMarker.AddToClassList("rust-marker-critical");
+
+        rustEvents.Clear();
+        if (ui.turns.eventEngine == null) return;
+
+        float x = ui.MapPercentXToPanel(ui.rustTrackXPercent);
+        for (int level = 1; level <= max; level++)
         {
-            int level = i + 1;
-            var cell = rustCells[i];
+            if (!ui.turns.eventEngine.HasRustEventAt(level)) continue;
 
-            cell.RemoveFromClassList("rust-cell-filled");
-            cell.RemoveFromClassList("rust-cell-critical");
-            cell.RemoveFromClassList("rust-cell-final");
-            cell.RemoveFromClassList("rust-cell-final-filled");
-            cell.RemoveFromClassList("rust-cell-event");
-
-            bool filled = level <= cur;
-            bool isFinal = level == max;
-
-            if (isFinal)
-                cell.AddToClassList(filled ? "rust-cell-final-filled" : "rust-cell-final");
-            else if (filled)
-                cell.AddToClassList(level > max * 0.66f ? "rust-cell-critical" : "rust-cell-filled");
-
-            if (ui.turns.eventEngine != null && ui.turns.eventEngine.HasRustEventAt(level))
-                cell.AddToClassList("rust-cell-event");
+            var dot = new VisualElement();
+            dot.AddToClassList("rust-event-dot");
+            dot.style.left = x;
+            dot.style.top = ui.MapPercentYToPanel(LevelToYPercent(level, max));
+            rustEvents.Add(dot);
         }
+    }
 
-        rustValue.text = $"{cur}/{max}";
+    // Le niveau 1 tombe sur le cercle du bas de la piste, le niveau 'max'
+    // sur le cercle du haut ; les niveaux intermediaires sont interpoles.
+    private float LevelToYPercent(float level, int max)
+    {
+        if (max <= 1) return ui.rustTrackBottomYPercent;
+        float t = (level - 1f) / (max - 1f);
+        return Mathf.Lerp(ui.rustTrackBottomYPercent, ui.rustTrackTopYPercent, t);
     }
 }

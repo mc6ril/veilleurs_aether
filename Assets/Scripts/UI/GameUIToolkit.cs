@@ -6,16 +6,19 @@ using UnityEngine.UIElements;
 // Structure : GameUI.uxml   Style : GameUI.uss
 // Ce script ne fait que brancher les donnees et les evenements.
 //
-// La carte occupe tout l'ecran ; les panneaux flottent par-dessus
-// en verre depoli. Les moments narratifs s'affichent en cartes
-// modales plutot que dans un journal.
+// La carte (Assets/Art/Carte.png) dessine deja le cadre Æther/Rouille/
+// Heros : il n'y a plus de panneaux decoratifs par-dessus, seulement des
+// elements dynamiques (pions, marqueur, cartes) positionnes en % de
+// l'illustration (pas de l'ecran entier : la camera ne la cadre pas
+// forcement plein cadre, cf. mapScreenRect). Les moments narratifs
+// s'affichent en cartes modales plutot que dans un journal.
 //
 // Facade fine (meme patron que MapView) : les champs Inspecteur et
 // l'etat partage (root, state/turns/map, hero selectionne, overlay)
 // restent ici ; le travail est delegue aux sous-classes :
-//  - RustTrackPanel   : piste de Rouille (colonne de droite)
-//  - AetherTrackPanel : piste de Cycles (bandeau du haut) + pions
-//  - HeroSheetPanel   : fiche du Veilleur selectionne + navigation
+//  - RustTrackPanel   : marqueur de Rouille sur la piste 1-12 (droite)
+//  - AetherTrackPanel : pions de Cycles sur les 6 cercles (haut)
+//  - HeroSheetPanel   : cartes des Veilleurs participants (4 cases, gauche)
 //  - ActionBarPanel   : objectif + actions disponibles (bandeau du bas)
 //  - NarrativePanel   : file des cartes narratives scenarisees
 //  - CombatModals     : participation / combat / fin de partie
@@ -24,20 +27,35 @@ using UnityEngine.UIElements;
 public class GameUIToolkit : MonoBehaviour
 {
     [Header("Dimensions — modifiables ici")]
-    [Tooltip("Largeur de la colonne de Rouille (droite), en pixels")]
-    public float rustColumnWidth = 64f;
-
-    [Tooltip("Largeur du bandeau d'Aether (haut), en % de l'ecran")]
-    [Range(20f, 90f)] public float aetherBarWidthPercent = 50f;
-
     [Tooltip("Largeur du bandeau du bas (objectif + actions), en % de l'ecran")]
     [Range(20f, 90f)] public float bottomBarWidthPercent = 50f;
 
-    [Tooltip("Largeur de la fiche detaillee du Veilleur selectionne, en pixels (la hauteur suit le ratio de l'illustration)")]
-    public float heroSheetWidth = 480f;
-
-    [Tooltip("Marge exterieure des panneaux, en pixels")]
+    [Tooltip("Marge exterieure du bandeau du bas, en pixels")]
     public float panelMargin = 16f;
+
+    [Header("Calage sur l'illustration (Assets/Art/Carte.png) — en % de l'illustration")]
+    [Tooltip("x du centre du 1er cercle d'Aether (celui de gauche)")]
+    public float aetherRowX1Percent = 36.8f;
+    [Tooltip("x du centre du 6e cercle d'Aether (celui de droite)")]
+    public float aetherRowX6Percent = 64.6f;
+    [Tooltip("y des cercles d'Aether")]
+    public float aetherRowYPercent = 6.3f;
+
+    [Tooltip("x de la colonne de Rouille")]
+    public float rustTrackXPercent = 93.4f;
+    [Tooltip("y du cercle '1' (bas de la piste)")]
+    public float rustTrackBottomYPercent = 88.4f;
+    [Tooltip("y du cercle le plus haut de la piste (niveau = rustLossThreshold)")]
+    public float rustTrackTopYPercent = 20.3f;
+
+    [Tooltip("x du bord gauche des cases Heros")]
+    public float heroCardXPercent = 2.3f;
+    [Tooltip("largeur d'une case Heros")]
+    public float heroCardWidthPercent = 14.4f;
+    [Tooltip("hauteur d'une case Heros")]
+    public float heroCardHeightPercent = 16.3f;
+    [Tooltip("y du haut de chacune des 4 cases Heros, de haut en bas")]
+    public float[] heroCardTopPercents = { 10.3f, 30.3f, 50.6f, 71.0f };
 
     internal GameState state;
     internal TurnController turns;
@@ -45,6 +63,14 @@ public class GameUIToolkit : MonoBehaviour
 
     internal VisualElement root;
     internal string selectedHeroId;
+
+    // Rectangle ecran (espace du panel UI Toolkit, en pixels) occupe par
+    // l'illustration de la carte. La camera ne couvre PAS forcement tout
+    // l'ecran (marge de cadrage, ratio d'ecran different de celui de
+    // l'image) : les reperes en % (aetherRowX1Percent etc.) sont donc
+    // exprimes en % de CE rectangle, pas de l'ecran entier, et convertis
+    // via MapPercentXToPanel/YToPanel/WidthToPanel/HeightToPanel.
+    internal Rect mapScreenRect;
 
     // Element partage par NarrativePanel et CombatModals (une seule
     // modale a la fois derriere un fond assombri).
@@ -96,13 +122,55 @@ public class GameUIToolkit : MonoBehaviour
         modals      = new CombatModals(this);
         intro       = new IntroPanel(this);
 
+        // Recalcule le rectangle ecran de la carte a chaque redimensionnement
+        // du panel (fenetre de jeu redimensionnee, changement de resolution) :
+        // les reperes en % sur l'illustration doivent rester alignes.
+        root.RegisterCallback<GeometryChangedEvent>(_ =>
+        {
+            RecomputeMapScreenRect();
+            ApplyDimensions();
+        });
+
+        RecomputeMapScreenRect();
         ApplyDimensions();
-        rustPanel.Build();
-        aetherPanel.Build();
+        heroSheet.Build();
 
         RefreshAll();
         intro.ShowIfNeeded();
     }
+
+    // Recalcule mapScreenRect : la boite ecran (espace panel UI Toolkit)
+    // occupee par l'illustration de fond, deduite des bornes monde de
+    // MapBackgroundRenderer projetees par la camera. La camera peut ne pas
+    // couvrir tout l'ecran (cameraMargin, ratio d'ecran != ratio image) :
+    // sans ce recalage, les elements poses en % de l'ecran entier
+    // partiraient dans le vide des que la carte n'est pas plein cadre.
+    private void RecomputeMapScreenRect()
+    {
+        if (map == null || map.backgroundImage == null || Camera.main == null || root?.panel == null) return;
+
+        float halfW = map.backgroundWidth * 0.5f;
+        float spriteAspect = map.backgroundImage.bounds.size.y / map.backgroundImage.bounds.size.x;
+        float halfH = halfW * spriteAspect;
+
+        Vector2 p1 = WorldToPanel(new Vector3(-halfW, halfH, 0f));
+        Vector2 p2 = WorldToPanel(new Vector3(halfW, -halfH, 0f));
+
+        float x = Mathf.Min(p1.x, p2.x);
+        float y = Mathf.Min(p1.y, p2.y);
+        mapScreenRect = new Rect(x, y, Mathf.Abs(p2.x - p1.x), Mathf.Abs(p2.y - p1.y));
+    }
+
+    private Vector2 WorldToPanel(Vector3 worldPos)
+    {
+        Vector2 screenPos = Camera.main.WorldToScreenPoint(worldPos);
+        return RuntimePanelUtils.ScreenToPanel(root.panel, screenPos);
+    }
+
+    internal float MapPercentXToPanel(float xPercent) => mapScreenRect.x + xPercent / 100f * mapScreenRect.width;
+    internal float MapPercentYToPanel(float yPercent) => mapScreenRect.y + yPercent / 100f * mapScreenRect.height;
+    internal float MapPercentWidthToPanel(float percent) => percent / 100f * mapScreenRect.width;
+    internal float MapPercentHeightToPanel(float percent) => percent / 100f * mapScreenRect.height;
 
     // Applique les dimensions reglees dans l'Inspecteur.
     // Modifiables a chaud : appelle ApplyDimensions() apres changement.

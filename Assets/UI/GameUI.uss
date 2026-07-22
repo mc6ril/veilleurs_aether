@@ -1,112 +1,28 @@
 /* ═══════════════════════════════════════════════════════════
    LES VEILLEURS D'ÆTHER — interface
-   Agencement : Æther en haut, Rouille a droite,
-                Veilleurs a gauche, Objectif en bas.
-   Les dimensions principales sont pilotees depuis l'Inspecteur
-   (composant GameUIToolkit) : largeur de la Rouille, largeur
-   des bandeaux, echelle globale.
+   L'illustration de fond (Assets/Art/Carte.png) dessine DEJA le
+   cadre Æther/Rouille/Héros : cette feuille ne pose plus que les
+   elements dynamiques (pions, marqueur, cartes) par-dessus, en
+   position absolue calee en % sur les reperes de l'image. Ces
+   reperes sont pilotes depuis l'Inspecteur (composant
+   GameUIToolkit) pour un calage fin sans recompiler.
    ═══════════════════════════════════════════════════════════ */
 
 .root { flex-grow: 1; }
 
-/* ── Verre depoli commun ─────────────────────────────── */
-.glass {
-    background-color: rgba(11, 15, 25, 0.88);
-    border-left-width: 1px;
-    border-right-width: 1px;
-    border-top-width: 1px;
-    border-bottom-width: 1px;
-    border-left-color: rgba(95, 212, 232, 0.15);
-    border-right-color: rgba(95, 212, 232, 0.15);
-    border-top-color: rgba(95, 212, 232, 0.22);
-    border-bottom-color: rgba(95, 212, 232, 0.08);
-}
-
-/* ══════════ ÆTHER : bandeau horizontal en haut ══════════ */
-.aether-bar {
-    position: absolute;
-    top: 16px;
-    left: 50%;
-    translate: -50% 0;
-    background-color: rgba(11, 15, 25, 0.88);
-    border-left-width: 1px;
-    border-right-width: 1px;
-    border-top-width: 1px;
-    border-bottom-width: 1px;
-    border-left-color: rgba(95, 212, 232, 0.15);
-    border-right-color: rgba(95, 212, 232, 0.15);
-    border-top-color: rgba(95, 212, 232, 0.25);
-    border-bottom-color: rgba(95, 212, 232, 0.08);
-    border-top-left-radius: 5px;
-    border-top-right-radius: 5px;
-    border-bottom-left-radius: 5px;
-    border-bottom-right-radius: 5px;
-    padding-left: 20px;
-    padding-right: 20px;
-    padding-top: 12px;
-    padding-bottom: 14px;
-    align-items: center;
-}
-
-.bar-label {
-    font-size: 11px;
-    -unity-font-style: bold;
-    letter-spacing: 4px;
-    margin-bottom: 10px;
-}
-
-.aether-title { color: rgb(95, 212, 232); }
-
-.aether-header {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-start;
-    width: 100%;
-}
-
 .phase-label {
+    position: absolute;
+    top: 1.2%;
+    left: 70%;
     font-size: 10px;
-    color: rgba(141, 147, 168, 0.9);
+    color: rgba(200, 220, 235, 0.8);
     letter-spacing: 2px;
 }
 
-.aether-track {
-    flex-direction: row;
-    height: 26px;
-    width: 100%;
-}
-
-.aether-cell {
-    flex-grow: 1;
-    margin-left: 2px;
-    margin-right: 2px;
-    border-top-left-radius: 3px;
-    border-top-right-radius: 3px;
-    border-bottom-left-radius: 3px;
-    border-bottom-right-radius: 3px;
-    background-color: rgba(22, 68, 82, 0.75);
-    border-left-width: 1px;
-    border-right-width: 1px;
-    border-top-width: 1px;
-    border-bottom-width: 1px;
-    border-left-color: rgba(95, 212, 232, 0.3);
-    border-right-color: rgba(95, 212, 232, 0.3);
-    border-top-color: rgba(95, 212, 232, 0.4);
-    border-bottom-color: rgba(95, 212, 232, 0.2);
-    align-items: center;
-    justify-content: center;
-}
-
-.aether-cell-label {
-    font-size: 11px;
-    color: rgba(150, 220, 235, 0.6);
-}
-
+/* ══════════ ÆTHER : pions sur les 6 cercles de l'illustration ══════════ */
 .aether-tokens {
-    flex-direction: row;
+    position: absolute;
     height: 16px;
-    width: 100%;
-    margin-top: 5px;
 }
 
 .aether-token {
@@ -117,7 +33,7 @@
     border-top-right-radius: 7px;
     border-bottom-left-radius: 7px;
     border-bottom-right-radius: 7px;
-    translate: -50% 0;
+    translate: -50% -50%;
     transition-property: left;
     transition-duration: 0.35s;
 }
@@ -134,168 +50,89 @@
     scale: 1.25 1.25;
 }
 
-/* ══════════ ROUILLE : colonne verticale a droite ══════════ */
-.rust-column {
+/* ══════════ ROUILLE : marqueur sur la piste 1-12 de l'illustration ══════════ */
+.rust-marker {
     position: absolute;
-    right: 16px;
-    top: 16px;
-    bottom: 16px;
-    background-color: rgba(11, 15, 25, 0.88);
-    border-left-width: 1px;
-    border-right-width: 1px;
-    border-top-width: 1px;
-    border-bottom-width: 1px;
-    border-left-color: rgba(217, 112, 56, 0.25);
-    border-right-color: rgba(217, 112, 56, 0.25);
-    border-top-color: rgba(217, 112, 56, 0.35);
-    border-bottom-color: rgba(217, 112, 56, 0.15);
-    border-top-left-radius: 5px;
-    border-top-right-radius: 5px;
-    border-bottom-left-radius: 5px;
-    border-bottom-right-radius: 5px;
-    align-items: center;
-    padding-top: 14px;
-    padding-bottom: 14px;
-    padding-left: 8px;
-    padding-right: 8px;
-}
-
-.rust-title {
-    font-size: 10px;
-    -unity-font-style: bold;
-    color: rgb(217, 112, 56);
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-}
-
-.rust-track {
-    flex-grow: 1;
-    width: 100%;
-    flex-direction: column-reverse;
-}
-
-.rust-cell {
-    flex-grow: 1;
-    margin-top: 2px;
-    margin-bottom: 2px;
-    border-top-left-radius: 3px;
-    border-top-right-radius: 3px;
-    border-bottom-left-radius: 3px;
-    border-bottom-right-radius: 3px;
-    background-color: rgba(52, 26, 15, 0.7);
-    align-items: center;
-    justify-content: center;
-    transition-property: background-color;
-    transition-duration: 0.45s;
-}
-
-.rust-cell-label {
-    font-size: 10px;
-    color: rgba(255, 200, 160, 0.35);
-}
-
-.rust-cell-filled     { background-color: rgb(196, 88, 42); }
-.rust-cell-critical   { background-color: rgb(212, 58, 34); }
-.rust-cell-final      { background-color: rgba(120, 76, 168, 0.45); }
-.rust-cell-final-filled { background-color: rgb(155, 109, 214); }
-
-.rust-cell-event {
+    width: 20px;
+    height: 20px;
+    translate: -50% -50%;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    background-color: rgb(196, 88, 42);
     border-left-width: 2px;
     border-right-width: 2px;
     border-top-width: 2px;
     border-bottom-width: 2px;
-    border-left-color: rgba(224, 181, 82, 0.9);
-    border-right-color: rgba(224, 181, 82, 0.9);
-    border-top-color: rgba(224, 181, 82, 0.9);
-    border-bottom-color: rgba(224, 181, 82, 0.9);
+    border-left-color: rgba(255, 220, 190, 0.85);
+    border-right-color: rgba(255, 220, 190, 0.85);
+    border-top-color: rgba(255, 220, 190, 0.85);
+    border-bottom-color: rgba(255, 220, 190, 0.85);
+    transition-property: top, background-color;
+    transition-duration: 0.45s;
 }
 
-.rust-value {
-    font-size: 13px;
-    -unity-font-style: bold;
-    color: rgb(217, 112, 56);
-    margin-top: 10px;
-}
+.rust-marker-critical { background-color: rgb(212, 58, 34); }
+.rust-marker-final    { background-color: rgb(155, 109, 214); }
 
-/* ══════════ FICHE HEROS : detail du Veilleur selectionne ══════════
-   L'image (HeroData.avatar) est l'illustration COMPLETE de la fiche
-   (cadre + portrait + icones), une par heros. On ne pose par-dessus
-   que le texte dynamique, positionne en pourcentage pour tomber dans
-   les encarts vides de la maquette (cf. Assets/Art/HeroCards/*.png). */
-.hero-sheet-panel {
+.rust-events { position: absolute; }
+
+.rust-event-dot {
     position: absolute;
-    top: 50%;
-    translate: 0 -50%;
-    -unity-background-scale-mode: scale-to-fit;
-}
-
-.hero-sheet-attack-value, .hero-sheet-willpower-value {
-    position: absolute;
-    left: 74.5%;
-    width: 19%;
-    height: 10%;
-    font-size: 16px;
-    -unity-font-style: bold;
-    color: rgb(224, 228, 236);
-    -unity-text-align: middle-center;
-}
-
-.hero-sheet-attack-value    { top: 48.5%; }
-.hero-sheet-willpower-value { top: 69%; }
-
-.hero-sheet-inventory {
-    position: absolute;
-    left: 4%;
-    top: 4%;
-    font-size: 13px;
-    color: rgb(224, 181, 82);
-    background-color: rgba(11, 15, 25, 0.75);
-    padding-left: 6px;
-    padding-right: 6px;
-    padding-top: 2px;
-    padding-bottom: 2px;
+    width: 7px;
+    height: 7px;
+    translate: -50% -50%;
     border-top-left-radius: 4px;
     border-top-right-radius: 4px;
     border-bottom-left-radius: 4px;
     border-bottom-right-radius: 4px;
+    background-color: rgba(224, 181, 82, 0.9);
 }
 
-.hero-sheet-nav {
+/* ══════════ HEROS : cartes dans les 4 cases de l'illustration ══════════
+   Une carte par heros engage dans la partie (state.heroes), posee dans
+   l'une des 4 cases dessinees a gauche sur Carte.png (illustration
+   complete HeroData.avatar : cadre + portrait + icones inclus, pas de
+   chrome supplementaire ici). Cliquer n'importe ou sur une carte
+   selectionne ce Veilleur. */
+.heroes-list {
     position: absolute;
-    top: 50%;
-    translate: 0 -50%;
-    width: 28px;
-    height: 28px;
-    padding-left: 0;
-    padding-right: 0;
-    padding-top: 0;
-    padding-bottom: 0;
-    margin-left: 0;
-    margin-right: 0;
-    font-size: 12px;
-    color: rgb(224, 228, 236);
-    background-color: rgba(11, 15, 25, 0.8);
-    border-top-left-radius: 14px;
-    border-top-right-radius: 14px;
-    border-bottom-left-radius: 14px;
-    border-bottom-right-radius: 14px;
-    border-left-width: 1px;
-    border-right-width: 1px;
-    border-top-width: 1px;
-    border-bottom-width: 1px;
-    border-left-color: rgba(224, 181, 82, 0.4);
-    border-right-color: rgba(224, 181, 82, 0.4);
-    border-top-color: rgba(224, 181, 82, 0.5);
-    border-bottom-color: rgba(224, 181, 82, 0.25);
-    align-items: center;
-    justify-content: center;
-    transition-property: background-color, scale;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-card {
+    position: absolute;
+    -unity-background-scale-mode: scale-to-fit;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    border-left-width: 2px;
+    border-right-width: 2px;
+    border-top-width: 2px;
+    border-bottom-width: 2px;
+    border-left-color: transparent;
+    border-right-color: transparent;
+    border-top-color: transparent;
+    border-bottom-color: transparent;
+    transition-property: border-color, scale;
     transition-duration: 0.15s;
 }
 
-.hero-sheet-nav:hover { background-color: rgba(52, 68, 96, 0.9); scale: 1.08 1.08; }
-.hero-sheet-nav-prev { left: -14px; }
-.hero-sheet-nav-next { right: -14px; }
+.hero-card:hover { scale: 1.03 1.03; }
+
+.hero-card-selected {
+    border-left-color: rgb(224, 181, 82);
+    border-right-color: rgb(224, 181, 82);
+    border-top-color: rgb(224, 181, 82);
+    border-bottom-color: rgb(224, 181, 82);
+}
+
+.hero-card-down { opacity: 0.4; }
 
 /* ══════════ BAS : objectif + actions ══════════ */
 .bottom-bar {

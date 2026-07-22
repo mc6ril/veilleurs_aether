@@ -1,9 +1,7 @@
 using UnityEngine;
 
-// Cadre la camera sur les bornes reelles du graphe.
-// La camera dessine dans un VIEWPORT reduit (defini par GameUI) :
-// on cadre donc sur le ratio de ce viewport, pas sur l'ecran entier.
-// Resultat : aucun element d'interface ne peut masquer la carte.
+// Cadre la camera sur l'illustration de fond (s'il y en a une), sinon
+// sur les bornes du graphe de noeuds (mode placeholder, sans image).
 public class MapCameraController
 {
     private readonly MapView view;
@@ -15,32 +13,36 @@ public class MapCameraController
 
     public void FrameToViewport()
     {
-        if (view.regionPositions.Count == 0 || Camera.main == null) return;
+        if (Camera.main == null) return;
 
-        float minX = float.MaxValue, maxX = float.MinValue;
-        float minY = float.MaxValue, maxY = float.MinValue;
+        float minX, maxX, minY, maxY;
 
-        foreach (var p in view.regionPositions.Values)
-        {
-            if (p.x < minX) minX = p.x;
-            if (p.x > maxX) maxX = p.x;
-            if (p.y < minY) minY = p.y;
-            if (p.y > maxY) maxY = p.y;
-        }
-
-        // L'illustration est centree en (0,0) : on s'assure que le cadrage
-        // couvre toute son etendue, pas seulement les noeuds du graphe
-        // (sinon l'image deborde du cadre et ses bords sont inaccessibles).
+        // Avec une illustration, le cadrage colle a SES bornes uniquement :
+        // le graphe de noeuds (placeholder, pas calibre sur l'image) ne
+        // doit plus jamais forcer un dezoom qui la retrecit a l'ecran.
         if (view.backgroundImage != null)
         {
             float halfW = view.backgroundWidth * 0.5f;
             float spriteAspect = view.backgroundImage.bounds.size.y / view.backgroundImage.bounds.size.x;
             float halfH = halfW * spriteAspect;
 
-            minX = Mathf.Min(minX, -halfW);
-            maxX = Mathf.Max(maxX, halfW);
-            minY = Mathf.Min(minY, -halfH);
-            maxY = Mathf.Max(maxY, halfH);
+            minX = -halfW; maxX = halfW;
+            minY = -halfH; maxY = halfH;
+        }
+        else
+        {
+            if (view.regionPositions.Count == 0) return;
+
+            minX = float.MaxValue; maxX = float.MinValue;
+            minY = float.MaxValue; maxY = float.MinValue;
+
+            foreach (var p in view.regionPositions.Values)
+            {
+                if (p.x < minX) minX = p.x;
+                if (p.x > maxX) maxX = p.x;
+                if (p.y < minY) minY = p.y;
+                if (p.y > maxY) maxY = p.y;
+            }
         }
 
         float graphW = maxX - minX;

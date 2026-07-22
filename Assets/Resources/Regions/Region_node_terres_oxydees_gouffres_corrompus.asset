@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30e58a5a64ffb438d8a1392411fa7ef2, type: 3}
+  m_Name: Region_node_terres_oxydees_gouffres_corrompus
+  m_EditorClassIdentifier: Assembly-CSharp::RegionData
+  id: node_terres_oxydees_gouffres_corrompus
+  displayName: 
+  type: 6
+  entryCost: 1
+  isCitadelle: 0
+  isFaille: 0
+  mapX: 3.1653745
+  mapY: 0.9965355
+  clickRadiusOverride: 0
+  neighbors:
+  - {fileID: 11400000, guid: 00caca545ba3741adb60ce82884f3666, type: 2}
+  - {fileID: 11400000, guid: c487fbfb8aeb84467915cca8cf8699cf, type: 2}
+  - {fileID: 11400000, guid: b14fee707ee174bc4a7528d09c6820b4, type: 2}
+  containsItemIds: []
+  spawnCreatureIds: []

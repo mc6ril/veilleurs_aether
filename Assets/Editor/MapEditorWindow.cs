@@ -28,6 +28,7 @@ public class MapEditorWindow : EditorWindow
     private RegionData draggingRegion;
     private RegionData selectedRegion;
     private float backgroundOpacity = 0.4f;
+    private bool showInspectorPanel = true;
 
     [MenuItem("Veilleurs/Map Editor")]
     public static void Open()
@@ -141,15 +142,40 @@ public class MapEditorWindow : EditorWindow
             GUILayout.Space(10);
             GUILayout.Label("opacite carte", EditorStyles.miniLabel, GUILayout.Width(70));
             backgroundOpacity = GUILayout.HorizontalSlider(backgroundOpacity, 0.1f, 1f, GUILayout.Width(80));
+
+            GUILayout.Space(10);
+            if (GUILayout.Button(showInspectorPanel ? "Masquer panneau ▶" : "◀ Afficher panneau", EditorStyles.toolbarButton, GUILayout.Width(140)))
+                showInspectorPanel = !showInspectorPanel;
         }
     }
 
+    // Rect de la carte, cale sur le vrai ratio de l'illustration (pas force
+    // au carre) : sinon StretchToFill la deforme et le calcul pixel<->monde
+    // (base sur une seule echelle, cf. RegionToScreen) devient faux.
     private Rect GetMapRect()
     {
         const float toolbarHeight = 20f;
         const float panelWidth = 230f;
-        float available = Mathf.Max(100f, Mathf.Min(position.width - panelWidth - 12f, position.height - toolbarHeight - 8f));
-        return new Rect(4f, toolbarHeight + 4f, available, available);
+        const float bottomLabelHeight = 18f;
+        const float margin = 4f;
+
+        float reservedForPanel = showInspectorPanel ? panelWidth + 8f : 0f;
+        float availW = Mathf.Max(50f, position.width - reservedForPanel - margin * 2f);
+        float availH = Mathf.Max(50f, position.height - toolbarHeight - bottomLabelHeight - margin * 2f);
+
+        float texAspect = backgroundTexture != null
+            ? (float)backgroundTexture.width / backgroundTexture.height
+            : 1f;
+
+        float w = availW;
+        float h = w / texAspect;
+        if (h > availH)
+        {
+            h = availH;
+            w = h * texAspect;
+        }
+
+        return new Rect(margin, toolbarHeight + margin, w, h);
     }
 
     // ---------- Conversion pixel image <-> unite monde ----------
@@ -538,6 +564,8 @@ public class MapEditorWindow : EditorWindow
 
     private void DrawInspectorPanel(Rect mapRect)
     {
+        if (!showInspectorPanel) return;
+
         Rect panelRect = new Rect(mapRect.xMax + 8f, mapRect.y, position.width - mapRect.xMax - 12f, mapRect.height);
         GUILayout.BeginArea(panelRect);
 
