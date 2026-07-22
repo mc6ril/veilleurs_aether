@@ -23,11 +23,9 @@ MonoBehaviour:
   requiredItemId: 
   effects:
   - type: 0
-    narrativeText: "Aux Gouffres Corrompus, la terre se fissure et se soul\xE8ve.
-      Aux Terres Oxyd\xE9es, un m\xEAme frisson parcourt le sol. De ces blessures
-      jumelles \xE9mergent des silhouettes rampantes, la carapace recouverte d'une
-      cro\xFBte rouge\xE2tre et suintante \u2014 et elles se tournent, sans h\xE9siter,
-      vers le C\u0153ur-Citadelle."
+    narrativeText: "Aux Gouffres Corrompus, la terre se d\xE9chire dans un grondement
+      sourd. Ce qui en \xE9merge n'a rien d'un simple Rampant : une masse titanesque
+      de rouille et de haine se redresse, lentement, et se tourne vers le C\u0153ur-Citadelle."
     creatureTypeId: 
     itemId: 
     regionId: 
@@ -38,19 +36,9 @@ MonoBehaviour:
     objectiveText: 
   - type: 1
     narrativeText: 
-    creatureTypeId: rampant
+    creatureTypeId: colosse_corrompu
     itemId: 
     regionId: gouffres_corrompus
-    flag: 
-    stationary: 0
-    ruleKey: 
-    ruleValue: 0
-    objectiveText: 
-  - type: 1
-    narrativeText: 
-    creatureTypeId: rampant
-    itemId: 
-    regionId: terres_oxydees
     flag: 
     stationary: 0
     ruleKey: 

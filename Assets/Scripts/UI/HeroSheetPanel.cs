@@ -7,20 +7,18 @@ internal class HeroSheetPanel
 {
     // Ratio largeur/hauteur de la maquette de fiche heros (HeroData.avatar).
     // La hauteur du panneau en decoule pour ne jamais deformer l'illustration.
-    private const float HeroSheetAspect = 967f / 1699f;
+    private const float HeroSheetAspect = 941f / 1672f;
 
     private readonly GameUIToolkit ui;
 
     private readonly VisualElement heroSheetPanel;
-    private readonly Label heroSheetName, heroSheetClass, heroSheetAttack, heroSheetWillpower, heroSheetInventory;
+    private readonly Label heroSheetAttack, heroSheetWillpower, heroSheetInventory;
 
     public HeroSheetPanel(GameUIToolkit ui)
     {
         this.ui = ui;
 
         heroSheetPanel     = ui.root.Q<VisualElement>("hero-sheet-panel");
-        heroSheetName      = ui.root.Q<Label>("hero-sheet-name");
-        heroSheetClass     = ui.root.Q<Label>("hero-sheet-class");
         heroSheetAttack    = ui.root.Q<Label>("hero-sheet-attack");
         heroSheetWillpower = ui.root.Q<Label>("hero-sheet-willpower");
         heroSheetInventory = ui.root.Q<Label>("hero-sheet-inventory");
@@ -48,8 +46,6 @@ internal class HeroSheetPanel
         ui.Show(heroSheetPanel, show);
         if (!show) return;
 
-        heroSheetName.text = data.displayName;
-        heroSheetClass.text = data.className;
         heroSheetAttack.text = $"{data.attackPower}";
         heroSheetWillpower.text = $"{Mathf.Max(0, h.willpower)} / {data.startingWillpower}";
 

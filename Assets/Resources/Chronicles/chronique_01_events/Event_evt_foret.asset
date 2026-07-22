@@ -37,6 +37,16 @@ MonoBehaviour:
     ruleKey: 
     ruleValue: 0
     objectiveText: 
+  - type: 10
+    narrativeText: 
+    creatureTypeId: 
+    itemId: fiole_aether
+    regionId: 
+    flag: 
+    stationary: 0
+    ruleKey: 
+    ruleValue: 0
+    objectiveText: 
   - type: 4
     narrativeText: 
     creatureTypeId: 

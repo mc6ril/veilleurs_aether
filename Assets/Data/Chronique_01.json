@@ -50,6 +50,12 @@
                     { "type": "GiveItem", "itemId": "fiole_aether" },
                     { "type": "SetFlag", "flag": "jardins_visites" },
                     {
+                        "type": "ShowNarrative",
+                        "narrativeText": "Mais à peine la fiole quitte-t-elle son socle de pierre que quelque chose réagit, au loin : attirés par cette lueur d'Æther, des Rampants convergent déjà vers la Forêt de Verre."
+                    },
+                    { "type": "SpawnCreature", "creatureTypeId": "rampant", "regionId": "foret_verre", "stationary": true },
+                    { "type": "SpawnCreature", "creatureTypeId": "rampant", "regionId": "foret_verre", "stationary": true },
+                    {
                         "type": "SetObjective",
                         "objectiveText": "Suivez la lueur de la fiole d'Æther jusqu'à la Forêt de Verre."
                     }
@@ -66,6 +72,7 @@
                         "type": "ShowNarrative",
                         "narrativeText": "La lueur de la fiole s'intensifie à mesure que vous avancez sous les frondaisons pétrifiées, jusqu'à devenir presque aveuglante devant un socle de verre sombre, taillé pour l'accueillir. Vous y déposez la fiole : une carte jusque-là invisible s'illumine dans la paroi — la Relique du Cœur repose encore aux Laboratoires Déchus, quelque part sous les décombres de ceux qui l'ont oubliée."
                     },
+                    { "type": "RemoveItem", "itemId": "fiole_aether" },
                     { "type": "SetFlag", "flag": "carte_trouvee" }
                 ]
             },
@@ -111,27 +118,23 @@
                 "effects": [
                     {
                         "type": "ShowNarrative",
-                        "narrativeText": "Aux Gouffres Corrompus, la terre se fissure et se soulève. Aux Terres Oxydées, un même frisson parcourt le sol. De ces blessures jumelles émergent des silhouettes rampantes, la carapace recouverte d'une croûte rougeâtre et suintante — et elles se tournent, sans hésiter, vers le Cœur-Citadelle."
+                        "narrativeText": "Aux Gouffres Corrompus, la terre se déchire dans un grondement sourd. Ce qui en émerge n'a rien d'un simple Rampant : une masse titanesque de rouille et de haine se redresse, lentement, et se tourne vers le Cœur-Citadelle."
                     },
-                    { "type": "SpawnCreature", "creatureTypeId": "rampant", "regionId": "gouffres_corrompus" },
-                    { "type": "SpawnCreature", "creatureTypeId": "rampant", "regionId": "terres_oxydees" }
+                    { "type": "SpawnCreature", "creatureTypeId": "colosse_corrompu", "regionId": "gouffres_corrompus" }
                 ]
             },
             {
-                "id": "evt_relique_purge",
-                "trigger": "ItemPickedUp",
-                "triggerItemId": "relic_coeur",
+                "id": "evt_colosse_meurt",
+                "trigger": "EnterRegion",
+                "triggerRegionId": "coeur_citadelle",
+                "requiredItemId": "relic_coeur",
                 "once": true,
                 "effects": [
                     {
                         "type": "ShowNarrative",
-                        "narrativeText": "Au contact de vos mains, la Relique du Cœur s'éveille et irradie une onde d'Æther pur, ancienne et immense. Au loin, aux Gouffres comme aux Terres Oxydées, les Rampants se figent d'un coup, puis se désagrègent en poussière rouillée, comme si la lumière elle-même les avait désarmés."
+                        "narrativeText": "Un cri déchirant traverse la terre entière : au loin, le Colosse Corrompu s'effondre d'un coup, comme vidé de tout ce qui le faisait tenir debout. Là où il s'est écroulé, aux Gouffres Corrompus, le sol se déchire à nouveau — une faille nouvelle s'ouvre, béante, et quelque chose, en dessous, commence déjà à remuer."
                     },
-                    { "type": "RemoveCreaturesOfType", "creatureTypeId": "rampant" },
-                    {
-                        "type": "SetObjective",
-                        "objectiveText": "Rapportez la Relique du Cœur au Cœur-Citadelle."
-                    }
+                    { "type": "RemoveCreaturesOfType", "creatureTypeId": "colosse_corrompu" }
                 ]
             }
         ]

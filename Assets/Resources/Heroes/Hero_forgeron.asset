@@ -23,6 +23,6 @@ MonoBehaviour:
   cyclesPerDay: 6
   ability: 4
   tokenColor: {r: 1, g: 0.78039217, b: 0.41960785, a: 1}
-  avatar: {fileID: 0}
+  avatar: {fileID: 8626178631448400099, guid: 83316b2cf24ec43819f529707091dfda, type: 3}
   description: "Robuste. R\xE9pare et am\xE9liore l'\xE9quipement. Coup renforc\xE9
     : ses d\xE9s ne descendent jamais sous la moiti\xE9 du maximum."

@@ -15,8 +15,6 @@
             <ui:Label name="rust-value" text="0/12" class="rust-value"/>
         </ui:VisualElement>
         <ui:VisualElement name="hero-sheet-panel" class="hero-sheet-panel hidden">
-            <ui:Label name="hero-sheet-name" text="" class="hero-sheet-name"/>
-            <ui:Label name="hero-sheet-class" text="" class="hero-sheet-class"/>
             <ui:Label name="hero-sheet-attack" text="" class="hero-sheet-attack-value"/>
             <ui:Label name="hero-sheet-willpower" text="" class="hero-sheet-willpower-value"/>
             <ui:Label name="hero-sheet-inventory" text="" class="hero-sheet-inventory hidden"/>

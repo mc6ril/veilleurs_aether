@@ -57,6 +57,38 @@ MonoBehaviour:
     ruleKey: 
     ruleValue: 0
     objectiveText: 
+  - type: 0
+    narrativeText: "Mais \xE0 peine la fiole quitte-t-elle son socle de pierre que
+      quelque chose r\xE9agit, au loin : attir\xE9s par cette lueur d'\xC6ther, des
+      Rampants convergent d\xE9j\xE0 vers la For\xEAt de Verre."
+    creatureTypeId: 
+    itemId: 
+    regionId: 
+    flag: 
+    stationary: 0
+    ruleKey: 
+    ruleValue: 0
+    objectiveText: 
+  - type: 1
+    narrativeText: 
+    creatureTypeId: rampant
+    itemId: 
+    regionId: foret_verre
+    flag: 
+    stationary: 1
+    ruleKey: 
+    ruleValue: 0
+    objectiveText: 
+  - type: 1
+    narrativeText: 
+    creatureTypeId: rampant
+    itemId: 
+    regionId: foret_verre
+    flag: 
+    stationary: 1
+    ruleKey: 
+    ruleValue: 0
+    objectiveText: 
   - type: 7
     narrativeText: 
     creatureTypeId: 

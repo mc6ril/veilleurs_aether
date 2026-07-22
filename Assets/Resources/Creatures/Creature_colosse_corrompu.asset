@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 245c145800b1746678a1a5c01614d87e, type: 3}
+  m_Name: Creature_colosse_corrompu
+  m_EditorClassIdentifier: Assembly-CSharp::CreatureData
+  id: colosse_corrompu
+  displayName: Colosse Corrompu
+  numDice: 4
+  dieMax: 8
+  attackPower: 8
+  willpower: 45
+  moveOrder: 1
+  goldReward: 25
+  description: "Une masse titanesque de rouille et de haine, n\xE9e des profondeurs
+    d'une faille. Aucune arme connue n'a jamais perc\xE9 sa carapace \u2014 seul
+    le C\u0153ur peut encore y changer quelque chose."

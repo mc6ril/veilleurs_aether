@@ -34,7 +34,8 @@ public enum EffectType
     ModifyRule,        // changer une valeur de regle
     SetObjective,      // definir l'objectif affiche au joueur
     WinChronicle,      // VICTOIRE
-    RemoveCreaturesOfType // fait disparaitre toutes les creatures vivantes d'un type
+    RemoveCreaturesOfType, // fait disparaitre toutes les creatures vivantes d'un type
+    RemoveItem         // retire un objet de l'inventaire du heros declencheur (symetrique de GiveItem)
 }
 
 [System.Serializable]
@@ -308,6 +309,15 @@ public class ChronicleEventEngine
                     foreach (var c in toRemove) turns.creatures.Remove(c);
                     if (toRemove.Count > 0)
                         msgs.Add($"  {toRemove.Count} creature(s) de type '{eff.creatureTypeId}' bannie(s)");
+                }
+                break;
+
+            case EffectType.RemoveItem:
+                if (turns != null && !string.IsNullOrEmpty(heroId))
+                {
+                    HeroState h = turns.state.GetHero(heroId);
+                    if (h != null && h.inventory.Remove(eff.itemId))
+                        msgs.Add($"  {heroId} depose {eff.itemId}");
                 }
                 break;
         }

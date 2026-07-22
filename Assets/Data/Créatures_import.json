@@ -21,6 +21,17 @@
             "moveOrder": 2,
             "goldReward": 5,
             "description": "Machine ancienne dévoyée, lente mais redoutable."
+        },
+        {
+            "id": "colosse_corrompu",
+            "displayName": "Colosse Corrompu",
+            "numDice": 4,
+            "dieMax": 8,
+            "attackPower": 8,
+            "willpower": 45,
+            "moveOrder": 1,
+            "goldReward": 25,
+            "description": "Une masse titanesque de rouille et de haine, née des profondeurs d'une faille. Aucune arme connue n'a jamais percé sa carapace — seul le Cœur peut encore y changer quelque chose."
         }
     ]
 }

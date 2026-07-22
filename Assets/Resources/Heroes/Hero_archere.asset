@@ -23,6 +23,6 @@ MonoBehaviour:
   cyclesPerDay: 6
   ability: 2
   tokenColor: {r: 0.54901963, g: 0.8784314, b: 0.54901963, a: 1}
-  avatar: {fileID: 0}
+  avatar: {fileID: 776259551305213643, guid: 9615a872fc0de41d896f0dd00f08b2dc, type: 3}
   description: "Frappe sans s'exposer. Prot\xE9g\xE9e tant qu'un m\xEAl\xE9e tient.
     Tir de pr\xE9cision : relance aussit\xF4t un d\xE9 rat\xE9 (1)."
