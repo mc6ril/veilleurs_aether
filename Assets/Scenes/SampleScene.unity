@@ -497,7 +497,7 @@ MonoBehaviour:
   colorHero: {r: 0.35, g: 0.78, b: 1, a: 1}
   colorHeroSelected: {r: 1, g: 0.92, b: 0.45, a: 1}
   colorCreature: {r: 1, g: 0.32, b: 0.28, a: 1}
-  tokenSize: 0.8
+  tokenSize: 0.6
   tokenSpread: 0.34
   selectedHeroId: 
 --- !u!1 &500000001

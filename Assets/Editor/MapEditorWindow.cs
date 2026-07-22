@@ -180,19 +180,24 @@ public class MapEditorWindow : EditorWindow
 
     // ---------- Conversion pixel image <-> unite monde ----------
     // Meme formule que MapBackgroundRenderer : l'image est centree en (0,0)
-    // et mise a l'echelle pour faire "backgroundWidthWorld" unites de large.
+    // et mise a l'echelle pour faire "backgroundWidthWorld" unites de LARGEUR.
+    // La hauteur monde qui en decoule suit le ratio de l'image (PAS
+    // backgroundWidthWorld sur les deux axes : l'image n'est pas carree) ;
+    // sans ca, l'axe Y est distordu d'un facteur = ratio largeur/hauteur.
     // Le Y est inverse : en pixel, 0 = haut de l'image ; en monde, +Y = haut.
+    private float WorldHeight => backgroundWidthWorld * backgroundTexture.height / backgroundTexture.width;
+
     private Vector2 WorldToPixel(float worldX, float worldY)
     {
         float px = (worldX / backgroundWidthWorld + 0.5f) * backgroundTexture.width;
-        float py = (0.5f - worldY / backgroundWidthWorld) * backgroundTexture.height;
+        float py = (0.5f - worldY / WorldHeight) * backgroundTexture.height;
         return new Vector2(px, py);
     }
 
     private Vector2 PixelToWorld(float pixelX, float pixelY)
     {
         float wx = (pixelX / backgroundTexture.width - 0.5f) * backgroundWidthWorld;
-        float wy = (0.5f - pixelY / backgroundTexture.height) * backgroundWidthWorld;
+        float wy = (0.5f - pixelY / backgroundTexture.height) * WorldHeight;
         return new Vector2(wx, wy);
     }
 

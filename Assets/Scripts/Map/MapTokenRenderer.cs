@@ -80,7 +80,7 @@ public class MapTokenRenderer
             var halo = new GameObject($"TokenHalo_{label}");
             halo.transform.SetParent(view.mapRoot, false);
             halo.transform.position = pos + new Vector3(0, 0, 0.02f);
-            halo.transform.localScale = Vector3.one * (size * 2.1f);
+            halo.transform.localScale = Vector3.one * (size * 1.6f);
 
             Color halo2 = haloColor ?? color;
             var hsr = halo.AddComponent<SpriteRenderer>();

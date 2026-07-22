@@ -19,7 +19,7 @@ MonoBehaviour:
   isCitadelle: 0
   isFaille: 0
   mapX: 3.1653745
-  mapY: 0.9965355
+  mapY: 0.560849225777512
   clickRadiusOverride: 0
   neighbors:
   - {fileID: 11400000, guid: 00caca545ba3741adb60ce82884f3666, type: 2}

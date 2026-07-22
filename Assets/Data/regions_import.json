@@ -21,7 +21,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": 0.24547741,
-      "mapY": -0.88589776,
+      "mapY": -0.49858241157894734,
       "clickRadiusOverride": 2.0
     },
     {
@@ -39,7 +39,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": 0.24547741,
-      "mapY": 8.158963,
+      "mapY": 4.591856568779904,
       "clickRadiusOverride": 1.3
     },
     {
@@ -57,7 +57,7 @@
         "rampant"
       ],
       "mapX": 6.524547,
-      "mapY": -9.012498,
+      "mapY": -5.072225250000001,
       "clickRadiusOverride": 2.0
     },
     {
@@ -75,7 +75,7 @@
         "rampant"
       ],
       "mapX": -6.34367,
-      "mapY": -8.231978,
+      "mapY": -4.632949340909091,
       "clickRadiusOverride": 2.0
     },
     {
@@ -95,7 +95,7 @@
         "sentinelle"
       ],
       "mapX": 6.472868,
-      "mapY": 6.965225,
+      "mapY": 3.9200219647129186,
       "clickRadiusOverride": 2.0
     },
     {
@@ -114,7 +114,7 @@
       ],
       "spawnCreatureIds": [],
       "mapX": -6.2403107,
-      "mapY": 6.1847043,
+      "mapY": 3.4807456616626795,
       "clickRadiusOverride": 2.0
     },
     {
@@ -130,7 +130,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": 0.27131698,
-      "mapY": -11.813192,
+      "mapY": -6.648453153110048,
       "clickRadiusOverride": 1.5
     },
     {
@@ -150,7 +150,7 @@
         "sentinelle"
       ],
       "mapX": -7.687339,
-      "mapY": -1.1613761,
+      "mapY": -0.653621357715311,
       "clickRadiusOverride": 1.6
     },
     {
@@ -169,7 +169,7 @@
         "sentinelle"
       ],
       "mapX": 8.875968,
-      "mapY": -2.125549,
+      "mapY": -1.1962569431818182,
       "clickRadiusOverride": 2.0
     },
     {
@@ -186,7 +186,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": -1.0465124,
-      "mapY": 6.1387906,
+      "mapY": 3.4549054752392347,
       "clickRadiusOverride": 0.0
     },
     {
@@ -203,7 +203,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": 5.310076,
-      "mapY": -3.181548,
+      "mapY": -1.7905721698564592,
       "clickRadiusOverride": 0.0
     },
     {
@@ -220,7 +220,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": -2.1317835,
-      "mapY": -7.7728486,
+      "mapY": -4.374551753947368,
       "clickRadiusOverride": 0.0
     },
     {
@@ -237,7 +237,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": 4.173125,
-      "mapY": 3.5217505,
+      "mapY": 1.9820378113038277,
       "clickRadiusOverride": 0.0
     },
     {
@@ -254,7 +254,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": 1.6925056,
-      "mapY": 6.1387906,
+      "mapY": 3.4549054752392347,
       "clickRadiusOverride": 0.0
     },
     {
@@ -271,7 +271,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": -3.4496129,
-      "mapY": 3.475837,
+      "mapY": 1.9561977374401913,
       "clickRadiusOverride": 0.0
     },
     {
@@ -288,7 +288,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": 2.829457,
-      "mapY": -7.7728486,
+      "mapY": -4.374551753947368,
       "clickRadiusOverride": 0.0
     },
     {
@@ -305,7 +305,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": -4.560724,
-      "mapY": -3.181548,
+      "mapY": -1.7905721698564592,
       "clickRadiusOverride": 0.0
     },
     {
@@ -323,7 +323,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": 3.1653745,
-      "mapY": 0.9965355,
+      "mapY": 0.560849225777512,
       "clickRadiusOverride": 0.0
     },
     {
@@ -342,7 +342,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": 0.21963786,
-      "mapY": 3.2921848,
+      "mapY": 1.8528384550239234,
       "clickRadiusOverride": 0.0
     },
     {
@@ -361,7 +361,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": 2.39018,
-      "mapY": -4.0998073,
+      "mapY": -2.307367625179426,
       "clickRadiusOverride": 0.0
     },
     {
@@ -380,7 +380,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": -1.7441869,
-      "mapY": -4.1916347,
+      "mapY": -2.3590479980263157,
       "clickRadiusOverride": 0.0
     },
     {
@@ -399,7 +399,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": 2.0025835,
-      "mapY": 2.5575767,
+      "mapY": 1.4394017193181818,
       "clickRadiusOverride": 0.0
     },
     {
@@ -418,7 +418,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": -2.5969,
-      "mapY": 0.7669697,
+      "mapY": 0.43164981321770335,
       "clickRadiusOverride": 0.0
     },
     {
@@ -437,7 +437,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": -1.3307496,
-      "mapY": 2.6034904,
+      "mapY": 1.4652419057416268,
       "clickRadiusOverride": 0.0
     },
     {
@@ -456,7 +456,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": 0.1937983,
-      "mapY": -5.293546,
+      "mapY": -2.9792026232057416,
       "clickRadiusOverride": 0.0
     },
     {
@@ -475,7 +475,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": -2.829458,
-      "mapY": -1.0236365,
+      "mapY": -0.5761016426435407,
       "clickRadiusOverride": 0.0
     },
     {
@@ -494,7 +494,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": 3.423772,
-      "mapY": -1.06955,
+      "mapY": -0.6019417165071771,
       "clickRadiusOverride": 0.0
     },
     {
@@ -511,7 +511,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": 0.24547741,
-      "mapY": 4.8073144,
+      "mapY": 2.7055519440191387,
       "clickRadiusOverride": 0.0
     },
     {
@@ -530,7 +530,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": 3.9922469,
-      "mapY": -5.7985883,
+      "mapY": -3.2634399463516743,
       "clickRadiusOverride": 0.0
     },
     {
@@ -549,7 +549,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": -3.5271325,
-      "mapY": -5.7067633,
+      "mapY": -3.2117609242224883,
       "clickRadiusOverride": 0.0
     },
     {
@@ -568,7 +568,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": 3.010335,
-      "mapY": 4.945053,
+      "mapY": 2.783071096291866,
       "clickRadiusOverride": 0.0
     },
     {
@@ -587,7 +587,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": 5.155039,
-      "mapY": 2.2820992,
+      "mapY": 1.2843632459330145,
       "clickRadiusOverride": 0.0
     },
     {
@@ -606,7 +606,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": -4.354006,
-      "mapY": 2.2361858,
+      "mapY": 1.2585232283492822,
       "clickRadiusOverride": 0.0
     },
     {
@@ -625,7 +625,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": -2.4935405,
-      "mapY": 5.174618,
+      "mapY": 2.91227005861244,
       "clickRadiusOverride": 0.0
     },
     {
@@ -644,7 +644,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": 0.21963786,
-      "mapY": -7.9105864,
+      "mapY": -4.452070455980861,
       "clickRadiusOverride": 0.0
     },
     {
@@ -663,7 +663,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": -4.767442,
-      "mapY": -1.0236365,
+      "mapY": -0.5761016426435407,
       "clickRadiusOverride": 0.0
     },
     {
@@ -682,7 +682,7 @@
       "containsItemIds": [],
       "spawnCreatureIds": [],
       "mapX": 5.439275,
-      "mapY": -0.83998513,
+      "mapY": -0.47274282735047846,
       "clickRadiusOverride": 0.0
     }
   ]
