@@ -41,13 +41,13 @@ public class HeroState
     public bool CanSpendCycle => cyclesRemaining > 0;
 
     // Depenser plusieurs Cycles d'un coup (ex: cout d'entree d'une region).
-    // Renvoie true seulement si TOUT a pu etre paye.
+    // Renvoie true seulement si TOUT a pu etre paye ; sinon rien n'est
+    // depense (tout ou rien, meme philosophie que MoveHero : jamais d'etat
+    // a moitie incoherent).
     public bool SpendCycles(int amount)
     {
-        for (int i = 0; i < amount; i++)
-        {
-            if (!SpendOneCycle()) return false;
-        }
+        if (cyclesRemaining < amount) return false;
+        cyclesRemaining -= amount;
         return true;
     }
 }
