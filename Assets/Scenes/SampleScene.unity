@@ -436,8 +436,7 @@ MonoBehaviour:
   diceSeed: 12345
   loadedRegionCount: 0
   loadedCreatureCount: 0
-  loadedChronicleTitle: 
-  useUIToolkit: 1
+  loadedChronicleTitle:
   panelSettings: {fileID: 0}
   uiDocumentAsset: {fileID: 0}
 --- !u!4 &1972370627

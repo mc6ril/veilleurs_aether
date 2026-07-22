@@ -1026,16 +1026,6 @@
                     </div>
                 </div>
 
-                <h3>Les heures de la nuit</h3>
-                <p>Quand un héros épuise ses Cycles normaux, il dispose de <strong>3 Cycles bonus</strong>, rechargés chaque nuit.</p>
-
-                <div class="note crit">
-                    <span class="note-label">Règle</span>
-                    <p>Chaque Cycle bonus consommé coûte <strong>1 point de Volonté</strong>. C'est un choix tactique assumé : continuer d'agir au prix de sa santé.</p>
-                </div>
-
-                <p>Les bonus étant rechargeables, <strong>la Volonté devient le vrai compteur d'usure</strong> de la partie. Un héros qui puise chaque nuit s'épuise inexorablement.</p>
-
                 <h3>Ce qui fait avancer la Rouille</h3>
                 <div class="tbl">
                     <table>
@@ -1161,7 +1151,7 @@
                             </tr>
                             <tr>
                                 <td><span class="num">4</span></td>
-                                <td>L'aube : Cycles et bonus rechargés pour tous</td>
+                                <td>L'aube : Cycles rechargés pour tous</td>
                             </tr>
                         </tbody>
                     </table>
@@ -1256,7 +1246,7 @@
                             </tr>
                             <tr>
                                 <td><strong>Retrait</strong></td>
-                                <td>Un héros quitte le combat entre deux rounds, sans pénalité. Il reste sur la région. <strong>Définitif</strong> pour ce combat.</td>
+                                <td>Un héros qui n'a plus de Cycle en début de round est retiré <strong>automatiquement</strong> du combat, sans pénalité. Il reste sur la région. Définitif pour ce combat — aucune décision à prendre en pleine bataille.</td>
                             </tr>
                             <tr>
                                 <td><strong>Fuite</strong></td>
@@ -1269,10 +1259,10 @@
                 <h3>Le coût du temps</h3>
                 <p>Chaque round coûte 1 Cycle à chaque héros engagé. Plus un combat traîne, plus le groupe brûle son temps.</p>
 
-                <div class="note crit">
-                    <span class="note-label">Le choix le plus tendu du jeu</span>
+                <div class="note">
+                    <span class="note-label">Règle</span>
                     <p>
-                        Quand un héros n'a plus de Cycle normal en début de round, le jeu s'arrête et lui demande : <strong>puiser dans un Cycle bonus (−1 Volonté) et rester ? ou se retirer ?</strong>
+                        Quand un héros n'a plus de Cycle normal en début de round, il est <strong>retiré automatiquement</strong> du combat — le jeu tranche pour lui, sans interrompre la partie pour demander.
                     </p>
                 </div>
             </section>
@@ -1602,11 +1592,6 @@
                         <div class="d">Budget quotidien</div>
                     </div>
                     <div class="param">
-                        <div class="k">bonusCyclesPerDay</div>
-                        <div class="v">3</div>
-                        <div class="d">Heures de la nuit</div>
-                    </div>
-                    <div class="param">
                         <div class="k">rustLossThreshold</div>
                         <div class="v">12</div>
                         <div class="d">Seuil de défaite</div>
@@ -1630,6 +1615,11 @@
 
                 <h3>Budget d'une partie</h3>
                 <p>Avec un seuil à 12, le budget se répartit entre le temps qui passe, les combats gagnés et les créatures qui percent.</p>
+
+                <div class="note warn">
+                    <span class="note-label">À revalider</span>
+                    <p>Ces chiffres ont été posés quand les Cycles bonus existaient encore. Sans eux, chaque héros dispose de strictement moins d'actions par jour — à repasser au playtest avant de s'y fier.</p>
+                </div>
 
                 <div class="tbl">
                     <table>

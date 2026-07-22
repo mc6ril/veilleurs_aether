@@ -240,9 +240,6 @@ public class GameBootstrap : MonoBehaviour
     // ===================== MODES =====================
 
     [Header("Interface")]
-    [Tooltip("UI Toolkit (recommande) ou ancienne interface OnGUI")]
-    public bool useUIToolkit = true;
-
     [Tooltip("Optionnel : assigne ici le PanelSettings pour qu'il soit " +
              "reapplique automatiquement au demarrage (evite qu'il se vide).")]
     public UnityEngine.UIElements.PanelSettings panelSettings;
@@ -256,49 +253,41 @@ public class GameBootstrap : MonoBehaviour
         if (map == null) map = gameObject.AddComponent<MapView>();
         map.BuildMap(regionAssets, chronicle.citadelleId);
 
-        if (useUIToolkit)
+        // La carte occupe tout l'ecran : l'interface flotte par-dessus.
+        if (Camera.main != null) Camera.main.rect = new Rect(0, 0, 1, 1);
+        map.FrameToViewport();
+
+        // Le UIDocument perd parfois ses references entre les sessions
+        // de Play. On les reapplique ici si elles ont ete fournies.
+        var doc = GetComponent<UnityEngine.UIElements.UIDocument>();
+        if (doc == null)
         {
-            // La carte occupe tout l'ecran : l'interface flotte par-dessus.
-            if (Camera.main != null) Camera.main.rect = new Rect(0, 0, 1, 1);
-            map.FrameToViewport();
-
-            // Le UIDocument perd parfois ses references entre les sessions
-            // de Play. On les reapplique ici si elles ont ete fournies.
-            var doc = GetComponent<UnityEngine.UIElements.UIDocument>();
-            if (doc == null)
-            {
-                Debug.LogError("Composant UIDocument absent sur cet objet.");
-                return;
-            }
-
-            if (panelSettings != null && doc.panelSettings == null)
-                doc.panelSettings = panelSettings;
-
-            if (uiDocumentAsset != null && doc.visualTreeAsset == null)
-                doc.visualTreeAsset = uiDocumentAsset;
-
-            if (doc.panelSettings == null)
-            {
-                Debug.LogError(
-                    "PanelSettings manquant. Cree un asset via " +
-                    "Create > UI Toolkit > Panel Settings Asset, puis assigne-le " +
-                    "au champ 'Panel Settings' du GameBootstrap (pas seulement au UIDocument).");
-                return;
-            }
-
-            var ui = GetComponent<GameUIToolkit>();
-            if (ui == null)
-            {
-                Debug.LogError("Composant GameUIToolkit absent sur cet objet.");
-                return;
-            }
-            ui.Init(game, turns, map);
+            Debug.LogError("Composant UIDocument absent sur cet objet.");
+            return;
         }
-        else
+
+        if (panelSettings != null && doc.panelSettings == null)
+            doc.panelSettings = panelSettings;
+
+        if (uiDocumentAsset != null && doc.visualTreeAsset == null)
+            doc.visualTreeAsset = uiDocumentAsset;
+
+        if (doc.panelSettings == null)
         {
-            var ui = gameObject.AddComponent<GameUI>();
-            ui.Init(game, turns, map);
+            Debug.LogError(
+                "PanelSettings manquant. Cree un asset via " +
+                "Create > UI Toolkit > Panel Settings Asset, puis assigne-le " +
+                "au champ 'Panel Settings' du GameBootstrap (pas seulement au UIDocument).");
+            return;
         }
+
+        var ui = GetComponent<GameUIToolkit>();
+        if (ui == null)
+        {
+            Debug.LogError("Composant GameUIToolkit absent sur cet objet.");
+            return;
+        }
+        ui.Init(game, turns, map);
 
         Debug.Log($"\"{chronicle.title}\" -- clique une region adjacente pour deplacer le heros selectionne.");
     }

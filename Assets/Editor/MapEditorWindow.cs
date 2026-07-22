@@ -60,7 +60,7 @@ public class MapEditorWindow : EditorWindow
         // On lit le fond et l'echelle depuis le MapView de la scene ouverte,
         // pour que la conversion pixel <-> monde suive toujours les vraies
         // valeurs du jeu (si la scene n'est pas ouverte, repli sur Carte.png / 30).
-        sceneMapView = FindFirstObjectByType<MapView>();
+        sceneMapView = FindAnyObjectByType<MapView>();
         if (sceneMapView != null && sceneMapView.backgroundImage != null)
         {
             backgroundTexture = sceneMapView.backgroundImage.texture;

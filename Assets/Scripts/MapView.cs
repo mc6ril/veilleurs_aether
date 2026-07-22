@@ -92,13 +92,13 @@ public class MapView : MonoBehaviour
 
     // Couleur de pion par heros, renseignee au demarrage depuis les fiches
     // HeroData (GameUIToolkit.Init). Repli sur colorHero si absente.
-    public Dictionary<string, Color> heroColors = new Dictionary<string, Color>();
+    [System.NonSerialized] public Dictionary<string, Color> heroColors = new Dictionary<string, Color>();
 
     public Color ColorForHero(string heroId) =>
         heroColors.TryGetValue(heroId, out Color c) ? c : colorHero;
 
     // Position ecran de chaque region, par id
-    public Dictionary<string, Vector3> regionPositions = new Dictionary<string, Vector3>();
+    [System.NonSerialized] public Dictionary<string, Vector3> regionPositions = new Dictionary<string, Vector3>();
 
     // Etat partage utilise par les sous-classes de rendu
     internal Transform mapRoot;

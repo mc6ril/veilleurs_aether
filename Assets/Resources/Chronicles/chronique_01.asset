@@ -27,7 +27,6 @@ MonoBehaviour:
   - heroId: lame
     regionId: couronne_brisee
   cyclesPerDay: 6
-  bonusCyclesPerDay: 3
   rustStartLevel: 0
   rustLossThreshold: 12
   rustPerNight: 1
