@@ -57,6 +57,19 @@
 
 .aether-title { color: rgb(95, 212, 232); }
 
+.aether-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.phase-label {
+    font-size: 10px;
+    color: rgba(141, 147, 168, 0.9);
+    letter-spacing: 2px;
+}
+
 .aether-track {
     flex-direction: row;
     height: 26px;
@@ -87,21 +100,6 @@
 .aether-cell-label {
     font-size: 11px;
     color: rgba(150, 220, 235, 0.6);
-}
-
-.aether-cell-bonus {
-    background-color: rgba(62, 42, 90, 0.75);
-    border-left-color: rgba(155, 109, 214, 0.35);
-    border-right-color: rgba(155, 109, 214, 0.35);
-    border-top-color: rgba(155, 109, 214, 0.45);
-    border-bottom-color: rgba(155, 109, 214, 0.2);
-}
-
-.aether-separator {
-    width: 3px;
-    background-color: rgba(224, 181, 82, 0.85);
-    margin-left: 4px;
-    margin-right: 4px;
 }
 
 .aether-tokens {
@@ -219,105 +217,110 @@
     margin-top: 10px;
 }
 
-/* ══════════ VEILLEURS : panneau a gauche ══════════ */
-.heroes-panel {
+/* ══════════ FICHE HEROS : detail du Veilleur selectionne ══════════
+   L'image (HeroData.avatar) est l'illustration COMPLETE de la fiche
+   (cadre + portrait + icones), une par heros. On ne pose par-dessus
+   que le texte dynamique, positionne en pourcentage pour tomber dans
+   les encarts vides de la maquette (cf. Assets/Art/HeroCards/*.png). */
+.hero-sheet-panel {
     position: absolute;
-    left: 16px;
     top: 50%;
     translate: 0 -50%;
-    background-color: rgba(11, 15, 25, 0.88);
-    border-left-width: 1px;
-    border-right-width: 1px;
-    border-top-width: 1px;
-    border-bottom-width: 1px;
-    border-left-color: rgba(95, 212, 232, 0.15);
-    border-right-color: rgba(95, 212, 232, 0.15);
-    border-top-color: rgba(95, 212, 232, 0.22);
-    border-bottom-color: rgba(95, 212, 232, 0.08);
-    border-top-left-radius: 5px;
-    border-top-right-radius: 5px;
-    border-bottom-left-radius: 5px;
-    border-bottom-right-radius: 5px;
-    padding-left: 14px;
-    padding-right: 14px;
-    padding-top: 14px;
-    padding-bottom: 14px;
+    -unity-background-scale-mode: scale-to-fit;
 }
 
-.heroes-header {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 14px;
-    padding-bottom: 10px;
-    border-bottom-width: 1px;
-    border-bottom-color: rgba(95, 212, 232, 0.15);
-}
-
-.day-label {
-    font-size: 20px;
+.hero-sheet-name {
+    position: absolute;
+    left: 48%;
+    top: 19%;
+    width: 45%;
+    height: 10%;
+    font-size: 18px;
     -unity-font-style: bold;
     color: rgb(232, 227, 213);
-    letter-spacing: 2px;
+    letter-spacing: 1px;
+    -unity-text-align: upper-left;
 }
 
-.phase-label {
+.hero-sheet-class {
+    position: absolute;
+    left: 48%;
+    top: 27%;
+    width: 45%;
+    height: 6%;
     font-size: 11px;
-    color: rgba(141, 147, 168, 0.9);
+    color: rgba(180, 190, 205, 0.85);
     letter-spacing: 2px;
-    margin-bottom: 3px;
+    -unity-text-align: upper-left;
 }
 
-.heroes-list { flex-direction: column; }
+.hero-sheet-attack-value, .hero-sheet-willpower-value {
+    position: absolute;
+    left: 74.5%;
+    width: 19%;
+    height: 10%;
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: rgb(224, 228, 236);
+    -unity-text-align: middle-center;
+}
 
-.hero-row {
-    flex-direction: row;
-    align-items: center;
-    padding-left: 10px;
-    padding-right: 10px;
-    padding-top: 9px;
-    padding-bottom: 9px;
-    margin-bottom: 5px;
+.hero-sheet-attack-value    { top: 48.5%; }
+.hero-sheet-willpower-value { top: 69%; }
+
+.hero-sheet-inventory {
+    position: absolute;
+    left: 4%;
+    top: 4%;
+    font-size: 13px;
+    color: rgb(224, 181, 82);
+    background-color: rgba(11, 15, 25, 0.75);
+    padding-left: 6px;
+    padding-right: 6px;
+    padding-top: 2px;
+    padding-bottom: 2px;
     border-top-left-radius: 4px;
     border-top-right-radius: 4px;
     border-bottom-left-radius: 4px;
     border-bottom-right-radius: 4px;
-    background-color: rgba(255, 255, 255, 0.04);
-    transition-property: background-color;
-    transition-duration: 0.18s;
 }
 
-.hero-row:hover { background-color: rgba(95, 212, 232, 0.12); }
-.hero-row-selected { background-color: rgba(95, 212, 232, 0.16); }
-.hero-down { opacity: 0.35; }
-
-.hero-dot {
-    width: 12px;
-    height: 12px;
-    border-top-left-radius: 6px;
-    border-top-right-radius: 6px;
-    border-bottom-left-radius: 6px;
-    border-bottom-right-radius: 6px;
-    margin-right: 11px;
-}
-
-.hero-name {
-    font-size: 15px;
-    color: rgb(224, 228, 236);
-    flex-grow: 1;
-}
-
-.hero-stats {
-    font-size: 14px;
-    color: rgba(160, 168, 186, 0.95);
-    margin-left: 12px;
-}
-
-.hero-item-badge {
+.hero-sheet-nav {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    width: 28px;
+    height: 28px;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-left: 0;
+    margin-right: 0;
     font-size: 12px;
-    color: rgb(224, 181, 82);
-    margin-left: 8px;
+    color: rgb(224, 228, 236);
+    background-color: rgba(11, 15, 25, 0.8);
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+    border-bottom-left-radius: 14px;
+    border-bottom-right-radius: 14px;
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-left-color: rgba(224, 181, 82, 0.4);
+    border-right-color: rgba(224, 181, 82, 0.4);
+    border-top-color: rgba(224, 181, 82, 0.5);
+    border-bottom-color: rgba(224, 181, 82, 0.25);
+    align-items: center;
+    justify-content: center;
+    transition-property: background-color, scale;
+    transition-duration: 0.15s;
 }
+
+.hero-sheet-nav:hover { background-color: rgba(52, 68, 96, 0.9); scale: 1.08 1.08; }
+.hero-sheet-nav-prev { left: -14px; }
+.hero-sheet-nav-next { right: -14px; }
 
 /* ══════════ BAS : objectif + actions ══════════ */
 .bottom-bar {

@@ -40,7 +40,7 @@ public class HeroData : ScriptableObject
     [Tooltip("Couleur du pion sur la carte et de la fiche dans l'interface")]
     public Color tokenColor = new Color(0.55f, 0.6f, 0.7f);
 
-    [Tooltip("Portrait du heros (a venir)")]
+    [Tooltip("Illustration complete de la fiche du heros (cadre + portrait + icones), une image par Veilleur. Chargee automatiquement depuis Assets/Art/HeroCards/{id}.png a l'import.")]
     public Sprite avatar;
 
     [TextArea]

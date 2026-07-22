@@ -40,7 +40,6 @@ public class ChronicleData : ScriptableObject
 
     [Header("Regles")]
     public int cyclesPerDay = 6;
-    public int bonusCyclesPerDay = 3;
     public int rustStartLevel = 0;
     public int rustLossThreshold = 12;
     public int rustPerNight = 1;

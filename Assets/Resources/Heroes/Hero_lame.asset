@@ -23,6 +23,6 @@ MonoBehaviour:
   cyclesPerDay: 6
   ability: 1
   tokenColor: {r: 0.41960785, g: 0.78039217, b: 1, a: 1}
-  avatar: {fileID: 0}
+  avatar: {fileID: 5459930188224806959, guid: edcde36a7f403447b8a5d93995c764ec, type: 3}
   description: "Encaisse les coups. Forte au corps-\xE0-corps. Rempart : r\xE9duit
     d'1 les d\xE9g\xE2ts qu'elle encaisse."

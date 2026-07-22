@@ -26,11 +26,15 @@ public class GameUIToolkit : MonoBehaviour
     [Tooltip("Largeur du bandeau du bas (objectif + actions), en % de l'ecran")]
     [Range(20f, 90f)] public float bottomBarWidthPercent = 50f;
 
-    [Tooltip("Largeur du panneau des Veilleurs (gauche), en pixels")]
-    public float heroesPanelWidth = 240f;
+    [Tooltip("Largeur de la fiche detaillee du Veilleur selectionne, en pixels (la hauteur suit le ratio de l'illustration)")]
+    public float heroSheetWidth = 480f;
 
     [Tooltip("Marge exterieure des panneaux, en pixels")]
     public float panelMargin = 16f;
+
+    // Ratio largeur/hauteur de la maquette de fiche heros (HeroData.avatar).
+    // La hauteur du panneau en decoule pour ne jamais deformer l'illustration.
+    private const float HeroSheetAspect = 967f / 1699f;
 
     private GameState state;
     private TurnController turns;
@@ -52,14 +56,17 @@ public class GameUIToolkit : MonoBehaviour
     private bool showingNarrative;
 
     // --- References aux elements ---
-    private VisualElement rustTrack, aetherTrack, aetherTokens, heroesList;
-    private Label dayLabel, phaseLabel, rustValue, objectiveText, actionContext;
+    private VisualElement rustTrack, aetherTrack, aetherTokens;
+    private Label phaseLabel, rustValue, objectiveText, actionContext;
     private VisualElement actionButtons, objectiveBar, actionBar, overlay;
+
+    private VisualElement heroSheetPanel;
+    private Label heroSheetName, heroSheetClass, heroSheetAttack, heroSheetWillpower, heroSheetInventory;
 
     private VisualElement narrativeCard, participationModal, combatModal, gameoverModal;
     private Label narrativeTextLabel, participationTextLabel, combatTitle;
     private Label enemyName, enemyHpText, combatLogLabel;
-    private VisualElement enemyHpFill, combatHeroesList, combatDecision;
+    private VisualElement enemyHpFill, combatHeroesList;
     private Label gameoverTitle, gameoverText, gameoverStats;
     private Button restartBtn, quitBtn;
 
@@ -119,11 +126,11 @@ public class GameUIToolkit : MonoBehaviour
             bottomBar.style.bottom = panelMargin;
         }
 
-        var heroesPanel = root.Q<VisualElement>("heroes-panel");
-        if (heroesPanel != null)
+        if (heroSheetPanel != null)
         {
-            heroesPanel.style.width = heroesPanelWidth;
-            heroesPanel.style.left = panelMargin;
+            heroSheetPanel.style.width = heroSheetWidth;
+            heroSheetPanel.style.height = heroSheetWidth * HeroSheetAspect;
+            heroSheetPanel.style.left = panelMargin;
         }
     }
 
@@ -133,8 +140,14 @@ public class GameUIToolkit : MonoBehaviour
         rustValue     = root.Q<Label>("rust-value");
         aetherTrack   = root.Q<VisualElement>("aether-track");
         aetherTokens  = root.Q<VisualElement>("aether-tokens");
-        heroesList    = root.Q<VisualElement>("heroes-list");
-        dayLabel      = root.Q<Label>("day-label");
+
+        heroSheetPanel     = root.Q<VisualElement>("hero-sheet-panel");
+        heroSheetName      = root.Q<Label>("hero-sheet-name");
+        heroSheetClass     = root.Q<Label>("hero-sheet-class");
+        heroSheetAttack    = root.Q<Label>("hero-sheet-attack");
+        heroSheetWillpower = root.Q<Label>("hero-sheet-willpower");
+        heroSheetInventory = root.Q<Label>("hero-sheet-inventory");
+
         phaseLabel    = root.Q<Label>("phase-label");
         objectiveBar  = root.Q<VisualElement>("objective-bar");
         objectiveText = root.Q<Label>("objective-text");
@@ -154,7 +167,6 @@ public class GameUIToolkit : MonoBehaviour
         enemyHpText      = root.Q<Label>("enemy-hp-text");
         combatHeroesList = root.Q<VisualElement>("combat-heroes");
         combatLogLabel   = root.Q<Label>("combat-log");
-        combatDecision   = root.Q<VisualElement>("combat-decision");
         gameoverModal    = root.Q<VisualElement>("gameover-modal");
         gameoverTitle    = root.Q<Label>("gameover-title");
         gameoverText     = root.Q<Label>("gameover-text");
@@ -165,6 +177,9 @@ public class GameUIToolkit : MonoBehaviour
 
     private void WireButtons()
     {
+        root.Q<Button>("hero-sheet-prev").clicked += () => CycleHero(-1);
+        root.Q<Button>("hero-sheet-next").clicked += () => CycleHero(1);
+
         root.Q<Button>("narrative-continue").clicked += () =>
         {
             showingNarrative = false;
@@ -182,22 +197,6 @@ public class GameUIToolkit : MonoBehaviour
         {
             string next = turns.pendingParticipants.FirstOrDefault();
             if (next != null) turns.SetParticipation(next, false);
-            RefreshAll();
-        };
-
-        root.Q<Button>("btn-bonus").clicked += () =>
-        {
-            var c = turns.activeCombat;
-            string hero = c?.pendingDecisions.FirstOrDefault();
-            if (hero != null) turns.CombatUseBonusCycle(hero);
-            RefreshAll();
-        };
-
-        root.Q<Button>("btn-retire").clicked += () =>
-        {
-            var c = turns.activeCombat;
-            string hero = c?.pendingDecisions.FirstOrDefault();
-            if (hero != null) turns.CombatRetire(hero);
             RefreshAll();
         };
 
@@ -242,7 +241,6 @@ public class GameUIToolkit : MonoBehaviour
         aetherTrack.Clear();
 
         int maxC = turns.cyclesPerDay;
-        int maxB = turns.bonusCyclesPerDay;
 
         for (int i = 0; i < maxC; i++)
         {
@@ -250,23 +248,6 @@ public class GameUIToolkit : MonoBehaviour
             c.AddToClassList("aether-cell");
 
             var lbl = new Label((maxC - i).ToString());
-            lbl.AddToClassList("aether-cell-label");
-            c.Add(lbl);
-
-            aetherTrack.Add(c);
-        }
-
-        var sep = new VisualElement();
-        sep.AddToClassList("aether-separator");
-        aetherTrack.Add(sep);
-
-        for (int i = 0; i < maxB; i++)
-        {
-            var c = new VisualElement();
-            c.AddToClassList("aether-cell");
-            c.AddToClassList("aether-cell-bonus");
-
-            var lbl = new Label("◆");
             lbl.AddToClassList("aether-cell-label");
             c.Add(lbl);
 
@@ -286,7 +267,8 @@ public class GameUIToolkit : MonoBehaviour
 
         RefreshRust();
         RefreshAether();
-        RefreshHeroes();
+        RefreshPhase();
+        RefreshHeroSheet();
         RefreshObjective();
         RefreshActions();
         RefreshModals();
@@ -344,7 +326,7 @@ public class GameUIToolkit : MonoBehaviour
     {
         aetherTokens.Clear();
 
-        int total = turns.cyclesPerDay + turns.bonusCyclesPerDay;
+        int total = turns.cyclesPerDay;
         var slotOccupancy = new Dictionary<int, int>();
 
         // Le heros selectionne est traite en dernier : quand plusieurs pions
@@ -356,7 +338,7 @@ public class GameUIToolkit : MonoBehaviour
 
         foreach (var (h, i) in ordered)
         {
-            int remaining = h.cyclesRemaining + h.bonusCyclesLeft;
+            int remaining = h.cyclesRemaining;
             int slot = Mathf.Clamp(total - remaining, 0, total - 1);
 
             slotOccupancy.TryGetValue(slot, out int stackIndex);
@@ -379,52 +361,54 @@ public class GameUIToolkit : MonoBehaviour
         }
     }
 
-    private void RefreshHeroes()
+    private void RefreshPhase()
     {
-        heroesList.Clear();
+        phaseLabel.text = turns.phase == GamePhase.Night ? "NUIT" : "JOUR";
+    }
 
-        for (int i = 0; i < state.heroes.Count; i++)
+    // Fiche detaillee du Veilleur actuellement selectionne. Les fleches
+    // de la fiche (hero-sheet-prev/next) permettent de changer de heros.
+    private void RefreshHeroSheet()
+    {
+        HeroState h = selectedHeroId != null ? state.GetHero(selectedHeroId) : null;
+        HeroData data = selectedHeroId != null ? turns.GetHeroData(selectedHeroId) : null;
+
+        bool show = h != null && data != null;
+        Show(heroSheetPanel, show);
+        if (!show) return;
+
+        heroSheetName.text = data.displayName;
+        heroSheetClass.text = data.className;
+        heroSheetAttack.text = $"{data.attackPower}";
+        heroSheetWillpower.text = $"{Mathf.Max(0, h.willpower)} / {data.startingWillpower}";
+
+        Show(heroSheetInventory, h.inventory.Count > 0);
+        if (h.inventory.Count > 0) heroSheetInventory.text = $"◈{h.inventory.Count}";
+
+        heroSheetPanel.style.backgroundImage = data.avatar != null
+            ? new StyleBackground(data.avatar)
+            : new StyleBackground(StyleKeyword.None);
+    }
+
+    // Passe au Veilleur suivant/precedent (ignore ceux tombes). Remplace
+    // l'ancienne liste cliquable de heroes-panel : on cycle depuis la fiche.
+    private void CycleHero(int direction)
+    {
+        if (state.heroes.Count == 0) return;
+
+        int idx = state.heroes.FindIndex(hh => hh.heroId == selectedHeroId);
+        if (idx < 0) idx = 0;
+
+        for (int step = 0; step < state.heroes.Count; step++)
         {
-            HeroState h = state.heroes[i];
-            int idx = i;
-
-            var row = new VisualElement();
-            row.AddToClassList("hero-row");
-            if (h.heroId == selectedHeroId) row.AddToClassList("hero-row-selected");
-            if (h.IsDown) row.AddToClassList("hero-down");
-
-            var dot = new VisualElement();
-            dot.AddToClassList("hero-dot");
-            dot.style.backgroundColor = HeroColorFor(i, h.heroId);
-            row.Add(dot);
-
-            var name = new Label(h.heroId);
-            name.AddToClassList("hero-name");
-            row.Add(name);
-
-            if (h.inventory.Count > 0)
+            idx = (idx + direction + state.heroes.Count) % state.heroes.Count;
+            if (!state.heroes[idx].IsDown)
             {
-                var badge = new Label($"◈{h.inventory.Count}");
-                badge.AddToClassList("hero-item-badge");
-                row.Add(badge);
-            }
-
-            var stats = new Label($"♥{h.willpower}");
-            stats.AddToClassList("hero-stats");
-            row.Add(stats);
-
-            row.RegisterCallback<ClickEvent>(_ =>
-            {
-                if (state.heroes[idx].IsDown) return;
                 selectedHeroId = state.heroes[idx].heroId;
                 RefreshAll();
-            });
-
-            heroesList.Add(row);
+                return;
+            }
         }
-
-        dayLabel.text = $"JOUR {turns.day}";
-        phaseLabel.text = turns.phase == GamePhase.Night ? "NUIT" : "JOUR";
     }
 
     private void RefreshObjective()
@@ -578,16 +562,6 @@ public class GameUIToolkit : MonoBehaviour
 
         // Dernier evenement du combat
         combatLogLabel.text = c.log.Count > 0 ? c.log[c.log.Count - 1] : "";
-
-        bool decision = c.status == CombatStatus.AwaitingDecisions;
-        Show(combatDecision, decision);
-
-        if (decision)
-        {
-            string hero = c.pendingDecisions.FirstOrDefault();
-            if (hero != null)
-                combatLogLabel.text = $"{hero} n'a plus de Cycle d'Æther.";
-        }
     }
 
     private void FillGameOver()
@@ -627,7 +601,7 @@ public class GameUIToolkit : MonoBehaviour
         HeroState h = selectedHeroId != null ? state.GetHero(selectedHeroId) : null;
         if (h == null) { map.HighlightReachable(null); return; }
 
-        int budget = h.cyclesRemaining + h.bonusCyclesLeft;
+        int budget = h.cyclesRemaining;
         map.HighlightReachable(state.ReachableWithinBudget(h.currentRegionId, budget));
     }
 

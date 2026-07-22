@@ -99,7 +99,6 @@ public class ChronicleSettingsDTO
     public string startRegionId;
     public string citadelleId;
     public int cyclesPerDay;
-    public int bonusCyclesPerDay;
     public int rustStartLevel;
     public int rustLossThreshold;
     public int rustPerNight;
@@ -149,6 +148,12 @@ public static class VeilleursImporters
     private const string CreaturesFolder = "Assets/Resources/Creatures";
     private const string HeroesFolder = "Assets/Resources/Heroes";
     private const string ChroniclesFolder = "Assets/Resources/Chronicles";
+
+    // Illustration complete de fiche attendue pour un heros donne :
+    // Assets/Art/HeroCards/{id}.png (cadre + portrait + icones, texture
+    // importee en Sprite (2D and UI)). Re-derive a chaque import pour ne
+    // jamais dependre d'une assignation manuelle qui serait perdue.
+    private const string HeroCardsFolder = "Assets/Art/HeroCards";
 
     // ===================== CREATURES =====================
 
@@ -225,6 +230,7 @@ public static class VeilleursImporters
             h.ability = ParseAbility(dto.ability);
             h.tokenColor = ParseColor(dto.tokenColor);
             h.description = dto.description;
+            h.avatar = LoadHeroCardArt(dto.id);
 
             AssetDatabase.CreateAsset(h, $"{HeroesFolder}/Hero_{dto.id}.asset");
         }
@@ -278,7 +284,6 @@ public static class VeilleursImporters
             chronicle.startRegionId = dto.settings.startRegionId;
             chronicle.citadelleId = dto.settings.citadelleId;
             chronicle.cyclesPerDay = dto.settings.cyclesPerDay;
-            chronicle.bonusCyclesPerDay = dto.settings.bonusCyclesPerDay;
             chronicle.rustStartLevel = dto.settings.rustStartLevel;
             chronicle.rustLossThreshold = dto.settings.rustLossThreshold;
             chronicle.rustPerNight = dto.settings.rustPerNight;
@@ -449,6 +454,15 @@ public static class VeilleursImporters
         if (System.Enum.TryParse(s, out HeroAbility a)) return a;
         Debug.LogWarning($"Aptitude inconnue : '{s}', 'None' utilisee par defaut.");
         return HeroAbility.None;
+    }
+
+    private static Sprite LoadHeroCardArt(string heroId)
+    {
+        string path = $"{HeroCardsFolder}/{heroId}.png";
+        var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        if (sprite == null)
+            Debug.LogWarning($"Illustration de fiche introuvable pour '{heroId}' : {path} (texture attendue en Sprite (2D and UI)).");
+        return sprite;
     }
 
     private static Color ParseColor(string hex)

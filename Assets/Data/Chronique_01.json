@@ -8,7 +8,6 @@
       "startRegionId": "hauts_plateaux",
       "citadelleId": "coeur_citadelle",
       "cyclesPerDay": 6,
-      "bonusCyclesPerDay": 3,
       "rustStartLevel": 0,
       "rustLossThreshold": 12,
       "rustPerNight": 1,

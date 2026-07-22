@@ -277,7 +277,6 @@ public class ChronicleEventEngine
             case "rustPerNight":      turns.rustPerNight = value; break;
             case "rustPerBreach":     turns.rustPerBreach = value; break;
             case "rustPerKill":       turns.rustPerKill = value; break;
-            case "bonusCyclesPerDay": turns.bonusCyclesPerDay = value; break;
         }
     }
 

@@ -13,12 +13,6 @@ public class HeroState
     public int cyclesRemaining;
     public int willpower;
 
-    // Les "heures de la nuit" facon Andor : quand les Cycles normaux sont
-    // epuises, le heros peut puiser dans 3 Cycles bonus, chacun coutant
-    // 1 point de volonte.
-    public int bonusCyclesLeft;
-    public const int MaxBonusCycles = 3;
-
     // Inventaire individuel : chaque heros porte ses propres objets
     public List<string> inventory = new List<string>();
 
@@ -28,15 +22,11 @@ public class HeroState
         this.currentRegionId = startRegionId;
         this.cyclesRemaining = startingCycles;
         this.willpower = willpower;
-        this.bonusCyclesLeft = MaxBonusCycles;
     }
 
     public bool IsDown => willpower <= 0;
 
-    // Cascade de depense d'UN Cycle, reutilisable par le deplacement ET le combat :
-    //  - Cycle normal si dispo (volonte inchangee)
-    //  - sinon Cycle bonus (-1 volonte)
-    //  - sinon echec (bloque)
+    // Depense d'UN Cycle, reutilisable par le deplacement ET le combat.
     public bool SpendOneCycle()
     {
         if (cyclesRemaining > 0)
@@ -44,17 +34,11 @@ public class HeroState
             cyclesRemaining--;
             return true;
         }
-        if (bonusCyclesLeft > 0)
-        {
-            bonusCyclesLeft--;
-            willpower--;              // chaque Cycle bonus coute 1 volonte
-            return true;
-        }
         return false;                // plus rien a depenser
     }
 
-    // Peut-il encore depenser au moins un Cycle (normal ou bonus) ?
-    public bool CanSpendCycle => cyclesRemaining > 0 || bonusCyclesLeft > 0;
+    // Peut-il encore depenser au moins un Cycle ?
+    public bool CanSpendCycle => cyclesRemaining > 0;
 
     // Depenser plusieurs Cycles d'un coup (ex: cout d'entree d'une region).
     // Renvoie true seulement si TOUT a pu etre paye.
@@ -208,13 +192,13 @@ public class GameState
 
         hero.SpendCycles(cost);
         hero.currentRegionId = targetRegionId;
-        return ActionResult.Ok($"{heroId} entre dans {targetRegionId} (-{cost}, cycles {hero.cyclesRemaining}, bonus {hero.bonusCyclesLeft}, volonte {hero.willpower}).");
+        return ActionResult.Ok($"{heroId} entre dans {targetRegionId} (-{cost}, cycles {hero.cyclesRemaining}, volonte {hero.willpower}).");
     }
 
-    // Verifie qu'un heros peut payer 'amount' Cycles au total (normaux + bonus).
+    // Verifie qu'un heros peut payer 'amount' Cycles.
     private bool HasEnoughCycles(HeroState hero, int amount)
     {
-        return hero.cyclesRemaining + hero.bonusCyclesLeft >= amount;
+        return hero.cyclesRemaining >= amount;
     }
 
     // --- ACTION : faire progresser la Rouille ---

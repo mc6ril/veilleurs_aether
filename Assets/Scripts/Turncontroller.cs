@@ -6,12 +6,12 @@ using System.Linq;
 // ce sont les joueurs (ou l'UI) qui declenchent les actions.
 //
 // LE JOUR : ordre libre. N'importe quel heros peut se deplacer, attaquer
-//   ou passer. Chaque action consomme des Cycles (cascade normal -> bonus).
+//   ou passer. Chaque action consomme des Cycles.
 // LA NUIT : tombe quand plus aucun heros ne peut ou ne veut agir. Elle
 //   enchaine automatiquement : Rouille +N, deplacement des creatures
 //   (ordre croissant de moveOrder, saut des cases occupees, +N Rouille et
 //   disparition si elles atteignent la Citadelle), verification de defaite,
-//   puis rechargement des Cycles et des bonus.
+//   puis rechargement des Cycles.
 
 public enum GamePhase { Day, AwaitingCombatParticipants, Combat, Night, GameOver }
 public enum GameEndReason { None, RustMax, AllHeroesDown, Victory }
@@ -45,7 +45,6 @@ public class TurnController
 
     // Parametres regles
     public int cyclesPerDay = 6;
-    public int bonusCyclesPerDay = 3;
     public int rustPerNight = 1;
     public int rustPerBreach = 1;      // Rouille gagnee quand une creature atteint la Citadelle
     public int rustPerKill = 1;        // Rouille gagnee quand les heros tuent une creature
@@ -282,7 +281,6 @@ public class TurnController
                 attackPower = GetHeroAttackPower(h),
                 willpower = h.willpower,
                 cyclesRemaining = h.cyclesRemaining,
-                bonusCyclesLeft = h.bonusCyclesLeft,
                 range = GetHeroRange(h),
                 ability = GetHeroAbility(h),
                 retired = false
@@ -373,27 +371,8 @@ public class TurnController
             EndCombat();
     }
 
-    // Relais des decisions de combat (l'UI appelle ces methodes)
-    public ActionResult CombatUseBonusCycle(string heroId)
-    {
-        if (phase != GamePhase.Combat || activeCombat == null)
-            return ActionResult.Fail("Aucun combat en cours.");
-        activeCombat.DecidePuiseBonus(heroId);
-        PumpCombat();
-        return ActionResult.Ok();
-    }
-
-    public ActionResult CombatRetire(string heroId)
-    {
-        if (phase != GamePhase.Combat || activeCombat == null)
-            return ActionResult.Fail("Aucun combat en cours.");
-        activeCombat.DecideRetire(heroId);
-        PumpCombat();
-        return ActionResult.Ok();
-    }
-
     // Etape finale : RECONCILIATION.
-    // On repercute volonte / cycles / bonus des CombatHero vers les HeroState,
+    // On repercute volonte / cycles des CombatHero vers les HeroState,
     // et on retire la creature si elle est vaincue.
     private void EndCombat()
     {
@@ -403,7 +382,6 @@ public class TurnController
             {
                 h.willpower = ch.willpower;
                 h.cyclesRemaining = ch.cyclesRemaining;
-                h.bonusCyclesLeft = ch.bonusCyclesLeft;
             }
         }
 
@@ -616,13 +594,12 @@ public class TurnController
         {
             if (h.IsDown) continue;
             h.cyclesRemaining = cyclesPerDay;
-            h.bonusCyclesLeft = bonusCyclesPerDay;
         }
         passedHeroes.Clear();
 
         day++;
         phase = GamePhase.Day;
-        log.Add($"--- Aube du jour {day} : Cycles et bonus recharges ---");
+        log.Add($"--- Aube du jour {day} : Cycles recharges ---");
     }
 
     private void MoveCreatures()

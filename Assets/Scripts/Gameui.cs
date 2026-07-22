@@ -124,7 +124,7 @@ public class GameUI : MonoBehaviour
         HeroState h = selectedHeroId != null ? state.GetHero(selectedHeroId) : null;
         if (h == null) { map.HighlightReachable(null); return; }
 
-        int budget = h.cyclesRemaining + h.bonusCyclesLeft;
+        int budget = h.cyclesRemaining;
         map.HighlightReachable(state.ReachableWithinBudget(h.currentRegionId, budget));
     }
 
@@ -320,8 +320,7 @@ public class GameUI : MonoBehaviour
         Fill(new Rect(x, AETHER_H - 1, w, 1), C_EDGE);
 
         int maxC = turns.cyclesPerDay;
-        int maxB = turns.bonusCyclesPerDay;
-        int total = maxC + maxB;
+        int total = maxC;
 
         // Libelles
         GUI.color = C_AETHER;
@@ -341,22 +340,17 @@ public class GameUI : MonoBehaviour
 
         for (int i = 0; i < total; i++)
         {
-            bool isBonus = i >= maxC;
             var cell = new Rect(trackX + i * slotW + 1.5f, trackY, slotW - 3f, trackH);
 
-            Fill(cell, isBonus ? C_FAILLE_D : C_AETHER_D);
-            Frame(cell, isBonus ? new Color(C_FAILLE.r, C_FAILLE.g, C_FAILLE.b, 0.45f)
-                                : new Color(C_AETHER.r, C_AETHER.g, C_AETHER.b, 0.35f));
+            Fill(cell, C_AETHER_D);
+            Frame(cell, new Color(C_AETHER.r, C_AETHER.g, C_AETHER.b, 0.35f));
 
             // Numero du cran
             GUI.color = new Color(1, 1, 1, 0.35f);
             GUI.Label(new Rect(cell.x, cell.y + 2, cell.width, 14),
-                      isBonus ? "◆" : (maxC - i).ToString(), smallStyle);
+                      (maxC - i).ToString(), smallStyle);
             GUI.color = Color.white;
         }
-
-        // Separation Cycles / bonus
-        Fill(new Rect(trackX + maxC * slotW - 1f, trackY - 3f, 2f, trackH + 6f), C_GOLD);
 
         // Les jetons des heros
         for (int i = 0; i < state.heroes.Count; i++)
@@ -365,7 +359,7 @@ public class GameUI : MonoBehaviour
             Color hc = h.IsDown ? Color.gray : HeroColor(i);
 
             // Position : combien de crans lui reste-t-il ?
-            int remaining = h.cyclesRemaining + h.bonusCyclesLeft;
+            int remaining = h.cyclesRemaining;
             int slot = Mathf.Clamp(total - remaining, 0, total - 1);
 
             float cx = trackX + slot * slotW + slotW * 0.5f;
@@ -376,7 +370,7 @@ public class GameUI : MonoBehaviour
             for (int j = 0; j < i; j++)
             {
                 HeroState o = state.heroes[j];
-                int oRem = o.cyclesRemaining + o.bonusCyclesLeft;
+                int oRem = o.cyclesRemaining;
                 if (Mathf.Clamp(total - oRem, 0, total - 1) == slot) stack++;
             }
 
@@ -537,7 +531,7 @@ public class GameUI : MonoBehaviour
         {
             GUILayout.Label(h.currentRegionId, logStyle);
             GUILayout.Space(4);
-            GUILayout.Label($"Cycles {h.cyclesRemaining}  ·  Bonus {h.bonusCyclesLeft}", logStyle);
+            GUILayout.Label($"Cycles {h.cyclesRemaining}", logStyle);
 
             if (h.inventory.Count > 0)
             {
@@ -608,26 +602,6 @@ public class GameUI : MonoBehaviour
             GUI.color = ch.IsDown ? Color.gray : C_TEXT;
             GUILayout.Label($"{ch.name}  ♥{ch.willpower}  ·  {ch.cyclesRemaining} cycles  ·  {st}", logStyle);
             GUI.color = Color.white;
-        }
-
-        GUILayout.Space(8);
-
-        if (c.status == CombatStatus.AwaitingDecisions)
-        {
-            string hero = c.pendingDecisions.FirstOrDefault();
-            if (hero != null)
-            {
-                GUI.color = C_GOLD;
-                GUILayout.Label($"{hero} n'a plus de Cycle.", objStyle);
-                GUI.color = Color.white;
-
-                GUILayout.BeginHorizontal();
-                if (GUILayout.Button("Puiser (−1 ♥)", btnStyle, GUILayout.Height(32)))
-                { turns.CombatUseBonusCycle(hero); RefreshView(); }
-                if (GUILayout.Button("Se retirer", btnStyle, GUILayout.Height(32)))
-                { turns.CombatRetire(hero); RefreshView(); }
-                GUILayout.EndHorizontal();
-            }
         }
 
         GUILayout.EndArea();

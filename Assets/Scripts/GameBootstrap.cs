@@ -151,7 +151,6 @@ public class GameBootstrap : MonoBehaviour
         turns = new TurnController(game, game.GetAdjacency(), chronicle.citadelleId)
         {
             cyclesPerDay = chronicle.cyclesPerDay,
-            bonusCyclesPerDay = chronicle.bonusCyclesPerDay,
             rustPerNight = chronicle.rustPerNight,
             rustPerBreach = chronicle.rustPerBreach,
             rustPerKill = chronicle.rustPerKill,

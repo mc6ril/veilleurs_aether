@@ -2,20 +2,18 @@ using System.Collections.Generic;
 using System.Linq;
 
 // C# PUR : chef d'orchestre d'une phase de combat.
-// Machine a etats qui SE MET EN PAUSE pour les decisions du joueur.
 //
 // Cycle d'un round :
 //   1) Phase de PAIEMENT : chaque heros actif paie 1 Cycle.
-//        - s'il a un Cycle normal -> il le depense, aucun choix.
-//        - s'il est a sec -> DECISION requise : puiser un bonus (-1 volonte)
-//          ou se retirer. Le controleur passe en AwaitingDecisions et attend.
-//   2) Quand tous les paiements sont regles -> ReadyToRoll.
+//        - s'il a un Cycle normal -> il le depense.
+//        - s'il est a sec -> retrait automatique, aucune decision a prendre.
+//   2) ReadyToRoll.
 //   3) rollRound() lance les des, resout le round, puis relance un round
 //      (ou termine si victoire / defaite).
 //   Fuite totale : si apres paiement plus aucun heros actif mais au moins
 //   un vivant -> l'ennemi regenere et le combat se termine (Fled).
 
-public enum CombatStatus { AwaitingDecisions, ReadyToRoll, Finished }
+public enum CombatStatus { ReadyToRoll, Finished }
 public enum CombatFinalOutcome { None, HeroesWin, HeroesDefeated, Fled }
 
 // Un combattant heros, adosse a l'etat de cycles/volonte.
@@ -32,7 +30,6 @@ public class CombatHero : IDamageable
     public int attackPower;       // bonus fixe ajoute au meilleur de
     public int willpower;
     public int cyclesRemaining;
-    public int bonusCyclesLeft;
     public CombatRange range;
     public HeroAbility ability = HeroAbility.None;
     public bool retired;
@@ -40,7 +37,6 @@ public class CombatHero : IDamageable
     public bool IsDown => willpower <= 0;
     public bool IsActive => !IsDown && !retired;
     public bool HasNormalCycle => cyclesRemaining > 0;
-    public bool HasBonus => bonusCyclesLeft > 0;
 }
 
 public class CombatEnemy
@@ -57,12 +53,9 @@ public class CombatEnemy
 
 public class CombatController
 {
-    public CombatStatus status = CombatStatus.AwaitingDecisions;
+    public CombatStatus status = CombatStatus.ReadyToRoll;
     public CombatFinalOutcome outcome = CombatFinalOutcome.None;
     public List<string> log = new List<string>();
-
-    // Les heros a sec en attente d'une decision (puiser / se retirer).
-    public List<string> pendingDecisions = new List<string>();
 
     public List<CombatHero> heroes;
     public CombatEnemy enemy;
@@ -76,59 +69,22 @@ public class CombatController
         BeginRound();
     }
 
-    // Debut de round : phase de paiement.
+    // Debut de round : phase de paiement. Un heros a sec est retire
+    // automatiquement du combat, sans decision a prendre.
     private void BeginRound()
     {
-        pendingDecisions.Clear();
         foreach (var h in heroes.Where(x => x.IsActive))
         {
             if (h.HasNormalCycle)
-                h.cyclesRemaining--;           // paie sans choix
+                h.cyclesRemaining--;
             else
-                pendingDecisions.Add(h.name);  // a sec -> decision requise
+            {
+                h.retired = true;
+                log.Add($"{h.name} n'a plus de Cycle -> retrait automatique.");
+            }
         }
 
-        if (pendingDecisions.Count > 0)
-            status = CombatStatus.AwaitingDecisions;
-        else
-            AfterPayment();
-    }
-
-    // --- Reponses du joueur (ou de l'UI) pour un heros a sec ---
-
-    // Le heros puise dans un Cycle bonus (-1 volonte). S'il n'a plus de
-    // bonus, il est force de se retirer.
-    public void DecidePuiseBonus(string heroName)
-    {
-        var h = heroes.First(x => x.name == heroName);
-        if (h.HasBonus)
-        {
-            h.bonusCyclesLeft--;
-            h.willpower--;
-            log.Add($"{heroName} puise dans un Cycle bonus (-1 volonte -> {h.willpower}).");
-        }
-        else
-        {
-            h.retired = true;
-            log.Add($"{heroName} n'a plus de bonus -> retrait force.");
-        }
-        ResolvePending(heroName);
-    }
-
-    // Le heros choisit de se retirer.
-    public void DecideRetire(string heroName)
-    {
-        var h = heroes.First(x => x.name == heroName);
-        h.retired = true;
-        log.Add($"{heroName} choisit de se retirer.");
-        ResolvePending(heroName);
-    }
-
-    private void ResolvePending(string heroName)
-    {
-        pendingDecisions.RemoveAll(p => p == heroName);
-        if (pendingDecisions.Count == 0)
-            AfterPayment();
+        AfterPayment();
     }
 
     private void AfterPayment()
