@@ -18,12 +18,11 @@ MonoBehaviour:
   entryCost: 1
   isCitadelle: 0
   isFaille: 0
-  mapX: -6.2403107
-  mapY: 3.4807456616626795
+  mapX: -8.410852
+  mapY: 4.3057704
   clickRadiusOverride: 2
   neighbors:
-  - {fileID: 11400000, guid: 4dd38b782b5ba4fe4a25d43116bb3258, type: 2}
-  - {fileID: 11400000, guid: 44e940ea9284b44c79ec3f75afd6fd1e, type: 2}
+  - {fileID: 11400000, guid: 3d641cbadf7674661aa70fdce8bcdbd5, type: 2}
   containsItemIds:
   - potion_aether
   spawnCreatureIds: []

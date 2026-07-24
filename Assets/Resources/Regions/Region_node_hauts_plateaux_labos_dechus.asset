@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30e58a5a64ffb438d8a1392411fa7ef2, type: 3}
+  m_Name: Region_node_hauts_plateaux_labos_dechus
+  m_EditorClassIdentifier: Assembly-CSharp::RegionData
+  id: node_hauts_plateaux_labos_dechus
+  displayName: 
+  type: 6
+  entryCost: 1
+  isCitadelle: 0
+  isFaille: 0
+  mapX: -4.198966
+  mapY: 1.4892327
+  clickRadiusOverride: 0
+  neighbors:
+  - {fileID: 11400000, guid: 66647a37dc08a47a59d2dbb231ba1884, type: 2}
+  - {fileID: 11400000, guid: b92ee185fb8c7477dabfb90537dd2e3a, type: 2}
+  - {fileID: 11400000, guid: 3d641cbadf7674661aa70fdce8bcdbd5, type: 2}
+  containsItemIds: []
+  spawnCreatureIds: []

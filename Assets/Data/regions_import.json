@@ -8,21 +8,20 @@
       "isCitadelle": true,
       "isFaille": false,
       "neighbors": [
-        "porte_citadelle_couronne_brisee",
-        "porte_citadelle_gouffres_corrompus",
-        "porte_citadelle_terres_oxydees",
-        "porte_citadelle_desert_echos",
         "porte_citadelle_jardins_oublies",
-        "porte_citadelle_foret_verre",
         "porte_citadelle_labos_dechus",
-        "porte_citadelle_hauts_plateaux_1",
-        "porte_citadelle_hauts_plateaux_2"
+        "porte_citadelle_hauts_plateaux",
+        "porte_citadelle_couronne_brisee_3",
+        "porte_citadelle_couronne_brisee_1",
+        "porte_citadelle_couronne_brisee_2",
+        "porte_citadelle_gouffres_corrompus",
+        "porte_citadelle_terres_oxydees"
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": 0.24547741,
-      "mapY": -0.49858241157894734,
-      "clickRadiusOverride": 2.0
+      "mapX": -0.064599216,
+      "mapY": -0.00947535,
+      "clickRadiusOverride": 1.5
     },
     {
       "id": "couronne_brisee",
@@ -32,15 +31,15 @@
       "isCitadelle": false,
       "isFaille": false,
       "neighbors": [
-        "node_couronne_brisee_hauts_plateaux",
-        "node_gouffres_corrompus_couronne_brisee",
-        "porte_couronne_brisee"
+        "porte_couronne_brisee_1",
+        "porte_couronne_brisee_2",
+        "porte_citadelle_couronne_brisee_1"
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": 0.24547741,
-      "mapY": 4.591856568779904,
-      "clickRadiusOverride": 1.3
+      "mapX": -0.19379854,
+      "mapY": 4.848406,
+      "clickRadiusOverride": 2.0
     },
     {
       "id": "desert_echos",
@@ -50,15 +49,16 @@
       "isCitadelle": false,
       "isFaille": false,
       "neighbors": [
+        "terres_oxydees",
         "porte_desert_echos"
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [
         "rampant"
       ],
-      "mapX": 6.524547,
-      "mapY": -5.072225250000001,
-      "clickRadiusOverride": 2.0
+      "mapX": 6.7312665,
+      "mapY": -4.6606383,
+      "clickRadiusOverride": 3.0
     },
     {
       "id": "foret_verre",
@@ -74,8 +74,8 @@
       "spawnCreatureIds": [
         "rampant"
       ],
-      "mapX": -6.34367,
-      "mapY": -4.632949340909091,
+      "mapX": -6.8863053,
+      "mapY": -3.6270466,
       "clickRadiusOverride": 2.0
     },
     {
@@ -86,17 +86,16 @@
       "isCitadelle": false,
       "isFaille": true,
       "neighbors": [
-        "porte_gouffres_corrompus_2",
-        "porte_gouffres_corrompus_1"
+        "porte_gouffres_corrompus"
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [
         "rampant",
         "sentinelle"
       ],
-      "mapX": 6.472868,
-      "mapY": 3.9200219647129186,
-      "clickRadiusOverride": 2.0
+      "mapX": 8.281652,
+      "mapY": 4.538328,
+      "clickRadiusOverride": 2.5
     },
     {
       "id": "hauts_plateaux",
@@ -106,15 +105,14 @@
       "isCitadelle": false,
       "isFaille": false,
       "neighbors": [
-        "porte_hauts_plateaux_1",
-        "porte_hauts_plateaux_2"
+        "porte_hauts_plateaux"
       ],
       "containsItemIds": [
         "potion_aether"
       ],
       "spawnCreatureIds": [],
-      "mapX": -6.2403107,
-      "mapY": 3.4807456616626795,
+      "mapX": -8.410852,
+      "mapY": 4.3057704,
       "clickRadiusOverride": 2.0
     },
     {
@@ -125,13 +123,14 @@
       "isCitadelle": false,
       "isFaille": false,
       "neighbors": [
-        "porte_jardins_oublies"
+        "porte_jardins_oublies_2",
+        "porte_jardins_oublies_1"
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": 0.27131698,
-      "mapY": -6.648453153110048,
-      "clickRadiusOverride": 1.5
+      "mapX": -0.7881135,
+      "mapY": -6.0301476,
+      "clickRadiusOverride": 2.3
     },
     {
       "id": "labos_dechus",
@@ -149,44 +148,93 @@
       "spawnCreatureIds": [
         "sentinelle"
       ],
-      "mapX": -7.687339,
-      "mapY": -0.653621357715311,
-      "clickRadiusOverride": 1.6
-    },
-    {
-      "id": "terres_oxydees",
-      "displayName": "Les Terres Oxydées",
-      "type": "Corrupted",
-      "entryCost": 1,
-      "isCitadelle": false,
-      "isFaille": true,
-      "neighbors": [
-        "porte_terres_oxydees"
-      ],
-      "containsItemIds": [],
-      "spawnCreatureIds": [
-        "rampant",
-        "sentinelle"
-      ],
-      "mapX": 8.875968,
-      "mapY": -1.1962569431818182,
+      "mapX": -9.625323,
+      "mapY": -0.112834275,
       "clickRadiusOverride": 2.0
     },
     {
-      "id": "node_couronne_brisee_hauts_plateaux",
+      "id": "node_citadelle_gouffres_corrompus",
       "displayName": "",
       "type": "Path",
       "entryCost": 1,
       "isCitadelle": false,
       "isFaille": false,
       "neighbors": [
-        "couronne_brisee",
-        "porte_hauts_plateaux_2"
+        "porte_citadelle_gouffres_corrompus",
+        "node_gouffres_corrompus_couronne_brisee_1"
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": -1.0465124,
-      "mapY": 3.4549054752392347,
+      "mapX": 4.0180883,
+      "mapY": 1.4117132,
+      "clickRadiusOverride": 0.0
+    },
+    {
+      "id": "node_citadelle_jardins_oublies",
+      "displayName": "",
+      "type": "Path",
+      "entryCost": 1,
+      "isCitadelle": false,
+      "isFaille": false,
+      "neighbors": [
+        "porte_citadelle_jardins_oublies",
+        "porte_jardins_oublies_2"
+      ],
+      "containsItemIds": [],
+      "spawnCreatureIds": [],
+      "mapX": -0.116279125,
+      "mapY": -3.2911296,
+      "clickRadiusOverride": 0.0
+    },
+    {
+      "id": "node_couronne_brisee_hauts_plateaux_1",
+      "displayName": "",
+      "type": "Path",
+      "entryCost": 1,
+      "isCitadelle": false,
+      "isFaille": false,
+      "neighbors": [
+        "porte_hauts_plateaux",
+        "node_couronne_brisee_hauts_plateaux_2"
+      ],
+      "containsItemIds": [],
+      "spawnCreatureIds": [],
+      "mapX": -4.9999995,
+      "mapY": 3.4788966,
+      "clickRadiusOverride": 0.0
+    },
+    {
+      "id": "node_couronne_brisee_hauts_plateaux_2",
+      "displayName": "",
+      "type": "Path",
+      "entryCost": 1,
+      "isCitadelle": false,
+      "isFaille": false,
+      "neighbors": [
+        "node_couronne_brisee_hauts_plateaux_1",
+        "node_couronne_brisee_hauts_plateaux_3"
+      ],
+      "containsItemIds": [],
+      "spawnCreatureIds": [],
+      "mapX": -5.310077,
+      "mapY": 4.900085,
+      "clickRadiusOverride": 0.0
+    },
+    {
+      "id": "node_couronne_brisee_hauts_plateaux_3",
+      "displayName": "",
+      "type": "Path",
+      "entryCost": 1,
+      "isCitadelle": false,
+      "isFaille": false,
+      "neighbors": [
+        "node_couronne_brisee_hauts_plateaux_2",
+        "porte_couronne_brisee_1"
+      ],
+      "containsItemIds": [],
+      "spawnCreatureIds": [],
+      "mapX": -2.881137,
+      "mapY": 4.047372,
       "clickRadiusOverride": 0.0
     },
     {
@@ -197,81 +245,84 @@
       "isCitadelle": false,
       "isFaille": false,
       "neighbors": [
-        "porte_desert_echos",
-        "porte_terres_oxydees"
+        "porte_citadelle_terres_oxydees",
+        "porte_terres_oxydees",
+        "porte_desert_echos"
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": 5.310076,
-      "mapY": -1.7905721698564592,
+      "mapX": 4.6124034,
+      "mapY": -0.19035369,
       "clickRadiusOverride": 0.0
     },
     {
-      "id": "node_foret_verre_jardins_oublies",
+      "id": "node_gouffres_corrompus_couronne_brisee_1",
       "displayName": "",
       "type": "Path",
       "entryCost": 1,
       "isCitadelle": false,
       "isFaille": false,
       "neighbors": [
-        "porte_foret_verre",
-        "porte_jardins_oublies"
+        "node_gouffres_corrompus_couronne_brisee_2",
+        "porte_gouffres_corrompus",
+        "node_citadelle_gouffres_corrompus"
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": -2.1317835,
-      "mapY": -4.374551753947368,
+      "mapX": 4.560723,
+      "mapY": 2.9104211,
       "clickRadiusOverride": 0.0
     },
     {
-      "id": "node_gouffres_corrompus_boucle",
+      "id": "node_gouffres_corrompus_couronne_brisee_2",
       "displayName": "",
       "type": "Path",
       "entryCost": 1,
       "isCitadelle": false,
       "isFaille": false,
       "neighbors": [
-        "porte_gouffres_corrompus_2",
-        "porte_gouffres_corrompus_1"
+        "node_gouffres_corrompus_couronne_brisee_3",
+        "node_gouffres_corrompus_couronne_brisee_1"
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": 4.173125,
-      "mapY": 1.9820378113038277,
+      "mapX": 4.94832,
+      "mapY": 4.745046,
       "clickRadiusOverride": 0.0
     },
     {
-      "id": "node_gouffres_corrompus_couronne_brisee",
+      "id": "node_gouffres_corrompus_couronne_brisee_3",
       "displayName": "",
       "type": "Path",
       "entryCost": 1,
       "isCitadelle": false,
       "isFaille": false,
       "neighbors": [
-        "porte_gouffres_corrompus_1",
-        "couronne_brisee"
+        "porte_couronne_brisee_2",
+        "node_gouffres_corrompus_couronne_brisee_2"
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": 1.6925056,
-      "mapY": 3.4549054752392347,
+      "mapX": 3.113696,
+      "mapY": 3.918173,
       "clickRadiusOverride": 0.0
     },
     {
-      "id": "node_hauts_plateaux_boucle",
+      "id": "node_hauts_plateaux_labos_dechus",
       "displayName": "",
       "type": "Path",
       "entryCost": 1,
       "isCitadelle": false,
       "isFaille": false,
       "neighbors": [
-        "porte_hauts_plateaux_2",
-        "porte_hauts_plateaux_1"
+        "porte_citadelle_hauts_plateaux",
+        "node_labos_dechus_foret_verre",
+        "porte_hauts_plateaux"
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": -3.4496129,
-      "mapY": 1.9561977374401913,
+      "mapX": -4.198966,
+      "mapY": 1.4892327,
       "clickRadiusOverride": 0.0
     },
     {
@@ -282,13 +333,13 @@
       "isCitadelle": false,
       "isFaille": false,
       "neighbors": [
-        "porte_jardins_oublies",
-        "porte_desert_echos"
+        "porte_desert_echos",
+        "porte_jardins_oublies_2"
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": 2.829457,
-      "mapY": -4.374551753947368,
+      "mapX": 2.3126614,
+      "mapY": -2.4642553,
       "clickRadiusOverride": 0.0
     },
     {
@@ -299,88 +350,66 @@
       "isCitadelle": false,
       "isFaille": false,
       "neighbors": [
+        "porte_foret_verre",
         "porte_labos_dechus",
-        "porte_foret_verre"
-      ],
-      "containsItemIds": [],
-      "spawnCreatureIds": [],
-      "mapX": -4.560724,
-      "mapY": -1.7905721698564592,
-      "clickRadiusOverride": 0.0
-    },
-    {
-      "id": "node_terres_oxydees_gouffres_corrompus",
-      "displayName": "",
-      "type": "Path",
-      "entryCost": 1,
-      "isCitadelle": false,
-      "isFaille": false,
-      "neighbors": [
-        "porte_citadelle_gouffres_corrompus",
-        "porte_citadelle_terres_oxydees",
-        "porte_gouffres_corrompus_2"
-      ],
-      "containsItemIds": [],
-      "spawnCreatureIds": [],
-      "mapX": 3.1653745,
-      "mapY": 0.560849225777512,
-      "clickRadiusOverride": 0.0
-    },
-    {
-      "id": "porte_citadelle_couronne_brisee",
-      "displayName": "",
-      "type": "Path",
-      "entryCost": 1,
-      "isCitadelle": false,
-      "isFaille": false,
-      "neighbors": [
-        "porte_citadelle_gouffres_corrompus",
-        "porte_citadelle_hauts_plateaux_2",
-        "coeur_citadelle",
-        "porte_couronne_brisee"
-      ],
-      "containsItemIds": [],
-      "spawnCreatureIds": [],
-      "mapX": 0.21963786,
-      "mapY": 1.8528384550239234,
-      "clickRadiusOverride": 0.0
-    },
-    {
-      "id": "porte_citadelle_desert_echos",
-      "displayName": "",
-      "type": "Path",
-      "entryCost": 1,
-      "isCitadelle": false,
-      "isFaille": false,
-      "neighbors": [
-        "porte_citadelle_terres_oxydees",
-        "porte_citadelle_jardins_oublies",
-        "coeur_citadelle",
-        "porte_desert_echos"
-      ],
-      "containsItemIds": [],
-      "spawnCreatureIds": [],
-      "mapX": 2.39018,
-      "mapY": -2.307367625179426,
-      "clickRadiusOverride": 0.0
-    },
-    {
-      "id": "porte_citadelle_foret_verre",
-      "displayName": "",
-      "type": "Path",
-      "entryCost": 1,
-      "isCitadelle": false,
-      "isFaille": false,
-      "neighbors": [
-        "porte_citadelle_jardins_oublies",
         "porte_citadelle_labos_dechus",
-        "coeur_citadelle",
-        "porte_foret_verre"
+        "node_hauts_plateaux_labos_dechus"
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": -1.7441869,
-      "mapY": -2.3590479980263157,
+      "mapX": -4.97416,
+      "mapY": -0.112834275,
+      "clickRadiusOverride": 0.0
+    },
+    {
+      "id": "porte_citadelle_couronne_brisee_1",
+      "displayName": "",
+      "type": "Path",
+      "entryCost": 1,
+      "isCitadelle": false,
+      "isFaille": false,
+      "neighbors": [
+        "coeur_citadelle",
+        "couronne_brisee"
+      ],
+      "containsItemIds": [],
+      "spawnCreatureIds": [],
+      "mapX": 0.012919307,
+      "mapY": 1.5925915,
+      "clickRadiusOverride": 0.0
+    },
+    {
+      "id": "porte_citadelle_couronne_brisee_2",
+      "displayName": "",
+      "type": "Path",
+      "entryCost": 1,
+      "isCitadelle": false,
+      "isFaille": false,
+      "neighbors": [
+        "porte_couronne_brisee_1",
+        "coeur_citadelle"
+      ],
+      "containsItemIds": [],
+      "spawnCreatureIds": [],
+      "mapX": -1.3307494,
+      "mapY": 1.4375532,
+      "clickRadiusOverride": 0.0
+    },
+    {
+      "id": "porte_citadelle_couronne_brisee_3",
+      "displayName": "",
+      "type": "Path",
+      "entryCost": 1,
+      "isCitadelle": false,
+      "isFaille": false,
+      "neighbors": [
+        "porte_couronne_brisee_2",
+        "coeur_citadelle"
+      ],
+      "containsItemIds": [],
+      "spawnCreatureIds": [],
+      "mapX": 1.25323,
+      "mapY": 1.5150726,
       "clickRadiusOverride": 0.0
     },
     {
@@ -391,53 +420,30 @@
       "isCitadelle": false,
       "isFaille": false,
       "neighbors": [
-        "porte_citadelle_couronne_brisee",
         "coeur_citadelle",
-        "porte_gouffres_corrompus_1",
-        "node_terres_oxydees_gouffres_corrompus"
+        "node_citadelle_gouffres_corrompus"
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": 2.0025835,
-      "mapY": 1.4394017193181818,
+      "mapX": 2.5452197,
+      "mapY": 0.662359,
       "clickRadiusOverride": 0.0
     },
     {
-      "id": "porte_citadelle_hauts_plateaux_1",
+      "id": "porte_citadelle_hauts_plateaux",
       "displayName": "",
       "type": "Path",
       "entryCost": 1,
       "isCitadelle": false,
       "isFaille": false,
       "neighbors": [
-        "porte_citadelle_labos_dechus",
-        "porte_citadelle_hauts_plateaux_2",
         "coeur_citadelle",
-        "porte_hauts_plateaux_1"
+        "node_hauts_plateaux_labos_dechus"
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": -2.5969,
-      "mapY": 0.43164981321770335,
-      "clickRadiusOverride": 0.0
-    },
-    {
-      "id": "porte_citadelle_hauts_plateaux_2",
-      "displayName": "",
-      "type": "Path",
-      "entryCost": 1,
-      "isCitadelle": false,
-      "isFaille": false,
-      "neighbors": [
-        "porte_citadelle_hauts_plateaux_1",
-        "porte_citadelle_couronne_brisee",
-        "coeur_citadelle",
-        "porte_hauts_plateaux_2"
-      ],
-      "containsItemIds": [],
-      "spawnCreatureIds": [],
-      "mapX": -1.3307496,
-      "mapY": 1.4652419057416268,
+      "mapX": -2.4160204,
+      "mapY": 0.6881994,
       "clickRadiusOverride": 0.0
     },
     {
@@ -448,15 +454,13 @@
       "isCitadelle": false,
       "isFaille": false,
       "neighbors": [
-        "porte_citadelle_desert_echos",
-        "porte_citadelle_foret_verre",
         "coeur_citadelle",
-        "porte_jardins_oublies"
+        "node_citadelle_jardins_oublies"
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": 0.1937983,
-      "mapY": -2.9792026232057416,
+      "mapX": -0.16795903,
+      "mapY": -1.9732994,
       "clickRadiusOverride": 0.0
     },
     {
@@ -467,15 +471,13 @@
       "isCitadelle": false,
       "isFaille": false,
       "neighbors": [
-        "porte_citadelle_foret_verre",
-        "porte_citadelle_hauts_plateaux_1",
-        "coeur_citadelle",
-        "porte_labos_dechus"
+        "node_labos_dechus_foret_verre",
+        "coeur_citadelle"
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": -2.829458,
-      "mapY": -0.5761016426435407,
+      "mapX": -2.7002585,
+      "mapY": -0.47459185,
       "clickRadiusOverride": 0.0
     },
     {
@@ -486,19 +488,35 @@
       "isCitadelle": false,
       "isFaille": false,
       "neighbors": [
-        "porte_citadelle_desert_echos",
         "coeur_citadelle",
-        "node_terres_oxydees_gouffres_corrompus",
-        "porte_terres_oxydees"
+        "node_desert_echos_terres_oxydees"
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": 3.423772,
-      "mapY": -0.6019417165071771,
+      "mapX": 2.674418,
+      "mapY": -0.55211127,
       "clickRadiusOverride": 0.0
     },
     {
-      "id": "porte_couronne_brisee",
+      "id": "porte_couronne_brisee_1",
+      "displayName": "",
+      "type": "Path",
+      "entryCost": 1,
+      "isCitadelle": false,
+      "isFaille": false,
+      "neighbors": [
+        "node_couronne_brisee_hauts_plateaux_3",
+        "couronne_brisee",
+        "porte_citadelle_couronne_brisee_2"
+      ],
+      "containsItemIds": [],
+      "spawnCreatureIds": [],
+      "mapX": -1.9767442,
+      "mapY": 2.7553823,
+      "clickRadiusOverride": 0.0
+    },
+    {
+      "id": "porte_couronne_brisee_2",
       "displayName": "",
       "type": "Path",
       "entryCost": 1,
@@ -506,12 +524,13 @@
       "isFaille": false,
       "neighbors": [
         "couronne_brisee",
-        "porte_citadelle_couronne_brisee"
+        "porte_citadelle_couronne_brisee_3",
+        "node_gouffres_corrompus_couronne_brisee_3"
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": 0.24547741,
-      "mapY": 2.7055519440191387,
+      "mapX": 2.131782,
+      "mapY": 3.0137806,
       "clickRadiusOverride": 0.0
     },
     {
@@ -522,15 +541,14 @@
       "isCitadelle": false,
       "isFaille": false,
       "neighbors": [
-        "node_jardins_oublies_desert_echos",
-        "node_desert_echos_terres_oxydees",
         "desert_echos",
-        "porte_citadelle_desert_echos"
+        "node_desert_echos_terres_oxydees",
+        "node_jardins_oublies_desert_echos"
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": 3.9922469,
-      "mapY": -3.2634399463516743,
+      "mapX": 3.8372092,
+      "mapY": -1.8699405,
       "clickRadiusOverride": 0.0
     },
     {
@@ -541,110 +559,85 @@
       "isCitadelle": false,
       "isFaille": false,
       "neighbors": [
-        "node_labos_dechus_foret_verre",
-        "node_foret_verre_jardins_oublies",
-        "porte_citadelle_foret_verre",
-        "foret_verre"
+        "porte_jardins_oublies_1",
+        "foret_verre",
+        "node_labos_dechus_foret_verre"
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": -3.5271325,
-      "mapY": -3.2117609242224883,
+      "mapX": -4.0956073,
+      "mapY": -1.9216204,
       "clickRadiusOverride": 0.0
     },
     {
-      "id": "porte_gouffres_corrompus_1",
+      "id": "porte_gouffres_corrompus",
       "displayName": "",
       "type": "Path",
       "entryCost": 1,
       "isCitadelle": false,
       "isFaille": false,
       "neighbors": [
-        "node_gouffres_corrompus_boucle",
-        "node_gouffres_corrompus_couronne_brisee",
-        "porte_citadelle_gouffres_corrompus",
-        "gouffres_corrompus"
+        "node_gouffres_corrompus_couronne_brisee_1",
+        "gouffres_corrompus",
+        "porte_terres_oxydees"
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": 3.010335,
-      "mapY": 2.783071096291866,
+      "mapX": 6.1886306,
+      "mapY": 2.1352274,
       "clickRadiusOverride": 0.0
     },
     {
-      "id": "porte_gouffres_corrompus_2",
+      "id": "porte_hauts_plateaux",
       "displayName": "",
       "type": "Path",
       "entryCost": 1,
       "isCitadelle": false,
       "isFaille": false,
       "neighbors": [
-        "porte_terres_oxydees",
-        "node_gouffres_corrompus_boucle",
-        "node_terres_oxydees_gouffres_corrompus",
-        "gouffres_corrompus"
+        "node_hauts_plateaux_labos_dechus",
+        "hauts_plateaux",
+        "node_couronne_brisee_hauts_plateaux_1"
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": 5.155039,
-      "mapY": 1.2843632459330145,
+      "mapX": -5.671835,
+      "mapY": 2.1610675,
       "clickRadiusOverride": 0.0
     },
     {
-      "id": "porte_hauts_plateaux_1",
+      "id": "porte_jardins_oublies_1",
       "displayName": "",
       "type": "Path",
       "entryCost": 1,
       "isCitadelle": false,
       "isFaille": false,
       "neighbors": [
-        "node_hauts_plateaux_boucle",
-        "porte_labos_dechus",
-        "porte_citadelle_hauts_plateaux_1",
-        "hauts_plateaux"
-      ],
-      "containsItemIds": [],
-      "spawnCreatureIds": [],
-      "mapX": -4.354006,
-      "mapY": 1.2585232283492822,
-      "clickRadiusOverride": 0.0
-    },
-    {
-      "id": "porte_hauts_plateaux_2",
-      "displayName": "",
-      "type": "Path",
-      "entryCost": 1,
-      "isCitadelle": false,
-      "isFaille": false,
-      "neighbors": [
-        "node_couronne_brisee_hauts_plateaux",
-        "node_hauts_plateaux_boucle",
-        "porte_citadelle_hauts_plateaux_2",
-        "hauts_plateaux"
-      ],
-      "containsItemIds": [],
-      "spawnCreatureIds": [],
-      "mapX": -2.4935405,
-      "mapY": 2.91227005861244,
-      "clickRadiusOverride": 0.0
-    },
-    {
-      "id": "porte_jardins_oublies",
-      "displayName": "",
-      "type": "Path",
-      "entryCost": 1,
-      "isCitadelle": false,
-      "isFaille": false,
-      "neighbors": [
-        "node_foret_verre_jardins_oublies",
-        "node_jardins_oublies_desert_echos",
         "jardins_oublies",
-        "porte_citadelle_jardins_oublies"
+        "porte_foret_verre"
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": 0.21963786,
-      "mapY": -4.452070455980861,
+      "mapX": -2.3901808,
+      "mapY": -3.1102502,
+      "clickRadiusOverride": 0.0
+    },
+    {
+      "id": "porte_jardins_oublies_2",
+      "displayName": "",
+      "type": "Path",
+      "entryCost": 1,
+      "isCitadelle": false,
+      "isFaille": false,
+      "neighbors": [
+        "node_citadelle_jardins_oublies",
+        "jardins_oublies",
+        "node_jardins_oublies_desert_echos"
+      ],
+      "containsItemIds": [],
+      "spawnCreatureIds": [],
+      "mapX": 1.5116286,
+      "mapY": -3.7562451,
       "clickRadiusOverride": 0.0
     },
     {
@@ -655,15 +648,13 @@
       "isCitadelle": false,
       "isFaille": false,
       "neighbors": [
-        "porte_hauts_plateaux_1",
         "node_labos_dechus_foret_verre",
-        "porte_citadelle_labos_dechus",
         "labos_dechus"
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": -4.767442,
-      "mapY": -0.5761016426435407,
+      "mapX": -6.5245476,
+      "mapY": 0.093883574,
       "clickRadiusOverride": 0.0
     },
     {
@@ -675,15 +666,34 @@
       "isFaille": false,
       "neighbors": [
         "node_desert_echos_terres_oxydees",
-        "porte_gouffres_corrompus_2",
-        "terres_oxydees",
-        "porte_citadelle_terres_oxydees"
+        "porte_gouffres_corrompus",
+        "terres_oxydees"
       ],
       "containsItemIds": [],
       "spawnCreatureIds": [],
-      "mapX": 5.439275,
-      "mapY": -0.47274282735047846,
+      "mapX": 6.0335917,
+      "mapY": 0.14556348,
       "clickRadiusOverride": 0.0
+    },
+    {
+      "id": "terres_oxydees",
+      "displayName": "Les Terres Oxydées",
+      "type": "Corrupted",
+      "entryCost": 1,
+      "isCitadelle": false,
+      "isFaille": true,
+      "neighbors": [
+        "porte_terres_oxydees",
+        "desert_echos"
+      ],
+      "containsItemIds": [],
+      "spawnCreatureIds": [
+        "rampant",
+        "sentinelle"
+      ],
+      "mapX": 9.418604,
+      "mapY": 0.17140299,
+      "clickRadiusOverride": 2.0
     }
   ]
 }

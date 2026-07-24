@@ -18,11 +18,12 @@ MonoBehaviour:
   entryCost: 1
   isCitadelle: 0
   isFaille: 0
-  mapX: 6.524547
-  mapY: -5.072225250000001
-  clickRadiusOverride: 2
+  mapX: 6.7312665
+  mapY: -4.6606383
+  clickRadiusOverride: 3
   neighbors:
-  - {fileID: 11400000, guid: f136c4801cb804a5b91b4964f39bc58e, type: 2}
+  - {fileID: 11400000, guid: cbccce2b05ee643f48d18d5267fb27c3, type: 2}
+  - {fileID: 11400000, guid: 38797830b2f614f1ab9446a8e72d29e8, type: 2}
   containsItemIds: []
   spawnCreatureIds:
   - rampant

@@ -18,18 +18,17 @@ MonoBehaviour:
   entryCost: 1
   isCitadelle: 1
   isFaille: 0
-  mapX: 0.24547741
-  mapY: -0.49858241157894734
-  clickRadiusOverride: 2
+  mapX: -0.064599216
+  mapY: -0.00947535
+  clickRadiusOverride: 1.5
   neighbors:
-  - {fileID: 11400000, guid: 040a45f72c6de4234aedd949d043ab3d, type: 2}
-  - {fileID: 11400000, guid: 00caca545ba3741adb60ce82884f3666, type: 2}
-  - {fileID: 11400000, guid: c487fbfb8aeb84467915cca8cf8699cf, type: 2}
-  - {fileID: 11400000, guid: 612f94e7f134942abb14e6f3c0477338, type: 2}
-  - {fileID: 11400000, guid: 40ad5cfe092264e078b2f3d708357909, type: 2}
-  - {fileID: 11400000, guid: 178e385b08fa0459082881bfba7073e0, type: 2}
-  - {fileID: 11400000, guid: ff3daf2cb1f0c454ab36744b8ee6cd3e, type: 2}
-  - {fileID: 11400000, guid: 54d439a1a4ab545ff9d640c0afba3a6d, type: 2}
-  - {fileID: 11400000, guid: edf97244d396f4ff69bc93e32f26dd28, type: 2}
+  - {fileID: 11400000, guid: a78034118708d4142aba834f13fbb0ab, type: 2}
+  - {fileID: 11400000, guid: b3faf4903e7c342d6a308f7a0315f63a, type: 2}
+  - {fileID: 11400000, guid: 66647a37dc08a47a59d2dbb231ba1884, type: 2}
+  - {fileID: 11400000, guid: fc675bbded2be4c99975bcbb8fe256ee, type: 2}
+  - {fileID: 11400000, guid: 2750c6117435345e6b825d1b3af1ece9, type: 2}
+  - {fileID: 11400000, guid: 5f8fc6631489145e6979464cd54787a7, type: 2}
+  - {fileID: 11400000, guid: ddf2f8efa7b3343f2993e9e0255048f1, type: 2}
+  - {fileID: 11400000, guid: 7d4ec10ea5e7b4f93a5cf2fdc0f0656c, type: 2}
   containsItemIds: []
   spawnCreatureIds: []

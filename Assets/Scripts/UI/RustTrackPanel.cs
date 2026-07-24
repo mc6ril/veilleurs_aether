@@ -22,6 +22,9 @@ internal class RustTrackPanel
         // Purement decoratifs : ne doivent jamais intercepter un clic sur la carte.
         if (rustMarker != null) rustMarker.pickingMode = PickingMode.Ignore;
         if (rustEvents != null) rustEvents.pickingMode = PickingMode.Ignore;
+
+        if (rustMarker != null && ui.rustMarkerIcon != null)
+            rustMarker.style.backgroundImage = new StyleBackground(ui.rustMarkerIcon);
     }
 
     // Reperes exprimes en % de l'illustration (ui.mapScreenRect), pas de
@@ -38,13 +41,6 @@ internal class RustTrackPanel
         int cur = Mathf.Clamp(ui.state.rustLevel, 0, max);
 
         rustMarker.style.top = ui.MapPercentYToPanel(LevelToYPercent(cur, max));
-
-        rustMarker.RemoveFromClassList("rust-marker-critical");
-        rustMarker.RemoveFromClassList("rust-marker-final");
-        if (cur >= max)
-            rustMarker.AddToClassList("rust-marker-final");
-        else if (cur > max * 0.66f)
-            rustMarker.AddToClassList("rust-marker-critical");
 
         rustEvents.Clear();
         if (ui.turns.eventEngine == null) return;

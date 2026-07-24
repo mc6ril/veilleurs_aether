@@ -35,18 +35,22 @@ public class GameUIToolkit : MonoBehaviour
 
     [Header("Calage sur l'illustration (Assets/Art/Carte.png) — en % de l'illustration")]
     [Tooltip("x du centre du 1er cercle d'Aether (celui de gauche)")]
-    public float aetherRowX1Percent = 36.8f;
+    public float aetherRowX1Percent = 38.25f;
     [Tooltip("x du centre du 6e cercle d'Aether (celui de droite)")]
-    public float aetherRowX6Percent = 64.6f;
+    public float aetherRowX6Percent = 59.3f;
     [Tooltip("y des cercles d'Aether")]
-    public float aetherRowYPercent = 6.3f;
+    public float aetherRowYPercent = 5.9f;
 
     [Tooltip("x de la colonne de Rouille")]
-    public float rustTrackXPercent = 93.4f;
+    public float rustTrackXPercent = 93.9f;
     [Tooltip("y du cercle '1' (bas de la piste)")]
-    public float rustTrackBottomYPercent = 88.4f;
+    public float rustTrackBottomYPercent = 81.9f;
     [Tooltip("y du cercle le plus haut de la piste (niveau = rustLossThreshold)")]
-    public float rustTrackTopYPercent = 20.3f;
+    public float rustTrackTopYPercent = 23.5f;
+
+    [Header("Icones")]
+    [Tooltip("Icone du marqueur de Rouille sur la piste (Assets/Art/Marker)")]
+    public Sprite rustMarkerIcon;
 
     [Tooltip("x du bord gauche des cases Heros")]
     public float heroCardXPercent = 2.3f;

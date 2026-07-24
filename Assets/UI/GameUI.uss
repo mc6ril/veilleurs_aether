@@ -64,25 +64,11 @@
     width: 30px;
     height: 30px;
     translate: -50% -50%;
-    border-top-left-radius: 15px;
-    border-top-right-radius: 15px;
-    border-bottom-left-radius: 15px;
-    border-bottom-right-radius: 15px;
-    background-color: rgb(196, 88, 42);
-    border-left-width: 3px;
-    border-right-width: 3px;
-    border-top-width: 3px;
-    border-bottom-width: 3px;
-    border-left-color: rgba(255, 220, 190, 0.85);
-    border-right-color: rgba(255, 220, 190, 0.85);
-    border-top-color: rgba(255, 220, 190, 0.85);
-    border-bottom-color: rgba(255, 220, 190, 0.85);
-    transition-property: top, background-color;
+    background-color: rgba(0, 0, 0, 0);
+    -unity-background-scale-mode: scale-to-fit;
+    transition-property: top;
     transition-duration: 0.45s;
 }
-
-.rust-marker-critical { background-color: rgb(212, 58, 34); }
-.rust-marker-final    { background-color: rgb(155, 109, 214); }
 
 .rust-events { position: absolute; }
 

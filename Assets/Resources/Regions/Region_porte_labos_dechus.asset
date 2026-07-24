@@ -18,13 +18,11 @@ MonoBehaviour:
   entryCost: 1
   isCitadelle: 0
   isFaille: 0
-  mapX: -4.767442
-  mapY: -0.5761016426435407
+  mapX: -6.5245476
+  mapY: 0.093883574
   clickRadiusOverride: 0
   neighbors:
-  - {fileID: 11400000, guid: 4dd38b782b5ba4fe4a25d43116bb3258, type: 2}
-  - {fileID: 11400000, guid: e9198fb4d859f4b5e9be5d305a254e84, type: 2}
-  - {fileID: 11400000, guid: ff3daf2cb1f0c454ab36744b8ee6cd3e, type: 2}
+  - {fileID: 11400000, guid: b92ee185fb8c7477dabfb90537dd2e3a, type: 2}
   - {fileID: 11400000, guid: 93f83a3451cdd4abcb6d58fa59064da8, type: 2}
   containsItemIds: []
   spawnCreatureIds: []

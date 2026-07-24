@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30e58a5a64ffb438d8a1392411fa7ef2, type: 3}
+  m_Name: Region_node_couronne_brisee_hauts_plateaux_1
+  m_EditorClassIdentifier: Assembly-CSharp::RegionData
+  id: node_couronne_brisee_hauts_plateaux_1
+  displayName: 
+  type: 6
+  entryCost: 1
+  isCitadelle: 0
+  isFaille: 0
+  mapX: -4.9999995
+  mapY: 3.4788966
+  clickRadiusOverride: 0
+  neighbors:
+  - {fileID: 11400000, guid: 3d641cbadf7674661aa70fdce8bcdbd5, type: 2}
+  - {fileID: 11400000, guid: 0b388b4d2d159448dab164b4345e78d0, type: 2}
+  containsItemIds: []
+  spawnCreatureIds: []
