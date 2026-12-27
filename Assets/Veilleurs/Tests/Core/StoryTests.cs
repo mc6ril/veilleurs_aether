@@ -1,0 +1,128 @@
+using System.Linq;
+using NUnit.Framework;
+
+namespace Veilleurs.Core.Tests
+{
+    public sealed class StoryTests
+    {
+        private static readonly Effect Mark = new ItemAppears("marque", "a");
+
+        [Test]
+        public void R10_2_Entering_a_region_triggers_and_R4_4_interrupts_the_move()
+        {
+            Game game = World.Line("a", "b", "c").Event("arrivee", new HeroEnteredTrigger("b", null), Mark).Start();
+
+            game.Move(World.Lame, "c");
+
+            Assert.That(game.Hero(World.Lame).RegionId, Is.EqualTo("b"));
+            Assert.That(Marks(game), Is.EqualTo(1));
+        }
+
+        [Test]
+        public void R10_2_Entering_may_require_an_item()
+        {
+            Game game = World.Line("a", "b").Item("cle", "a").Event("porte", new HeroEnteredTrigger("b", "cle"), Mark).Start();
+
+            game.Move(World.Archere, "b");
+            Assert.That(Marks(game), Is.EqualTo(0));
+            game.Do(new PickItem(World.Player, World.Lame, "cle"));
+            game.Move(World.Lame, "b");
+
+            Assert.That(Marks(game), Is.EqualTo(1));
+        }
+
+        [TestCase("cible", null, 1)]
+        [TestCase("autre", null, 0)]
+        [TestCase(null, World.Rampant, 1)]
+        [TestCase(null, World.Sentinelle, 0)]
+        public void R10_2_A_defeat_is_matched_by_creature_or_type(string key, string creatureId, int expected)
+        {
+            Game game = World.Line("a", "b").Creature("cible", World.Rampant, "a").Creature("autre", World.Sentinelle, "b")
+                .Event("mort", new CreatureDefeatedTrigger(key, creatureId), Mark).Start(99, 1, 1, 1, 1);
+            game.EndDays(World.Archere, World.Tisseur, World.Forgeron);
+
+            game.Attack(World.Lame);
+
+            Assert.That(Marks(game), Is.EqualTo(expected));
+        }
+
+        [Test]
+        public void R10_2_Picking_an_item_triggers()
+        {
+            Game game = World.Line("a").Item("cle", "a").Event("cle-prise", new ItemPickedTrigger("cle"), Mark).Start();
+
+            game.Do(new PickItem(World.Player, World.Lame, "cle"));
+
+            Assert.That(Marks(game), Is.EqualTo(1));
+        }
+
+        [Test]
+        public void R10_2_Completing_several_steps_triggers()
+        {
+            Game game = World.Line("a", "b", "c")
+                .Event("fin", new EventsCompletedTrigger(new[] { "b", "c" }), Mark)
+                .Event("b", new HeroEnteredTrigger("b", null))
+                .Event("c", new HeroEnteredTrigger("c", null)).Start();
+
+            game.Move(World.Lame, "b");
+            Assert.That(Marks(game), Is.EqualTo(0));
+            game.Move(World.Lame, "c");
+
+            Assert.That(Marks(game), Is.EqualTo(1));
+        }
+
+        [Test]
+        public void R10_3_An_event_triggers_only_once()
+        {
+            Game game = World.Line("a", "b").Event("arrivee", new HeroEnteredTrigger("b", null), Mark).Start();
+
+            game.Move(World.Lame, "b");
+            game.Move(World.Archere, "b");
+
+            Assert.That(Marks(game), Is.EqualTo(1));
+        }
+
+        [Test]
+        public void R10_4_Effects_apply_in_the_written_order()
+        {
+            Game game = World.Line("a", "b").Event("arrivee", new HeroEnteredTrigger("b", null),
+                new ObjectiveChanges("suite"), World.Appears("1", "a"), Mark).Start();
+
+            ActionResult result = game.Move(World.Lame, "b");
+
+            Assert.That(result.Facts.Skip(2).Select(fact => fact.GetType()),
+                Is.EqualTo(new[] { typeof(EventTriggered), typeof(ObjectiveChanged), typeof(CreatureAppeared), typeof(ItemAppeared) }));
+            Assert.That(game.Snapshot().ObjectiveId, Is.EqualTo("suite"));
+        }
+
+        [Test]
+        public void R10_5_Carrying_the_item_to_the_region_wins_even_on_the_way()
+        {
+            Game game = World.Line("a", "b", "c").StartingAt("c").Path("a", "x").Item("relique", "c").VictoryWith("relique", "a").Start();
+            game.Do(new PickItem(World.Player, World.Lame, "relique"));
+
+            ActionResult result = game.Move(World.Lame, "x");
+
+            Assert.That(game.Snapshot().Status, Is.EqualTo(GameStatus.Won));
+            Assert.That(game.Hero(World.Lame).RegionId, Is.EqualTo("a"));
+            Assert.That(result.Facts.Last(), Is.InstanceOf<GameWon>());
+            game.AssertRefused(new EndDay(World.Player, World.Archere), Refusal.GameOver);
+        }
+
+        [Test]
+        public void R10_5_Another_hero_or_place_does_not_win()
+        {
+            Game game = World.Line("a", "b").StartingAt("b").Item("relique", "b").VictoryWith("relique", "a").Start();
+
+            game.Move(World.Lame, "a");
+            game.Do(new PickItem(World.Player, World.Archere, "relique"));
+
+            Assert.That(game.Snapshot().Status, Is.EqualTo(GameStatus.InProgress));
+        }
+
+        private static int Marks(Game game)
+        {
+            return game.Snapshot().Items.Count(item => item.ItemId == "marque");
+        }
+    }
+}

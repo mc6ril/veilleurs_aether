@@ -13,6 +13,8 @@ namespace Veilleurs.Core
         private readonly HeroCondition _condition;
         private readonly FightDamage _damage;
         private readonly RewardSharing _rewards;
+        private readonly Story _story;
+        private readonly RustClock _rust;
         private readonly HeroDice _dice;
 
         public Fighting(
@@ -20,13 +22,17 @@ namespace Veilleurs.Core
             RegionGraph graph,
             HeroCondition condition,
             FightDamage damage,
-            RewardSharing rewards)
+            RewardSharing rewards,
+            Story story,
+            RustClock rust)
         {
             _context = context;
             _graph = graph;
             _condition = condition;
             _damage = damage;
             _rewards = rewards;
+            _story = story;
+            _rust = rust;
             _dice = new HeroDice(context, condition);
         }
 
@@ -221,7 +227,12 @@ namespace Veilleurs.Core
             _context.State.Fight = null;
             _context.State.Creatures.Remove(creature);
             _context.Emit(new CreatureDefeated(creature.Key, creature.DefinitionId, creature.RegionId));
-            _rewards.Offer(definition.Reward, winners);
+            _story.CreatureDefeated(creature);
+            _rust.Advance();
+            if (!_context.IsOver)
+            {
+                _rewards.Offer(definition.Reward, winners);
+            }
         }
 
         private void Abandon()

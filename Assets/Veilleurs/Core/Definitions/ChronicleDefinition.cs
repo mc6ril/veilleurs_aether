@@ -13,6 +13,20 @@ namespace Veilleurs.Core
 
         public string StartRegionId { get; init; }
 
+        public int RustStart { get; init; }
+
+        public int RustLimit { get; init; }
+
+        public string ObjectiveId { get; init; }
+
         public IReadOnlyList<CreaturePlacement> Creatures { get; init; } = Array.Empty<CreaturePlacement>();
+
+        public IReadOnlyList<ItemPlacement> Items { get; init; } = Array.Empty<ItemPlacement>();
+
+        public IReadOnlyList<FogPlacement> Fogs { get; init; } = Array.Empty<FogPlacement>();
+
+        public IReadOnlyList<EventDefinition> Events { get; init; } = Array.Empty<EventDefinition>();
+
+        public VictoryCondition Victory { get; init; }
     }
 }

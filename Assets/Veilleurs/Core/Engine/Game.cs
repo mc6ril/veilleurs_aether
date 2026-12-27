@@ -8,42 +8,58 @@ namespace Veilleurs.Core
     {
         private readonly GameContext _context;
         private readonly HeroCondition _condition;
+        private readonly CreatureRoster _creatures;
+        private readonly ItemHandling _items;
         private readonly Movement _movement;
         private readonly Night _night;
-        private readonly CreatureRoster _creatures;
-        private readonly Fighting _fighting;
         private readonly RewardSharing _rewards;
+        private readonly Fighting _fighting;
+        private readonly Victory _victory;
 
         private Game(GameDefinition definition, GameState state, IDice dice)
         {
             _context = new GameContext(definition, state, dice);
             RegionGraph graph = new RegionGraph(definition.Regions);
             _condition = new HeroCondition(_context);
-            _movement = new Movement(_context, graph, _condition);
-            _night = new Night(_context, _condition);
             _creatures = new CreatureRoster(_context);
+            Story story = new Story(_context, _condition, _creatures);
+            RustClock rust = new RustClock(_context, story);
+            _items = new ItemHandling(_context, story);
+            _victory = new Victory(_context);
+            _movement = new Movement(_context, graph, _condition, story, new FogReveal(_context, story), _victory);
+            _night = new Night(_context, _condition, new CreatureMarch(_context, graph, rust), rust);
             _rewards = new RewardSharing(_context, _condition);
-            _fighting = new Fighting(_context, graph, _condition, new FightDamage(_context, _condition), _rewards);
+            _fighting = new Fighting(_context, graph, _condition, new FightDamage(_context, _condition), _rewards, story, rust);
         }
 
         public static Game Create(GameDefinition definition, IReadOnlyList<string> playerIds, IDice dice)
         {
-            GameState state = new GameState
+            IReadOnlyList<DefinitionProblem> problems = new DefinitionCheck(definition).Problems();
+            if (problems.Count > 0)
             {
-                Day = 1,
-                Players = HeroAssignment.Share(playerIds, definition.Heroes.Select(hero => hero.Id).ToList()),
-                Heroes = definition.Heroes.Select(hero => new HeroState
-                {
-                    Id = hero.Id,
-                    RegionId = definition.Chronicle.StartRegionId,
-                    Willpower = HeroCondition.StartingWillpower,
-                    Force = HeroCondition.StartingForce,
-                    Cycles = HeroCondition.CyclesPerDay
-                }).ToList()
-            };
-            Game game = new Game(definition, state, dice);
-            game.SetUp();
+                throw new InvalidDefinitionException(problems);
+            }
+
+            Game game = new Game(definition, StartingState(definition, playerIds), dice);
+            game.PlaceCreatures();
             return game;
+        }
+
+        public static Game Restore(GameDefinition definition, GameState saved, IDice dice)
+        {
+            if (saved.ChronicleId != definition.Chronicle.Id || saved.ChronicleVersion != definition.Chronicle.Version)
+            {
+                throw new ArgumentException("La sauvegarde vient d'une autre Chronique ou d'une autre version.", nameof(saved));
+            }
+
+            return new Game(definition, saved.Copy(), dice);
+        }
+
+        public GameState PublicSnapshot()
+        {
+            GameState copy = _context.State.Copy();
+            copy.DiceState = 0;
+            return copy;
         }
 
         public GameState Snapshot()
@@ -71,9 +87,33 @@ namespace Veilleurs.Core
             return new ActionResult(Refusal.None, firstFactNumber, _context.TakeFacts());
         }
 
-        private void SetUp()
+        private static GameState StartingState(GameDefinition definition, IReadOnlyList<string> playerIds)
         {
-            foreach (CreaturePlacement placement in _context.Definition.Chronicle.Creatures)
+            ChronicleDefinition chronicle = definition.Chronicle;
+            return new GameState
+            {
+                ChronicleId = chronicle.Id,
+                ChronicleVersion = chronicle.Version,
+                Rust = chronicle.RustStart,
+                ObjectiveId = chronicle.ObjectiveId,
+                Day = 1,
+                Players = HeroAssignment.Share(playerIds, definition.Heroes.Select(hero => hero.Id).ToList()),
+                Heroes = definition.Heroes.Select(hero => new HeroState
+                {
+                    Id = hero.Id,
+                    RegionId = chronicle.StartRegionId,
+                    Willpower = HeroCondition.StartingWillpower,
+                    Force = HeroCondition.StartingForce,
+                    Cycles = HeroCondition.CyclesPerDay
+                }).ToList(),
+                Items = chronicle.Items.Select(item => new ItemState { ItemId = item.ItemId, RegionId = item.RegionId }).ToList(),
+                Fogs = chronicle.Fogs.Select(fog => fog.RegionId).ToList()
+            };
+        }
+
+        private void PlaceCreatures()
+        {
+            foreach (CreaturePlacement placement in _context.Chronicle.Creatures)
             {
                 _creatures.Add(placement);
             }
@@ -83,6 +123,11 @@ namespace Veilleurs.Core
 
         private Refusal Check(GameAction action)
         {
+            if (_context.IsOver)
+            {
+                return Refusal.GameOver;
+            }
+
             PlayerState player = _context.State.Players.Find(candidate => candidate.Id == action.PlayerId);
             if (player == null || !player.HeroIds.Contains(action.HeroId))
             {
@@ -116,6 +161,12 @@ namespace Veilleurs.Core
                 case EndDay _:
                     _condition.EndDay(hero);
                     return Refusal.None;
+                case PickItem pick:
+                    return _items.Pick(hero, pick.ItemId);
+                case DropItem drop:
+                    return _items.Drop(hero, drop.ItemId);
+                case GiveItem give:
+                    return _items.Give(hero, give.ItemId, give.ReceiverHeroId);
                 case StartFight start:
                     return _fighting.Start(hero, start.CreatureKey);
                 case FightAnswer answer:
@@ -129,7 +180,8 @@ namespace Veilleurs.Core
 
         private void Settle()
         {
-            if (_context.State.Fight != null || _context.State.Reward != null)
+            _victory.Check();
+            if (_context.IsOver || _context.State.Fight != null || _context.State.Reward != null)
             {
                 return;
             }

@@ -21,6 +21,12 @@ namespace Veilleurs.Core.Tests
         private readonly List<string> _regionOrder = new List<string>();
         private readonly Dictionary<string, int> _costs = new Dictionary<string, int>();
         private readonly List<CreaturePlacement> _creatures = new List<CreaturePlacement>();
+        private readonly List<ItemPlacement> _items = new List<ItemPlacement>();
+        private readonly List<FogPlacement> _fogs = new List<FogPlacement>();
+        private readonly List<EventDefinition> _events = new List<EventDefinition>();
+        private VictoryCondition _victory;
+        private int _rustStart;
+        private int _rustLimit = 12;
         private string _citadel;
         private string _start;
 
@@ -67,6 +73,37 @@ namespace Veilleurs.Core.Tests
             return this;
         }
 
+        public World Item(string itemId, string regionId)
+        {
+            _items.Add(new ItemPlacement(itemId, regionId));
+            return this;
+        }
+
+        public World Fog(string regionId, params Effect[] effects)
+        {
+            _fogs.Add(new FogPlacement(regionId, effects));
+            return this;
+        }
+
+        public World Event(string id, Trigger trigger, params Effect[] effects)
+        {
+            _events.Add(new EventDefinition(id, trigger, effects));
+            return this;
+        }
+
+        public World Rust(int start, int limit = 12)
+        {
+            _rustStart = start;
+            _rustLimit = limit;
+            return this;
+        }
+
+        public World VictoryWith(string itemId, string regionId)
+        {
+            _victory = new VictoryCondition(itemId, regionId);
+            return this;
+        }
+
         public GameDefinition Definition()
         {
             return new GameDefinition(
@@ -79,13 +116,25 @@ namespace Veilleurs.Core.Tests
                     Version = 1,
                     CitadelId = _citadel,
                     StartRegionId = _start,
-                    Creatures = _creatures
+                    RustStart = _rustStart,
+                    RustLimit = _rustLimit,
+                    ObjectiveId = "depart",
+                    Creatures = _creatures,
+                    Items = _items,
+                    Fogs = _fogs,
+                    Events = _events,
+                    Victory = _victory
                 });
         }
 
         public Game Start(params int[] dice)
         {
             return Game.Create(Definition(), new[] { Player }, new ScriptedDice(dice));
+        }
+
+        public static CreatureAppears Appears(string key, string regionId, string creatureId = Rampant)
+        {
+            return new CreatureAppears(new CreaturePlacement(key, creatureId, regionId, false));
         }
 
         private static List<HeroDefinition> Heroes()

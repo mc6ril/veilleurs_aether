@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace Veilleurs.Core
 {
     public sealed class HeroState
@@ -16,9 +18,13 @@ namespace Veilleurs.Core
 
         public bool DayEnded { get; set; }
 
+        public List<string> Items { get; set; } = new List<string>();
+
         public HeroState Copy()
         {
-            return (HeroState)MemberwiseClone();
+            HeroState copy = (HeroState)MemberwiseClone();
+            copy.Items = new List<string>(Items);
+            return copy;
         }
     }
 }
