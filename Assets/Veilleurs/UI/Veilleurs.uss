@@ -72,14 +72,14 @@
 .terrain { position: absolute; left: -12%; top: -12%; right: -12%; bottom: -12%; background-image: url("../Art/terrain.png"); -unity-background-scale-mode: stretch-to-fill; }
 .couche { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .ancre { position: absolute; width: 160px; height: 160px; margin-left: -80px; margin-top: -80px; align-items: center; justify-content: center; }
-.region { width: 36px; height: 36px; margin: 0; padding: 0; border-width: 3px; border-radius: 18px; border-color: rgb(92, 104, 120); background-color: rgb(34, 42, 54); transition-property: scale, border-color; transition-duration: 0.12s; }
+.region { width: 32px; height: 32px; margin: 0; padding: 0; border-width: 2px; border-radius: 18px; border-color: rgba(200, 176, 130, 0.45); background-color: rgba(16, 18, 20, 0.6); transition-property: scale, border-color; transition-duration: 0.12s; }
 .region:hover { scale: 1.1; }
-.lieu { width: 88px; height: 88px; border-radius: 44px; background-color: rgba(8, 11, 16, 0.12); }
+.lieu { width: 88px; height: 88px; border-radius: 44px; border-color: rgba(200, 176, 130, 0.28); background-color: rgba(8, 11, 16, 0.08); }
 .lieu-citadelle { background-color: rgba(8, 11, 16, 0.55); width: 108px; height: 108px; border-radius: 54px; }
-.abimee { background-color: rgb(92, 52, 34); }
-.a-portee { border-color: rgb(120, 205, 222); }
-.a-portee-chere { border-color: rgb(226, 116, 78); }
-.brouillard { position: absolute; left: 0; top: 0; right: 0; bottom: 0; margin: 0; padding: 0; border-radius: 44px; font-size: 24px; -unity-font-style: bold; -unity-text-align: middle-center; background-color: rgba(96, 106, 126, 0.6); color: rgb(236, 240, 246); }
+.abimee { background-color: rgba(104, 54, 32, 0.7); }
+.a-portee { border-color: rgba(150, 212, 220, 0.75); }
+.a-portee-chere { border-color: rgba(226, 116, 78, 0.8); }
+.brouillard { position: absolute; left: 0; top: 0; right: 0; bottom: 0; margin: 0; padding: 0; border-radius: 44px; font-size: 24px; -unity-font-style: bold; -unity-text-align: middle-center; background-color: rgba(96, 106, 126, 0.42); color: rgb(236, 240, 246); }
 .cout { position: absolute; left: 88px; top: 50px; width: 21px; height: 21px; margin: 0; padding: 0; border-radius: 11px; border-width: 1px; border-color: rgb(120, 205, 222); font-size: 12px; -unity-font-style: bold; -unity-text-align: middle-center; background-color: rgb(16, 34, 42); color: rgb(196, 238, 246); }
 .cout-lieu { left: 106px; top: 40px; }
 .cout-cher { border-color: rgb(226, 116, 78); background-color: rgb(58, 24, 16); color: rgb(255, 200, 176); }
