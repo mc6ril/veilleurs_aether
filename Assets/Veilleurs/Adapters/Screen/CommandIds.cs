@@ -4,6 +4,8 @@ namespace Veilleurs.Adapters
     {
         public const string Move = "aller";
         public const string EndDay = "fin-journee";
+        public const string JoinAll = "tous-participent";
+        public const string ContinueAll = "tous-continuent";
         public const string KeepDice = "garder-des";
         public const string ConfirmShare = "valider-partage";
         public const string ResetShare = "refaire-partage";
