@@ -63,17 +63,19 @@ namespace Veilleurs.UI
             tokens.pickingMode = PickingMode.Ignore;
             foreach (TokenView hero in region.Heroes)
             {
-                tokens.Add(Pawn(hero));
+                tokens.Add(Pawn("heros-" + hero.Id));
             }
 
             foreach (TokenView creature in region.Creatures)
             {
-                tokens.Add(Token(creature, "creature"));
+                VisualElement pawn = Pawn("creature-" + creature.Id);
+                pawn.AddToClassList("creature");
+                tokens.Add(pawn);
             }
 
             foreach (TokenView item in region.Items)
             {
-                tokens.Add(Token(item, "objet"));
+                tokens.Add(Token(item));
             }
 
             Label caption = Build.Text(region.Name, "nom-region");
@@ -95,18 +97,18 @@ namespace Veilleurs.UI
             return region.EntryCost > 1 ? region.EntryCost.ToString() : string.Empty;
         }
 
-        private static VisualElement Pawn(TokenView hero)
+        private static VisualElement Pawn(string className)
         {
             VisualElement pawn = Build.Box("pion");
-            pawn.AddToClassList("heros-" + hero.Id);
+            pawn.AddToClassList(className);
             pawn.pickingMode = PickingMode.Ignore;
             return pawn;
         }
 
-        private static Label Token(TokenView token, string className)
+        private static Label Token(TokenView token)
         {
             Label label = Build.Text(token.Initial, "jeton");
-            label.AddToClassList(className);
+            label.AddToClassList("objet");
             label.tooltip = token.Name;
             label.pickingMode = PickingMode.Ignore;
             return label;

@@ -90,6 +90,7 @@ namespace Veilleurs.Play.Tests
             yield return Click("fermer-recit");
             yield return Click("region-foret");
             yield return Capture("region");
+            Assert.That(_root.Q(className: "creature-rampant").resolvedStyle.backgroundImage.texture, Is.Not.Null);
             yield return Click("aller");
             yield return Click("attaquer:rampant-foret");
             yield return Capture("combat");

@@ -33,5 +33,14 @@ for LAYER in Core Adapters; do
     fail "Veilleurs.$LAYER doit rester indépendant de Unity"
 done
 
+expect_pawns() {
+  local ID
+  while IFS= read -r ID; do
+    grep -qE "\.$2-$ID[ ,]" Assets/Veilleurs/UI/Veilleurs.uss || fail "Pion absent de Veilleurs.uss : $2-$ID"
+  done < <(jq -r '.[].id' "Assets/StreamingAssets/Veilleurs/$1.json")
+}
+expect_pawns heros heros
+expect_pawns creatures creature
+
 [ "$ERRORS" -eq 0 ] || exit 1
 echo "✔ Structure conforme"

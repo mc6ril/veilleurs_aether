@@ -17,7 +17,7 @@ La nuit tombe quand la journée des quatre héros est terminée.
 | Signe | Sens |
 |---|---|
 | Pion sur socle | Un héros : épée bleue (Lame), flèche verte (Archère), cristal violet (Tisseur), marteau (Forgeron) |
-| Carré rouge | Une créature |
+| Pion sur fond rouge | Une créature : araignée (Rampant), lance et bouclier (Sentinelle), géant au marteau (Colosse) |
 | Carré jaune | Un objet |
 | ? | Un brouillard : il se dissipe quand un héros s'y arrête |
 | 2 | Une route abîmée : 2 Cycles pour entrer |
