@@ -72,5 +72,21 @@ namespace Veilleurs.Adapters.Tests
             Assert.That(screen.View.Fight.CreatureMaximumWillpower, Is.EqualTo(10));
             Assert.That(screen.View.Fight.CreatureWillpower, Is.EqualTo(0));
         }
+
+        [Test]
+        public void A_game_stopped_at_the_share_can_go_on()
+        {
+            GameState state = Game.Create(_data.Definition, new[] { "joueur-1" }, new SeededDice(1)).Snapshot();
+            state.Reward = new RewardState { Amount = 3, HeroIds = { "tisseur", "archere" } };
+            IGameScreen screen = new GameLauncher(_data, new MemorySaveStore { State = state }, () => 1).Resume();
+            Assert.That(screen.View.Prompt, Is.Not.Empty);
+
+            screen.Press(CommandIds.ConfirmShare);
+            screen.SelectHero("forgeron");
+            screen.SelectRegion("allee");
+
+            Assert.That(screen.View.Prompt, Is.Empty);
+            Assert.That(screen.View.Commands.Select(command => command.Id), Does.Contain(CommandIds.Move));
+        }
     }
 }

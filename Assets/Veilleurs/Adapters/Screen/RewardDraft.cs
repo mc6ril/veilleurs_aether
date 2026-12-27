@@ -20,6 +20,15 @@ namespace Veilleurs.Adapters
             _shares[heroId] = ShareOf(heroId) + 1;
         }
 
+        public void ProposeEqualShare(RewardState reward)
+        {
+            Reset();
+            for (int point = 0; point < reward.Amount; point++)
+            {
+                GivePoint(reward.HeroIds[point % reward.HeroIds.Count]);
+            }
+        }
+
         public void Reset()
         {
             _shares.Clear();

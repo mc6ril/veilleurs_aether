@@ -10,6 +10,7 @@ namespace Veilleurs.Adapters
         string Objective,
         string RegionDetails,
         string Notice,
+        string Prompt,
         GameEnd End,
         string EndText,
         StoryView Story,
