@@ -1,6 +1,7 @@
 #if UNITY_EDITOR
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using NUnit.Framework;
 using UnityEditor.SceneManagement;
@@ -14,12 +15,18 @@ namespace Veilleurs.Play.Tests
 {
     public sealed class PocSceneTests
     {
+        private const string UnityAssistant = "com.unity.ai.assistant";
+
+        private readonly List<string> _errors = new List<string>();
         private string _folder;
         private VisualElement _root;
 
         [UnitySetUp]
         public IEnumerator OpenScene()
         {
+            _errors.Clear();
+            LogAssert.ignoreFailingMessages = true;
+            Application.logMessageReceived += RecordError;
             _folder = Path.Combine(Path.GetTempPath(), "veilleurs-" + Guid.NewGuid().ToString("N"));
             VeilleursApp.SaveFolder = _folder;
             yield return EditorSceneManager.LoadSceneAsyncInPlayMode(
@@ -31,10 +38,22 @@ namespace Veilleurs.Play.Tests
         [TearDown]
         public void Clean()
         {
+            Application.logMessageReceived -= RecordError;
             VeilleursApp.SaveFolder = null;
             if (Directory.Exists(_folder))
             {
                 Directory.Delete(_folder, true);
+            }
+
+            Assert.That(_errors, Is.Empty);
+        }
+
+        private void RecordError(string message, string stackTrace, LogType type)
+        {
+            bool isError = type == LogType.Error || type == LogType.Exception || type == LogType.Assert;
+            if (isError && !stackTrace.Contains(UnityAssistant))
+            {
+                _errors.Add(message);
             }
         }
 
