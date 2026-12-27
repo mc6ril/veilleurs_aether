@@ -23,7 +23,7 @@ namespace Veilleurs.Adapters
                 case FightPhase.Flipping:
                     return "Le Tisseur peut retourner un petit dé : touchez-le, ou gardez les dés.";
                 case FightPhase.Deciding:
-                    return "Continuer ou se retirer ? Chaque participant doit répondre.";
+                    return "Continuer coûte 1 Cycle par héros. Si tous se retirent, la créature récupère toute sa volonté.";
                 default:
                     return string.Empty;
             }

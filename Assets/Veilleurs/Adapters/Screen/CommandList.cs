@@ -51,7 +51,7 @@ namespace Veilleurs.Adapters
                     _draft.Given < reward.Amount);
             }
 
-            yield return new Command(CommandIds.ResetShare, "Recommencer", () => Change(_draft.Reset), _draft.Given > 0);
+            yield return new Command(CommandIds.ResetShare, "Refaire le partage", () => Change(_draft.Reset), _draft.Given > 0);
             yield return new Command(
                 CommandIds.ConfirmShare,
                 $"Valider ({_draft.Given} sur {reward.Amount})",
