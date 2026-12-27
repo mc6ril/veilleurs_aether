@@ -1,9 +1,10 @@
 {
+  "chapter": "Tutoriel",
   "title": "La Première Lueur",
   "introduction": {
     "name": "La Première Lueur",
     "description": "Cette nuit, le Cœur-Citadelle a cessé de battre.\n\nUne à une, les lanternes se sont éteintes. Derrière les murs, la Rouille s'est remise à ramper. Elle ronge la pierre, les machines, et ceux qui restent trop longtemps immobiles.\n\nIl ne reste que quatre Veilleurs, et Oriane, la vieille gardienne du Cœur.\n« Il bat encore, tout bas. Rallumez-le avant que la Rouille ne passe nos murs. Et commencez par l'Allée : sans lanternes, personne ne retrouve le chemin du retour. »",
-    "lesson": "Choisissez un héros à gauche, puis cliquez sur une région : il s'y rend. Chaque pas coûte 1 Cycle, et il en a 6 par jour. Le « ! » doré montre où mène votre quête."
+    "lesson": "Choisissez un héros à gauche, puis cliquez sur une région pour l'y déplacer. Chaque pas coûte 1 Cycle, et il en a 6 par jour. Le « ! » doré montre où mène votre quête."
   },
   "victory": "La Relique retrouve sa place. Un battement, puis mille. Les lanternes se rallument jusqu'au bout de l'Allée, et la Rouille reflue sous les murs.\n\nOriane ne sourit pas. Sur la carte, un point vient de s'allumer là où personne n'a rien dessiné : les Gouffres Corrompus. Sous la terre, quelque chose d'immense s'est mis à battre, lui aussi. Au même rythme que le Cœur.\n\nÀ suivre…",
   "defeat": "La Rouille passe les murs sans un bruit. Le Cœur bat une dernière fois, puis se tait.\n\nMais sous la cendre, une braise tient toujours. Reprenez la garde.",
@@ -73,7 +74,7 @@
   "objectives": {
     "lanternes": {
       "name": "Rallumer les lanternes",
-      "description": "Menez un héros à l'Allée des Lanternes, juste à côté de la Citadelle.",
+      "description": "Déplacez un héros jusqu'à l'Allée des Lanternes, juste à côté de la Citadelle.",
       "regions": [
         "allee"
       ]

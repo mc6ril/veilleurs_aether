@@ -3,6 +3,7 @@ using System.Collections.Generic;
 namespace Veilleurs.Adapters
 {
     public sealed record GameTexts(
+        string Chapter,
         string Title,
         StoryText Introduction,
         string Victory,

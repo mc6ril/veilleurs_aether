@@ -3,6 +3,7 @@
 .accueil { background-color: rgb(8, 10, 14); }
 .voile { background-color: rgba(6, 8, 12, 0.72); align-items: center; justify-content: center; }
 .fenetre { width: 560px; padding: 30px; background-color: rgb(19, 24, 32); border-width: 1px; border-color: rgba(214, 178, 106, 0.6); border-radius: 12px; color: rgb(228, 230, 234); font-size: 17px; }
+.chapitre { margin-top: 16px; padding-top: 14px; border-top-width: 1px; border-top-color: rgba(214, 178, 106, 0.35); }
 .titre, .jour, .sous-titre, .nom-fiche, .nom-lieu, .titre-piste, .annonce, .nom-creature, .resultat, .score { -unity-font-definition: url("../Art/Fonts/Cinzel.ttf"); -unity-font-style: bold; }
 .titre { font-size: 28px; margin-bottom: 14px; white-space: normal; color: rgb(214, 178, 106); }
 .sous-titre { font-size: 17px; margin-bottom: 6px; white-space: normal; color: rgb(214, 178, 106); }
@@ -71,7 +72,8 @@
 
 .plateau { flex-grow: 1; flex-shrink: 1; background-color: rgb(5, 7, 10); overflow: hidden; }
 .carte { position: absolute; left: 85px; top: 64px; right: 85px; bottom: 74px; }
-.terrain { position: absolute; left: -12%; top: -12%; right: -12%; bottom: -12%; background-image: url("../Art/terrain.png"); -unity-background-scale-mode: stretch-to-fill; }
+.terrain { position: absolute; left: -12%; top: -12%; right: -12%; bottom: -12%; -unity-background-scale-mode: stretch-to-fill; }
+.terrain-tutoriel { background-image: url("../Art/terrain-tutoriel.png"); }
 .couche { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .ancre { position: absolute; width: 160px; height: 160px; margin-left: -80px; margin-top: -80px; align-items: center; justify-content: center; }
 .region { width: 32px; height: 32px; margin: 0; padding: 0; border-width: 2px; border-radius: 18px; border-color: rgba(200, 176, 130, 0.45); background-color: rgba(16, 18, 20, 0.6); transition-property: scale, border-color; transition-duration: 0.12s; }

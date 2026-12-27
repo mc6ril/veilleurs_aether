@@ -3,6 +3,7 @@ using System.Collections.Generic;
 namespace Veilleurs.Adapters
 {
     public sealed record GameView(
+        string ChronicleId,
         string Title,
         int Day,
         int Rust,

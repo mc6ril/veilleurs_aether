@@ -60,8 +60,8 @@ namespace Veilleurs.Play.Tests
         [UnityTest]
         public IEnumerator A_game_starts_moves_a_hero_and_can_be_resumed_by_clicking()
         {
-            Assert.That(_root.Q("reprendre"), Is.Null);
-            yield return Click("nouvelle-partie");
+            Assert.That(_root.Q("reprendre-tutoriel"), Is.Null);
+            yield return Click("nouvelle-partie-tutoriel");
             yield return Click("fermer-recit");
             yield return Click("heros-archere");
             yield return Click("region-allee");
@@ -78,7 +78,7 @@ namespace Veilleurs.Play.Tests
             Assert.That(_root.Q("region-allee").parent.Q(className: "heros-archere"), Is.Not.Null);
 
             yield return Click("quitter");
-            yield return Click("reprendre");
+            yield return Click("reprendre-tutoriel");
 
             VisualElement pawn = _root.Q("region-allee").parent.Q(className: "heros-archere");
             Assert.That(pawn, Is.Not.Null);
@@ -88,7 +88,7 @@ namespace Veilleurs.Play.Tests
         [UnityTest]
         public IEnumerator A_move_that_costs_willpower_is_confirmed_on_the_map()
         {
-            yield return Click("nouvelle-partie");
+            yield return Click("nouvelle-partie-tutoriel");
             yield return Click("fermer-recit");
             yield return Go("lame", "foret");
             yield return Go("lame", "citadelle");
@@ -101,7 +101,7 @@ namespace Veilleurs.Play.Tests
         [UnityTest]
         public IEnumerator A_hero_fights_and_retreats_by_clicking()
         {
-            yield return Click("nouvelle-partie");
+            yield return Click("nouvelle-partie-tutoriel");
             yield return Capture("introduction");
             yield return Click("fermer-recit");
             yield return Go("lame", "allee");
@@ -127,7 +127,7 @@ namespace Veilleurs.Play.Tests
         [UnityTest]
         public IEnumerator Four_heroes_fight_and_a_die_is_flipped_by_clicking_it()
         {
-            yield return Click("nouvelle-partie");
+            yield return Click("nouvelle-partie-tutoriel");
             yield return Click("fermer-recit");
             yield return Go("lame", "allee");
             yield return Click("fermer-recit");

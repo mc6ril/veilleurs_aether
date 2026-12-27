@@ -153,6 +153,7 @@ namespace Veilleurs.Adapters
             _commands = AvailableCommands().ToList();
             HashSet<string> commandIds = new HashSet<string>(_commands.Select(command => command.Id));
             View = new GameView(
+                _data.Definition.Chronicle.Id,
                 _data.Texts.Title,
                 _state.Day,
                 _state.Rust,

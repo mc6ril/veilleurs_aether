@@ -36,11 +36,16 @@ done
 expect_pawns() {
   local ID
   while IFS= read -r ID; do
-    grep -qE "\.$2-$ID[ ,]" Assets/Veilleurs/UI/Veilleurs.uss || fail "Pion absent de Veilleurs.uss : $2-$ID"
-  done < <(jq -r '.[].id' "Assets/StreamingAssets/Veilleurs/$1.json")
+    grep -qE "\.$1-$ID[ ,]" Assets/Veilleurs/UI/Veilleurs.uss || fail "Pion absent de Veilleurs.uss : $1-$ID"
+  done < <(jq -r '.[].id' "${@:2}" | sort -u)
 }
-expect_pawns heros heros
-expect_pawns creatures creature
+expect_pawns heros Assets/StreamingAssets/Veilleurs/heros.json
+expect_pawns creature Assets/StreamingAssets/Veilleurs/*/creatures.json
+
+for CHRONICLE in Assets/StreamingAssets/Veilleurs/*/; do
+  ID=$(basename "$CHRONICLE")
+  grep -q "\.terrain-$ID[ ,]" Assets/Veilleurs/UI/Veilleurs.uss || fail "Fond de carte absent de Veilleurs.uss : terrain-$ID"
+done
 
 [ "$ERRORS" -eq 0 ] || exit 1
 echo "✔ Structure conforme"
