@@ -74,6 +74,10 @@ namespace Veilleurs.Core
                     hero.Items.Add(received.ItemId);
                     _context.Emit(new ItemReceived(hero.Id, received.ItemId));
                     break;
+                case HeroDeliversItem delivered:
+                    hero.Items.Remove(delivered.ItemId);
+                    _context.Emit(new ItemDelivered(hero.Id, delivered.ItemId));
+                    break;
                 default:
                     throw new ArgumentException("Effet inconnu : " + effect.GetType().Name, nameof(effect));
             }

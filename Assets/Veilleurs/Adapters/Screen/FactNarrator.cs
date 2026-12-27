@@ -55,12 +55,15 @@ namespace Veilleurs.Adapters
                     return $"{_names.Hero(picked.HeroId)} ramasse : {_names.Item(picked.ItemId)}.";
                 case ItemReceived received:
                     return $"{_names.Hero(received.HeroId)} trouve : {_names.Item(received.ItemId)}.";
+                case ItemDelivered delivered:
+                    return $"{_names.Hero(delivered.HeroId)} remet : {_names.Item(delivered.ItemId)}.";
                 case ItemDropped dropped:
                     return $"{_names.Hero(dropped.HeroId)} dépose : {_names.Item(dropped.ItemId)}.";
                 case ItemGiven given:
                     return $"{_names.Hero(given.HeroId)} donne {FrenchText.To(_names.Hero(given.ReceiverHeroId))} : {_names.Item(given.ItemId)}.";
                 case EventTriggered triggered:
-                    return $"★ {_names.Event(triggered.EventId).Title}";
+                    StoryView story = _names.Event(triggered.EventId);
+                    return story == null ? null : $"★ {story.Title}";
                 case FightStarted fight:
                     return $"{_names.Hero(fight.HeroId)} attaque {FrenchText.Inside(_names.CreatureByKey(fight.CreatureKey))}.";
                 case HeroJoinedFight joined:

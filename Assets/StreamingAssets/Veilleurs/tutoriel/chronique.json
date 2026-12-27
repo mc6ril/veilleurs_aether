@@ -1,11 +1,11 @@
 {
   "id": "tutoriel",
-  "version": 1,
+  "version": 2,
   "citadelId": "citadelle",
   "startRegionId": "citadelle",
   "rustStart": 0,
-  "rustLimit": 12,
-  "objectiveId": "jardins",
+  "rustLimit": 14,
+  "objectiveId": "lanternes",
   "creatures": [],
   "items": [],
   "fogs": [
@@ -58,8 +58,8 @@
       "regionId": "desert",
       "effects": [
         {
-          "type": "HeroGainsForce",
-          "amount": 1
+          "type": "HeroReceivesItem",
+          "itemId": "marteau"
         }
       ]
     },
@@ -130,6 +130,30 @@
         "type": "FogRevealed",
         "regionId": "jardins"
       },
+      "effects": []
+    },
+    {
+      "id": "lanternes",
+      "trigger": {
+        "type": "FogRevealed",
+        "regionId": "allee"
+      },
+      "effects": [
+        {
+          "type": "ObjectiveChanges",
+          "objectiveId": "jardins"
+        }
+      ]
+    },
+    {
+      "id": "jardinier",
+      "trigger": {
+        "type": "EventsCompleted",
+        "eventIds": [
+          "lanternes",
+          "fiole-trouvee"
+        ]
+      },
       "effects": [
         {
           "type": "CreatureAppears",
@@ -155,6 +179,59 @@
       },
       "effects": [
         {
+          "type": "ItemAppears",
+          "itemId": "carte",
+          "regionId": "foret"
+        },
+        {
+          "type": "ObjectiveChanges",
+          "objectiveId": "carte"
+        }
+      ]
+    },
+    {
+      "id": "fiole-rapportee",
+      "trigger": {
+        "type": "HeroEntered",
+        "regionId": "citadelle",
+        "itemId": "fiole"
+      },
+      "effects": [
+        {
+          "type": "HeroDeliversItem",
+          "itemId": "fiole"
+        },
+        {
+          "type": "HeroGainsWillpower",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "id": "carte-rapportee",
+      "trigger": {
+        "type": "HeroEntered",
+        "regionId": "citadelle",
+        "itemId": "carte"
+      },
+      "effects": [
+        {
+          "type": "HeroDeliversItem",
+          "itemId": "carte"
+        }
+      ]
+    },
+    {
+      "id": "deux-sceaux",
+      "trigger": {
+        "type": "EventsCompleted",
+        "eventIds": [
+          "fiole-rapportee",
+          "carte-rapportee"
+        ]
+      },
+      "effects": [
+        {
           "type": "CreatureAppears",
           "placement": {
             "key": "rampant-terres",
@@ -170,22 +247,18 @@
       ]
     },
     {
-      "id": "fiole-rapportee",
-      "trigger": {
-        "type": "HeroEntered",
-        "regionId": "citadelle",
-        "itemId": "fiole"
-      },
-      "effects": []
-    },
-    {
       "id": "sceau-aube-rapporte",
       "trigger": {
         "type": "HeroEntered",
         "regionId": "citadelle",
         "itemId": "sceau-aube"
       },
-      "effects": []
+      "effects": [
+        {
+          "type": "HeroDeliversItem",
+          "itemId": "sceau-aube"
+        }
+      ]
     },
     {
       "id": "sceau-nuit-rapporte",
@@ -194,15 +267,19 @@
         "regionId": "citadelle",
         "itemId": "sceau-nuit"
       },
-      "effects": []
+      "effects": [
+        {
+          "type": "HeroDeliversItem",
+          "itemId": "sceau-nuit"
+        }
+      ]
     },
     {
       "id": "sentinelle-eveillee",
       "trigger": {
         "type": "EventsCompleted",
         "eventIds": [
-          "rampant-vaincu",
-          "fiole-rapportee",
+          "deux-sceaux",
           "sceau-aube-rapporte",
           "sceau-nuit-rapporte"
         ]
@@ -243,6 +320,32 @@
       ]
     },
     {
+      "id": "forge-ensablee",
+      "trigger": {
+        "type": "FogRevealed",
+        "regionId": "desert"
+      },
+      "effects": []
+    },
+    {
+      "id": "marteau-rapporte",
+      "trigger": {
+        "type": "HeroEntered",
+        "regionId": "citadelle",
+        "itemId": "marteau"
+      },
+      "effects": [
+        {
+          "type": "HeroDeliversItem",
+          "itemId": "marteau"
+        },
+        {
+          "type": "HeroGainsForce",
+          "amount": 2
+        }
+      ]
+    },
+    {
       "id": "traces",
       "trigger": {
         "type": "FogRevealed",
@@ -270,7 +373,7 @@
       "id": "rouille-menace",
       "trigger": {
         "type": "RustReached",
-        "rust": 9
+        "rust": 11
       },
       "effects": []
     }

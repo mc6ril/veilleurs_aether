@@ -54,14 +54,30 @@ namespace Veilleurs.Adapters
             return Find(_texts.Items, id);
         }
 
-        public string Objective(string id)
+        public ObjectiveView Objective(string id)
         {
-            return Find(_texts.Objectives, id);
+            ObjectiveText text = _texts.Objectives[id];
+            return new ObjectiveView(text.Name, text.Description);
+        }
+
+        public IReadOnlyList<string> ObjectiveRegions(string id)
+        {
+            return _texts.Objectives[id].Regions;
+        }
+
+        public StoryView Introduction()
+        {
+            return ToView(_texts.Introduction);
         }
 
         public StoryView Event(string id)
         {
-            return _texts.Events.TryGetValue(id, out NamedText text) ? new StoryView(text.Name, text.Description) : new StoryView(id, string.Empty);
+            return _texts.Events.TryGetValue(id, out StoryText text) ? ToView(text) : null;
+        }
+
+        private static StoryView ToView(StoryText text)
+        {
+            return new StoryView(text.Name, text.Description, text.Lesson);
         }
 
         private static string Find(IReadOnlyDictionary<string, string> texts, string id)

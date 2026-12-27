@@ -7,6 +7,8 @@
 .titre { font-size: 28px; margin-bottom: 14px; white-space: normal; color: rgb(214, 178, 106); }
 .sous-titre { font-size: 17px; margin-bottom: 6px; white-space: normal; color: rgb(214, 178, 106); }
 .texte { white-space: normal; margin-bottom: 6px; }
+.lecon { margin: 10px 0 6px 0; padding: 12px 14px; border-left-width: 3px; border-left-color: rgb(120, 205, 222); border-radius: 6px; background-color: rgba(120, 205, 222, 0.09); font-size: 15px; color: rgb(200, 222, 230); }
+.titre-lecon { font-size: 13px; -unity-font-style: bold; margin-bottom: 4px; color: rgb(140, 214, 230); }
 .valeur { font-size: 14px; }
 .discret { white-space: normal; font-size: 13px; color: rgb(158, 168, 182); }
 .ligne { flex-direction: row; align-items: center; }
@@ -79,10 +81,13 @@
 .abimee { background-color: rgba(104, 54, 32, 0.7); }
 .a-portee { border-color: rgba(150, 212, 220, 0.75); }
 .a-portee-chere { border-color: rgba(226, 116, 78, 0.8); }
+.region-objectif { border-width: 3px; border-color: rgb(244, 206, 120); }
 .brouillard { position: absolute; left: 0; top: 0; right: 0; bottom: 0; margin: 0; padding: 0; border-radius: 44px; font-size: 24px; -unity-font-style: bold; -unity-text-align: middle-center; background-color: rgba(96, 106, 126, 0.42); color: rgb(236, 240, 246); }
 .cout { position: absolute; left: 88px; top: 50px; width: 21px; height: 21px; margin: 0; padding: 0; border-radius: 11px; border-width: 1px; border-color: rgb(120, 205, 222); font-size: 12px; -unity-font-style: bold; -unity-text-align: middle-center; background-color: rgb(16, 34, 42); color: rgb(196, 238, 246); }
 .cout-lieu { left: 106px; top: 40px; }
 .cout-cher { border-color: rgb(226, 116, 78); background-color: rgb(58, 24, 16); color: rgb(255, 200, 176); }
+.repere { position: absolute; left: 47px; top: 46px; width: 26px; height: 26px; margin: 0; padding: 0; border-radius: 13px; border-width: 2px; border-color: rgb(255, 240, 200); font-size: 17px; -unity-font-style: bold; -unity-text-align: middle-center; background-color: rgb(206, 156, 60); color: rgb(24, 18, 8); }
+.repere-lieu { left: 28px; top: 36px; }
 .nom-region { position: absolute; top: 99px; padding: 1px 6px; border-radius: 6px; font-size: 12px; -unity-text-align: upper-center; color: rgb(206, 212, 220); background-color: rgba(8, 11, 16, 0.62); }
 .nom-lieu { top: 118px; font-size: 14px; color: rgb(240, 222, 178); background-color: rgba(8, 11, 16, 0.82); }
 .nom-citadelle { top: 130px; }

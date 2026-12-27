@@ -33,7 +33,7 @@ namespace Veilleurs.Adapters.Tests
             Assert.That(_data.Definition.Regions.Select(region => region.Id).Except(_data.Texts.Regions.Keys), Is.Empty);
             Assert.That(_data.Definition.Heroes.Select(hero => hero.Id).Except(_data.Texts.Heroes.Keys), Is.Empty);
             Assert.That(_data.Definition.Creatures.Select(creature => creature.Id).Except(_data.Texts.Creatures.Keys), Is.Empty);
-            Assert.That(chronicle.Events.Select(item => item.Id).Except(_data.Texts.Events.Keys), Is.Empty);
+            Assert.That(chronicle.Events.Where(item => item.Effects.Any(effect => !(effect is HeroEffect))).Select(item => item.Id).Except(_data.Texts.Events.Keys), Is.Empty);
             Assert.That(effects.OfType<ObjectiveChanges>().Select(effect => effect.ObjectiveId).Append(chronicle.ObjectiveId)
                 .Except(_data.Texts.Objectives.Keys), Is.Empty);
             Assert.That(chronicle.Items.Select(item => item.ItemId)
@@ -47,6 +47,15 @@ namespace Veilleurs.Adapters.Tests
         {
             Assert.That(_data.Layout.Select(region => region.Id), Is.EquivalentTo(_data.Definition.Regions.Select(region => region.Id)));
             Assert.That(_data.Layout.Select(region => (region.X, region.Y)).Distinct().Count(), Is.EqualTo(_data.Layout.Count));
+        }
+
+        [Test]
+        public void Every_text_belongs_to_the_story()
+        {
+            ChronicleDefinition chronicle = _data.Definition.Chronicle;
+
+            Assert.That(_data.Texts.Events.Keys.Except(chronicle.Events.Select(item => item.Id)), Is.Empty);
+            Assert.That(_data.Texts.Objectives.Values.SelectMany(objective => objective.Regions).Except(_data.Definition.Regions.Select(region => region.Id)), Is.Empty);
         }
 
         [TestCase("creatures.json", "\"dice\"", "\"dise\"")]

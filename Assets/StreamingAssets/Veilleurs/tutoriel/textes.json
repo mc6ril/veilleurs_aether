@@ -1,8 +1,12 @@
 {
   "title": "La Première Lueur",
-  "introduction": "Le Cœur-Citadelle s'éteint. Quatre Veilleurs partent chercher de quoi le rallumer avant que la Rouille n'atteigne ses murs.\n\nChoisissez un héros à gauche, puis touchez une région : il y va. Chaque pas lui coûte 1 Cycle, sur les 6 de sa journée.\n\nLes « ? » cachent un secret : de la force, de la volonté, un objet… ou un danger. Il faut s'y arrêter pour le découvrir.\n\nUn doute ? Laissez la souris sur un élément pour savoir à quoi il sert.",
-  "victory": "La Relique retrouve sa place et le Cœur-Citadelle s'illumine. Au loin, dans les Gouffres Corrompus, quelque chose d'immense ouvre les yeux.",
-  "defeat": "La Rouille a atteint le Cœur-Citadelle. Sa lumière s'éteint.",
+  "introduction": {
+    "name": "La Première Lueur",
+    "description": "Cette nuit, le Cœur-Citadelle a cessé de battre.\n\nUne à une, les lanternes se sont éteintes. Derrière les murs, la Rouille s'est remise à ramper. Elle ronge la pierre, les machines, et ceux qui restent trop longtemps immobiles.\n\nIl ne reste que quatre Veilleurs, et Oriane, la vieille gardienne du Cœur.\n« Il bat encore, tout bas. Rallumez-le avant que la Rouille ne passe nos murs. Et commencez par l'Allée : sans lanternes, personne ne retrouve le chemin du retour. »",
+    "lesson": "Choisissez un héros à gauche, puis cliquez sur une région : il s'y rend. Chaque pas coûte 1 Cycle, et il en a 6 par jour. Le « ! » doré montre où mène votre quête."
+  },
+  "victory": "La Relique retrouve sa place. Un battement, puis mille. Les lanternes se rallument jusqu'au bout de l'Allée, et la Rouille reflue sous les murs.\n\nOriane ne sourit pas. Sur la carte, un point vient de s'allumer là où personne n'a rien dessiné : les Gouffres Corrompus. Sous la terre, quelque chose d'immense s'est mis à battre, lui aussi. Au même rythme que le Cœur.\n\nÀ suivre…",
+  "defeat": "La Rouille passe les murs sans un bruit. Le Cœur bat une dernière fois, puis se tait.\n\nMais sous la cendre, une braise tient toujours. Reprenez la garde.",
   "heroes": {
     "lame": {
       "name": "La Lame",
@@ -60,61 +64,134 @@
   },
   "items": {
     "fiole": "Fiole d'Æther",
+    "carte": "Carte des Veilleurs",
     "sceau-aube": "Sceau de l'Aube",
     "sceau-nuit": "Sceau de la Nuit",
-    "relique": "Relique du Cœur"
+    "relique": "Relique du Cœur",
+    "marteau": "Marteau d'Ilvar"
   },
   "objectives": {
-    "jardins": "Envoyez un héros dans les Jardins Oubliés et découvrez ce que cache leur brouillard.",
-    "rampant": "Battez le Rampant de la Forêt de Verre. À plusieurs, c'est plus sûr.",
-    "sceaux": "Rapportez au Cœur-Citadelle la Fiole et les deux sceaux, cachés à la Couronne Brisée et aux Hauts-Plateaux.",
-    "sentinelle": "Battez la Sentinelle des Laboratoires Déchus. Venez à deux héros au moins.",
-    "relique": "Rapportez la Relique du Cœur au Cœur-Citadelle."
+    "lanternes": {
+      "name": "Rallumer les lanternes",
+      "description": "Menez un héros à l'Allée des Lanternes, juste à côté de la Citadelle.",
+      "regions": [
+        "allee"
+      ]
+    },
+    "jardins": {
+      "name": "Retrouver le jardinier",
+      "description": "Suivez les empreintes d'Edric jusqu'aux Jardins Oubliés et dissipez le brouillard.",
+      "regions": [
+        "jardins"
+      ]
+    },
+    "rampant": {
+      "name": "La bête de la Forêt",
+      "description": "Réunissez au moins deux héros à la Forêt de Verre, puis attaquez le Rampant.",
+      "regions": [
+        "foret"
+      ]
+    },
+    "carte": {
+      "name": "Ce que cachait la bête",
+      "description": "Ramassez la carte à la Forêt de Verre, puis rapportez-la au Cœur-Citadelle avec la Fiole d'Æther.",
+      "regions": [
+        "foret"
+      ]
+    },
+    "sceaux": {
+      "name": "Les deux Sceaux",
+      "description": "Séparez-vous : un Sceau est à la Couronne Brisée, l'autre aux Hauts-Plateaux. Rapportez-les au Cœur-Citadelle.",
+      "regions": [
+        "couronne",
+        "plateaux"
+      ]
+    },
+    "sentinelle": {
+      "name": "La gardienne endormie",
+      "description": "Battez la Sentinelle des Laboratoires Déchus. Venez à deux héros au moins, à trois si possible.",
+      "regions": [
+        "laboratoires"
+      ]
+    },
+    "relique": {
+      "name": "Rendre son souffle au Cœur",
+      "description": "Ramassez la Relique et rapportez-la au Cœur-Citadelle.",
+      "regions": [
+        "laboratoires"
+      ]
+    }
   },
   "events": {
-    "fiole-trouvee": {
-      "name": "La Fiole d'Æther",
-      "description": "Sa lueur attire un Rampant, à la Forêt de Verre. Il ne bouge pas : prenez le temps de l'attaquer ensemble."
+    "lanternes": {
+      "name": "La première lanterne",
+      "description": "La flamme hésite, puis prend. Dans sa lumière, des empreintes toutes fraîches filent vers les Jardins Oubliés.\n\n« Edric, notre jardinier, souffle Oriane. Il veillait sur la dernière Fiole d'Æther. Il aurait dû rentrer hier. »",
+      "lesson": "Un « ? » se dévoile quand un héros s'y arrête. Celui-ci vous a rendu 3 de volonté. La volonté est votre vie, et votre ardeur : sous 7, un héros lance un dé de moins."
+    },
+    "jardinier": {
+      "name": "Les gants d'Edric",
+      "description": "Edric n'est plus là. Il ne reste que ses gants, soigneusement pliés, et dessous, la Fiole qui luit encore. Un mot est griffonné sur l'étiquette : « Ne la sortez pas à la lumière. »\n\nTrop tard. Dans la Forêt de Verre, quelque chose vient de lever la tête.",
+      "lesson": "Ce Rampant ne bouge pas : regroupez-vous avant de frapper. Plus assez de Cycles ? Terminez la journée. L'aube rend 6 Cycles à chacun, mais chaque nuit fait avancer la Rouille."
     },
     "rampant-vaincu": {
-      "name": "Une carte dans les cendres",
-      "description": "Elle montre deux sceaux, à la Couronne Brisée et aux Hauts-Plateaux. Mais un autre Rampant quitte les Terres Oxydées : il avancera d'une région chaque nuit vers la Citadelle. L'arrêter coûte du temps, le laisser passer coûte un cran de Rouille."
+      "name": "Une carte dans la carcasse",
+      "description": "Le Rampant s'effondre comme une armure vide. À l'intérieur, un étui de cuivre frappé de l'emblème des Veilleurs, et une carte.\n\nLa bête ne l'a pas avalée. On l'a glissée là, avec soin. Quelqu'un voulait que vous la trouviez.",
+      "lesson": "Cliquez sur un objet pour le ramasser. Le prendre, le poser ou le donner ne coûte aucun Cycle. Attention : chaque créature vaincue fait avancer la Rouille d'un cran. On ne se bat pas sans raison."
     },
-    "fiole-rapportee": {
-      "name": "La Fiole est à l'abri",
-      "description": "Elle rejoint le Cœur-Citadelle."
+    "deux-sceaux": {
+      "name": "Les deux Sceaux",
+      "description": "Oriane verse la Fiole au pied du Cœur et déplie la carte. Un battement. Deux points s'allument sur le parchemin : le Sceau de l'Aube, à la Couronne Brisée, et le Sceau de la Nuit, aux Hauts-Plateaux.\n\n« Ensemble, ils mènent à la Relique. Séparez-vous, le temps manque. » Puis elle se fige, l'oreille contre la pierre. « Quelque chose vient de quitter les Terres Oxydées. »",
+      "lesson": "Ce second Rampant avance d'une région chaque nuit. L'arrêter prend du temps ; le laisser atteindre la Citadelle coûte un cran de Rouille. À vous de choisir. Les régions brunes sont abîmées : y entrer coûte 2 Cycles."
     },
     "sceau-aube-rapporte": {
       "name": "Le Sceau de l'Aube",
-      "description": "Il rejoint le Cœur-Citadelle."
+      "description": "Le Sceau se loge dans la pierre, et le Cœur bat un peu plus fort. Au dos, un nom est gravé, d'une main qui tremblait : Edric.",
+      "lesson": ""
     },
     "sceau-nuit-rapporte": {
       "name": "Le Sceau de la Nuit",
-      "description": "Il rejoint le Cœur-Citadelle."
+      "description": "Le métal est si froid qu'il brûle. Un instant, son reflet n'est plus le vôtre : c'est un gouffre, et au fond, une lueur violette.",
+      "lesson": ""
     },
     "sentinelle-eveillee": {
-      "name": "La Sentinelle s'éveille",
-      "description": "Les sceaux révèlent la Relique, gardée aux Laboratoires Déchus. Une Sentinelle endommagée la défend. Un héros seul n'a aucune chance : les héros en mêlée protègent ceux qui attaquent à distance."
+      "name": "La gardienne endormie",
+      "description": "Les deux Sceaux tournent d'un même mouvement, et le sol répond. Sous les Laboratoires Déchus, une Sentinelle se redresse. Elle protégeait la Relique bien avant votre naissance.\n\n« Elle ne sait plus sur quoi elle veille, dit Oriane, ni contre qui. Ne lui en veuillez pas. Et ne la sous-estimez pas. »",
+      "lesson": "Seul, c'est perdu d'avance. En combat, la Lame et le Forgeron encaissent les coups et protègent ceux qui tirent de loin. Un héros trop affaibli peut se retirer après chaque round."
     },
     "sentinelle-vaincue": {
       "name": "La Relique du Cœur",
-      "description": "La Sentinelle tombe et la Relique apparaît. Ramassez-la et rentrez."
+      "description": "La Sentinelle s'agenouille plus qu'elle ne tombe. Dans sa poitrine ouverte, la Relique bat, lentement, au rythme de la Citadelle.\n\nPersonne n'a gagné, ici. Mais on peut encore rentrer.",
+      "lesson": "Ramassez la Relique et rentrez. Un porteur fatigué peut la donner à un héros de la même région, qui finira le trajet."
+    },
+    "forge-ensablee": {
+      "name": "La forge ensablée",
+      "description": "Sous le sable, une enclume, un foyer éteint, et un marteau que le temps n'a pas osé toucher. Sur le manche, un nom : Ilvar, premier forgeron des Veilleurs.",
+      "lesson": "Quête facultative : rapportez le marteau au Cœur-Citadelle. Le héros qui le porte y gagnera 2 de force."
+    },
+    "marteau-rapporte": {
+      "name": "La forge se rallume",
+      "description": "Le marteau retrouve son enclume. Trois coups, clairs comme des cloches, et une lame ressort du feu, plus tranchante qu'avant.",
+      "lesson": "La force s'ajoute à chaque score de combat. Vous venez d'en gagner 2, pour toute la partie."
     },
     "traces": {
       "name": "Des traces immenses",
-      "description": "Sous le brouillard, une arme abandonnée, encore bonne. Autour, des pas plus larges qu'un héros. Ils viennent des Gouffres Corrompus."
+      "description": "Une arme abandonnée, encore bonne. Autour, des empreintes assez larges pour qu'un héros s'y couche. Elles viennent des Gouffres Corrompus.\n\nElles tournent autour de la Citadelle. Puis elles repartent.",
+      "lesson": ""
     },
     "embuscade": {
       "name": "Une embuscade",
-      "description": "Le brouillard cachait un Rampant ! Il ne vous attaque pas, mais il marchera chaque nuit vers la Citadelle. Le brouillard peut aider comme piéger."
+      "description": "Le brouillard se déchire et deux yeux s'ouvrent. Un Rampant ! Il vous flaire, vous dédaigne, et prend la route de la Citadelle.",
+      "lesson": "Tous les « ? » ne sont pas des cadeaux. Une créature n'attaque jamais la première, mais celle-ci avancera chaque nuit."
     },
     "rouille-monte": {
       "name": "La Rouille monte",
-      "description": "Elle avance d'un cran chaque nuit et à chaque créature vaincue. À 12, tout est perdu."
+      "description": "Au matin, une ligne rousse barre la porte nord. Hier, elle n'y était pas.",
+      "lesson": "La Rouille avance d'un cran chaque nuit, à chaque créature vaincue et à chaque créature qui atteint la Citadelle. À 14, tout est perdu."
     },
     "rouille-menace": {
-      "name": "La Rouille menace",
-      "description": "Les murs du Cœur-Citadelle commencent à rougir. Il reste peu de temps."
+      "name": "Les murs rougissent",
+      "description": "La Rouille est dans l'escalier. Oriane a fermé les portes une à une, et s'est assise devant la dernière.\n\n« Dépêchez-vous », dit-elle seulement.",
+      "lesson": "Il ne reste que trois crans."
     }
   }
 }

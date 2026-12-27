@@ -47,6 +47,19 @@ namespace Veilleurs.Core.Tests
         }
 
         [Test]
+        public void R10_8_An_event_can_take_the_item_brought_by_the_hero()
+        {
+            Game game = World.Line("a", "b").Item("cle", "a").Event("porte", new HeroEnteredTrigger("b", "cle"), new HeroDeliversItem("cle")).Start();
+            game.Do(new PickItem(World.Player, World.Lame, "cle"));
+
+            ActionResult result = game.Execute(new MoveHero(World.Player, World.Lame, "b"));
+
+            Assert.That(result.Facts, Does.Contain(new ItemDelivered(World.Lame, "cle")));
+            Assert.That(game.Hero(World.Lame).Items, Is.Empty);
+            Assert.That(game.Snapshot().Items, Is.Empty);
+        }
+
+        [Test]
         public void R10_2_Picking_an_item_triggers()
         {
             Game game = World.Line("a").Item("cle", "a").Event("cle-prise", new ItemPickedTrigger("cle"), Mark).Start();

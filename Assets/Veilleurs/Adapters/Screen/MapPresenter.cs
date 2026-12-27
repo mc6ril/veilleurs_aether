@@ -28,6 +28,7 @@ namespace Veilleurs.Adapters
         public IReadOnlyList<RegionView> Regions(GameState state, HeroState mover, string pendingRegionId, ISet<string> commandIds)
         {
             Dictionary<string, int> costs = _data.Definition.Regions.ToDictionary(region => region.Id, region => region.EntryCost);
+            IReadOnlyList<string> objectives = ObjectiveRegions(state);
             return _data.Layout.Select(region => new RegionView(
                 region.Id,
                 _names.Region(region.Id),
@@ -39,9 +40,18 @@ namespace Veilleurs.Adapters
                 ToView(mover, region.Id),
                 state.Fogs.Contains(region.Id),
                 region.Id == pendingRegionId,
+                objectives.Contains(region.Id),
                 state.Heroes.Where(hero => hero.RegionId == region.Id).Select(hero => Token(hero.Id, _names.Hero(hero.Id), null)).ToList(),
                 state.Creatures.Where(creature => creature.RegionId == region.Id).Select(creature => Token(creature.DefinitionId, _names.Creature(creature.DefinitionId), Offered(CommandIds.Attack(creature.Key), commandIds))).ToList(),
                 state.Items.Where(item => item.RegionId == region.Id).Select(item => Token(item.ItemId, _names.Item(item.ItemId), item.RegionId == mover?.RegionId ? Offered(CommandIds.Pick(item.ItemId), commandIds) : null)).ToList())).ToList();
+        }
+
+        private IReadOnlyList<string> ObjectiveRegions(GameState state)
+        {
+            List<string> unfinished = _names.ObjectiveRegions(state.ObjectiveId).Where(id => state.Fogs.Contains(id)
+                || state.Creatures.Any(creature => creature.RegionId == id)
+                || state.Items.Any(item => item.RegionId == id)).ToList();
+            return unfinished.Count > 0 ? unfinished : new List<string> { _data.Definition.Chronicle.CitadelId };
         }
 
         private static string Offered(string commandId, ISet<string> commandIds)

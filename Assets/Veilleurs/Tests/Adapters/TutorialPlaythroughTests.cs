@@ -8,6 +8,8 @@ namespace Veilleurs.Adapters.Tests
     {
         private const int MaximumActions = 2000;
 
+        private static readonly string[] Optional = { "forge-ensablee", "marteau-rapporte", "traces", "embuscade", "rouille-monte", "rouille-menace" };
+
         private readonly GameDefinition _definition = new GameDataReader(ProjectFiles.DataFolder).Read("tutoriel").Definition;
 
         [TestCase(1)]
@@ -23,7 +25,7 @@ namespace Veilleurs.Adapters.Tests
 
             Assert.That(end.Status, Is.EqualTo(GameStatus.Won));
             Assert.That(end.TriggeredEvents, Is.SupersetOf(_definition.Chronicle.Events
-                .Where(item => !(item.Trigger is RustReachedTrigger) && !IsOptional(item)).Select(item => item.Id)));
+                .Where(item => !Optional.Contains(item.Id)).Select(item => item.Id)));
         }
 
         [Test]
@@ -34,7 +36,7 @@ namespace Veilleurs.Adapters.Tests
             GameState end = Play(new Arbiter(Game.Create(_definition, new[] { "joueur-1" }, new SeededDice(2026)), new MemorySaveStore()), curious);
 
             Assert.That(end.Status, Is.EqualTo(GameStatus.Won));
-            Assert.That(end.TriggeredEvents, Does.Contain("traces").Or.Contain("embuscade"));
+            Assert.That(end.TriggeredEvents, Does.Contain("forge-ensablee").Or.Contain("traces").Or.Contain("embuscade"));
         }
 
         [Test]
@@ -53,11 +55,6 @@ namespace Veilleurs.Adapters.Tests
 
             Assert.That(store.State.NextFactNumber, Is.EqualTo(expected.NextFactNumber));
             Assert.That((store.State.Status, store.State.Day, store.State.Rust), Is.EqualTo((expected.Status, expected.Day, expected.Rust)));
-        }
-
-        private static bool IsOptional(EventDefinition item)
-        {
-            return item.Trigger is FogRevealedTrigger && item.Effects.Count == 0;
         }
 
         private TutorialBot CreateBot(BotStyle style = null)

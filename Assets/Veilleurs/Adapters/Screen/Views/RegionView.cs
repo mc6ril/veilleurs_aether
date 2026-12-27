@@ -13,6 +13,7 @@ namespace Veilleurs.Adapters
         MoveView Move,
         bool HasFog,
         bool IsAwaitingConfirmation,
+        bool IsObjective,
         IReadOnlyList<TokenView> Heroes,
         IReadOnlyList<TokenView> Creatures,
         IReadOnlyList<TokenView> Items);

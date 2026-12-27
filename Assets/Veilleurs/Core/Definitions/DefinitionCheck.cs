@@ -140,6 +140,10 @@ namespace Veilleurs.Core
                 {
                     CheckRegion(item.RegionId);
                 }
+                else if (effect is HeroDeliversItem delivered)
+                {
+                    CheckItem(delivered.ItemId);
+                }
             }
         }
 
