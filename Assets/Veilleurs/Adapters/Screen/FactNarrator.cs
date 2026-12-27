@@ -25,6 +25,12 @@ namespace Veilleurs.Adapters
                     return $"{_names.Hero(spent.HeroId)} force l'allure : {FrenchText.Count(spent.Overtime, "Cycle")} de plus.";
                 case HeroWillpowerChanged willpower:
                     return $"{_names.Hero(willpower.HeroId)} : {Signed(willpower.Delta)} de volonté ({willpower.Willpower}).";
+                case GoldChanged gold:
+                    return $"Bourse : {Signed(gold.Delta)} or ({gold.Gold}).";
+                case OfferBought bought:
+                    return $"{_names.Hero(bought.HeroId)} achète : {_names.Offer(bought.OfferId)}.";
+                case WellDrunk drunk:
+                    return $"{_names.Hero(drunk.HeroId)} boit au puits.";
                 case HeroForceChanged force:
                     return $"{_names.Hero(force.HeroId)} : {Signed(force.Delta)} de force ({force.Force}).";
                 case HeroFell fell:
@@ -83,7 +89,7 @@ namespace Veilleurs.Adapters
                 case FightEnded over:
                     return $"Plus personne au combat : {FrenchText.Inside(_names.CreatureByKey(over.CreatureKey))} récupère toute sa volonté.";
                 case RewardOffered reward:
-                    return $"{reward.Amount} de volonté à partager.";
+                    return $"Récompense à partager : {reward.Amount}.";
                 default:
                     return null;
             }

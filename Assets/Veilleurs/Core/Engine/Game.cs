@@ -11,6 +11,8 @@ namespace Veilleurs.Core
         private readonly CreatureRoster _creatures;
         private readonly ItemHandling _items;
         private readonly Movement _movement;
+        private readonly Trading _trading;
+        private readonly WellDrinking _wells;
         private readonly MoveUndo _undo;
         private readonly Night _night;
         private readonly RewardSharing _rewards;
@@ -23,14 +25,17 @@ namespace Veilleurs.Core
             RegionGraph graph = new RegionGraph(definition.Regions);
             _condition = new HeroCondition(_context);
             _creatures = new CreatureRoster(_context);
-            Story story = new Story(_context, _condition, _creatures);
+            Purse purse = new Purse(_context);
+            Story story = new Story(_context, _condition, _creatures, purse);
             RustClock rust = new RustClock(_context, story);
             _items = new ItemHandling(_context, story);
             _victory = new Victory(_context);
             _movement = new Movement(_context, graph, _condition, story, new FogReveal(_context, story), _victory);
             _undo = new MoveUndo(_context);
-            _night = new Night(_context, _condition, new CreatureMarch(_context, graph, rust), rust);
-            _rewards = new RewardSharing(_context, _condition);
+            _trading = new Trading(_context, purse, story);
+            _wells = new WellDrinking(_context, _condition);
+            _night = new Night(_context, _condition, new CreatureMarch(_context, graph, rust), rust, _wells);
+            _rewards = new RewardSharing(_context, _condition, purse);
             _fighting = new Fighting(_context, graph, _condition, new FightDamage(_context, _condition), _rewards, story, rust);
         }
 
@@ -174,12 +179,16 @@ namespace Veilleurs.Core
                     return _items.Drop(hero, drop.ItemId);
                 case GiveItem give:
                     return _items.Give(hero, give.ItemId, give.ReceiverHeroId);
+                case BuyOffer buy:
+                    return _trading.Buy(hero, buy.OfferId);
+                case DrinkWell _:
+                    return _wells.Drink(hero);
                 case StartFight start:
                     return _fighting.Start(hero, start.CreatureKey);
                 case FightAnswer answer:
                     return _fighting.Answer(answer);
                 case ShareReward share:
-                    return _rewards.Share(hero.Id, share.Shares);
+                    return _rewards.Share(hero.Id, share.Shares, share.Gold);
                 default:
                     throw new ArgumentException("Action inconnue : " + action.GetType().Name, nameof(action));
             }

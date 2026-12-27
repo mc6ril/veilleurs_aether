@@ -12,6 +12,7 @@ namespace Veilleurs.Adapters
         IReadOnlyDictionary<string, string> Creatures,
         IReadOnlyDictionary<string, string> Regions,
         IReadOnlyDictionary<string, string> Items,
+        IReadOnlyDictionary<string, string> Offers,
         IReadOnlyDictionary<string, ObjectiveText> Objectives,
         IReadOnlyDictionary<string, StoryText> Events);
 }

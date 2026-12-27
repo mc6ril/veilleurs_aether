@@ -155,6 +155,7 @@ namespace Veilleurs.UI
                 anchor.Add(mark);
             }
 
+            anchor.Add(CreateSites(region));
             if (region.Move != null && region.Move.Arrives)
             {
                 anchor.Add(CreateCost(region));
@@ -170,6 +171,27 @@ namespace Veilleurs.UI
             cost.EnableInClassList("cout-cher", region.Move.NeedsConfirmation);
             cost.pickingMode = PickingMode.Ignore;
             return cost;
+        }
+
+        private VisualElement CreateSites(RegionView region)
+        {
+            VisualElement sites = Build.Box("sites");
+            sites.EnableInClassList("sites-lieu", region.IsPlace);
+            sites.pickingMode = PickingMode.Ignore;
+            foreach (SiteView site in region.Sites)
+            {
+                bool isActive = site.CommandId != null;
+                VisualElement mark = isActive
+                    ? Build.Button(site.CommandId, site.Action, () => _screen.Press(site.CommandId))
+                    : Build.Text(site.Name, "site");
+                mark.AddToClassList("site");
+                mark.AddToClassList("site-" + site.Kind);
+                mark.EnableInClassList("site-actif", isActive);
+                mark.pickingMode = isActive ? PickingMode.Position : PickingMode.Ignore;
+                sites.Add(mark);
+            }
+
+            return sites;
         }
 
         private VisualElement CreateTokens(RegionView region)

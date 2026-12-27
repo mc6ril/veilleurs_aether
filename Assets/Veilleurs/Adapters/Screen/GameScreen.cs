@@ -13,7 +13,7 @@ namespace Veilleurs.Adapters
         private readonly IGameTransport _transport;
         private readonly GameNames _names;
         private readonly FactNarrator _narrator;
-        private readonly ChoicePrompt _prompt = new ChoicePrompt();
+        private readonly ChoicePrompt _prompt;
         private readonly FightReport _fight;
         private readonly MapPresenter _map;
         private readonly RewardDraft _draft = new RewardDraft();
@@ -32,6 +32,7 @@ namespace Veilleurs.Adapters
             _transport = transport;
             _names = new GameNames(data);
             _narrator = new FactNarrator(_names);
+            _prompt = new ChoicePrompt(data.Definition.Chronicle.UsesGold);
             _fight = new FightReport(data.Definition, _names);
             _map = new MapPresenter(data, _names);
             _commandList = new CommandList(data.Definition, _names, _draft, transport.Send, Refresh);
@@ -158,6 +159,8 @@ namespace Veilleurs.Adapters
                 _state.Day,
                 _state.Rust,
                 _data.Definition.Chronicle.RustLimit,
+                _data.Definition.Chronicle.UsesGold,
+                _state.Gold,
                 HeroCycles.PerDay,
                 HeroCycles.OvertimePerDay,
                 HeroCycles.OvertimeWillpowerCost,

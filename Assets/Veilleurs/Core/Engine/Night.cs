@@ -6,13 +6,15 @@ namespace Veilleurs.Core
         private readonly HeroCondition _condition;
         private readonly CreatureMarch _march;
         private readonly RustClock _rust;
+        private readonly WellDrinking _wells;
 
-        public Night(GameContext context, HeroCondition condition, CreatureMarch march, RustClock rust)
+        public Night(GameContext context, HeroCondition condition, CreatureMarch march, RustClock rust, WellDrinking wells)
         {
             _context = context;
             _condition = condition;
             _march = march;
             _rust = rust;
+            _wells = wells;
         }
 
         public void Fall()
@@ -28,6 +30,7 @@ namespace Veilleurs.Core
 
             state.Day++;
             state.Heroes.ForEach(_condition.StartDay);
+            _wells.Refill();
             _context.Emit(new DayStarted(state.Day));
         }
     }

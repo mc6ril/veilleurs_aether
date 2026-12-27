@@ -20,6 +20,11 @@ namespace Veilleurs.Core
         ItemNotCarried,
         HeroNotHere,
         DieTooHigh,
-        NothingToUndo
+        NothingToUndo,
+        OfferNotHere,
+        NotEnoughGold,
+        NoWellHere,
+        WellDried,
+        WillpowerFull
     }
 }

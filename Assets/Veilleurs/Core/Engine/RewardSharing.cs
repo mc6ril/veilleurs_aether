@@ -7,16 +7,18 @@ namespace Veilleurs.Core
     {
         private readonly GameContext _context;
         private readonly HeroCondition _condition;
+        private readonly Purse _purse;
 
-        public RewardSharing(GameContext context, HeroCondition condition)
+        public RewardSharing(GameContext context, HeroCondition condition, Purse purse)
         {
             _context = context;
             _condition = condition;
+            _purse = purse;
         }
 
         public void Offer(int amount, IReadOnlyList<string> heroIds)
         {
-            if (heroIds.Count == 1)
+            if (heroIds.Count == 1 && !_context.Chronicle.UsesGold)
             {
                 Give(heroIds[0], amount);
                 return;
@@ -26,7 +28,7 @@ namespace Veilleurs.Core
             _context.Emit(new RewardOffered(amount, heroIds.ToList()));
         }
 
-        public Refusal Share(string heroId, IReadOnlyDictionary<string, int> shares)
+        public Refusal Share(string heroId, IReadOnlyDictionary<string, int> shares, int gold)
         {
             RewardState reward = _context.State.Reward;
             if (reward == null || !reward.HeroIds.Contains(heroId))
@@ -35,7 +37,9 @@ namespace Veilleurs.Core
             }
 
             if (shares.Values.Any(share => share < 0)
-                || shares.Values.Sum() != reward.Amount
+                || gold < 0
+                || (gold > 0 && !_context.Chronicle.UsesGold)
+                || shares.Values.Sum() + gold != reward.Amount
                 || !shares.Keys.All(reward.HeroIds.Contains))
             {
                 return Refusal.InvalidShare;
@@ -46,6 +50,8 @@ namespace Veilleurs.Core
             {
                 Give(winner, shares[winner]);
             }
+
+            _purse.Change(gold);
 
             return Refusal.None;
         }

@@ -25,8 +25,14 @@ namespace Veilleurs.Core
 
         public IReadOnlyList<FogPlacement> Fogs { get; init; } = Array.Empty<FogPlacement>();
 
+        public IReadOnlyList<MerchantDefinition> Merchants { get; init; } = Array.Empty<MerchantDefinition>();
+
+        public IReadOnlyList<WellDefinition> Wells { get; init; } = Array.Empty<WellDefinition>();
+
         public IReadOnlyList<EventDefinition> Events { get; init; } = Array.Empty<EventDefinition>();
 
         public VictoryCondition Victory { get; init; }
+
+        public bool UsesGold => Merchants.Count > 0;
     }
 }

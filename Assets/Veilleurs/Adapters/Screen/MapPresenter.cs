@@ -10,12 +10,14 @@ namespace Veilleurs.Adapters
 
         private readonly GameData _data;
         private readonly GameNames _names;
+        private readonly SitePresenter _sites;
         private readonly MovePlanner _planner;
 
         public MapPresenter(GameData data, GameNames names)
         {
             _data = data;
             _names = names;
+            _sites = new SitePresenter(data.Definition.Chronicle, names);
             _planner = new MovePlanner(new RegionGraph(data.Definition.Regions));
             Links = data.Definition.Regions
                 .SelectMany(region => region.Neighbors.Where(other => string.CompareOrdinal(region.Id, other) < 0).Select(other => (region.Id, other)))
@@ -41,6 +43,7 @@ namespace Veilleurs.Adapters
                 state.Fogs.Contains(region.Id),
                 region.Id == pendingRegionId,
                 objectives.Contains(region.Id),
+                _sites.Sites(state, region.Id, mover?.RegionId == region.Id, commandIds),
                 state.Heroes.Where(hero => hero.RegionId == region.Id).Select(hero => Token(hero.Id, _names.Hero(hero.Id), null)).ToList(),
                 state.Creatures.Where(creature => creature.RegionId == region.Id).Select(creature => Token(creature.DefinitionId, _names.Creature(creature.DefinitionId), Offered(CommandIds.Attack(creature.Key), commandIds))).ToList(),
                 state.Items.Where(item => item.RegionId == region.Id).Select(item => Token(item.ItemId, _names.Item(item.ItemId), item.RegionId == mover?.RegionId ? Offered(CommandIds.Pick(item.ItemId), commandIds) : null)).ToList())).ToList();
@@ -49,9 +52,18 @@ namespace Veilleurs.Adapters
         private IReadOnlyList<string> ObjectiveRegions(GameState state)
         {
             List<string> unfinished = _names.ObjectiveRegions(state.ObjectiveId).Where(id => state.Fogs.Contains(id)
+                || IsAwaitedAt(state, id)
                 || state.Creatures.Any(creature => creature.RegionId == id)
                 || state.Items.Any(item => item.RegionId == id)).ToList();
             return unfinished.Count > 0 ? unfinished : new List<string> { _data.Definition.Chronicle.CitadelId };
+        }
+
+        private bool IsAwaitedAt(GameState state, string regionId)
+        {
+            return _data.Definition.Chronicle.Events.Any(item => item.Trigger is HeroEnteredTrigger entered
+                && entered.RegionId == regionId
+                && entered.ItemId == null
+                && !state.TriggeredEvents.Contains(item.Id));
         }
 
         private static string Offered(string commandId, ISet<string> commandIds)
@@ -84,6 +96,7 @@ namespace Veilleurs.Adapters
                 lines.Add("Du brouillard cache quelque chose, en bien ou en mal. Arrêtez-y un héros pour le savoir.");
             }
 
+            lines.AddRange(_sites.Details(state, regionId));
             lines.AddRange(state.Creatures.Where(creature => creature.RegionId == regionId).Select(Describe));
             lines.AddRange(state.Items.Where(item => item.RegionId == regionId).Select(item => _names.Item(item.ItemId)));
             return string.Join("\n", lines);

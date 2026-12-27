@@ -27,6 +27,7 @@ namespace Veilleurs.UI
         private readonly ScrollView _journal = new ScrollView();
         private readonly Label _recent = Build.Text(string.Empty, "derniers-faits");
         private readonly Label _notice = Build.Text(string.Empty, "alerte");
+        private readonly Label _purse = Build.Text(string.Empty, "bourse");
         private readonly Label _banner = Build.Text(string.Empty, "annonce");
         private readonly VisualElement _dialog = Build.Box("voile");
         private ObjectiveView _knownObjective;
@@ -75,7 +76,7 @@ namespace Veilleurs.UI
                 Build.Box(
                     "corps",
                     _heroes.Root,
-                    Build.Box("plateau", _map.Root, _recent, _notice, _objective, _journal, _banner),
+                    Build.Box("plateau", _map.Root, _purse, _recent, _notice, _objective, _journal, _banner),
                     _rust.Root)));
             _root.Add(_fight.Root);
             _root.Add(_dialog);
@@ -108,6 +109,9 @@ namespace Veilleurs.UI
             _cycles.text = hero.Cycles.ToString();
             _cyclesOwner.text = hero.Name;
             _notice.text = view.Notice;
+            _purse.text = $"Bourse : {view.Gold} or";
+            _purse.tooltip = "L'or est commun aux quatre héros. Il vient des créatures vaincues et se dépense chez le marchand.";
+            _purse.style.display = view.UsesGold ? DisplayStyle.Flex : DisplayStyle.None;
             _time.Show(view);
             _map.Show(view);
             _heroes.Show(view);

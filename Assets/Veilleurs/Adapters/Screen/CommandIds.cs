@@ -11,6 +11,8 @@ namespace Veilleurs.Adapters
         public const string KeepDice = "garder-des";
         public const string ConfirmShare = "valider-partage";
         public const string ResetShare = "refaire-partage";
+        public const string GiveGold = "point-or";
+        public const string Drink = "boire";
         public const string CloseStory = "fermer-recit";
         public const string CloseFight = "fermer-combat";
 
@@ -22,6 +24,11 @@ namespace Veilleurs.Adapters
         public static string Pick(string itemId)
         {
             return "ramasser:" + itemId;
+        }
+
+        public static string Buy(string offerId)
+        {
+            return "acheter:" + offerId;
         }
 
         public static string Drop(string itemId)

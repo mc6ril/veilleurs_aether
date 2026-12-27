@@ -121,6 +121,15 @@
 .cout-fiche { font-size: 14px; white-space: normal; -unity-font-style: bold; color: rgb(150, 220, 234); }
 .cout-fiche-cher { color: rgb(255, 150, 120); }
 
+.sites { position: absolute; bottom: 50px; flex-direction: row; justify-content: center; }
+.sites-lieu { bottom: 40px; }
+.site { min-height: 0; margin: 0 2px; padding: 1px 7px; border-width: 1px; border-radius: 8px; font-size: 11px; -unity-font-style: bold; color: rgb(236, 240, 246); }
+.site-marchand { border-color: rgb(240, 210, 145); background-color: rgba(92, 70, 26, 0.92); }
+.site-puits { border-color: rgb(120, 205, 222); background-color: rgba(18, 74, 92, 0.92); }
+.site-puits-vide { border-color: rgb(96, 106, 126); background-color: rgba(40, 46, 56, 0.9); color: rgb(158, 168, 182); }
+.site-actif { border-width: 2px; font-size: 13px; }
+.site-actif:hover { background-color: rgb(233, 197, 122); color: rgb(20, 17, 10); }
+.bourse { position: absolute; right: 14px; top: 14px; margin: 0; padding: 7px 14px; border-width: 1px; border-color: rgba(240, 210, 145, 0.8); border-radius: 14px; font-size: 15px; -unity-font-style: bold; background-color: rgba(52, 40, 16, 0.94); color: rgb(244, 220, 160); }
 .panneau-objectif { position: absolute; left: 14px; top: 14px; width: 250px; padding: 12px 14px; border-width: 1px; border-color: rgba(214, 178, 106, 0.6); border-radius: 10px; background-color: rgba(14, 18, 25, 0.92); font-size: 14px; }
 .journal { position: absolute; right: 0; top: 0; bottom: 0; width: 330px; padding: 14px; background-color: rgba(12, 16, 22, 0.97); border-left-width: 1px; border-left-color: rgba(214, 178, 106, 0.45); }
 .ligne-journal { white-space: normal; font-size: 13px; margin-bottom: 3px; color: rgb(200, 206, 215); }

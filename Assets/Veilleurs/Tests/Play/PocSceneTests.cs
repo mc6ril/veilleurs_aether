@@ -74,7 +74,7 @@ namespace Veilleurs.Play.Tests
             yield return new WaitForSecondsRealtime(0.6f);
             Assert.That(_root.Q(className: "infobulle").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
             yield return Click("region-chaussee");
-            yield return Click("annuler-deplacement");
+            yield return Click("action-annuler-deplacement");
             Assert.That(_root.Q("region-allee").parent.Q(className: "heros-archere"), Is.Not.Null);
 
             yield return Click("quitter");
