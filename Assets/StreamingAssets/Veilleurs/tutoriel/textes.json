@@ -1,6 +1,6 @@
 {
   "title": "La Première Lueur",
-  "introduction": "Le Cœur-Citadelle s'éteint. Quatre Veilleurs partent chercher de quoi le rallumer avant que la Rouille n'atteigne ses murs.\n\nChoisissez un héros à gauche, puis touchez une région : il y va. Chaque pas lui coûte 1 Cycle, sur les 6 de sa journée.\n\nUn doute ? Laissez la souris sur un élément pour savoir à quoi il sert.",
+  "introduction": "Le Cœur-Citadelle s'éteint. Quatre Veilleurs partent chercher de quoi le rallumer avant que la Rouille n'atteigne ses murs.\n\nChoisissez un héros à gauche, puis touchez une région : il y va. Chaque pas lui coûte 1 Cycle, sur les 6 de sa journée.\n\nLes « ? » cachent un secret : de la force, de la volonté, un objet… ou un danger. Il faut s'y arrêter pour le découvrir.\n\nUn doute ? Laissez la souris sur un élément pour savoir à quoi il sert.",
   "victory": "La Relique retrouve sa place et le Cœur-Citadelle s'illumine. Au loin, dans les Gouffres Corrompus, quelque chose d'immense ouvre les yeux.",
   "defeat": "La Rouille a atteint le Cœur-Citadelle. Sa lumière s'éteint.",
   "heroes": {
@@ -99,6 +99,14 @@
     "sentinelle-vaincue": {
       "name": "La Relique du Cœur",
       "description": "La Sentinelle tombe et la Relique apparaît. Ramassez-la et rentrez."
+    },
+    "traces": {
+      "name": "Des traces immenses",
+      "description": "Sous le brouillard, une arme abandonnée, encore bonne. Autour, des pas plus larges qu'un héros. Ils viennent des Gouffres Corrompus."
+    },
+    "embuscade": {
+      "name": "Une embuscade",
+      "description": "Le brouillard cachait un Rampant ! Il ne vous attaque pas, mais il marchera chaque nuit vers la Citadelle. Le brouillard peut aider comme piéger."
     },
     "rouille-monte": {
       "name": "La Rouille monte",

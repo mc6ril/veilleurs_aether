@@ -15,7 +15,8 @@ foreach (double idle in new[] { 0, 0.1, 0.2, 0.3 })
     {
         new BotStyle("Prudent, à deux", idle, 3, false, 2),
         new BotStyle("Prudent, à trois", idle, 3, false, 3),
-        new BotStyle("Acharné, à deux", idle, 0, true, 2)
+        new BotStyle("Acharné, à deux", idle, 0, true, 2),
+        new BotStyle("Curieux, à deux", idle, 3, false, 2, true)
     })
     {
         var results = Enumerable.Range(1, games).AsParallel().Select(seed => Play(style, seed)).ToList();

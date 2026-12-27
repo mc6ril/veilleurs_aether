@@ -140,6 +140,12 @@ namespace Veilleurs.Adapters.Tests
             return null;
         }
 
+        private string NearbyFog(GameState state, HeroState hero)
+        {
+            return _definition.Regions.Single(region => region.Id == hero.RegionId).Neighbors
+                .FirstOrDefault(id => state.Fogs.Contains(id) && _graph.EntryCost(id) <= hero.Cycles);
+        }
+
         private string GoalOf(GameState state, HeroState hero)
         {
             string citadel = _definition.Chronicle.CitadelId;
@@ -152,6 +158,12 @@ namespace Veilleurs.Adapters.Tests
             if (item != null)
             {
                 return item.RegionId;
+            }
+
+            string secret = _style.IsCurious ? NearbyFog(state, hero) : null;
+            if (secret != null)
+            {
+                return secret;
             }
 
             CreatureState guardian = state.Creatures.Find(creature => creature.Immobile);

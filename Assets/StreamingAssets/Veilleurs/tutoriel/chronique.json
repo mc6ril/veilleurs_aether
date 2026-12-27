@@ -62,6 +62,65 @@
           "amount": 1
         }
       ]
+    },
+    {
+      "regionId": "lisiere",
+      "effects": [
+        {
+          "type": "HeroGainsForce",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "regionId": "muraille",
+      "effects": [
+        {
+          "type": "HeroGainsWillpower",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "regionId": "corniche",
+      "effects": [
+        {
+          "type": "HeroGainsWillpower",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "regionId": "terres",
+      "effects": [
+        {
+          "type": "HeroGainsForce",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "regionId": "plaine",
+      "effects": [
+        {
+          "type": "HeroGainsForce",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "regionId": "marais",
+      "effects": [
+        {
+          "type": "CreatureAppears",
+          "placement": {
+            "key": "rampant-marais",
+            "creatureId": "rampant",
+            "regionId": "marais",
+            "immobile": false
+          }
+        }
+      ]
     }
   ],
   "events": [
@@ -182,6 +241,22 @@
           "objectiveId": "relique"
         }
       ]
+    },
+    {
+      "id": "traces",
+      "trigger": {
+        "type": "FogRevealed",
+        "regionId": "terres"
+      },
+      "effects": []
+    },
+    {
+      "id": "embuscade",
+      "trigger": {
+        "type": "FogRevealed",
+        "regionId": "marais"
+      },
+      "effects": []
     },
     {
       "id": "rouille-monte",

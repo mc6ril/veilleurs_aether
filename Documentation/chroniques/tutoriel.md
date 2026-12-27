@@ -1,6 +1,6 @@
 # Tutoriel : La Première Lueur
 
-Version 0.2, 27 décembre 2026. Les règles citées sont dans `../regles.md`.
+Version 0.3, 27 décembre 2026. Les règles citées sont dans `../regles.md`.
 
 **But :** apprendre les règles de base, une à la fois, au moment où elles servent. Tout ce qui est appris ici resservira dans le scénario 1.
 
@@ -25,7 +25,7 @@ Le récit de fin montre le Colosse qui s'éveille aux Gouffres Corrompus. C'est 
 
 ## Brouillard
 
-Contenus fixes, pour que chaque leçon arrive au bon moment.
+Contenus fixes, pour que chaque leçon arrive au bon moment. Les six premiers sont sur le trajet de l'histoire ou presque ; les autres récompensent la curiosité, sauf un, qui apprend à s'en méfier.
 
 | Région | Contenu |
 |---|---|
@@ -35,6 +35,12 @@ Contenus fixes, pour que chaque leçon arrive au bon moment.
 | Hauts-Plateaux | Second sceau |
 | Galerie Basse, vers les Laboratoires | 3 de volonté |
 | Désert des Échos | 1 de force, un détour facultatif |
+| Lisière Bleue | 1 de force, entre les Jardins et la Forêt |
+| Muraille Effondrée | 3 de volonté |
+| Corniche | 3 de volonté |
+| Terres Oxydées | 1 de force et des traces du Colosse, qui annoncent le scénario 1 |
+| Plaine de Cendre | 1 de force |
+| Marais Salé | Un Rampant, qui marche vers la Citadelle |
 
 ## Résultats de simulation
 
@@ -45,14 +51,20 @@ Contenus fixes, pour que chaque leçon arrive au bon moment.
 | Prudent, à deux | 0 % | 100.0 % | 4.0 (4-4) | 6.0 | 0.0 |
 | Prudent, à trois | 0 % | 100.0 % | 4.0 (4-4) | 6.0 | 0.0 |
 | Acharné, à deux | 0 % | 100.0 % | 4.0 (4-4) | 6.0 | 0.0 |
+| Curieux, à deux | 0 % | 100.0 % | 4.0 (4-5) | 6.0 | 0.0 |
 | Prudent, à deux | 10 % | 100.0 % | 4.3 (4-9) | 6.3 | 0.0 |
 | Prudent, à trois | 10 % | 100.0 % | 4.5 (4-9) | 6.5 | 0.0 |
 | Acharné, à deux | 10 % | 100.0 % | 4.3 (4-9) | 6.3 | 0.0 |
-| Prudent, à deux | 20 % | 99.9 % | 4.8 (4-10) | 6.8 | 0.0 |
+| Curieux, à deux | 10 % | 100.0 % | 4.8 (4-8) | 6.9 | 0.0 |
+| Prudent, à deux | 20 % | 99.9 % | 4.8 (4-10) | 6.7 | 0.0 |
 | Prudent, à trois | 20 % | 99.7 % | 5.2 (4-10) | 7.2 | 0.0 |
 | Acharné, à deux | 20 % | 99.9 % | 4.7 (4-9) | 6.7 | 0.0 |
-| Prudent, à deux | 30 % | 97.9 % | 5.6 (4-10) | 7.6 | 0.1 |
+| Curieux, à deux | 20 % | 98.9 % | 5.5 (4-9) | 7.8 | 0.0 |
+| Prudent, à deux | 30 % | 98.2 % | 5.5 (4-10) | 7.5 | 0.1 |
 | Prudent, à trois | 30 % | 95.6 % | 6.2 (4-11) | 8.2 | 0.0 |
-| Acharné, à deux | 30 % | 99.1 % | 5.4 (4-10) | 7.4 | 0.1 |
+| Acharné, à deux | 30 % | 99.1 % | 5.4 (4-10) | 7.4 | 0.0 |
+| Curieux, à deux | 30 % | 92.5 % | 6.3 (4-9) | 8.8 | 0.0 |
 
-Limites : le joueur automatique ne fait pas le détour par le Désert des Échos, n'intercepte jamais le second Rampant et n'attaque jamais seul. Il connaît aussi le but à chaque instant. Un débutant sera plus lent.
+« Curieux » : s'arrête à chaque brouillard voisin de son chemin.
+
+Limites : les autres joueurs automatiques ignorent les brouillards facultatifs. Aucun n'intercepte le second Rampant ni n'attaque seul. Tous connaissent le but à chaque instant. Un débutant sera plus lent.
