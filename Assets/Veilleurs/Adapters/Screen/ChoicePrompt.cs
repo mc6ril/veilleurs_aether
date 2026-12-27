@@ -1,17 +1,9 @@
-using System.Linq;
 using Veilleurs.Core;
 
 namespace Veilleurs.Adapters
 {
     internal sealed class ChoicePrompt
     {
-        private readonly GameNames _names;
-
-        public ChoicePrompt(GameNames names)
-        {
-            _names = names;
-        }
-
         public string For(GameState state)
         {
             if (state.Status != GameStatus.InProgress)
@@ -21,18 +13,17 @@ namespace Veilleurs.Adapters
 
             if (state.Reward != null)
             {
-                string winners = string.Join(" et ", state.Reward.HeroIds.Select(_names.Hero));
-                return $"Partagez {state.Reward.Amount} de volonté entre {winners}, puis validez. La partie reprend ensuite.";
+                return $"Partagez {state.Reward.Amount} de volonté entre les vainqueurs, puis validez.";
             }
 
             switch (state.Fight?.Phase)
             {
                 case FightPhase.Gathering:
-                    return "Combat : qui participe ? Chaque héros à portée doit répondre.";
+                    return "Qui participe ? Chaque héros à portée doit répondre.";
                 case FightPhase.Flipping:
-                    return "Le Tisseur peut retourner un dé avant le jet de la créature.";
+                    return "Le Tisseur peut retourner un petit dé : touchez-le, ou gardez les dés.";
                 case FightPhase.Deciding:
-                    return "Combat : continuer ou se retirer ? Chaque participant doit répondre.";
+                    return "Continuer ou se retirer ? Chaque participant doit répondre.";
                 default:
                     return string.Empty;
             }

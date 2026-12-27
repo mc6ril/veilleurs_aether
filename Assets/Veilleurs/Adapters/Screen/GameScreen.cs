@@ -13,7 +13,7 @@ namespace Veilleurs.Adapters
         private readonly IGameTransport _transport;
         private readonly GameNames _names;
         private readonly FactNarrator _narrator;
-        private readonly ChoicePrompt _prompt;
+        private readonly ChoicePrompt _prompt = new ChoicePrompt();
         private readonly FightReport _fight;
         private readonly MapPresenter _map;
         private readonly RewardDraft _draft = new RewardDraft();
@@ -32,7 +32,6 @@ namespace Veilleurs.Adapters
             _transport = transport;
             _names = new GameNames(data);
             _narrator = new FactNarrator(_names);
-            _prompt = new ChoicePrompt(_names);
             _fight = new FightReport(data.Definition, _names);
             _map = new MapPresenter(data, _names);
             _commandList = new CommandList(data.Definition, _names, _draft, transport.Send, Refresh);
@@ -144,7 +143,7 @@ namespace Veilleurs.Adapters
                 End(),
                 EndText(),
                 _fight.IsShown && _fight.IsOver ? null : _stories.FirstOrDefault(),
-                _fight.View(),
+                _fight.View(_state),
                 _map.Regions(_state, _selectedRegionId),
                 _map.Links,
                 _state.Heroes.Select(ToView).ToList(),

@@ -53,7 +53,7 @@ namespace Veilleurs.Adapters.Tests
 
             IGameScreen resumed = new GameLauncher(_data, new MemorySaveStore { State = fighting.Snapshot() }, () => 1).Resume();
 
-            Assert.That(resumed.View.Fight.HeroRolls.Single().Dice.Count, Is.EqualTo(1));
+            Assert.That(resumed.View.Fight.Fighters.Single().Dice.Count, Is.EqualTo(1));
             Assert.That(resumed.View.Commands.Select(command => command.Id), Does.Contain(CommandIds.KeepDice));
         }
 
@@ -77,6 +77,40 @@ namespace Veilleurs.Adapters.Tests
             Assert.That(
                 screen.View.Commands.Select(command => command.Id),
                 Is.EqualTo(new[] { CommandIds.Flip("lame", 1), CommandIds.Flip("tisseur", 0), CommandIds.KeepDice }));
+        }
+
+        [Test]
+        public void R2_9_A_lost_round_shows_the_score_the_loss_and_the_fall()
+        {
+            GameState state = Game.Create(_data.Definition, new[] { "joueur-1" }, new SeededDice(1)).Snapshot();
+            state.Creatures.Add(new CreatureState { Key = "test", DefinitionId = "colosse", RegionId = "citadelle", Willpower = 30, Immobile = true });
+            state.Heroes.ForEach(hero => hero.DayEnded = hero.Id != "archere");
+            IGameScreen screen = new GameLauncher(_data, new MemorySaveStore { State = state }, () => 1).Resume();
+
+            screen.Press(CommandIds.Attack("test"));
+
+            FightView fight = screen.View.Fight;
+            FighterView archere = fight.Fighters.Single();
+            Assert.That(archere.Force, Is.EqualTo(2));
+            Assert.That(archere.Score, Is.EqualTo(archere.Dice.Max() + 2));
+            Assert.That(fight.HeroScore, Is.EqualTo(archere.Score));
+            Assert.That(fight.CreatureScore, Is.EqualTo(fight.CreatureDice.Max() + 18));
+            Assert.That((archere.Loss, archere.Willpower), Is.EqualTo((7, 3)));
+            Assert.That(fight.CreatureLoss, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void Every_hero_in_range_is_shown_before_answering()
+        {
+            GameState state = Game.Create(_data.Definition, new[] { "joueur-1" }, new SeededDice(1)).Snapshot();
+            state.Creatures.Add(new CreatureState { Key = "test", DefinitionId = "rampant", RegionId = "citadelle", Willpower = 10, Immobile = true });
+            IGameScreen screen = new GameLauncher(_data, new MemorySaveStore { State = state }, () => 1).Resume();
+            screen.SelectHero("lame");
+            screen.Press(CommandIds.Attack("test"));
+
+            screen.Press(CommandIds.Decline("forgeron"));
+
+            Assert.That(screen.View.Fight.Fighters.Select(fighter => fighter.HeroId), Is.EquivalentTo(new[] { "lame", "archere", "tisseur" }));
         }
 
         [Test]

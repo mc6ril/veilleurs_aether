@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Veilleurs.Core;
@@ -8,14 +9,18 @@ namespace Veilleurs.Adapters
     {
         private readonly GameDefinition _definition;
         private readonly GameNames _names;
-        private List<HeroRollState> _rolls = new List<HeroRollState>();
+        private readonly Dictionary<string, int> _rolledForces = new Dictionary<string, int>();
+        private readonly Dictionary<string, int> _losses = new Dictionary<string, int>();
+        private readonly HashSet<string> _fallen = new HashSet<string>();
         private Dictionary<string, int> _forces = new Dictionary<string, int>();
-        private IReadOnlyList<int> _creatureDice = new List<int>();
-        private RoundResolved _result;
+        private List<HeroRollState> _rolls = new List<HeroRollState>();
+        private IReadOnlyList<int> _creatureDice = Array.Empty<int>();
         private CreatureDefinition _creature;
+        private bool _isResolved;
+        private bool _isWon;
+        private int _creatureLoss;
         private int _willpower;
         private int _round;
-        private bool _isWon;
 
         public FightReport(GameDefinition definition, GameNames names)
         {
@@ -35,9 +40,12 @@ namespace Veilleurs.Adapters
             }
 
             Open(state, state.Fight.CreatureKey);
-            _round = state.Fight.Round;
-            _rolls = state.Fight.Rolls;
             RememberForces(state);
+            _round = state.Fight.Round;
+            foreach (HeroRollState roll in state.Fight.Rolls)
+            {
+                AddRoll(roll.HeroId, roll.Dice);
+            }
         }
 
         public void Follow(GameUpdate update)
@@ -47,10 +55,7 @@ namespace Veilleurs.Adapters
                 Follow(fact, update.State);
             }
 
-            if (IsShown && !IsOver)
-            {
-                RememberForces(update.State);
-            }
+            RememberForces(update.State);
         }
 
         public void Close()
@@ -58,20 +63,28 @@ namespace Veilleurs.Adapters
             IsShown = false;
         }
 
-        public FightView View()
+        public FightView View(GameState state)
         {
-            return IsShown
-                ? new FightView(
-                    _names.Creature(_creature.Id),
-                    _willpower,
-                    _creature.Willpower,
-                    _creature.Force,
-                    _round,
-                    IsOver,
-                    Status(),
-                    _rolls.Select(roll => new DiceRollView(roll.HeroId, _names.Hero(roll.HeroId), _forces[roll.HeroId], roll.Dice)).ToList(),
-                    _creatureDice)
-                : null;
+            if (!IsShown)
+            {
+                return null;
+            }
+
+            List<FighterView> fighters = state.Heroes.Where(hero => IsConcerned(state.Fight, hero.Id)).Select(hero => ToView(state.Fight, hero)).ToList();
+            return new FightView(
+                _creature.Id,
+                _names.Creature(_creature.Id),
+                _willpower,
+                _creature.Willpower,
+                _creature.Force,
+                _creatureLoss,
+                _creatureDice,
+                CreatureScore(),
+                fighters.Sum(fighter => fighter.Score),
+                _round,
+                IsOver,
+                Status(fighters),
+                fighters);
         }
 
         private void Follow(Fact fact, GameState state)
@@ -79,17 +92,14 @@ namespace Veilleurs.Adapters
             switch (fact)
             {
                 case FightStarted started:
-                    RememberForces(state);
                     Open(state, started.CreatureKey);
                     break;
                 case RoundStarted round:
+                    ClearRound();
                     _round = round.Round;
-                    _rolls = new List<HeroRollState>();
-                    _creatureDice = new List<int>();
-                    _result = null;
                     break;
                 case HeroRolled rolled:
-                    _rolls.Add(new HeroRollState { HeroId = rolled.HeroId, Dice = rolled.Dice.ToList() });
+                    AddRoll(rolled.HeroId, rolled.Dice);
                     break;
                 case DieFlipped flipped:
                     _rolls.Single(roll => roll.HeroId == flipped.TargetHeroId).Dice[flipped.DieIndex] = flipped.Value;
@@ -97,11 +107,18 @@ namespace Veilleurs.Adapters
                 case CreatureRolled creature:
                     _creatureDice = creature.Dice;
                     break;
-                case RoundResolved resolved:
-                    _result = resolved;
+                case RoundResolved _:
+                    _isResolved = true;
                     break;
-                case CreatureWillpowerChanged willpower when IsShown && !IsOver:
-                    _willpower = willpower.Willpower;
+                case HeroWillpowerChanged hurt when _isResolved && !IsOver && hurt.Delta < 0:
+                    _losses[hurt.HeroId] = -hurt.Delta;
+                    break;
+                case HeroFell fell:
+                    _fallen.Add(fell.HeroId);
+                    break;
+                case CreatureWillpowerChanged changed when IsShown && !IsOver:
+                    _willpower = changed.Willpower;
+                    _creatureLoss = Math.Max(0, -changed.Delta);
                     break;
                 case CreatureDefeated _:
                     IsOver = true;
@@ -120,12 +137,27 @@ namespace Veilleurs.Adapters
             _creature = _definition.Creatures.Single(creature => creature.Id == id);
             _willpower = opponent?.Willpower ?? _creature.Willpower;
             _round = 0;
-            _rolls = new List<HeroRollState>();
-            _creatureDice = new List<int>();
-            _result = null;
             _isWon = false;
             IsOver = false;
             IsShown = true;
+            ClearRound();
+        }
+
+        private void ClearRound()
+        {
+            _rolls = new List<HeroRollState>();
+            _rolledForces.Clear();
+            _losses.Clear();
+            _fallen.Clear();
+            _creatureDice = Array.Empty<int>();
+            _creatureLoss = 0;
+            _isResolved = false;
+        }
+
+        private void AddRoll(string heroId, IEnumerable<int> dice)
+        {
+            _rolls.Add(new HeroRollState { HeroId = heroId, Dice = dice.ToList() });
+            _rolledForces[heroId] = _forces[heroId];
         }
 
         private void RememberForces(GameState state)
@@ -133,20 +165,87 @@ namespace Veilleurs.Adapters
             _forces = state.Heroes.ToDictionary(hero => hero.Id, hero => hero.Force);
         }
 
-        private string Status()
+        private bool IsConcerned(FightState fight, string heroId)
         {
-            string score = _result == null ? string.Empty : $"Héros {_result.HeroScore} contre {_result.CreatureScore}. ";
+            return _rolls.Any(roll => roll.HeroId == heroId)
+                || (fight != null && (fight.Participants.Contains(heroId) || fight.Awaited.Contains(heroId)));
+        }
+
+        private FighterView ToView(FightState fight, HeroState hero)
+        {
+            IReadOnlyList<int> dice = _rolls.Find(roll => roll.HeroId == hero.Id)?.Dice ?? new List<int>();
+            int force = _rolledForces.TryGetValue(hero.Id, out int rolled) ? rolled : hero.Force;
+            HeroDefinition definition = _definition.Heroes.Single(candidate => candidate.Id == hero.Id);
+            return new FighterView(
+                hero.Id,
+                _names.Hero(hero.Id),
+                force,
+                hero.Willpower,
+                _losses.TryGetValue(hero.Id, out int loss) ? loss : 0,
+                dice.ToList(),
+                dice.Count == 0 ? 0 : HeroScore.Of(definition, force, dice),
+                StatusOf(fight, hero.Id));
+        }
+
+        private string StatusOf(FightState fight, string heroId)
+        {
+            if (_fallen.Contains(heroId))
+            {
+                return "Tombé : -1 de force, revient à 3 de volonté";
+            }
+
+            if (fight == null || fight.Awaited.Contains(heroId))
+            {
+                return string.Empty;
+            }
+
+            if (!fight.Participants.Contains(heroId))
+            {
+                return "S'est retiré";
+            }
+
+            switch (fight.Phase)
+            {
+                case FightPhase.Gathering:
+                    return "Participe";
+                case FightPhase.Deciding:
+                    return "Reste au combat";
+                default:
+                    return string.Empty;
+            }
+        }
+
+        private int CreatureScore()
+        {
+            return _creatureDice.Count == 0 ? 0 : _creatureDice.Max() + _creature.Force;
+        }
+
+        private string Status(IReadOnlyList<FighterView> fighters)
+        {
             if (_isWon)
             {
-                return score + "Victoire !";
+                return $"Victoire ! {_names.Creature(_creature.Id)} : hors de combat.";
             }
 
             if (IsOver)
             {
-                return score + "Plus aucun héros ne combat.";
+                return $"Plus aucun héros ne combat. {_names.Creature(_creature.Id)} : toute sa volonté revient.";
             }
 
-            return _round == 0 ? "Qui participe ?" : score;
+            if (!_isResolved)
+            {
+                return string.Empty;
+            }
+
+            int lead = fighters.Sum(fighter => fighter.Score) - CreatureScore();
+            if (lead == 0)
+            {
+                return "Égalité : personne n'est blessé.";
+            }
+
+            return lead > 0
+                ? $"Round gagné : {_names.Creature(_creature.Id)} perd {_creatureLoss} de volonté."
+                : $"Round perdu : {-lead} dégât(s) pour les héros.";
         }
     }
 }

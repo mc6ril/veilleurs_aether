@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -7,7 +6,6 @@ namespace Veilleurs.Core
     internal sealed class HeroDice
     {
         private const int Sides = 6;
-        private const int ForgeronMinimum = 3;
 
         private readonly GameContext _context;
         private readonly HeroCondition _condition;
@@ -36,9 +34,7 @@ namespace Veilleurs.Core
         public int Score(HeroRollState roll)
         {
             HeroState hero = _context.Hero(roll.HeroId);
-            int best = roll.Dice.Max();
-            bool hasMinimum = _context.DefinitionOf(hero).Ability == HeroAbility.DiceCountAtLeastThree;
-            return hero.Force + (hasMinimum ? Math.Max(ForgeronMinimum, best) : best);
+            return HeroScore.Of(_context.DefinitionOf(hero), hero.Force, roll.Dice);
         }
     }
 }
