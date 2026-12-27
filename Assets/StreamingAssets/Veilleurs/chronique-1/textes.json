@@ -3,7 +3,7 @@
   "title": "Ce qui bat sous la terre",
   "introduction": {
     "name": "Ce qui bat sous la terre",
-    "description": "Le Cœur s'est rallumé depuis trois jours. Personne ne dort. La nuit, quand la ville se tait, on entend un second battement, lent, énorme, qui monte des Gouffres Corrompus.\n\nCe matin, le sol s'est fendu en deux, du nord au sud. Et sur le seuil d'Oriane, quelqu'un a déposé un sécateur de jardinier, encore tiède.\n« Edric est vivant, dit-elle. On l'a vu traverser le Port Englouti, puis prendre la route du Sanctuaire. Trouvez-le. Il sait ce qui bat là-dessous. Il l'a toujours su. »",
+    "description": "Le Cœur s'est rallumé depuis trois jours. Personne ne dort. La nuit, quand la ville se tait, on entend un second battement, lent, énorme, qui monte des Gouffres Corrompus.\n\nCe matin, le sol s'est fendu en deux, et les terres ont dérivé. Les Jardins ont glissé au sud, les Laboratoires au nord. La Couronne Brisée a disparu. Vos anciennes cartes ne valent plus rien.\n\nSur le seuil d'Oriane, quelqu'un a déposé un sécateur de jardinier, encore tiède.\n« Edric est vivant, dit-elle. On l'a vu traverser le Port Englouti, puis prendre la route du Sanctuaire. Trouvez-le. Il sait ce qui bat là-dessous. Il l'a toujours su. »",
     "lesson": "Trois brèches se sont ouvertes sur la carte. Chaque matin, l'une d'elles gronde : une créature en sortira la nuit suivante. Vous savez donc toujours d'où vient le danger."
   },
   "victory": "Le Colosse tombe à genoux, puis en morceaux. Dans sa poitrine, il n'y a pas de monstre : il y a un cœur, le jumeau du vôtre. Il bat encore deux fois. Puis il se tait, et pour la première fois depuis quarante ans, le silence est doux.\n\nÀ la Citadelle, Edric plante un pommier devant la porte d'Oriane. Ils ne se parlent pas. C'est un début.\n\nMais au fond du Gouffre, là où se tenait le Colosse, vos lanternes éclairent une porte. Elle est verrouillée. De ce côté-ci.\n\nÀ suivre…",
@@ -106,7 +106,7 @@
     },
     "edric": {
       "name": "Edric",
-      "description": "Il est assis au bord du bassin, les mains bandées. Il ne se lève pas.\n\n« Il y avait deux cœurs. Oriane a gardé le premier. Moi, j'ai donné le second à une machine, pour qu'elle porte la Rouille à notre place. Quarante ans qu'elle la porte. Elle est devenue folle. »\nIl montre la Faille. « Les brèches sont ses poumons. Refermez-les, et le Colosse étouffera. La carte dans le Rampant, c'était moi. Je n'ai pas eu le courage de vous le demander en face. »",
+      "description": "Il est assis au bord du bassin, les mains bandées. Il ne se lève pas.\n\n« Il y avait deux cœurs, et à eux deux, ils tenaient les terres en place. Oriane a gardé le premier. Moi, j'ai donné le second à une machine, pour qu'elle porte la Rouille à notre place. Quarante ans qu'elle la porte. Elle est devenue folle, et le monde glisse avec elle. »\nIl montre la Faille. « Les brèches sont ses poumons. Refermez-les, et le Colosse étouffera. La carte dans le Rampant, c'était moi. Je n'ai pas eu le courage de vous le demander en face. »",
       "lesson": "Pour refermer une brèche, il faut un héros sur place, 3 Cycles, et aucune créature dans la région. Au Sanctuaire, un puits rend 3 de volonté à un héros, une fois par jour."
     },
     "breche-jardins": {
