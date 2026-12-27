@@ -34,6 +34,7 @@ namespace Veilleurs.UI
             _roads.generateVisualContent += DrawRoads;
             _regions.pickingMode = PickingMode.Ignore;
             VisualElement terrain = Build.Box("terrain");
+            terrain.AddToClassList("terrain-" + screen.View.ChronicleId);
             terrain.pickingMode = PickingMode.Ignore;
             Root = Build.Box("carte", terrain, _roads, _regions, _card);
         }

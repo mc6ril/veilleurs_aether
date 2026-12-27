@@ -18,6 +18,10 @@ namespace Veilleurs.Adapters
             _drawSeed = drawSeed;
         }
 
+        public string ChronicleId => _data.Definition.Chronicle.Id;
+
+        public string Chapter => _data.Texts.Chapter;
+
         public string Title => _data.Texts.Title;
 
         public bool CanResume

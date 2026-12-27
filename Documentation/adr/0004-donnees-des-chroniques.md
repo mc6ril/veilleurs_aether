@@ -10,7 +10,7 @@ Aujourd'hui, le JSON est importé en assets Unity. Il y a donc deux versions des
 - Un adapter le lit au démarrage et le traduit en définitions du core. Plus d'étape d'import.
 - Le core vérifie les définitions avant de créer la partie : identifiants inconnus, régions inaccessibles, victoire impossible faute d'objet. Une erreur bloque le lancement et indique l'élément fautif.
 - Les images et les couleurs restent côté Unity, dans la feuille de style, reliées par identifiant (`carte-lame`, `heros-lame`).
-- Les fichiers sont dans `Assets/StreamingAssets/Veilleurs/` : héros et créatures communs, puis un dossier par Chronique (`carte.json`, `chronique.json`, `textes.json`).
+- Les fichiers sont dans `Assets/StreamingAssets/Veilleurs/` : les héros sont communs ; tout le reste est dans un dossier par Chronique (`carte.json`, `creatures.json`, `chronique.json`, `textes.json`). Régler une Chronique ne change donc jamais les autres.
 - L'éditeur de carte sera repris plus tard : il lira et écrira le JSON.
 - Le JSON est lu avec Newtonsoft Json (paquet Unity), car `JsonUtility` ne gère ni les dictionnaires ni les effets de formes différentes.
 

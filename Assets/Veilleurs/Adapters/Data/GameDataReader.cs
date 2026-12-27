@@ -22,7 +22,7 @@ namespace Veilleurs.Adapters
             GameDefinition definition = new GameDefinition(
                 map.Regions.Select(region => new RegionDefinition(region.Id, region.EntryCost, NeighborsOf(region.Id, map.Links))).ToList(),
                 ReadFile<List<HeroDefinition>>("heros.json"),
-                ReadFile<List<CreatureDefinition>>("creatures.json"),
+                ReadFile<List<CreatureDefinition>>(Path.Combine(chronicleId, "creatures.json")),
                 ReadFile<ChronicleDefinition>(Path.Combine(chronicleId, "chronique.json")));
             return new GameData(
                 definition,

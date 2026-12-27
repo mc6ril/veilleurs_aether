@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Veilleurs.Adapters;
@@ -11,11 +13,16 @@ namespace Veilleurs.Bootstrap
     [RequireComponent(typeof(UIDocument))]
     public sealed class VeilleursApp : MonoBehaviour
     {
+        private static readonly (string ChronicleId, string SaveFile)[] Chronicles =
+        {
+            ("tutoriel", "partie-poc.json")
+        };
+
         [SerializeField]
         private StyleSheet _style;
 
         private VisualElement _root;
-        private GameLauncher _launcher;
+        private IReadOnlyList<IGameLauncher> _launchers;
 
         public static string SaveFolder { get; set; }
 
@@ -25,14 +32,19 @@ namespace Veilleurs.Bootstrap
             _root.styleSheets.Add(_style);
             try
             {
-                GameData data = new GameDataReader(Path.Combine(Application.streamingAssetsPath, "Veilleurs")).Read("tutoriel");
-                _launcher = new GameLauncher(data, new FileSaveStore(Path.Combine(SaveFolder ?? Application.persistentDataPath, "partie-poc.json")), DrawSeed);
+                _launchers = Chronicles.Select(chronicle => CreateLauncher(chronicle.ChronicleId, chronicle.SaveFile)).ToList();
                 ShowHome();
             }
             catch (GameDataException error)
             {
                 new ErrorWindow(_root, error.Message);
             }
+        }
+
+        private static IGameLauncher CreateLauncher(string chronicleId, string saveFile)
+        {
+            GameData data = new GameDataReader(Path.Combine(Application.streamingAssetsPath, "Veilleurs")).Read(chronicleId);
+            return new GameLauncher(data, new FileSaveStore(Path.Combine(SaveFolder ?? Application.persistentDataPath, saveFile)), DrawSeed);
         }
 
         private static ulong DrawSeed()
@@ -42,7 +54,7 @@ namespace Veilleurs.Bootstrap
 
         private void ShowHome()
         {
-            new HomeWindow(_root, _launcher, Open);
+            new HomeWindow(_root, _launchers, Open);
         }
 
         private void Open(IGameScreen screen)

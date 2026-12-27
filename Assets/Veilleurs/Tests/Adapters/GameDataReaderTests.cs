@@ -58,7 +58,7 @@ namespace Veilleurs.Adapters.Tests
             Assert.That(_data.Texts.Objectives.Values.SelectMany(objective => objective.Regions).Except(_data.Definition.Regions.Select(region => region.Id)), Is.Empty);
         }
 
-        [TestCase("creatures.json", "\"dice\"", "\"dise\"")]
+        [TestCase("tutoriel/creatures.json", "\"dice\"", "\"dise\"")]
         [TestCase("heros.json", "\"Melee\"", "\"Mele\"")]
         [TestCase("tutoriel/chronique.json", "\"type\": \"RustReached\"", "\"type\": \"RustReach\"")]
         public void A_typing_mistake_stops_the_reading_and_names_the_file(string file, string before, string after)
