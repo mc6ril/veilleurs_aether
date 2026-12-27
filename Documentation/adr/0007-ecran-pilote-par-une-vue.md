@@ -1,6 +1,6 @@
 # ADR 0007 : un écran piloté par une vue
 
-Statut : proposé, 27 décembre 2026
+Statut : accepté, 27 décembre 2026
 
 ## Contexte
 L'ancienne interface décidait elle-même de ce qui était possible et devinait l'état du jeu dans des phrases. On ne pouvait la vérifier qu'à la main.
