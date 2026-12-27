@@ -25,6 +25,8 @@ namespace Veilleurs.Core
         NotEnoughGold,
         NoWellHere,
         WellDried,
-        WillpowerFull
+        WillpowerFull,
+        NoBreachHere,
+        BreachGuarded
     }
 }

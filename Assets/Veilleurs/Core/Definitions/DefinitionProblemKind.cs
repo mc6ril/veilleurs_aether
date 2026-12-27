@@ -9,6 +9,7 @@ namespace Veilleurs.Core
         UnknownEvent,
         UnobtainableItem,
         MissingFog,
+        MissingBreach,
         EffectWithoutHero,
         DuplicateId
     }

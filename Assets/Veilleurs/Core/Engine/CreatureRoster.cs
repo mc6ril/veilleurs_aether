@@ -21,5 +21,20 @@ namespace Veilleurs.Core
             });
             _context.Emit(new CreatureAppeared(placement.Key, placement.CreatureId, placement.RegionId));
         }
+
+        public void Weaken(string key, int force)
+        {
+            CreatureState creature = _context.FindCreature(key);
+            if (creature == null)
+            {
+                return;
+            }
+
+            CreatureDefinition definition = _context.DefinitionOf(creature);
+            int before = CreatureForce.Of(definition, creature);
+            creature.ForceLost += force;
+            int after = CreatureForce.Of(definition, creature);
+            _context.Emit(new CreatureForceChanged(key, after - before, after));
+        }
     }
 }

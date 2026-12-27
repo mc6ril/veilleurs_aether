@@ -16,6 +16,7 @@ namespace Veilleurs.Adapters
         private List<HeroRollState> _rolls = new List<HeroRollState>();
         private IReadOnlyList<int> _creatureDice = Array.Empty<int>();
         private CreatureDefinition _creature;
+        private int _creatureForce;
         private bool _isResolved;
         private bool _isWon;
         private int _creatureLoss;
@@ -76,7 +77,7 @@ namespace Veilleurs.Adapters
                 _names.Creature(_creature.Id),
                 _willpower,
                 _creature.Willpower,
-                _creature.Force,
+                _creatureForce,
                 _creatureLoss,
                 _creatureDice,
                 CountedValue(),
@@ -136,6 +137,7 @@ namespace Veilleurs.Adapters
             CreatureState opponent = state.Creatures.Find(creature => creature.Key == creatureKey);
             string id = opponent?.DefinitionId ?? _names.CreatureId(creatureKey);
             _creature = _definition.Creatures.Single(creature => creature.Id == id);
+            _creatureForce = opponent == null ? _creature.Force : CreatureForce.Of(_creature, opponent);
             _willpower = opponent?.Willpower ?? _creature.Willpower;
             _round = 0;
             _isWon = false;
@@ -223,7 +225,7 @@ namespace Veilleurs.Adapters
 
         private int ScoreOfCreature()
         {
-            return _creatureDice.Count == 0 ? 0 : CreatureScore.Of(_creature, _creatureDice);
+            return _creatureDice.Count == 0 ? 0 : CreatureScore.Of(_creatureForce, _creatureDice);
         }
 
         private string Status(IReadOnlyList<FighterView> fighters)

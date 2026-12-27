@@ -8,11 +8,13 @@ namespace Veilleurs.Adapters
     {
         private readonly GameTexts _texts;
         private readonly Dictionary<string, string> _creatureIds;
+        private readonly IReadOnlyList<BreachDefinition> _breaches;
 
         public GameNames(GameData data)
         {
             _texts = data.Texts;
             ChronicleDefinition chronicle = data.Definition.Chronicle;
+            _breaches = chronicle.Breaches;
             _creatureIds = chronicle.Creatures
                 .Concat(chronicle.Events.SelectMany(item => item.Effects).Concat(chronicle.Fogs.SelectMany(fog => fog.Effects))
                     .OfType<CreatureAppears>().Select(effect => effect.Placement))
@@ -41,7 +43,7 @@ namespace Veilleurs.Adapters
 
         public string CreatureId(string key)
         {
-            return _creatureIds.TryGetValue(key, out string id) ? id : key;
+            return _creatureIds.TryGetValue(key, out string id) ? id : _breaches.FirstOrDefault(breach => breach.IsOriginOf(key))?.CreatureId ?? key;
         }
 
         public string Region(string id)

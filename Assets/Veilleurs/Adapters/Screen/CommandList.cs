@@ -162,6 +162,14 @@ namespace Veilleurs.Adapters
             }
 
             Add(CommandIds.Drink, "Boire au puits", new DrinkWell(player, hero.Id));
+            BreachDefinition breach = _chronicle.Breaches.FirstOrDefault(candidate => candidate.RegionId == hero.RegionId);
+            if (breach != null)
+            {
+                int willpower = HeroCycles.OvertimeFor(hero, breach.ClosingCost) * HeroCycles.OvertimeWillpowerCost;
+                string price = FrenchText.Count(breach.ClosingCost, "Cycle") + (willpower > 0 ? $", -{willpower} de volonté" : string.Empty);
+                Add(CommandIds.CloseBreach, $"Refermer la brèche ({price})", new CloseBreach(player, hero.Id));
+            }
+
             Add(CommandIds.EndDay, "Terminer la journée", new EndDay(player, hero.Id));
             return candidates.Where(candidate => _preview.IsAllowed(state, candidate.Action)).Select(candidate => candidate.Command)
                 .Concat(OffersFor(state, hero, player)).ToList();

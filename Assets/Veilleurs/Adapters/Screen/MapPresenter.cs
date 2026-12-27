@@ -53,6 +53,7 @@ namespace Veilleurs.Adapters
         {
             List<string> unfinished = _names.ObjectiveRegions(state.ObjectiveId).Where(id => state.Fogs.Contains(id)
                 || IsAwaitedAt(state, id)
+                || state.OpenBreaches.Contains(id)
                 || state.Creatures.Any(creature => creature.RegionId == id)
                 || state.Items.Any(item => item.RegionId == id)).ToList();
             return unfinished.Count > 0 ? unfinished : new List<string> { _data.Definition.Chronicle.CitadelId };
@@ -111,7 +112,7 @@ namespace Veilleurs.Adapters
         {
             CreatureDefinition definition = _data.Definition.Creatures.Single(candidate => candidate.Id == creature.DefinitionId);
             string movement = creature.Immobile ? "Reste sur place." : "Avance chaque nuit vers le Cœur-Citadelle.";
-            return $"{_names.Creature(definition.Id)} : volonté {creature.Willpower} sur {definition.Willpower}, force {definition.Force}, "
+            return $"{_names.Creature(definition.Id)} : volonté {creature.Willpower} sur {definition.Willpower}, force {CreatureForce.Of(definition, creature)}, "
                 + $"{definition.Dice} dés à {definition.Sides} faces. {movement} Victoire : +{definition.Reward} de volonté.";
         }
     }

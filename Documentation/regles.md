@@ -122,8 +122,9 @@ Intention de chaque créature, à respecter si les valeurs changent. Chances de 
 
 - **R7.1** La nuit se déroule dans cet ordre :
   1. les créatures avancent ;
-  2. la Rouille avance de 1 ;
-  3. l'aube se lève : chaque héros retrouve 6 Cycles et ses 3 Cycles supplémentaires, et les puits se remplissent.
+  2. une créature sort de la brèche qui gronde (§ 14) ;
+  3. la Rouille avance de 1 ;
+  4. l'aube se lève : chaque héros retrouve 6 Cycles et ses 3 Cycles supplémentaires, les puits se remplissent, et l'on sait quelle brèche gronde.
 - **R7.2** La volonté ne remonte pas à l'aube.
 
 ## 8. Rouille
@@ -148,12 +149,15 @@ Intention de chaque créature, à respecter si les valeurs changent. Chances de 
   - une créature est vaincue, désignée par son type ou précisément ;
   - un objet est ramassé dans une région (le recevoir du brouillard ou d'un héros ne compte pas) ;
   - un brouillard est dévoilé ;
+  - une brèche est refermée ;
   - plusieurs étapes de l'histoire sont accomplies.
 - **R10.3** Un événement ne se déclenche qu'une fois, sauf indication contraire.
 - **R10.4** Les effets d'un événement s'appliquent dans l'ordre où ils sont écrits.
 - **R10.5** La partie est gagnée dès que la condition de victoire est remplie. Dans la Chronique 1 : un héros porte la Relique du Cœur au Cœur-Citadelle.
 - **R10.6** La première condition de fin remplie, victoire ou défaite, arrête la partie.
 - **R10.8** Un événement peut demander l'objet qu'un héros apporte : le héros le remet, et l'objet quitte la partie.
+- **R10.9** Un événement peut faire perdre de la force à une créature, pour toute la partie, avec un minimum de 0.
+- **R10.10** Un événement peut donner la victoire, par exemple à la mort d'une créature précise.
 - **R10.7 [Plus tard]** Dans une Chronique à chute définitive (R2.10), la partie est aussi perdue quand tous les héros sont tombés.
 
 ## 11. Brouillard
@@ -178,6 +182,14 @@ Intention de chaque créature, à respecter si les valeurs changent. Chances de 
 - **R13.2** Chaque puits sert une fois par jour, pour un seul héros. Il se remplit à l'aube.
 - **R13.3** Un héros à 20 de volonté ne peut pas y boire.
 
+## 14. Brèches
+
+- **R14.1** Une Chronique peut ouvrir des brèches dans certaines régions. À chaque aube, on en tire une au hasard : elle gronde. Tous les joueurs le voient.
+- **R14.2** La nuit suivante, une créature en sort. Elle n'avance que la nuit d'après (R6.6).
+- **R14.3** Une brèche refermée reste dans le tirage. Si elle est tirée, la nuit est calme.
+- **R14.4** Un héros referme une brèche de sa région en payant son coût en Cycles, supplémentaires compris. Elle se tait aussitôt et ne se rouvre pas.
+- **R14.5** Une créature dans la région empêche de refermer la brèche.
+
 ## Difficulté des Chroniques
 
 - **Tutoriel : 100 % de victoires visé.** Il apprend les règles une par une et pardonne les erreurs. Il dure 4 jours au mieux, 5 à 7 en découvrant le jeu. Voir `chroniques/tutoriel.md`.
@@ -197,4 +209,4 @@ Objectifs de la carte du scénario 1 :
 
 ## Prévu plus tard
 
-Équipement, Rouille qui envahit les routes, brèches.
+Équipement, Rouille qui envahit les routes.

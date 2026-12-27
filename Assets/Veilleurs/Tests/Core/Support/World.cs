@@ -26,6 +26,7 @@ namespace Veilleurs.Core.Tests
         private readonly List<EventDefinition> _events = new List<EventDefinition>();
         private readonly List<MerchantDefinition> _merchants = new List<MerchantDefinition>();
         private readonly List<WellDefinition> _wells = new List<WellDefinition>();
+        private readonly List<BreachDefinition> _breaches = new List<BreachDefinition>();
         private VictoryCondition _victory;
         private int _rustStart;
         private int _rustLimit = 12;
@@ -99,6 +100,12 @@ namespace Veilleurs.Core.Tests
             return this;
         }
 
+        public World Breach(string regionId, int closingCost = 3)
+        {
+            _breaches.Add(new BreachDefinition(regionId, Rampant, closingCost));
+            return this;
+        }
+
         public World Event(string id, Trigger trigger, params Effect[] effects)
         {
             _events.Add(new EventDefinition(id, trigger, effects));
@@ -138,6 +145,7 @@ namespace Veilleurs.Core.Tests
                     Fogs = _fogs,
                     Merchants = _merchants,
                     Wells = _wells,
+                    Breaches = _breaches,
                     Events = _events,
                     Victory = _victory
                 });

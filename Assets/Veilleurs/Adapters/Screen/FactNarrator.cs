@@ -51,6 +51,12 @@ namespace Veilleurs.Adapters
                     return $"Victoire contre {FrenchText.Inside(_names.Creature(defeated.CreatureId))} !";
                 case CreatureWillpowerChanged creatureWillpower:
                     return $"{_names.CreatureByKey(creatureWillpower.CreatureKey)} : {Signed(creatureWillpower.Delta)} de volonté ({creatureWillpower.Willpower}).";
+                case CreatureForceChanged creatureForce:
+                    return $"{_names.CreatureByKey(creatureForce.CreatureKey)} : {Signed(creatureForce.Delta)} de force ({creatureForce.Force}).";
+                case BreachRumbled rumbled:
+                    return $"Une brèche gronde : {_names.Region(rumbled.RegionId)}. Une créature en sortira cette nuit.";
+                case BreachClosed closed:
+                    return $"{_names.Hero(closed.HeroId)} referme la brèche : {_names.Region(closed.RegionId)}.";
                 case RustAdvanced rust:
                     return $"La Rouille gagne du terrain : {rust.Rust}.";
                 case FogRevealed fog:

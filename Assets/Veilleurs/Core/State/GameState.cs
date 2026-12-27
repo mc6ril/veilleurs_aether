@@ -35,6 +35,10 @@ namespace Veilleurs.Core
 
         public List<string> DriedWells { get; set; } = new List<string>();
 
+        public List<string> OpenBreaches { get; set; } = new List<string>();
+
+        public string RumblingBreach { get; set; }
+
         public List<string> TriggeredEvents { get; set; } = new List<string>();
 
         public List<HeroState> UndoableMoves { get; set; } = new List<HeroState>();
@@ -52,6 +56,7 @@ namespace Veilleurs.Core
             copy.Items = Items.Select(item => item.Copy()).ToList();
             copy.Fogs = new List<string>(Fogs);
             copy.DriedWells = new List<string>(DriedWells);
+            copy.OpenBreaches = new List<string>(OpenBreaches);
             copy.TriggeredEvents = new List<string>(TriggeredEvents);
             copy.UndoableMoves = UndoableMoves.Select(hero => hero.Copy()).ToList();
             copy.Fight = Fight?.Copy();

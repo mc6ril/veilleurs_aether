@@ -13,6 +13,7 @@ namespace Veilleurs.Core
         private readonly Movement _movement;
         private readonly Trading _trading;
         private readonly WellDrinking _wells;
+        private readonly Breaches _breaches;
         private readonly MoveUndo _undo;
         private readonly Night _night;
         private readonly RewardSharing _rewards;
@@ -34,7 +35,8 @@ namespace Veilleurs.Core
             _undo = new MoveUndo(_context);
             _trading = new Trading(_context, purse, story);
             _wells = new WellDrinking(_context, _condition);
-            _night = new Night(_context, _condition, new CreatureMarch(_context, graph, rust), rust, _wells);
+            _breaches = new Breaches(_context, _condition, _creatures, story);
+            _night = new Night(_context, _condition, new CreatureMarch(_context, graph, rust), rust, _wells, _breaches);
             _rewards = new RewardSharing(_context, _condition, purse);
             _fighting = new Fighting(_context, graph, _condition, new FightDamage(_context, _condition), _rewards, story, rust);
         }
@@ -48,7 +50,7 @@ namespace Veilleurs.Core
             }
 
             Game game = new Game(definition, StartingState(definition, playerIds), dice);
-            game.PlaceCreatures();
+            game.Prepare();
             return game;
         }
 
@@ -117,16 +119,19 @@ namespace Veilleurs.Core
                     Cycles = HeroCycles.PerDay
                 }).ToList(),
                 Items = chronicle.Items.Select(item => new ItemState { ItemId = item.ItemId, RegionId = item.RegionId }).ToList(),
-                Fogs = chronicle.Fogs.Select(fog => fog.RegionId).ToList()
+                Fogs = chronicle.Fogs.Select(fog => fog.RegionId).ToList(),
+                OpenBreaches = chronicle.Breaches.Select(breach => breach.RegionId).ToList()
             };
         }
 
-        private void PlaceCreatures()
+        private void Prepare()
         {
             foreach (CreaturePlacement placement in _context.Chronicle.Creatures)
             {
                 _creatures.Add(placement);
             }
+
+            _breaches.Rumble();
 
             _context.TakeFacts();
         }
@@ -183,6 +188,8 @@ namespace Veilleurs.Core
                     return _trading.Buy(hero, buy.OfferId);
                 case DrinkWell _:
                     return _wells.Drink(hero);
+                case CloseBreach _:
+                    return _breaches.Close(hero);
                 case StartFight start:
                     return _fighting.Start(hero, start.CreatureKey);
                 case FightAnswer answer:
