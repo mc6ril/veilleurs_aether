@@ -37,7 +37,7 @@ namespace Veilleurs.Adapters
                 state.Fogs.Contains(region.Id),
                 region.Id == selectedRegionId,
                 state.Heroes.Where(hero => hero.RegionId == region.Id).Select(hero => Token(hero.Id, _names.Hero(hero.Id))).ToList(),
-                state.Creatures.Where(creature => creature.RegionId == region.Id).Select(creature => Token(creature.Key, _names.Creature(creature.DefinitionId))).ToList(),
+                state.Creatures.Where(creature => creature.RegionId == region.Id).Select(creature => Token(creature.DefinitionId, _names.Creature(creature.DefinitionId))).ToList(),
                 state.Items.Where(item => item.RegionId == region.Id).Select(item => Token(item.ItemId, _names.Item(item.ItemId))).ToList())).ToList();
         }
 

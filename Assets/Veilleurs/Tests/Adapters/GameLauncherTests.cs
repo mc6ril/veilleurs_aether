@@ -74,6 +74,18 @@ namespace Veilleurs.Adapters.Tests
         }
 
         [Test]
+        public void A_creature_on_the_map_is_identified_by_its_kind()
+        {
+            GameState state = Game.Create(_data.Definition, new[] { "joueur-1" }, new SeededDice(1)).Snapshot();
+            state.Creatures.Add(new CreatureState { Key = "rampant-foret", DefinitionId = "rampant", RegionId = "citadelle", Willpower = 10, Immobile = true });
+
+            IGameScreen screen = new GameLauncher(_data, new MemorySaveStore { State = state }, () => 1).Resume();
+
+            RegionView citadel = screen.View.Regions.Single(region => region.Id == "citadelle");
+            Assert.That(citadel.Creatures.Select(creature => creature.Id), Is.EqualTo(new[] { "rampant" }));
+        }
+
+        [Test]
         public void A_game_stopped_at_the_share_can_go_on()
         {
             GameState state = Game.Create(_data.Definition, new[] { "joueur-1" }, new SeededDice(1)).Snapshot();
