@@ -71,6 +71,7 @@
     "relique": "Relique du Cœur",
     "marteau": "Marteau d'Ilvar"
   },
+  "offers": {},
   "objectives": {
     "lanternes": {
       "name": "Rallumer les lanternes",

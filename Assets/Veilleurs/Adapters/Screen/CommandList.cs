@@ -7,6 +7,7 @@ namespace Veilleurs.Adapters
 {
     internal sealed class CommandList
     {
+        private readonly ChronicleDefinition _chronicle;
         private readonly GameNames _names;
         private readonly ActionPreview _preview;
         private readonly RewardDraft _draft;
@@ -15,6 +16,7 @@ namespace Veilleurs.Adapters
 
         public CommandList(GameDefinition definition, GameNames names, RewardDraft draft, Action<GameAction> send, Action refresh)
         {
+            _chronicle = definition.Chronicle;
             _names = names;
             _preview = new ActionPreview(definition);
             _draft = draft;
@@ -49,6 +51,11 @@ namespace Veilleurs.Adapters
                     $"+1 à {_names.Hero(heroId)} ({_draft.ShareOf(heroId)})",
                     () => Change(() => _draft.GivePoint(heroId)),
                     _draft.Given < reward.Amount);
+            }
+
+            if (_chronicle.UsesGold)
+            {
+                yield return new Command(CommandIds.GiveGold, $"+1 or ({_draft.Gold})", () => Change(_draft.GiveGold), _draft.Given < reward.Amount);
             }
 
             yield return new Command(CommandIds.ResetShare, "Refaire le partage", () => Change(_draft.Reset), _draft.Given > 0);
@@ -154,8 +161,24 @@ namespace Veilleurs.Adapters
                 Add(CommandIds.UndoMove, $"Annuler le trajet {FrenchText.Of(_names.Hero(moved))}", new UndoMove(PlayerOf(state, moved), moved));
             }
 
+            Add(CommandIds.Drink, "Boire au puits", new DrinkWell(player, hero.Id));
             Add(CommandIds.EndDay, "Terminer la journée", new EndDay(player, hero.Id));
-            return candidates.Where(candidate => _preview.IsAllowed(state, candidate.Action)).Select(candidate => candidate.Command).ToList();
+            return candidates.Where(candidate => _preview.IsAllowed(state, candidate.Action)).Select(candidate => candidate.Command)
+                .Concat(OffersFor(state, hero, player)).ToList();
+        }
+
+        private IEnumerable<Command> OffersFor(GameState state, HeroState hero, string player)
+        {
+            foreach (OfferDefinition offer in _chronicle.Merchants.Where(merchant => merchant.RegionId == hero.RegionId && !hero.DayEnded)
+                .SelectMany(merchant => merchant.Offers))
+            {
+                BuyOffer action = new BuyOffer(player, hero.Id, offer.Id);
+                yield return new Command(
+                    CommandIds.Buy(offer.Id),
+                    $"Acheter {_names.Offer(offer.Id)} ({offer.Price} or)",
+                    () => _send(action),
+                    _preview.IsAllowed(state, action));
+            }
         }
 
         private Command Sending(string id, string label, GameAction action)

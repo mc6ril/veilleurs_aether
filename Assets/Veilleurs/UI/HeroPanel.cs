@@ -30,17 +30,38 @@ namespace Veilleurs.UI
             }
 
             VisualElement actions = Build.Box("actions-heros");
-            foreach (CommandView command in view.Commands.Where(command => command.Id == CommandIds.UndoMove || command.Id == CommandIds.EndDay))
+            foreach (CommandView command in view.Commands.Where(IsAction))
             {
-                Button button = Build.Button(command.Id, command.Label, () => _screen.Press(command.Id), command.IsEnabled);
-                button.EnableInClassList("bouton-discret", command.Id == CommandIds.UndoMove);
-                button.tooltip = command.Id == CommandIds.UndoMove
-                    ? "Le héros revient où il était et récupère ses Cycles. Impossible si le trajet a révélé quelque chose."
-                    : "Ce héros ne fera plus rien avant l'aube. La nuit tombe quand les quatre ont terminé.";
+                Button button = Build.Button("action-" + command.Id, command.Label, () => _screen.Press(command.Id), command.IsEnabled);
+                button.EnableInClassList("bouton-discret", command.Id != CommandIds.EndDay);
+                button.tooltip = ExplanationOf(command.Id);
                 actions.Add(button);
             }
 
             Root.Add(actions);
+        }
+
+        private static bool IsAction(CommandView command)
+        {
+            return command.Id == CommandIds.UndoMove
+                || command.Id == CommandIds.EndDay
+                || command.Id == CommandIds.Drink
+                || command.Id.StartsWith(CommandIds.Buy(string.Empty));
+        }
+
+        private static string ExplanationOf(string commandId)
+        {
+            switch (commandId)
+            {
+                case CommandIds.UndoMove:
+                    return "Le héros revient où il était et récupère ses Cycles. Impossible si le trajet a révélé quelque chose.";
+                case CommandIds.EndDay:
+                    return "Ce héros ne fera plus rien avant l'aube. La nuit tombe quand les quatre ont terminé.";
+                case CommandIds.Drink:
+                    return "Rend de la volonté à ce héros, sans dépenser de Cycle. Un seul héros par jour et par puits.";
+                default:
+                    return "Payé par la bourse commune. Seul le héros choisi en profite. Aucun Cycle dépensé.";
+            }
         }
 
         private VisualElement CreateCard(HeroView hero)

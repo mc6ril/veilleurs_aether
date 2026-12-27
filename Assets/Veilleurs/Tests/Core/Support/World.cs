@@ -24,6 +24,8 @@ namespace Veilleurs.Core.Tests
         private readonly List<ItemPlacement> _items = new List<ItemPlacement>();
         private readonly List<FogPlacement> _fogs = new List<FogPlacement>();
         private readonly List<EventDefinition> _events = new List<EventDefinition>();
+        private readonly List<MerchantDefinition> _merchants = new List<MerchantDefinition>();
+        private readonly List<WellDefinition> _wells = new List<WellDefinition>();
         private VictoryCondition _victory;
         private int _rustStart;
         private int _rustLimit = 12;
@@ -85,6 +87,18 @@ namespace Veilleurs.Core.Tests
             return this;
         }
 
+        public World Merchant(string regionId, params OfferDefinition[] offers)
+        {
+            _merchants.Add(new MerchantDefinition(regionId, offers));
+            return this;
+        }
+
+        public World Well(string regionId, int willpower = 3)
+        {
+            _wells.Add(new WellDefinition(regionId, willpower));
+            return this;
+        }
+
         public World Event(string id, Trigger trigger, params Effect[] effects)
         {
             _events.Add(new EventDefinition(id, trigger, effects));
@@ -122,6 +136,8 @@ namespace Veilleurs.Core.Tests
                     Creatures = _creatures,
                     Items = _items,
                     Fogs = _fogs,
+                    Merchants = _merchants,
+                    Wells = _wells,
                     Events = _events,
                     Victory = _victory
                 });

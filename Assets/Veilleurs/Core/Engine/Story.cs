@@ -8,12 +8,14 @@ namespace Veilleurs.Core
         private readonly GameContext _context;
         private readonly HeroCondition _condition;
         private readonly CreatureRoster _creatures;
+        private readonly Purse _purse;
 
-        public Story(GameContext context, HeroCondition condition, CreatureRoster creatures)
+        public Story(GameContext context, HeroCondition condition, CreatureRoster creatures, Purse purse)
         {
             _context = context;
             _condition = condition;
             _creatures = creatures;
+            _purse = purse;
         }
 
         public bool RustReached(int rust)
@@ -63,6 +65,9 @@ namespace Veilleurs.Core
                 case ObjectiveChanges objective:
                     _context.State.ObjectiveId = objective.ObjectiveId;
                     _context.Emit(new ObjectiveChanged(objective.ObjectiveId));
+                    break;
+                case GoldFound gold:
+                    _purse.Change(gold.Amount);
                     break;
                 case HeroGainsWillpower willpower:
                     _condition.ChangeWillpower(hero, willpower.Amount);

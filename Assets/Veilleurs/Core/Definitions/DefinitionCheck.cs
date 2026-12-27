@@ -16,7 +16,8 @@ namespace Veilleurs.Core
             _definition = definition;
             _regions = new HashSet<string>(definition.Regions.Select(region => region.Id));
             List<Effect> effects = Chronicle.Fogs.SelectMany(fog => fog.Effects)
-                .Concat(Chronicle.Events.SelectMany(definedEvent => definedEvent.Effects)).ToList();
+                .Concat(Chronicle.Events.SelectMany(definedEvent => definedEvent.Effects))
+                .Concat(Offers.SelectMany(offer => offer.Effects)).ToList();
             _items = new HashSet<string>(Chronicle.Items.Select(item => item.ItemId)
                 .Concat(effects.OfType<ItemAppears>().Select(effect => effect.ItemId))
                 .Concat(effects.OfType<HeroReceivesItem>().Select(effect => effect.ItemId)));
@@ -25,6 +26,8 @@ namespace Veilleurs.Core
         }
 
         private ChronicleDefinition Chronicle => _definition.Chronicle;
+
+        private IEnumerable<OfferDefinition> Offers => Chronicle.Merchants.SelectMany(merchant => merchant.Offers);
 
         public IReadOnlyList<DefinitionProblem> Problems()
         {
@@ -85,6 +88,13 @@ namespace Veilleurs.Core
                 CheckRegion(fog.RegionId);
                 CheckEffects(fog.Effects);
             }
+
+            foreach (string regionId in Chronicle.Merchants.Select(merchant => merchant.RegionId).Concat(Chronicle.Wells.Select(well => well.RegionId)))
+            {
+                CheckRegion(regionId);
+            }
+
+            CheckEffects(Offers.SelectMany(offer => offer.Effects));
         }
 
         private void CheckEvents()
@@ -164,6 +174,9 @@ namespace Veilleurs.Core
                 _definition.Heroes.Select(hero => hero.Id),
                 _definition.Creatures.Select(creature => creature.Id),
                 Chronicle.Fogs.Select(fog => fog.RegionId),
+                Chronicle.Merchants.Select(merchant => merchant.RegionId),
+                Offers.Select(offer => offer.Id),
+                Chronicle.Wells.Select(well => well.RegionId),
                 Chronicle.Events.Select(definedEvent => definedEvent.Id)
             };
             foreach (string id in families.SelectMany(ids => ids.GroupBy(id => id).Where(group => group.Count() > 1).Select(group => group.Key)))

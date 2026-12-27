@@ -4,6 +4,13 @@ namespace Veilleurs.Adapters
 {
     internal sealed class ChoicePrompt
     {
+        private readonly bool _usesGold;
+
+        public ChoicePrompt(bool usesGold)
+        {
+            _usesGold = usesGold;
+        }
+
         public string For(GameState state)
         {
             if (state.Status != GameStatus.InProgress)
@@ -13,7 +20,9 @@ namespace Veilleurs.Adapters
 
             if (state.Reward != null)
             {
-                return $"Partagez {state.Reward.Amount} de volonté entre les vainqueurs.";
+                return _usesGold
+                    ? $"Partagez la récompense, {state.Reward.Amount} points : en volonté pour les vainqueurs, ou en or pour la bourse commune."
+                    : $"Partagez {state.Reward.Amount} de volonté entre les vainqueurs.";
             }
 
             switch (state.Fight?.Phase)

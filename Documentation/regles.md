@@ -1,6 +1,6 @@
 # Les Veilleurs d'Æther : règles du jeu
 
-Version 0.9, 27 décembre 2026. Ce document fait foi. En cas d'écart avec le code ou avec `veilleurs-aether.html`, c'est lui qui a raison.
+Version 0.10, 27 décembre 2026. Ce document fait foi. En cas d'écart avec le code ou avec `veilleurs-aether.html`, c'est lui qui a raison.
 
 - Chaque règle a un numéro stable, repris dans le nom de son test. Une règle supprimée ne libère pas son numéro.
 - **[Plus tard]** : hors de la première version jouable.
@@ -87,7 +87,7 @@ Version 0.9, 27 décembre 2026. Ce document fait foi. En cas d'écart avec le co
 - **R5.11** Après chaque round, chaque participant choisit de continuer ou de se retirer. Le retrait est gratuit et définitif pour ce combat.
 - **R5.12** S'il ne reste aucun participant, le combat s'arrête et la créature récupère toute sa volonté.
 - **R5.13** À 0 de volonté, la créature est vaincue et retirée de la carte. Les événements liés à sa mort se déclenchent, puis la Rouille avance de 1.
-- **R5.14** Les participants du dernier round se partagent librement la récompense de la créature, en volonté. L'un d'eux annonce le partage pour tous. Rien d'autre n'est possible avant. **[Plus tard]** Ils pourront choisir de l'or.
+- **R5.14** Les participants du dernier round se partagent librement la récompense de la créature, en volonté, ou en or si la Chronique a un marchand (§ 12). L'un d'eux annonce le partage pour tous. Rien d'autre n'est possible avant.
 
 ## 6. Créatures
 
@@ -123,7 +123,7 @@ Intention de chaque créature, à respecter si les valeurs changent. Chances de 
 - **R7.1** La nuit se déroule dans cet ordre :
   1. les créatures avancent ;
   2. la Rouille avance de 1 ;
-  3. l'aube se lève : chaque héros retrouve 6 Cycles et ses 3 Cycles supplémentaires.
+  3. l'aube se lève : chaque héros retrouve 6 Cycles et ses 3 Cycles supplémentaires, et les puits se remplissent.
 - **R7.2** La volonté ne remonte pas à l'aube.
 
 ## 8. Rouille
@@ -165,6 +165,19 @@ Intention de chaque créature, à respecter si les valeurs changent. Chances de 
 - **R11.5** La Chronique fixe la place de chaque contenu. **[Plus tard]** Elle pourra les mélanger au début de la partie.
 - **R11.6** Une créature dans la région n'empêche pas de dévoiler le brouillard. Une créature cachée apparaît sans déclencher de combat.
 
+## 12. Or et marchand
+
+- **R12.1** Une Chronique qui a un marchand utilise l'or. Il va dans une bourse commune aux quatre héros.
+- **R12.2** Chaque point de récompense devient, au choix, 1 de volonté pour un vainqueur ou 1 or pour la bourse, même avec un seul vainqueur.
+- **R12.3** Un héros dans la région du marchand achète autant d'offres que la bourse le permet. Lui seul en profite. Cela ne coûte pas de Cycle.
+- **R12.4** La Chronique fixe les offres et leur prix.
+
+## 13. Puits de volonté
+
+- **R13.1** Un héros dans la région d'un puits peut y boire pour gagner de la volonté, sans dépenser de Cycle.
+- **R13.2** Chaque puits sert une fois par jour, pour un seul héros. Il se remplit à l'aube.
+- **R13.3** Un héros à 20 de volonté ne peut pas y boire.
+
 ## Difficulté des Chroniques
 
 - **Tutoriel : 100 % de victoires visé.** Il apprend les règles une par une et pardonne les erreurs. Il dure 4 jours au mieux, 5 à 7 en découvrant le jeu. Voir `chroniques/tutoriel.md`.
@@ -184,4 +197,4 @@ Objectifs de la carte du scénario 1 :
 
 ## Prévu plus tard
 
-Or et marchand, puits de volonté, équipement, Rouille qui envahit les routes, brèches.
+Équipement, Rouille qui envahit les routes, brèches.

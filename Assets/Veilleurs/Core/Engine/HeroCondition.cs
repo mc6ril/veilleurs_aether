@@ -6,8 +6,8 @@ namespace Veilleurs.Core
     {
         public const int StartingWillpower = 7;
         public const int StartingForce = 2;
+        public const int MaximumWillpower = 20;
 
-        private const int MaximumWillpower = 20;
         private const int WillpowerAfterFall = 3;
         private const int MinimumForce = 1;
 

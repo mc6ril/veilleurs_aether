@@ -54,6 +54,11 @@ namespace Veilleurs.Adapters
             return Find(_texts.Items, id);
         }
 
+        public string Offer(string id)
+        {
+            return Find(_texts.Offers, id);
+        }
+
         public ObjectiveView Objective(string id)
         {
             ObjectiveText text = _texts.Objectives[id];
