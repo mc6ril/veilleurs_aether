@@ -1,0 +1,72 @@
+using System.Collections.Generic;
+using System.Linq;
+using Veilleurs.Core;
+
+namespace Veilleurs.Adapters
+{
+    internal sealed class GameNames
+    {
+        private readonly GameTexts _texts;
+        private readonly Dictionary<string, string> _creatureIds;
+
+        public GameNames(GameData data)
+        {
+            _texts = data.Texts;
+            ChronicleDefinition chronicle = data.Definition.Chronicle;
+            _creatureIds = chronicle.Creatures
+                .Concat(chronicle.Events.SelectMany(item => item.Effects).Concat(chronicle.Fogs.SelectMany(fog => fog.Effects))
+                    .OfType<CreatureAppears>().Select(effect => effect.Placement))
+                .ToDictionary(placement => placement.Key, placement => placement.CreatureId);
+        }
+
+        public string Hero(string id)
+        {
+            return _texts.Heroes.TryGetValue(id, out NamedText text) ? text.Name : id;
+        }
+
+        public string HeroAbility(string id)
+        {
+            return _texts.Heroes.TryGetValue(id, out NamedText text) ? text.Description : string.Empty;
+        }
+
+        public string Creature(string id)
+        {
+            return Find(_texts.Creatures, id);
+        }
+
+        public string CreatureByKey(string key)
+        {
+            return Creature(CreatureId(key));
+        }
+
+        public string CreatureId(string key)
+        {
+            return _creatureIds.TryGetValue(key, out string id) ? id : key;
+        }
+
+        public string Region(string id)
+        {
+            return Find(_texts.Regions, id);
+        }
+
+        public string Item(string id)
+        {
+            return Find(_texts.Items, id);
+        }
+
+        public string Objective(string id)
+        {
+            return Find(_texts.Objectives, id);
+        }
+
+        public StoryView Event(string id)
+        {
+            return _texts.Events.TryGetValue(id, out NamedText text) ? new StoryView(text.Name, text.Description) : new StoryView(id, string.Empty);
+        }
+
+        private static string Find(IReadOnlyDictionary<string, string> texts, string id)
+        {
+            return texts.TryGetValue(id, out string text) ? text : id;
+        }
+    }
+}

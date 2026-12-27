@@ -1,0 +1,63 @@
+namespace Veilleurs.Adapters
+{
+    public static class CommandIds
+    {
+        public const string Move = "aller";
+        public const string EndDay = "fin-journee";
+        public const string KeepDice = "garder-des";
+        public const string ConfirmShare = "valider-partage";
+        public const string ResetShare = "refaire-partage";
+        public const string CloseStory = "fermer-recit";
+        public const string CloseFight = "fermer-combat";
+
+        public static string Attack(string creatureKey)
+        {
+            return "attaquer:" + creatureKey;
+        }
+
+        public static string Pick(string itemId)
+        {
+            return "ramasser:" + itemId;
+        }
+
+        public static string Drop(string itemId)
+        {
+            return "deposer:" + itemId;
+        }
+
+        public static string Give(string itemId, string heroId)
+        {
+            return "donner:" + itemId + ":" + heroId;
+        }
+
+        public static string Join(string heroId)
+        {
+            return "participer:" + heroId;
+        }
+
+        public static string Decline(string heroId)
+        {
+            return "refuser:" + heroId;
+        }
+
+        public static string Continue(string heroId)
+        {
+            return "continuer:" + heroId;
+        }
+
+        public static string Leave(string heroId)
+        {
+            return "retirer:" + heroId;
+        }
+
+        public static string Flip(string heroId, int dieIndex)
+        {
+            return "retourner:" + heroId + ":" + dieIndex;
+        }
+
+        public static string GivePoint(string heroId)
+        {
+            return "point:" + heroId;
+        }
+    }
+}

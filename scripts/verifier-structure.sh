@@ -26,6 +26,7 @@ expect_references Core ""
 expect_references Adapters "Veilleurs.Core"
 expect_references UI "Veilleurs.Adapters"
 expect_references Bootstrap "Veilleurs.Adapters,Veilleurs.Core,Veilleurs.UI"
+expect_references Editor "Veilleurs.Bootstrap"
 
 for LAYER in Core Adapters; do
   jq -e '.noEngineReferences' "Assets/Veilleurs/$LAYER/Veilleurs.$LAYER.asmdef" >/dev/null ||

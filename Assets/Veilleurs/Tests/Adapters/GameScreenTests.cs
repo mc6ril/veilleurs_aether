@@ -1,0 +1,151 @@
+using System.Linq;
+using NUnit.Framework;
+using Veilleurs.Core;
+
+namespace Veilleurs.Adapters.Tests
+{
+    public sealed class GameScreenTests
+    {
+        private readonly GameData _data = new GameDataReader(ProjectFiles.DataFolder).Read("tutoriel");
+        private MemorySaveStore _store;
+        private IGameScreen _screen;
+        private ScreenPlayer _player;
+
+        [SetUp]
+        public void StartGame()
+        {
+            _store = new MemorySaveStore();
+            _screen = new GameLauncher(_data, _store, () => 2026).NewGame();
+            _player = new ScreenPlayer(_screen);
+        }
+
+        [Test]
+        public void The_introduction_comes_first()
+        {
+            Assert.That(_screen.View.Story, Is.Not.Null);
+            Assert.That(_screen.View.Commands.Select(command => command.Id), Is.EqualTo(new[] { CommandIds.CloseStory }));
+
+            _screen.Press(CommandIds.CloseStory);
+
+            Assert.That(_screen.View.Story, Is.Null);
+        }
+
+        [Test]
+        public void Choosing_a_region_offers_to_go_there()
+        {
+            _player.ReadEverything();
+            Assert.That(CommandIdsShown(), Does.Not.Contain(CommandIds.Move));
+
+            _screen.SelectHero("archere");
+            _screen.SelectRegion("allee");
+            _player.Press(CommandIds.Move);
+
+            Assert.That(HeroShown("archere").RegionId, Is.EqualTo("allee"));
+            Assert.That(HeroShown("archere").Cycles, Is.EqualTo(5));
+            Assert.That(_store.State, Is.Not.Null);
+        }
+
+        [Test]
+        public void A_hero_whose_day_is_over_has_no_command()
+        {
+            _player.ReadEverything();
+            _screen.SelectHero("lame");
+
+            _player.Press(CommandIds.EndDay);
+            _screen.SelectHero("lame");
+
+            Assert.That(_screen.View.Commands, Is.Empty);
+        }
+
+        [Test]
+        public void After_the_end_of_a_day_the_next_free_hero_is_selected()
+        {
+            _player.ReadEverything();
+            _screen.SelectHero("lame");
+
+            _player.Press(CommandIds.EndDay);
+
+            Assert.That(_screen.View.Heroes.Single(hero => hero.IsSelected).DayEnded, Is.False);
+        }
+
+        [Test]
+        public void The_fog_hides_its_content_but_not_its_place()
+        {
+            Assert.That(_screen.View.Regions.Where(region => region.HasFog).Select(region => region.Id), Is.EquivalentTo(_data.Definition.Chronicle.Fogs.Select(fog => fog.RegionId)));
+        }
+
+        [Test]
+        public void A_fight_won_in_one_round_stays_on_screen_until_closed()
+        {
+            _player.ReadEverything();
+            PlayUntil(view => view.Fight != null && view.Fight.IsOver && !view.Commands.Any(command => command.Id == CommandIds.ConfirmShare));
+
+            Assert.That(_screen.View.Fight.HeroRolls, Is.Not.Empty);
+            Assert.That(_screen.View.Fight.CreatureDice, Is.Not.Empty);
+            _player.Press(CommandIds.CloseFight);
+
+            Assert.That(_screen.View.Fight, Is.Null);
+        }
+
+        [Test]
+        public void A_share_is_confirmed_only_once_every_point_is_given()
+        {
+            _player.ReadEverything();
+            PlayUntil(_ => _store.State?.Reward != null);
+            string winner = _store.State.Reward.HeroIds[0];
+
+            Assert.That(IsEnabled(CommandIds.ConfirmShare), Is.False);
+            for (int point = 0; point < _store.State.Reward.Amount; point++)
+            {
+                _player.Press(CommandIds.GivePoint(winner));
+            }
+
+            Assert.That(IsEnabled(CommandIds.ConfirmShare), Is.True);
+            Assert.That(IsEnabled(CommandIds.GivePoint(winner)), Is.False);
+            _player.Press(CommandIds.ResetShare);
+            Assert.That(IsEnabled(CommandIds.ConfirmShare), Is.False);
+        }
+
+        [Test]
+        public void The_tutorial_can_be_won_with_the_buttons_alone()
+        {
+            _player.ReadEverything();
+
+            PlayUntil(view => view.End != GameEnd.None);
+
+            Assert.That(_screen.View.End, Is.EqualTo(GameEnd.Victory));
+            Assert.That(_screen.View.Commands, Is.Empty);
+        }
+
+        private void PlayUntil(System.Func<GameView, bool> reached)
+        {
+            GameState start = Game.Create(_data.Definition, new[] { "joueur-1" }, new SeededDice(2026)).PublicSnapshot();
+            TutorialBot bot = new TutorialBot(_data.Definition, new BotStyle("prudent", 0, 3, false, 2), 1);
+            for (int count = 0; count < 2000 && !reached(_screen.View); count++)
+            {
+                _player.ReadEverything();
+                if (_screen.View.End == GameEnd.None)
+                {
+                    _player.Play(bot.Next(_store.State ?? start));
+                }
+            }
+
+            Assert.That(reached(_screen.View), Is.True);
+        }
+
+        private string[] CommandIdsShown()
+        {
+            return _screen.View.Commands.Select(command => command.Id).ToArray();
+        }
+
+        private bool IsEnabled(string commandId)
+        {
+            return _screen.View.Commands.Single(command => command.Id == commandId).IsEnabled;
+        }
+
+        private HeroView HeroShown(string heroId)
+        {
+            return _screen.View.Heroes.Single(hero => hero.Id == heroId);
+        }
+    }
+}

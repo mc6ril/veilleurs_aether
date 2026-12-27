@@ -1,0 +1,11 @@
+{
+    "name": "Veilleurs.Editor",
+    "rootNamespace": "Veilleurs.Editor",
+    "references": [
+        "Veilleurs.Bootstrap"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "autoReferenced": false
+}

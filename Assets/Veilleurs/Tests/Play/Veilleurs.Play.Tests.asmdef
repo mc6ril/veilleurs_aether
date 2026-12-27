@@ -1,0 +1,19 @@
+{
+    "name": "Veilleurs.Play.Tests",
+    "rootNamespace": "Veilleurs.Play.Tests",
+    "references": [
+        "Veilleurs.Bootstrap",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ]
+}

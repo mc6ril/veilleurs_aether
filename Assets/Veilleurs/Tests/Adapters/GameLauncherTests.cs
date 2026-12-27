@@ -1,0 +1,76 @@
+using System.Linq;
+using NUnit.Framework;
+using Veilleurs.Core;
+
+namespace Veilleurs.Adapters.Tests
+{
+    public sealed class GameLauncherTests
+    {
+        private readonly GameData _data = new GameDataReader(ProjectFiles.DataFolder).Read("tutoriel");
+
+        [Test]
+        public void A_started_game_can_be_resumed()
+        {
+            MemorySaveStore store = new MemorySaveStore();
+            GameLauncher launcher = new GameLauncher(_data, store, () => 1);
+            Assert.That(launcher.CanResume, Is.False);
+            IGameScreen screen = launcher.NewGame();
+            new ScreenPlayer(screen).ReadEverything();
+            screen.SelectHero("lame");
+            screen.Press(CommandIds.EndDay);
+
+            Assert.That(launcher.CanResume, Is.True);
+            IGameScreen resumed = launcher.Resume();
+
+            Assert.That(resumed.View.Heroes.Single(hero => hero.Id == "lame").DayEnded, Is.True);
+            Assert.That(resumed.View.Story, Is.Null);
+        }
+
+        [TestCase(GameStatus.Won, 1, false)]
+        [TestCase(GameStatus.InProgress, 99, false)]
+        [TestCase(GameStatus.InProgress, 1, true)]
+        public void Only_an_unfinished_game_of_this_version_is_resumed(GameStatus status, int version, bool expected)
+        {
+            GameState state = Game.Create(_data.Definition, new[] { "joueur-1" }, new SeededDice(1)).Snapshot();
+            state.Status = status;
+            state.ChronicleVersion = version;
+
+            Assert.That(new GameLauncher(_data, new MemorySaveStore { State = state }, () => 1).CanResume, Is.EqualTo(expected));
+        }
+
+        [Test]
+        public void A_fight_in_progress_is_shown_again_after_resuming()
+        {
+            Game game = Game.Create(_data.Definition, new[] { "joueur-1" }, new SeededDice(1));
+            GameState state = game.Snapshot();
+            state.Creatures.Add(new CreatureState { Key = "test", DefinitionId = "sentinelle-endommagee", RegionId = "citadelle", Willpower = 16, Immobile = true });
+            Game fighting = Game.Restore(_data.Definition, state, new SeededDice(1));
+            fighting.Execute(new StartFight("joueur-1", "tisseur", "test"));
+            foreach (string hero in new[] { "lame", "archere", "forgeron" })
+            {
+                fighting.Execute(new DeclineFight("joueur-1", hero));
+            }
+
+            IGameScreen resumed = new GameLauncher(_data, new MemorySaveStore { State = fighting.Snapshot() }, () => 1).Resume();
+
+            Assert.That(resumed.View.Fight.HeroRolls.Single().Dice.Count, Is.EqualTo(1));
+            Assert.That(resumed.View.Commands.Select(command => command.Id), Does.Contain(CommandIds.KeepDice));
+        }
+
+        [Test]
+        public void A_creature_beaten_by_the_very_first_action_is_still_shown()
+        {
+            GameState state = Game.Create(_data.Definition, new[] { "joueur-1" }, new SeededDice(1)).Snapshot();
+            state.Creatures.Add(new CreatureState { Key = "rampant-foret", DefinitionId = "rampant", RegionId = "citadelle", Willpower = 1, Immobile = true });
+            state.Heroes.ForEach(hero => hero.DayEnded = hero.Id != "lame");
+            state.Heroes.Single(hero => hero.Id == "lame").Force = 20;
+            IGameScreen screen = new GameLauncher(_data, new MemorySaveStore { State = state }, () => 1).Resume();
+
+            screen.Press(CommandIds.Attack("rampant-foret"));
+
+            Assert.That(screen.View.Fight.IsOver, Is.True);
+            Assert.That(screen.View.Fight.CreatureMaximumWillpower, Is.EqualTo(10));
+            Assert.That(screen.View.Fight.CreatureWillpower, Is.EqualTo(0));
+        }
+    }
+}
