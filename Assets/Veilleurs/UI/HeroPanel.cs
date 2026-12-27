@@ -30,7 +30,7 @@ namespace Veilleurs.UI
             }
 
             VisualElement actions = Build.Box("actions-heros");
-            foreach (CommandView command in view.Commands.Where(IsAction))
+            foreach (CommandView command in view.Commands.Where(IsAction).OrderBy(command => command.Id == CommandIds.EndDay))
             {
                 Button button = Build.Button("action-" + command.Id, command.Label, () => _screen.Press(command.Id), command.IsEnabled);
                 button.EnableInClassList("bouton-discret", command.Id != CommandIds.EndDay);

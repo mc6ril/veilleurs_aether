@@ -6,18 +6,27 @@ using Veilleurs.Core;
 
 namespace Veilleurs.Adapters.Tests
 {
+    [TestFixture("tutoriel")]
+    [TestFixture("chronique-1")]
     public sealed class GameDataReaderTests
     {
-        private readonly GameData _data = new GameDataReader(ProjectFiles.DataFolder).Read("tutoriel");
+        private readonly string _chronicleId;
+        private readonly GameData _data;
+
+        public GameDataReaderTests(string chronicleId)
+        {
+            _chronicleId = chronicleId;
+            _data = new GameDataReader(ProjectFiles.DataFolder).Read(chronicleId);
+        }
 
         [Test]
-        public void The_tutorial_data_is_sound()
+        public void The_data_is_sound()
         {
             Assert.That(new DefinitionCheck(_data.Definition).Problems(), Is.Empty);
         }
 
         [Test]
-        public void Every_place_of_the_tutorial_has_two_accesses()
+        public void Every_region_has_two_accesses()
         {
             string[] deadEnds = _data.Definition.Regions.Where(region => region.Neighbors.Count < 2).Select(region => region.Id).ToArray();
 
@@ -28,12 +37,14 @@ namespace Veilleurs.Adapters.Tests
         public void Everything_shown_has_a_text()
         {
             ChronicleDefinition chronicle = _data.Definition.Chronicle;
+            OfferDefinition[] offers = chronicle.Merchants.SelectMany(merchant => merchant.Offers).ToArray();
             Effect[] effects = chronicle.Events.SelectMany(item => item.Effects).Concat(chronicle.Fogs.SelectMany(fog => fog.Effects)).ToArray();
 
             Assert.That(_data.Definition.Regions.Select(region => region.Id).Except(_data.Texts.Regions.Keys), Is.Empty);
             Assert.That(_data.Definition.Heroes.Select(hero => hero.Id).Except(_data.Texts.Heroes.Keys), Is.Empty);
             Assert.That(_data.Definition.Creatures.Select(creature => creature.Id).Except(_data.Texts.Creatures.Keys), Is.Empty);
-            Assert.That(chronicle.Events.Where(item => item.Effects.Any(effect => !(effect is HeroEffect))).Select(item => item.Id).Except(_data.Texts.Events.Keys), Is.Empty);
+            Assert.That(chronicle.Events.Where(item => item.Effects.Any(effect => !(effect is HeroEffect) && !(effect is HeroesWin))).Select(item => item.Id).Except(_data.Texts.Events.Keys), Is.Empty);
+            Assert.That(offers.Select(offer => offer.Id).Except(_data.Texts.Offers.Keys), Is.Empty);
             Assert.That(effects.OfType<ObjectiveChanges>().Select(effect => effect.ObjectiveId).Append(chronicle.ObjectiveId)
                 .Except(_data.Texts.Objectives.Keys), Is.Empty);
             Assert.That(chronicle.Items.Select(item => item.ItemId)
@@ -58,9 +69,9 @@ namespace Veilleurs.Adapters.Tests
             Assert.That(_data.Texts.Objectives.Values.SelectMany(objective => objective.Regions).Except(_data.Definition.Regions.Select(region => region.Id)), Is.Empty);
         }
 
-        [TestCase("tutoriel/creatures.json", "\"dice\"", "\"dise\"")]
+        [TestCase("creatures.json", "\"dice\"", "\"dise\"")]
         [TestCase("heros.json", "\"Melee\"", "\"Mele\"")]
-        [TestCase("tutoriel/chronique.json", "\"type\": \"RustReached\"", "\"type\": \"RustReach\"")]
+        [TestCase("chronique.json", "\"type\": \"RustReached\"", "\"type\": \"RustReach\"")]
         public void A_typing_mistake_stops_the_reading_and_names_the_file(string file, string before, string after)
         {
             string copy = Path.Combine(Path.GetTempPath(), "veilleurs-" + Guid.NewGuid().ToString("N"));
@@ -73,12 +84,12 @@ namespace Veilleurs.Adapters.Tests
                     File.Copy(source, target);
                 }
 
-                string path = Path.Combine(copy, file);
+                string path = Path.Combine(copy, file == "heros.json" ? file : Path.Combine(_chronicleId, file));
                 string content = File.ReadAllText(path);
                 Assert.That(content, Does.Contain(before));
                 File.WriteAllText(path, content.Replace(before, after));
 
-                Assert.That(() => new GameDataReader(copy).Read("tutoriel"),
+                Assert.That(() => new GameDataReader(copy).Read(_chronicleId),
                     Throws.InstanceOf<GameDataException>().With.Message.Contains(Path.GetFileName(file)));
             }
             finally

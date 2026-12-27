@@ -29,9 +29,13 @@ La nuit tombe quand la journée des quatre héros est terminée.
 | Rond doré | Un objet |
 | ? | Un brouillard : il se dissipe quand un héros s'y arrête |
 | Région brune | Une route abîmée : 2 Cycles pour entrer |
+| Marchand | Un héros sur place peut acheter, avec la bourse commune |
+| Puits | Un héros par jour peut y boire. Gris : à sec jusqu'à l'aube |
+| Brèche | Violette : calme ce soir. Rouge : une créature en sort cette nuit |
 
 ## À observer en jouant
 - Sait-on toujours quoi faire ensuite ?
 - Les combats laissent-ils un vrai choix, ou suffit-il de venir à quatre ?
 - Intercepter le second Rampant et faire le détour par le Désert des Échos sont-ils tentants ?
 - La Rouille met-elle la pression ?
+- Chronique 1 : hésite-t-on entre soigner et acheter, entre refermer une brèche de plus et attaquer le Colosse ?
