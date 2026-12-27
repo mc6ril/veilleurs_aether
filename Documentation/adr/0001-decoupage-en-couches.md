@@ -11,7 +11,7 @@ Quatre assemblies (modules compilés séparément), dans `Assets/Veilleurs/` :
 | Assembly | Contenu | Peut utiliser |
 |---|---|---|
 | `Veilleurs.Core` | Règles, état, moteur des Chroniques, ports | Rien, pas même Unity (`noEngineReferences`) |
-| `Veilleurs.Adapters` | Lecture des données, sauvegarde, réseau, préparation de l'affichage | Core |
+| `Veilleurs.Adapters` | Lecture des données, sauvegarde, réseau, préparation de l'affichage | Core, pas Unity (`noEngineReferences`) |
 | `Veilleurs.UI` | Écrans, carte, saisie du joueur | Adapters |
 | `Veilleurs.Bootstrap` | Création et branchement des objets au démarrage | Toutes |
 
@@ -22,5 +22,6 @@ Quatre assemblies (modules compilés séparément), dans `Assets/Veilleurs/` :
 
 ## Conséquences
 - Une dépendance interdite ne compile pas.
-- Le core se teste sans lancer Unity.
+- Le core et les adapters se testent sans lancer Unity : la CI les vérifie avec .NET (`scripts/verifier.sh`).
+- L'UI et le Bootstrap ne se vérifient qu'avec Unity, sur un ordinateur (`scripts/verifier-unity.sh`).
 - L'ancien code reste dans `Assets/Scripts/`. Le nouveau ne peut pas l'utiliser, donc on reprend chaque morceau volontairement. L'ancien est supprimé une fois remplacé.
