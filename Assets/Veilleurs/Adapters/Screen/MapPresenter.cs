@@ -17,10 +17,9 @@ namespace Veilleurs.Adapters
             _data = data;
             _names = names;
             _planner = new MovePlanner(new RegionGraph(data.Definition.Regions));
-            Dictionary<string, RegionLayout> layout = data.Layout.ToDictionary(region => region.Id);
             Links = data.Definition.Regions
                 .SelectMany(region => region.Neighbors.Where(other => string.CompareOrdinal(region.Id, other) < 0).Select(other => (region.Id, other)))
-                .Select(link => new LinkView(layout[link.Id].X, layout[link.Id].Y, layout[link.other].X, layout[link.other].Y))
+                .Select(link => new LinkView(link.Id, link.other))
                 .ToList();
         }
 
