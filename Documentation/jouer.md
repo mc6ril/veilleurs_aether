@@ -11,6 +11,8 @@ Tu contrôles les quatre héros. La partie s'enregistre après chaque action : �
 2. Toucher une région : son contenu s'affiche à droite.
 3. Choisir une action à droite. Seules les actions possibles sont proposées.
 
+Un combat s'ouvre sur son propre écran : chaque héros répond dans sa rangée. Le dé retenu reste vif, les autres sont estompés. Un dé bordé d'or peut être retourné par le Tisseur : le toucher.
+
 La nuit tombe quand la journée des quatre héros est terminée.
 
 ## Lire la carte

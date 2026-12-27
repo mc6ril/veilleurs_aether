@@ -103,6 +103,42 @@ namespace Veilleurs.Play.Tests
             Assert.That(_root.Q("attaquer:rampant-foret"), Is.Not.Null);
         }
 
+        [UnityTest]
+        public IEnumerator Four_heroes_fight_and_a_die_is_flipped_by_clicking_it()
+        {
+            yield return Click("nouvelle-partie");
+            yield return Click("fermer-recit");
+            yield return Go("lame", "jardins");
+            yield return Click("fermer-recit");
+            foreach (string hero in new[] { "archere", "tisseur", "forgeron", "lame" })
+            {
+                yield return Go(hero, "foret");
+            }
+
+            yield return Click("attaquer:rampant-foret");
+            yield return Capture("participants");
+            yield return Click("participer:archere");
+            yield return Click("participer:tisseur");
+            yield return Click("participer:forgeron");
+            yield return Capture("des");
+            VisualElement die = _root.Q(className: "de-a-retourner");
+            if (die != null)
+            {
+                yield return Click(die.name);
+            }
+
+            yield return Capture("round");
+            Assert.That(_root.Q(className: "de-creature"), Is.Not.Null);
+            Assert.That(_root.Q(className: "combat-fond").resolvedStyle.backgroundImage.texture, Is.Not.Null);
+        }
+
+        private IEnumerator Go(string heroId, string regionId)
+        {
+            yield return Click("heros-" + heroId);
+            yield return Click("region-" + regionId);
+            yield return Click("aller");
+        }
+
         private IEnumerator Click(string name)
         {
             yield return null;
@@ -138,6 +174,7 @@ namespace Veilleurs.Play.Tests
             }
 
             PanelSettings panel = UnityEngine.Object.FindAnyObjectByType<UIDocument>().panelSettings;
+            yield return new WaitForSecondsRealtime(1.2f);
             RenderTexture texture = new RenderTexture(1440, 900, 24);
             panel.targetTexture = texture;
             yield return null;

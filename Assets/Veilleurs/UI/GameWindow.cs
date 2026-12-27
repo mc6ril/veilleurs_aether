@@ -14,7 +14,7 @@ namespace Veilleurs.UI
         private readonly Action _leave;
         private readonly MapPanel _map;
         private readonly HeroPanel _heroes;
-        private readonly FightPanel _fight = new FightPanel();
+        private readonly FightWindow _fight;
         private readonly Label _day = Build.Text(string.Empty, "etat");
         private readonly Label _rust = Build.Text(string.Empty, "etat");
         private readonly VisualElement _rustFill = Build.Box("rouille-pleine");
@@ -33,6 +33,7 @@ namespace Veilleurs.UI
             _leave = leave;
             _map = new MapPanel(screen);
             _heroes = new HeroPanel(screen);
+            _fight = new FightWindow(screen);
             _commands.AddToClassList("commandes");
             _journal.AddToClassList("journal");
             Lay();
@@ -49,8 +50,9 @@ namespace Veilleurs.UI
                 Build.Box(
                     "corps",
                     HeroColumn(),
-                    Build.Box("centre", _map.Root, _fight.Root),
+                    Build.Box("centre", _map.Root),
                     Build.Box("colonne", Build.Box("cadre", _details), _notice, _prompt, _commands, Build.Text("Journal", "sous-titre"), _journal))));
+            _root.Add(_fight.Root);
             _root.Add(_dialog);
         }
 
@@ -80,7 +82,7 @@ namespace Veilleurs.UI
             _prompt.style.display = view.Prompt.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             _map.Show(view);
             _heroes.Show(view);
-            _fight.Show(view.Fight);
+            _fight.Show(view);
             ShowCommands(view);
             ShowJournal(view);
             ShowDialog(view);
@@ -89,7 +91,7 @@ namespace Veilleurs.UI
         private void ShowCommands(GameView view)
         {
             _commands.Clear();
-            foreach (CommandView command in view.Commands)
+            foreach (CommandView command in view.Commands.Where(_ => view.Fight == null))
             {
                 _commands.Add(CreateCommand(command));
             }

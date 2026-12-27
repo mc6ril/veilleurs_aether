@@ -80,7 +80,7 @@ namespace Veilleurs.Adapters.Tests
             _player.ReadEverything();
             PlayUntil(view => view.Fight != null && view.Fight.IsOver && !view.Commands.Any(command => command.Id == CommandIds.ConfirmShare));
 
-            Assert.That(_screen.View.Fight.HeroRolls, Is.Not.Empty);
+            Assert.That(_screen.View.Fight.Fighters, Is.Not.Empty);
             Assert.That(_screen.View.Fight.CreatureDice, Is.Not.Empty);
             _player.Press(CommandIds.CloseFight);
 

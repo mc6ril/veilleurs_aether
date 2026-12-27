@@ -70,16 +70,15 @@ namespace Veilleurs.Adapters
         private IEnumerable<Command> ForFight(GameState state, string heroId)
         {
             string player = PlayerOf(state, heroId);
-            string name = _names.Hero(heroId);
             switch (state.Fight.Phase)
             {
                 case FightPhase.Gathering:
-                    yield return Sending(CommandIds.Join(heroId), $"{name} : participer", new JoinFight(player, heroId));
-                    yield return Sending(CommandIds.Decline(heroId), $"{name} : rester à l'écart", new DeclineFight(player, heroId));
+                    yield return Sending(CommandIds.Join(heroId), "Participer", new JoinFight(player, heroId));
+                    yield return Sending(CommandIds.Decline(heroId), "Rester à l'écart", new DeclineFight(player, heroId));
                     break;
                 case FightPhase.Deciding:
-                    yield return Sending(CommandIds.Continue(heroId), $"{name} : continuer", new ContinueFight(player, heroId));
-                    yield return Sending(CommandIds.Leave(heroId), $"{name} : se retirer", new LeaveFight(player, heroId));
+                    yield return Sending(CommandIds.Continue(heroId), "Continuer", new ContinueFight(player, heroId));
+                    yield return Sending(CommandIds.Leave(heroId), "Se retirer", new LeaveFight(player, heroId));
                     break;
                 default:
                     foreach (HeroRollState roll in state.Fight.Rolls)
@@ -88,7 +87,7 @@ namespace Veilleurs.Adapters
                         {
                             yield return Sending(
                                 CommandIds.Flip(roll.HeroId, index),
-                                $"{_names.Hero(roll.HeroId)} : retourner le {roll.Dice[index]} en {DieFlip.Opposite(roll.Dice[index])}",
+                                $"en {DieFlip.Opposite(roll.Dice[index])}",
                                 new FlipDie(player, heroId, roll.HeroId, index));
                         }
                     }
