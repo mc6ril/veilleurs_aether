@@ -27,27 +27,34 @@ namespace Veilleurs.UI
             {
                 Root.Add(CreateCard(hero));
             }
+
+            foreach (HeroView hero in view.Heroes.Where(hero => hero.IsSelected))
+            {
+                Root.Add(Build.Box(
+                    "detail-heros",
+                    Build.Text($"{hero.Name}, {hero.RegionName}", "nom-heros"),
+                    Build.Text(hero.Ability, "discret")));
+            }
         }
 
         private VisualElement CreateCard(HeroView hero)
         {
             Button card = new Button(() => _screen.SelectHero(hero.Id)) { name = "heros-" + hero.Id };
             card.AddToClassList("fiche");
-            card.AddToClassList("bord-" + hero.Id);
             card.EnableInClassList("choisi", hero.IsSelected);
             card.EnableInClassList("termine", hero.DayEnded);
+
+            VisualElement picture = Build.Box(
+                "image-carte",
+                Build.Text(hero.Force.ToString(), "force"),
+                Build.Text(hero.Willpower.ToString(), "volonte"));
+            picture.AddToClassList("carte-" + hero.Id);
+            card.Add(picture);
             card.Add(Build.Text(hero.Name, "nom-heros"));
-            card.Add(Build.Text($"Volonté {hero.Willpower} · Force {hero.Force}", "texte"));
-            card.Add(Build.Text(Time(hero), "texte"));
-            card.Add(Build.Text(hero.RegionName, "discret"));
+            card.Add(Build.Text(Time(hero), "discret"));
             if (hero.Items.Count > 0)
             {
                 card.Add(Build.Text(string.Join(", ", hero.Items), "objets"));
-            }
-
-            if (hero.IsSelected)
-            {
-                card.Add(Build.Text(hero.Ability, "discret"));
             }
 
             return card;
@@ -57,7 +64,7 @@ namespace Veilleurs.UI
         {
             return hero.DayEnded
                 ? "Journée terminée"
-                : $"Cycles {hero.Cycles} · Supplémentaires {OvertimePerDay - hero.OvertimeUsed}";
+                : $"Cycles {hero.Cycles} · Supp. {OvertimePerDay - hero.OvertimeUsed}";
         }
     }
 }

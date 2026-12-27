@@ -48,10 +48,17 @@ namespace Veilleurs.UI
                 Build.Box("bandeau", _day, _rust, Build.Box("rouille", _rustFill), _objective, Build.Button("quitter", "Menu", Leave)),
                 Build.Box(
                     "corps",
-                    Build.Box("colonne", _heroes.Root),
+                    HeroColumn(),
                     Build.Box("centre", _map.Root, _fight.Root),
                     Build.Box("colonne", Build.Box("cadre", _details), _notice, _prompt, _commands, Build.Text("Journal", "sous-titre"), _journal))));
             _root.Add(_dialog);
+        }
+
+        private VisualElement HeroColumn()
+        {
+            VisualElement column = Build.Box("colonne", _heroes.Root);
+            column.AddToClassList("colonne-heros");
+            return column;
         }
 
         private void Leave()
