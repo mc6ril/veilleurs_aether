@@ -8,6 +8,10 @@ namespace Veilleurs.Core
         public const int StartingWillpower = 7;
         public const int StartingForce = 2;
 
+        private const int MaximumWillpower = 20;
+        private const int FullDiceWillpower = 7;
+        private const int WillpowerAfterFall = 3;
+        private const int MinimumForce = 1;
         private const int OvertimePerDay = 3;
         private const int OvertimeWillpowerCost = 2;
 
@@ -36,13 +40,41 @@ namespace Veilleurs.Core
 
         public void ChangeWillpower(HeroState hero, int delta)
         {
-            if (delta == 0)
+            int willpower = Math.Min(MaximumWillpower, Math.Max(0, hero.Willpower + delta));
+            int change = willpower - hero.Willpower;
+            if (change == 0)
             {
                 return;
             }
 
-            hero.Willpower += delta;
-            _context.Emit(new HeroWillpowerChanged(hero.Id, delta, hero.Willpower));
+            hero.Willpower = willpower;
+            _context.Emit(new HeroWillpowerChanged(hero.Id, change, willpower));
+        }
+
+        public int DiceCount(HeroState hero)
+        {
+            int dice = _context.DefinitionOf(hero).Dice;
+            return hero.Willpower < FullDiceWillpower ? Math.Max(1, dice - 1) : dice;
+        }
+
+        public void ChangeForce(HeroState hero, int delta)
+        {
+            int force = Math.Max(MinimumForce, hero.Force + delta);
+            int change = force - hero.Force;
+            if (change == 0)
+            {
+                return;
+            }
+
+            hero.Force = force;
+            _context.Emit(new HeroForceChanged(hero.Id, change, force));
+        }
+
+        public void Fall(HeroState hero)
+        {
+            _context.Emit(new HeroFell(hero.Id));
+            ChangeForce(hero, -1);
+            ChangeWillpower(hero, WillpowerAfterFall);
         }
 
         public void EndDay(HeroState hero)

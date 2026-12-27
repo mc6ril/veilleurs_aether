@@ -11,7 +11,15 @@ COPY="${VEILLEURS_COPIE:-${TMPDIR:-/tmp}/veilleurs-unity}"
 
 mkdir -p "$COPY"
 [ -d "$COPY/Library" ] || { [ -d Library ] && cp -cR Library "$COPY/Library"; } || true
-rsync -a --delete Assets Packages ProjectSettings "$COPY/"
+rsync -a --delete Assets "$COPY/"
+# Unity réécrit ces deux dossiers dans la copie. Les écraser sans raison lui ferait tout recompiler.
+for FOLDER in Packages ProjectSettings; do
+  if ! diff -rq "$FOLDER" "$COPY/.source/$FOLDER" >/dev/null 2>&1; then
+    mkdir -p "$COPY/.source"
+    rsync -a --delete "$FOLDER" "$COPY/"
+    rsync -a --delete "$FOLDER" "$COPY/.source/"
+  fi
+done
 
 run() {
   "$UNITY" -batchmode -projectPath "$COPY" -logFile "$COPY/unity.log" "$@" || {
