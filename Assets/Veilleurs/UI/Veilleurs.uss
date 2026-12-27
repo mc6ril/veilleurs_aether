@@ -67,26 +67,19 @@
 .actions-objet .bouton { min-height: 30px; margin: 6px 0 0 0; }
 .actions-heros { margin-top: auto; }
 
-.plateau { flex-grow: 1; flex-shrink: 1; background-image: url("../Art/plateau.png"); -unity-background-scale-mode: scale-and-crop; overflow: hidden; }
+.plateau { flex-grow: 1; flex-shrink: 1; background-color: rgb(5, 7, 10); overflow: hidden; }
 .carte { position: absolute; left: 85px; top: 64px; right: 85px; bottom: 74px; }
+.terrain { position: absolute; left: -12%; top: -12%; right: -12%; bottom: -12%; background-image: url("../Art/terrain.png"); -unity-background-scale-mode: stretch-to-fill; }
 .couche { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .ancre { position: absolute; width: 160px; height: 160px; margin-left: -80px; margin-top: -80px; align-items: center; justify-content: center; }
-.region { width: 36px; height: 36px; margin: 0; padding: 0; border-width: 3px; border-radius: 18px; border-color: rgb(92, 104, 120); background-color: rgb(34, 42, 54); -unity-background-scale-mode: scale-and-crop; transition-property: scale, border-color; transition-duration: 0.12s; }
+.region { width: 36px; height: 36px; margin: 0; padding: 0; border-width: 3px; border-radius: 18px; border-color: rgb(92, 104, 120); background-color: rgb(34, 42, 54); transition-property: scale, border-color; transition-duration: 0.12s; }
 .region:hover { scale: 1.1; }
-.lieu { width: 88px; height: 88px; border-radius: 44px; }
-.lieu-jardins { background-image: url("../Art/Places/lieu-jardins.png"); }
-.lieu-foret { background-image: url("../Art/Places/lieu-foret.png"); }
-.lieu-terres { background-image: url("../Art/Places/lieu-terres.png"); }
-.lieu-plateaux { background-image: url("../Art/Places/lieu-plateaux.png"); }
-.lieu-laboratoires { background-image: url("../Art/Places/lieu-laboratoires.png"); }
-.lieu-desert { background-image: url("../Art/Places/lieu-desert.png"); }
-.lieu-couronne { background-image: url("../Art/Places/lieu-couronne.png"); }
-.lieu-citadelle { background-image: url("../Art/Places/lieu-citadelle.png"); }
-.lieu-citadelle { width: 108px; height: 108px; border-radius: 54px; }
+.lieu { width: 88px; height: 88px; border-radius: 44px; background-color: rgba(8, 11, 16, 0.12); }
+.lieu-citadelle { background-color: rgba(8, 11, 16, 0.55); width: 108px; height: 108px; border-radius: 54px; }
 .abimee { background-color: rgb(92, 52, 34); }
 .a-portee { border-color: rgb(120, 205, 222); }
 .a-portee-chere { border-color: rgb(226, 116, 78); }
-.brouillard { position: absolute; left: 0; top: 0; right: 0; bottom: 0; margin: 0; padding: 0; border-radius: 44px; font-size: 24px; -unity-font-style: bold; -unity-text-align: middle-center; background-color: rgba(150, 156, 172, 0.72); color: rgb(24, 28, 36); }
+.brouillard { position: absolute; left: 0; top: 0; right: 0; bottom: 0; margin: 0; padding: 0; border-radius: 44px; font-size: 24px; -unity-font-style: bold; -unity-text-align: middle-center; background-color: rgba(96, 106, 126, 0.6); color: rgb(236, 240, 246); }
 .cout { position: absolute; left: 88px; top: 50px; width: 21px; height: 21px; margin: 0; padding: 0; border-radius: 11px; border-width: 1px; border-color: rgb(120, 205, 222); font-size: 12px; -unity-font-style: bold; -unity-text-align: middle-center; background-color: rgb(16, 34, 42); color: rgb(196, 238, 246); }
 .cout-lieu { left: 106px; top: 40px; }
 .cout-cher { border-color: rgb(226, 116, 78); background-color: rgb(58, 24, 16); color: rgb(255, 200, 176); }
@@ -122,7 +115,7 @@
 .panneau-objectif { position: absolute; left: 14px; top: 14px; width: 250px; padding: 12px 14px; border-width: 1px; border-color: rgba(214, 178, 106, 0.6); border-radius: 10px; background-color: rgba(14, 18, 25, 0.92); font-size: 14px; }
 .journal { position: absolute; right: 0; top: 0; bottom: 0; width: 330px; padding: 14px; background-color: rgba(12, 16, 22, 0.97); border-left-width: 1px; border-left-color: rgba(214, 178, 106, 0.45); }
 .ligne-journal { white-space: normal; font-size: 13px; margin-bottom: 3px; color: rgb(200, 206, 215); }
-.derniers-faits { position: absolute; left: 14px; bottom: 10px; font-size: 13px; color: rgb(190, 198, 210); }
+.derniers-faits { padding: 4px 10px; border-radius: 8px; background-color: rgba(8, 11, 16, 0.72); position: absolute; left: 14px; bottom: 10px; font-size: 13px; color: rgb(190, 198, 210); }
 .alerte { position: absolute; left: 0; right: 0; bottom: 14px; -unity-text-align: middle-center; -unity-font-style: bold; color: rgb(255, 140, 112); }
 .annonce { position: absolute; left: 0; right: 0; top: 38%; height: 110px; font-size: 54px; -unity-text-align: middle-center; opacity: 0; color: rgb(214, 178, 106); background-color: rgba(6, 8, 12, 0.8); transition-property: opacity; transition-duration: 0.4s; }
 .annonce-visible { opacity: 1; }

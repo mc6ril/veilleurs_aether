@@ -18,6 +18,7 @@ namespace Veilleurs.UI
         private readonly Action<MoveView> _preview;
         private readonly VisualElement _roads;
         private readonly VisualElement _regions = Build.Box("couche");
+        private readonly Dictionary<string, Button> _spots = new Dictionary<string, Button>();
         private readonly VisualElement _card = Build.Box("fiche-region");
         private GameView _view;
         private MoveView _route;
@@ -30,7 +31,9 @@ namespace Veilleurs.UI
             _roads = Build.Box("couche");
             _roads.generateVisualContent += DrawRoads;
             _regions.pickingMode = PickingMode.Ignore;
-            Root = Build.Box("carte", _roads, _regions, _card);
+            VisualElement terrain = Build.Box("terrain");
+            terrain.pickingMode = PickingMode.Ignore;
+            Root = Build.Box("carte", terrain, _roads, _regions, _card);
         }
 
         public VisualElement Root { get; }
@@ -65,44 +68,51 @@ namespace Veilleurs.UI
             painter.lineCap = LineCap.Round;
             foreach (LinkView link in _view.Links)
             {
-                Draw(painter, RoadShadow, 11, new Vector2(link.FromX, link.FromY), new Vector2(link.ToX, link.ToY));
+                Draw(painter, RoadShadow, 11, link.FromId, link.ToId);
             }
 
             foreach (LinkView link in _view.Links)
             {
-                Draw(painter, Road, 4, new Vector2(link.FromX, link.FromY), new Vector2(link.ToX, link.ToY));
+                Draw(painter, Road, 4, link.FromId, link.ToId);
             }
 
             HeroView hero = _view.Heroes.First(candidate => candidate.IsSelected);
-            Vector2 from = PositionOf(hero.RegionId);
+            string from = hero.RegionId;
             foreach (string step in _route?.Steps ?? Array.Empty<string>())
             {
-                Vector2 to = PositionOf(step);
-                Draw(painter, _route.NeedsConfirmation ? CostlyRoute : Route, 7, from, to);
-                from = to;
+                Draw(painter, _route.NeedsConfirmation ? CostlyRoute : Route, 7, from, step);
+                from = step;
             }
         }
 
-        private void Draw(Painter2D painter, Color color, float width, Vector2 from, Vector2 to)
+        private void Draw(Painter2D painter, Color color, float width, string fromId, string toId)
         {
-            Vector2 scale = _roads.contentRect.size / 100f;
+            Vector2 from = PositionOf(fromId);
+            Vector2 to = PositionOf(toId);
+            Vector2 direction = (to - from).normalized;
             painter.strokeColor = color;
             painter.lineWidth = width;
             painter.BeginPath();
-            painter.MoveTo(from * scale);
-            painter.LineTo(to * scale);
+            painter.MoveTo(from + direction * RadiusOf(fromId));
+            painter.LineTo(to - direction * RadiusOf(toId));
             painter.Stroke();
         }
 
         private Vector2 PositionOf(string regionId)
         {
             RegionView region = _view.Regions.First(candidate => candidate.Id == regionId);
-            return new Vector2(region.X, region.Y);
+            return new Vector2(region.X, region.Y) * _roads.contentRect.size / 100f;
+        }
+
+        private float RadiusOf(string regionId)
+        {
+            return _spots[regionId].layout.width / 2;
         }
 
         private VisualElement CreateRegion(RegionView region)
         {
             Button spot = new Button(() => _screen.SelectRegion(region.Id)) { name = "region-" + region.Id };
+            _spots[region.Id] = spot;
             spot.AddToClassList("region");
             spot.EnableInClassList("lieu", region.IsPlace);
             spot.AddToClassList("lieu-" + region.Id);
