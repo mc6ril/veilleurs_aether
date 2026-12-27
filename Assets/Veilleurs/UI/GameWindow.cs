@@ -1,7 +1,5 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using UnityEngine;
 using UnityEngine.UIElements;
 using Veilleurs.Adapters;
 
@@ -9,36 +7,53 @@ namespace Veilleurs.UI
 {
     public sealed class GameWindow
     {
+        private const int BannerDuration = 1800;
+        private const int RecentLines = 2;
+
         private readonly VisualElement _root;
         private readonly IGameScreen _screen;
         private readonly Action _leave;
         private readonly MapPanel _map;
         private readonly HeroPanel _heroes;
+        private readonly TimeTrack _time;
+        private readonly RustTrack _rust = new RustTrack();
         private readonly FightWindow _fight;
-        private readonly Label _day = Build.Text(string.Empty, "etat");
-        private readonly Label _rust = Build.Text(string.Empty, "etat");
-        private readonly VisualElement _rustFill = Build.Box("rouille-pleine");
-        private readonly Label _objective = Build.Text(string.Empty, "objectif");
-        private readonly Label _details = Build.Text(string.Empty, "texte");
-        private readonly Label _notice = Build.Text(string.Empty, "alerte");
-        private readonly Label _prompt = Build.Text(string.Empty, "consigne");
-        private readonly ScrollView _commands = new ScrollView();
+        private readonly Label _day = Build.Text(string.Empty, "jour");
+        private readonly Label _cycles = Build.Text(string.Empty, "nombre-cycles");
+        private readonly Label _cyclesOwner = Build.Text(string.Empty, "discret");
+        private readonly Label _objectiveText = Build.Text(string.Empty, "texte");
+        private readonly VisualElement _objective;
         private readonly ScrollView _journal = new ScrollView();
+        private readonly Label _recent = Build.Text(string.Empty, "derniers-faits");
+        private readonly Label _notice = Build.Text(string.Empty, "alerte");
+        private readonly Label _banner = Build.Text(string.Empty, "annonce");
         private readonly VisualElement _dialog = Build.Box("voile");
+        private string _knownObjective;
+        private int _knownDay;
 
         public GameWindow(VisualElement root, IGameScreen screen, Action leave)
         {
             _root = root;
             _screen = screen;
             _leave = leave;
-            _map = new MapPanel(screen);
+            _time = new TimeTrack(screen);
+            _map = new MapPanel(screen, _time.Preview);
             _heroes = new HeroPanel(screen);
             _fight = new FightWindow(screen);
-            _commands.AddToClassList("commandes");
+            _objective = Build.Box("panneau-objectif", Build.Text("Objectif", "sous-titre"), _objectiveText);
             _journal.AddToClassList("journal");
+            _journal.style.display = DisplayStyle.None;
+            _recent.pickingMode = PickingMode.Ignore;
+            _banner.pickingMode = PickingMode.Ignore;
+            _knownDay = screen.View.Day;
             Lay();
             screen.Changed += Show;
             Show();
+        }
+
+        private static void Toggle(VisualElement panel)
+        {
+            panel.style.display = panel.resolvedStyle.display == DisplayStyle.None ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         private void Lay()
@@ -46,21 +61,29 @@ namespace Veilleurs.UI
             _root.Clear();
             _root.Add(Build.Box(
                 "page",
-                Build.Box("bandeau", _day, _rust, Build.Box("rouille", _rustFill), _objective, Build.Button("quitter", "Menu", Leave)),
+                Build.Box(
+                    "bandeau",
+                    Build.Box("bloc-jour", _day, Build.Box("bloc-cycles", _cycles, Build.Box("legende-cycles", Build.Text("Cycles restants", "valeur"), _cyclesOwner))),
+                    _time.Root,
+                    Build.Box(
+                        "menus",
+                        CreateMenu("objectif", "Objectif", () => Toggle(_objective)),
+                        CreateMenu("journal", "Journal", () => Toggle(_journal)),
+                        CreateMenu("quitter", "Menu", Leave))),
                 Build.Box(
                     "corps",
-                    HeroColumn(),
-                    Build.Box("centre", _map.Root),
-                    Build.Box("colonne", Build.Box("cadre", _details), _notice, _prompt, _commands, Build.Text("Journal", "sous-titre"), _journal))));
+                    _heroes.Root,
+                    Build.Box("plateau", _map.Root, _recent, _notice, _objective, _journal, _banner),
+                    _rust.Root)));
             _root.Add(_fight.Root);
             _root.Add(_dialog);
         }
 
-        private VisualElement HeroColumn()
+        private static Button CreateMenu(string id, string text, Action press)
         {
-            VisualElement column = Build.Box("colonne", _heroes.Root);
-            column.AddToClassList("colonne-heros");
-            return column;
+            Button button = Build.Button(id, text, press);
+            button.AddToClassList("bouton-discret");
+            return button;
         }
 
         private void Leave()
@@ -72,39 +95,50 @@ namespace Veilleurs.UI
         private void Show()
         {
             GameView view = _screen.View;
+            HeroView hero = view.Heroes.First(candidate => candidate.IsSelected);
             _day.text = $"Jour {view.Day}";
-            _rust.text = $"Rouille {view.Rust}/{view.RustLimit}";
-            _rustFill.style.width = Length.Percent(100f * view.Rust / view.RustLimit);
-            _objective.text = view.Objective;
-            _details.text = view.RegionDetails;
+            _cycles.text = hero.Cycles.ToString();
+            _cyclesOwner.text = hero.Name;
             _notice.text = view.Notice;
-            _prompt.text = view.Prompt;
-            _prompt.style.display = view.Prompt.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            _time.Show(view);
             _map.Show(view);
             _heroes.Show(view);
+            _rust.Show(view);
             _fight.Show(view);
-            ShowCommands(view);
+            ShowObjective(view);
             ShowJournal(view);
             ShowDialog(view);
+            AnnounceDay(view);
         }
 
-        private void ShowCommands(GameView view)
+        private void ShowObjective(GameView view)
         {
-            _commands.Clear();
-            foreach (CommandView command in view.Commands.Where(_ => view.Fight == null))
+            _objectiveText.text = view.Objective;
+            if (view.Objective != _knownObjective)
             {
-                _commands.Add(CreateCommand(command));
+                _knownObjective = view.Objective;
+                _objective.style.display = DisplayStyle.Flex;
             }
         }
 
-        private Button CreateCommand(CommandView command)
+        private void AnnounceDay(GameView view)
         {
-            return Build.Button(command.Id, command.Label, () => _screen.Press(command.Id), command.IsEnabled);
+            if (view.Day == _knownDay)
+            {
+                return;
+            }
+
+            _knownDay = view.Day;
+            _banner.text = $"Jour {view.Day}";
+            _banner.AddToClassList("annonce-visible");
+            _banner.schedule.Execute(() => _banner.RemoveFromClassList("annonce-visible")).ExecuteLater(BannerDuration);
         }
 
         private void ShowJournal(GameView view)
         {
+            _recent.text = string.Join("\n", view.Journal.Skip(Math.Max(0, view.Journal.Count - RecentLines)));
             _journal.Clear();
+            _journal.Add(Build.Text("Journal", "sous-titre"));
             foreach (string line in view.Journal.Reverse())
             {
                 _journal.Add(Build.Text(line, "ligne-journal"));
@@ -114,25 +148,46 @@ namespace Veilleurs.UI
         private void ShowDialog(GameView view)
         {
             _dialog.Clear();
-            bool isEnded = view.End != GameEnd.None;
-            bool hasStory = !isEnded && view.Story != null && view.Commands.Any(command => command.Id == CommandIds.CloseStory);
-            _dialog.style.display = isEnded || hasStory ? DisplayStyle.Flex : DisplayStyle.None;
-            if (isEnded)
+            VisualElement window = CreateDialog(view);
+            _dialog.style.display = window == null ? DisplayStyle.None : DisplayStyle.Flex;
+            if (window != null)
             {
-                _dialog.Add(Build.Box(
+                _dialog.Add(window);
+            }
+        }
+
+        private VisualElement CreateDialog(GameView view)
+        {
+            if (view.End != GameEnd.None)
+            {
+                return Build.Box(
                     "fenetre",
                     Build.Text(view.End == GameEnd.Victory ? "Victoire" : "Défaite", "titre"),
                     Build.Text(view.EndText, "texte"),
                     Build.Text($"Jour {view.Day}, Rouille {view.Rust} sur {view.RustLimit}.", "discret"),
-                    Build.Button("retour-menu", "Retour au menu", Leave)));
+                    Build.Button("retour-menu", "Retour au menu", Leave));
             }
-            else if (hasStory)
+
+            if (view.Fight != null)
             {
-                _commands.Clear();
-                VisualElement window = Build.Box("fenetre", Build.Text(view.Story.Title, "titre"), Build.Text(view.Story.Text, "texte"));
-                window.Add(CreateCommand(view.Commands[0]));
-                _dialog.Add(window);
+                return null;
             }
+
+            bool hasStory = view.Story != null && view.Commands.Any(command => command.Id == CommandIds.CloseStory);
+            if (!hasStory && view.Prompt.Length == 0)
+            {
+                return null;
+            }
+
+            VisualElement window = hasStory
+                ? Build.Box("fenetre", Build.Text(view.Story.Title, "titre"), Build.Text(view.Story.Text, "texte"))
+                : Build.Box("fenetre", Build.Text(view.Prompt, "sous-titre"));
+            foreach (CommandView command in view.Commands)
+            {
+                window.Add(Build.Button(command.Id, command.Label, () => _screen.Press(command.Id), command.IsEnabled));
+            }
+
+            return window;
         }
     }
 }

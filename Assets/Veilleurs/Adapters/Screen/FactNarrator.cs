@@ -19,6 +19,8 @@ namespace Veilleurs.Adapters
             {
                 case HeroMoved moved:
                     return $"{_names.Hero(moved.HeroId)} entre : {_names.Region(moved.ToRegionId)}.";
+                case MoveUndone undone:
+                    return $"{_names.Hero(undone.HeroId)} revient : {_names.Region(undone.RegionId)}.";
                 case CyclesSpent spent when spent.Overtime > 0:
                     return $"{_names.Hero(spent.HeroId)} utilise {spent.Overtime} Cycle(s) supplémentaire(s).";
                 case HeroWillpowerChanged willpower:

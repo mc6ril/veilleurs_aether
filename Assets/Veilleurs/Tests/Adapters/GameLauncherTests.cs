@@ -172,7 +172,7 @@ namespace Veilleurs.Adapters.Tests
             screen.SelectRegion("allee");
 
             Assert.That(screen.View.Prompt, Is.Empty);
-            Assert.That(screen.View.Commands.Select(command => command.Id), Does.Contain(CommandIds.Move));
+            Assert.That(screen.View.Heroes.Single(hero => hero.Id == "forgeron").RegionId, Is.EqualTo("allee"));
         }
     }
 }

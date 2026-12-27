@@ -3,6 +3,8 @@ namespace Veilleurs.Adapters
     public static class CommandIds
     {
         public const string Move = "aller";
+        public const string UndoMove = "annuler-deplacement";
+        public const string CancelMove = "annuler-trajet";
         public const string EndDay = "fin-journee";
         public const string JoinAll = "tous-participent";
         public const string ContinueAll = "tous-continuent";

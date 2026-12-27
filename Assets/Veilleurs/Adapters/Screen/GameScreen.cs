@@ -23,7 +23,7 @@ namespace Veilleurs.Adapters
         private List<Command> _commands = new List<Command>();
         private GameState _state;
         private string _selectedHeroId;
-        private string _selectedRegionId;
+        private string _pendingRegionId;
         private string _notice = string.Empty;
 
         public GameScreen(GameData data, IGameTransport transport, bool isNewGame)
@@ -51,12 +51,26 @@ namespace Veilleurs.Adapters
         public void SelectHero(string heroId)
         {
             _selectedHeroId = heroId;
+            _pendingRegionId = null;
             Refresh();
         }
 
         public void SelectRegion(string regionId)
         {
-            _selectedRegionId = regionId;
+            HeroState hero = Mover();
+            MoveView move = View.Regions.Single(region => region.Id == regionId).Move;
+            if (hero == null || move == null)
+            {
+                return;
+            }
+
+            if (!move.NeedsConfirmation)
+            {
+                _transport.Send(new MoveHero(_state.Players.Single(player => player.HeroIds.Contains(hero.Id)).Id, hero.Id, regionId));
+                return;
+            }
+
+            _pendingRegionId = regionId;
             Refresh();
         }
 
@@ -73,11 +87,17 @@ namespace Veilleurs.Adapters
             }
 
             _state = update.State;
+            _pendingRegionId = null;
             _notice = NoticeOf(update);
             _fight.Follow(update);
             foreach (Fact fact in update.Facts)
             {
                 Record(fact);
+            }
+
+            if (update.Facts.Any(fact => fact is RewardShared) && !update.Facts.Any(fact => fact is CreatureDefeated))
+            {
+                _fight.Close();
             }
 
             if (_state.Reward != null)
@@ -113,9 +133,9 @@ namespace Veilleurs.Adapters
                 _stories.Enqueue(_names.Event(triggered.EventId));
             }
 
-            if (fact is HeroMoved)
+            if (fact is MoveUndone undone)
             {
-                _selectedRegionId = null;
+                _selectedHeroId = undone.HeroId;
             }
         }
 
@@ -131,25 +151,35 @@ namespace Veilleurs.Adapters
         private void Refresh()
         {
             _commands = AvailableCommands().ToList();
+            HashSet<string> commandIds = new HashSet<string>(_commands.Select(command => command.Id));
             View = new GameView(
                 _data.Texts.Title,
                 _state.Day,
                 _state.Rust,
                 _data.Definition.Chronicle.RustLimit,
+                HeroCycles.PerDay,
+                HeroCycles.OvertimePerDay,
+                HeroCycles.OvertimeWillpowerCost,
+                HeroDiceCount.FullDiceWillpower,
                 _names.Objective(_state.ObjectiveId),
-                _map.Details(_state, _selectedRegionId),
                 _notice,
                 _prompt.For(_state),
                 End(),
                 EndText(),
                 _fight.IsShown && _fight.IsOver ? null : _stories.FirstOrDefault(),
                 _fight.View(_state),
-                _map.Regions(_state, _selectedRegionId),
+                _map.Regions(_state, Mover(), _pendingRegionId, commandIds),
                 _map.Links,
                 _state.Heroes.Select(ToView).ToList(),
                 _commands.Select(command => new CommandView(command.Id, command.Label, command.IsEnabled)).ToList(),
                 _journal.ToList());
             Changed?.Invoke();
+        }
+
+        private HeroState Mover()
+        {
+            bool isBusy = _stories.Count > 0 || _fight.IsShown || _state.Fight != null || _state.Reward != null || End() != GameEnd.None;
+            return isBusy ? null : _state.Heroes.Find(hero => hero.Id == _selectedHeroId && !hero.DayEnded);
         }
 
         private IEnumerable<Command> AvailableCommands()
@@ -164,14 +194,24 @@ namespace Veilleurs.Adapters
                 return new[] { new Command(CommandIds.CloseFight, "Quitter le combat", CloseFight) };
             }
 
-            return _stories.Count > 0 && _state.Fight == null && _state.Reward == null
-                ? new[] { new Command(CommandIds.CloseStory, "Continuer", CloseStory) }
-                : _commandList.For(_state, _selectedHeroId, _selectedRegionId);
+            if (_stories.Count > 0 && _state.Fight == null && _state.Reward == null)
+            {
+                return new[] { new Command(CommandIds.CloseStory, "Continuer", CloseStory) };
+            }
+
+            IEnumerable<Command> commands = _commandList.For(_state, _selectedHeroId, _pendingRegionId);
+            return _pendingRegionId == null ? commands : commands.Append(new Command(CommandIds.CancelMove, "Annuler", CancelMove));
         }
 
         private void CloseFight()
         {
             _fight.Close();
+            Refresh();
+        }
+
+        private void CancelMove()
+        {
+            _pendingRegionId = null;
             Refresh();
         }
 
@@ -209,11 +249,12 @@ namespace Veilleurs.Adapters
                 _names.Region(hero.RegionId),
                 hero.Willpower,
                 hero.Force,
+                HeroDiceCount.Of(_data.Definition.Heroes.Single(definition => definition.Id == hero.Id), hero.Willpower),
                 hero.Cycles,
                 hero.OvertimeUsed,
                 hero.DayEnded,
                 hero.Id == _selectedHeroId,
-                hero.Items.Select(_names.Item).ToList());
+                hero.Items.Select(itemId => new ItemView(itemId, _names.Item(itemId))).ToList());
         }
     }
 }

@@ -187,7 +187,9 @@ namespace Veilleurs.UI
 
         private Button CreateCommand(CommandView command)
         {
-            return Build.Button(command.Id, command.Label, () => _screen.Press(command.Id), command.IsEnabled);
+            Button button = Build.Button(command.Id, command.Label, () => _screen.Press(command.Id), command.IsEnabled);
+            button.EnableInClassList("bouton-discret", command.Id == CommandIds.ResetShare);
+            return button;
         }
 
         private static int IndexOfBest(IReadOnlyList<int> dice)

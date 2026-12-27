@@ -11,6 +11,7 @@ namespace Veilleurs.Core
         private readonly CreatureRoster _creatures;
         private readonly ItemHandling _items;
         private readonly Movement _movement;
+        private readonly MoveUndo _undo;
         private readonly Night _night;
         private readonly RewardSharing _rewards;
         private readonly Fighting _fighting;
@@ -27,6 +28,7 @@ namespace Veilleurs.Core
             _items = new ItemHandling(_context, story);
             _victory = new Victory(_context);
             _movement = new Movement(_context, graph, _condition, story, new FogReveal(_context, story), _victory);
+            _undo = new MoveUndo(_context);
             _night = new Night(_context, _condition, new CreatureMarch(_context, graph, rust), rust);
             _rewards = new RewardSharing(_context, _condition);
             _fighting = new Fighting(_context, graph, _condition, new FightDamage(_context, _condition), _rewards, story, rust);
@@ -73,6 +75,7 @@ namespace Veilleurs.Core
         {
             int firstFactNumber = _context.State.NextFactNumber;
             Refusal refusal = Check(action);
+            HeroState before = refusal == Refusal.None ? _context.Hero(action.HeroId).Copy() : null;
             if (refusal == Refusal.None)
             {
                 refusal = Apply(action, _context.Hero(action.HeroId));
@@ -84,7 +87,9 @@ namespace Veilleurs.Core
             }
 
             Settle();
-            return new ActionResult(Refusal.None, firstFactNumber, _context.TakeFacts());
+            IReadOnlyList<Fact> facts = _context.TakeFacts();
+            _undo.Remember(action, before, facts);
+            return new ActionResult(Refusal.None, firstFactNumber, facts);
         }
 
         private static GameState StartingState(GameDefinition definition, IReadOnlyList<string> playerIds)
@@ -104,7 +109,7 @@ namespace Veilleurs.Core
                     RegionId = chronicle.StartRegionId,
                     Willpower = HeroCondition.StartingWillpower,
                     Force = HeroCondition.StartingForce,
-                    Cycles = HeroCondition.CyclesPerDay
+                    Cycles = HeroCycles.PerDay
                 }).ToList(),
                 Items = chronicle.Items.Select(item => new ItemState { ItemId = item.ItemId, RegionId = item.RegionId }).ToList(),
                 Fogs = chronicle.Fogs.Select(fog => fog.RegionId).ToList()
@@ -149,7 +154,7 @@ namespace Veilleurs.Core
                 return Refusal.FightInProgress;
             }
 
-            return _context.Hero(action.HeroId).DayEnded ? Refusal.DayEnded : Refusal.None;
+            return !(action is UndoMove) && _context.Hero(action.HeroId).DayEnded ? Refusal.DayEnded : Refusal.None;
         }
 
         private Refusal Apply(GameAction action, HeroState hero)
@@ -158,6 +163,8 @@ namespace Veilleurs.Core
             {
                 case MoveHero move:
                     return _movement.Move(hero, move.RegionId);
+                case UndoMove _:
+                    return _undo.Undo(hero.Id);
                 case EndDay _:
                     _condition.EndDay(hero);
                     return Refusal.None;

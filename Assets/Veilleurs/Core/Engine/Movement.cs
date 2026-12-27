@@ -4,6 +4,7 @@ namespace Veilleurs.Core
     {
         private readonly GameContext _context;
         private readonly RegionGraph _graph;
+        private readonly MovePlanner _planner;
         private readonly HeroCondition _condition;
         private readonly Story _story;
         private readonly FogReveal _fog;
@@ -19,6 +20,7 @@ namespace Veilleurs.Core
         {
             _context = context;
             _graph = graph;
+            _planner = new MovePlanner(graph);
             _condition = condition;
             _story = story;
             _fog = fog;
@@ -37,40 +39,22 @@ namespace Veilleurs.Core
                 return Refusal.AlreadyThere;
             }
 
-            if (_graph.AreNeighbors(hero.RegionId, regionId) && _condition.CanPay(hero, _graph.EntryCost(regionId)))
-            {
-                Enter(hero, regionId);
-                _fog.Reveal(hero);
-                return Refusal.None;
-            }
-
-            if (!Travel(hero, regionId))
+            MovePlan plan = _planner.Plan(hero, regionId);
+            if (!plan.IsPossible)
             {
                 return Refusal.NotEnoughCycles;
             }
 
-            _fog.Reveal(hero);
-            return Refusal.None;
-        }
-
-        private bool Travel(HeroState hero, string regionId)
-        {
-            bool moved = false;
-            foreach (string step in _graph.CheapestPath(hero.RegionId, regionId))
+            foreach (string step in plan.Steps)
             {
-                if (_graph.EntryCost(step) > hero.Cycles)
-                {
-                    break;
-                }
-
-                moved = true;
                 if (Enter(hero, step))
                 {
                     break;
                 }
             }
 
-            return moved;
+            _fog.Reveal(hero);
+            return Refusal.None;
         }
 
         private bool Enter(HeroState hero, string regionId)

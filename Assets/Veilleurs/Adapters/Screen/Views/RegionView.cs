@@ -9,8 +9,10 @@ namespace Veilleurs.Adapters
         int Y,
         bool IsPlace,
         int EntryCost,
+        string Details,
+        MoveView Move,
         bool HasFog,
-        bool IsSelected,
+        bool IsAwaitingConfirmation,
         IReadOnlyList<TokenView> Heroes,
         IReadOnlyList<TokenView> Creatures,
         IReadOnlyList<TokenView> Items);

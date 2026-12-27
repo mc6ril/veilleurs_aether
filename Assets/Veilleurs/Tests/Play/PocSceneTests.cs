@@ -65,9 +65,11 @@ namespace Veilleurs.Play.Tests
             yield return Click("fermer-recit");
             yield return Click("heros-archere");
             yield return Click("region-allee");
-            yield return Click("aller");
             Assert.That(File.Exists(Path.Combine(_folder, "partie-poc.json")), Is.True);
-            yield return Capture("jeu");
+            yield return Capture("jeu", "region-laboratoires");
+            yield return Click("region-chaussee");
+            yield return Click("annuler-deplacement");
+            Assert.That(_root.Q("region-allee").parent.Q(className: "heros-archere"), Is.Not.Null);
 
             yield return Click("quitter");
             yield return Click("reprendre");
@@ -78,6 +80,19 @@ namespace Veilleurs.Play.Tests
         }
 
         [UnityTest]
+        public IEnumerator A_move_that_costs_willpower_is_confirmed_on_the_map()
+        {
+            yield return Click("nouvelle-partie");
+            yield return Click("fermer-recit");
+            yield return Go("lame", "foret");
+            yield return Go("lame", "citadelle");
+            yield return Go("lame", "sentier");
+            yield return Capture("confirmation");
+            yield return Click("aller");
+            Assert.That(_root.Q("region-sentier").parent.Q(className: "heros-lame"), Is.Not.Null);
+        }
+
+        [UnityTest]
         public IEnumerator A_hero_fights_and_retreats_by_clicking()
         {
             yield return Click("nouvelle-partie");
@@ -85,13 +100,12 @@ namespace Veilleurs.Play.Tests
             yield return Click("fermer-recit");
             yield return Click("heros-lame");
             yield return Click("region-jardins");
-            yield return Click("aller");
             yield return Capture("recit");
             yield return Click("fermer-recit");
-            yield return Click("region-foret");
-            yield return Capture("region");
+            yield return Capture("region", "region-foret");
             Assert.That(_root.Q(className: "creature-rampant").resolvedStyle.backgroundImage.texture, Is.Not.Null);
-            yield return Click("aller");
+            yield return Click("region-foret");
+            yield return Capture("attaque");
             yield return Click("attaquer:rampant-foret");
             yield return Capture("combat");
             Assert.That(_root.Q(className: "de"), Is.Not.Null);
@@ -117,9 +131,7 @@ namespace Veilleurs.Play.Tests
 
             yield return Click("attaquer:rampant-foret");
             yield return Capture("participants");
-            yield return Click("participer:archere");
-            yield return Click("participer:tisseur");
-            yield return Click("participer:forgeron");
+            yield return Click("tous-participent");
             yield return Capture("des");
             VisualElement die = _root.Q(className: "de-a-retourner");
             if (die != null)
@@ -136,7 +148,18 @@ namespace Veilleurs.Play.Tests
         {
             yield return Click("heros-" + heroId);
             yield return Click("region-" + regionId);
-            yield return Click("aller");
+        }
+
+        private IEnumerator Hover(string name)
+        {
+            yield return null;
+            yield return null;
+            using (PointerMoveEvent move = PointerMoveEvent.GetPooled(MouseAt(_root.Q(name).worldBound.center, EventType.MouseMove)))
+            {
+                _root.panel.visualTree.SendEvent(move);
+            }
+
+            yield return null;
         }
 
         private IEnumerator Click(string name)
@@ -165,7 +188,7 @@ namespace Veilleurs.Play.Tests
             return new Event { type = type, mousePosition = position, button = 0, clickCount = 1 };
         }
 
-        private IEnumerator Capture(string name)
+        private IEnumerator Capture(string name, string hovered = null)
         {
             string folder = Environment.GetEnvironmentVariable("VEILLEURS_CAPTURES");
             if (string.IsNullOrEmpty(folder))
@@ -177,6 +200,12 @@ namespace Veilleurs.Play.Tests
             yield return new WaitForSecondsRealtime(1.2f);
             RenderTexture texture = new RenderTexture(1440, 900, 24);
             panel.targetTexture = texture;
+            if (hovered != null)
+            {
+                yield return Hover(hovered);
+                yield return new WaitForSecondsRealtime(0.4f);
+            }
+
             yield return null;
             yield return null;
             yield return null;

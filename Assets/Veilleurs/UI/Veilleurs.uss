@@ -1,76 +1,139 @@
-.page, .voile { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
-.page { background-color: rgb(20, 24, 31); color: rgb(226, 230, 236); font-size: 15px; }
-.voile { background-color: rgba(8, 10, 14, 0.75); align-items: center; justify-content: center; }
-.fenetre { width: 560px; padding: 28px; background-color: rgb(33, 39, 49); border-radius: 10px; color: rgb(226, 230, 236); font-size: 16px; }
-.titre { font-size: 26px; -unity-font-style: bold; margin-bottom: 12px; white-space: normal; }
-.sous-titre { font-size: 17px; -unity-font-style: bold; margin-top: 6px; margin-bottom: 6px; color: rgb(140, 205, 215); }
-.texte { white-space: normal; margin-bottom: 4px; }
-.discret { white-space: normal; font-size: 13px; color: rgb(164, 173, 186); }
-.objets { white-space: normal; font-size: 13px; color: rgb(240, 205, 120); }
-.alerte { white-space: normal; color: rgb(245, 140, 110); }
+.page, .voile, .accueil { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.page { background-color: rgb(9, 12, 17); color: rgb(228, 230, 234); font-size: 15px; }
+.accueil { background-color: rgb(8, 10, 14); }
+.voile { background-color: rgba(6, 8, 12, 0.72); align-items: center; justify-content: center; }
+.fenetre { width: 560px; padding: 30px; background-color: rgb(19, 24, 32); border-width: 1px; border-color: rgba(214, 178, 106, 0.6); border-radius: 12px; color: rgb(228, 230, 234); font-size: 17px; }
+.titre, .jour, .sous-titre, .nom-fiche, .nom-lieu, .titre-piste, .annonce, .nom-creature, .resultat, .score { -unity-font-definition: url("../Art/Fonts/Cinzel.ttf"); -unity-font-style: bold; }
+.titre { font-size: 28px; margin-bottom: 14px; white-space: normal; color: rgb(214, 178, 106); }
+.sous-titre { font-size: 17px; margin-bottom: 6px; white-space: normal; color: rgb(214, 178, 106); }
+.texte { white-space: normal; margin-bottom: 6px; }
+.valeur { font-size: 14px; }
+.discret { white-space: normal; font-size: 13px; color: rgb(158, 168, 182); }
+.ligne { flex-direction: row; align-items: center; }
 
-.consigne { white-space: normal; flex-shrink: 0; margin-bottom: 8px; padding: 10px; border-radius: 6px; border-width: 2px; border-color: rgb(240, 205, 120); background-color: rgb(58, 52, 34); -unity-font-style: bold; }
+.bouton { min-height: 38px; margin: 8px 0 0 0; padding: 6px 16px; white-space: normal; border-width: 1px; border-color: rgb(240, 210, 145); border-radius: 8px; font-size: 15px; -unity-font-style: bold; background-color: rgb(201, 162, 88); color: rgb(20, 17, 10); transition-property: background-color, scale; transition-duration: 0.12s; }
+.bouton:hover { background-color: rgb(233, 197, 122); }
+.bouton:active { scale: 0.97; }
+.bouton:disabled { opacity: 0.4; }
+.bouton-discret { background-color: rgba(30, 37, 48, 0.95); border-color: rgba(214, 178, 106, 0.45); color: rgb(228, 230, 234); -unity-font-style: normal; }
+.bouton-discret:hover { background-color: rgb(48, 58, 74); }
 
-.bandeau { flex-direction: row; align-items: center; height: 54px; flex-shrink: 0; padding-left: 14px; padding-right: 14px; background-color: rgb(28, 33, 42); }
-.etat { font-size: 18px; -unity-font-style: bold; margin-right: 18px; }
-.objectif { flex-grow: 1; flex-shrink: 1; white-space: normal; font-size: 16px; color: rgb(240, 205, 120); }
-.rouille { width: 150px; height: 14px; margin-right: 24px; background-color: rgb(56, 63, 75); border-radius: 7px; overflow: hidden; }
-.rouille-pleine { height: 14px; background-color: rgb(205, 98, 54); }
+.bandeau { flex-direction: row; align-items: center; height: 96px; flex-shrink: 0; padding: 0 14px; background-color: rgb(13, 17, 23); border-bottom-width: 1px; border-bottom-color: rgba(214, 178, 106, 0.35); }
+.bloc-jour { width: 292px; flex-shrink: 0; flex-direction: row; align-items: center; }
+.jour { font-size: 24px; width: 92px; color: rgb(214, 178, 106); }
+.bloc-cycles { flex-direction: row; align-items: center; flex-shrink: 1; }
+.nombre-cycles { font-size: 46px; -unity-font-style: bold; margin-right: 8px; color: rgb(255, 255, 255); }
+.legende-cycles { width: 142px; }
+.piste-temps { flex-grow: 1; flex-shrink: 1; flex-direction: row; height: 82px; }
+.case { flex-grow: 1; flex-basis: 0; margin: 0 2px; border-width: 2px; border-color: rgba(255, 255, 255, 0.12); border-radius: 8px; align-items: center; transition-property: border-color, scale; transition-duration: 0.12s; }
+.numero-case { height: 20px; margin: 0; padding: 0; font-size: 14px; -unity-font-style: bold; -unity-text-align: middle-center; color: rgba(255, 255, 255, 0.85); }
+.case-aube { background-color: rgb(118, 92, 60); }
+.case-jour { background-color: rgb(43, 66, 88); }
+.case-supplementaire { background-color: rgb(92, 42, 34); }
+.case-nuit { background-color: rgb(24, 24, 52); }
+.prevue { border-color: rgb(240, 205, 120); scale: 1.04; }
+.prevue-chere { border-color: rgb(255, 120, 90); scale: 1.04; }
+.marqueurs { flex-direction: row; flex-wrap: wrap; justify-content: center; align-content: center; width: 60px; height: 58px; }
+.marqueur { width: 27px; height: 27px; margin: 1px; padding: 0; border-width: 2px; border-radius: 14px; background-size: 62px auto; background-position: left -20px top -16px; background-repeat: no-repeat; }
+.marqueur-choisi { border-color: rgb(255, 224, 150); border-width: 3px; }
+.contour-lame { border-color: rgb(40, 140, 220); }
+.contour-archere { border-color: rgb(50, 170, 80); }
+.contour-tisseur { border-color: rgb(138, 112, 250); }
+.contour-forgeron { border-color: rgb(232, 122, 42); }
+.menus { flex-direction: row; margin-left: 10px; }
+.menus .bouton { margin: 0 0 0 6px; padding: 6px 12px; }
 
 .corps { flex-grow: 1; flex-shrink: 1; flex-direction: row; }
-.colonne { width: 270px; flex-shrink: 0; padding: 10px; background-color: rgb(25, 30, 38); }
-.centre { flex-grow: 1; flex-shrink: 1; }
-.cadre { min-height: 90px; padding: 10px; background-color: rgb(33, 39, 49); border-radius: 6px; margin-bottom: 8px; }
-.commandes { flex-grow: 1; flex-shrink: 1; min-height: 200px; }
-.journal { height: 210px; flex-shrink: 0; }
-.ligne-journal { white-space: normal; font-size: 13px; margin-bottom: 2px; color: rgb(196, 203, 213); }
+.colonne-heros { width: 306px; flex-shrink: 0; padding: 10px; background-color: rgb(13, 17, 23); border-right-width: 1px; border-right-color: rgba(214, 178, 106, 0.35); }
+.fiche { margin: 0 0 8px 0; padding: 8px; align-items: stretch; -unity-text-align: upper-left; border-width: 1px 1px 1px 5px; border-top-color: rgba(255, 255, 255, 0.08); border-right-color: rgba(255, 255, 255, 0.08); border-bottom-color: rgba(255, 255, 255, 0.08); border-radius: 10px; background-color: rgb(22, 28, 37); color: rgb(228, 230, 234); font-size: 15px; white-space: normal; }
+.fiche:hover { background-color: rgb(30, 38, 50); }
+.choisi { background-color: rgb(34, 42, 55); border-top-color: rgb(214, 178, 106); border-right-color: rgb(214, 178, 106); border-bottom-color: rgb(214, 178, 106); }
+.termine { opacity: 0.5; }
+.fiche-ligne { flex-direction: row; }
+.fiche .portrait { width: 84px; height: 112px; background-size: 120px auto; }
+.fiche-texte { flex-grow: 1; flex-shrink: 1; }
+.nom-heros { font-size: 16px; -unity-font-style: bold; margin-bottom: 2px; white-space: normal; }
+.volonte-ligne { margin-bottom: 4px; }
+.volonte-fond { height: 9px; border-radius: 5px; background-color: rgb(48, 52, 60); }
+.volonte-pleine { height: 9px; border-radius: 5px; background-color: rgb(214, 82, 70); }
+.volonte-heros { background-color: rgb(82, 184, 116); }
+.volonte-basse { background-color: rgb(232, 150, 62); }
+.seuil { position: absolute; top: -2px; width: 2px; height: 13px; background-color: rgb(240, 226, 190); }
+.petit-de { width: 15px; height: 15px; margin-left: 5px; border-radius: 4px; border-width: 1px; border-color: rgba(255, 255, 255, 0.55); }
+.sac { flex-direction: row; flex-wrap: wrap; }
+.objet-porte { margin: 4px 4px 0 0; padding: 2px 8px; border-width: 1px; border-color: rgba(214, 178, 106, 0.7); border-radius: 10px; font-size: 12px; background-color: rgb(52, 44, 26); color: rgb(244, 220, 160); }
+.objet-porte:hover, .objet-ouvert { background-color: rgb(96, 78, 40); }
+.capacite { margin-top: 6px; white-space: normal; font-size: 13px; color: rgb(176, 186, 200); }
+.actions-objet .bouton { min-height: 30px; margin: 6px 0 0 0; }
+.actions-heros { margin-top: auto; }
 
-.bouton { min-height: 34px; margin: 0 0 6px 0; padding: 6px 10px; white-space: normal; border-width: 0; border-radius: 6px; font-size: 15px; background-color: rgb(43, 96, 112); color: rgb(240, 244, 248); }
-.bouton:hover { background-color: rgb(56, 120, 139); }
-.bouton:focus { border-width: 2px; border-color: rgb(240, 205, 120); }
-.bouton:disabled { opacity: 0.45; }
-
-.carte { position: absolute; left: 60px; top: 45px; right: 60px; bottom: 45px; }
+.plateau { flex-grow: 1; flex-shrink: 1; background-image: url("../Art/plateau.png"); -unity-background-scale-mode: scale-and-crop; overflow: hidden; }
+.carte { position: absolute; left: 85px; top: 64px; right: 85px; bottom: 74px; }
 .couche { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
-.ancre { position: absolute; width: 130px; height: 100px; margin-left: -65px; margin-top: -50px; align-items: center; justify-content: center; }
-.region { width: 30px; height: 30px; margin: 0; padding: 0; border-radius: 15px; border-width: 2px; border-color: rgb(120, 134, 152); background-color: rgb(60, 69, 83); color: rgb(226, 230, 236); font-size: 13px; }
-.region:hover { background-color: rgb(90, 104, 124); }
-.lieu { width: 42px; height: 42px; border-radius: 21px; background-color: rgb(54, 88, 101); border-color: rgb(140, 205, 215); font-size: 18px; }
-.brouillard { background-color: rgb(134, 138, 150); color: rgb(20, 24, 31); -unity-font-style: bold; }
-.choisie { border-color: rgb(240, 205, 120); border-width: 4px; }
-.nom-region { position: absolute; top: 66px; font-size: 12px; color: rgb(164, 173, 186); -unity-text-align: upper-center; }
-.nom-lieu { top: 73px; font-size: 14px; -unity-font-style: bold; color: rgb(226, 230, 236); }
-.jetons { position: absolute; bottom: 70px; flex-direction: row; justify-content: center; align-items: flex-end; }
-.pion { width: 33px; height: 57px; margin: 0 -5px; -unity-background-scale-mode: scale-to-fit; }
-.jeton { width: 24px; height: 24px; margin: 1px; border-radius: 12px; font-size: 13px; -unity-font-style: bold; -unity-text-align: middle-center; color: rgb(16, 19, 25); }
-.creature { margin: 0 2px; border-width: 2px; border-color: rgb(214, 82, 70); border-radius: 8px; background-color: rgb(112, 44, 40); }
-.creature-rampant { width: 48px; height: 50px; background-image: url("../Art/Creatures/pion-rampant.png"); }
-.creature-sentinelle-endommagee, .creature-sentinelle-rouillee { width: 46px; height: 64px; background-image: url("../Art/Creatures/pion-sentinelle.png"); }
-.creature-colosse { width: 60px; height: 70px; background-image: url("../Art/Creatures/pion-colosse.png"); }
-.objet { border-radius: 6px; background-color: rgb(240, 205, 120); }
+.ancre { position: absolute; width: 160px; height: 160px; margin-left: -80px; margin-top: -80px; align-items: center; justify-content: center; }
+.region { width: 36px; height: 36px; margin: 0; padding: 0; border-width: 3px; border-radius: 18px; border-color: rgb(92, 104, 120); background-color: rgb(34, 42, 54); -unity-background-scale-mode: scale-and-crop; transition-property: scale, border-color; transition-duration: 0.12s; }
+.region:hover { scale: 1.1; }
+.lieu { width: 88px; height: 88px; border-radius: 44px; }
+.lieu-jardins { background-image: url("../Art/Places/lieu-jardins.png"); }
+.lieu-foret { background-image: url("../Art/Places/lieu-foret.png"); }
+.lieu-terres { background-image: url("../Art/Places/lieu-terres.png"); }
+.lieu-plateaux { background-image: url("../Art/Places/lieu-plateaux.png"); }
+.lieu-laboratoires { background-image: url("../Art/Places/lieu-laboratoires.png"); }
+.lieu-desert { background-image: url("../Art/Places/lieu-desert.png"); }
+.lieu-couronne { background-image: url("../Art/Places/lieu-couronne.png"); }
+.lieu-citadelle { background-image: url("../Art/Places/lieu-citadelle.png"); }
+.lieu-citadelle { width: 108px; height: 108px; border-radius: 54px; }
+.abimee { background-color: rgb(92, 52, 34); }
+.a-portee { border-color: rgb(120, 205, 222); }
+.a-portee-chere { border-color: rgb(226, 116, 78); }
+.brouillard { position: absolute; left: 0; top: 0; right: 0; bottom: 0; margin: 0; padding: 0; border-radius: 44px; font-size: 24px; -unity-font-style: bold; -unity-text-align: middle-center; background-color: rgba(150, 156, 172, 0.72); color: rgb(24, 28, 36); }
+.cout { position: absolute; left: 88px; top: 50px; width: 21px; height: 21px; margin: 0; padding: 0; border-radius: 11px; border-width: 1px; border-color: rgb(120, 205, 222); font-size: 12px; -unity-font-style: bold; -unity-text-align: middle-center; background-color: rgb(16, 34, 42); color: rgb(196, 238, 246); }
+.cout-lieu { left: 106px; top: 40px; }
+.cout-cher { border-color: rgb(226, 116, 78); background-color: rgb(58, 24, 16); color: rgb(255, 200, 176); }
+.nom-region { position: absolute; top: 99px; padding: 1px 6px; border-radius: 6px; font-size: 12px; -unity-text-align: upper-center; color: rgb(206, 212, 220); background-color: rgba(8, 11, 16, 0.62); }
+.nom-lieu { top: 118px; font-size: 14px; color: rgb(240, 222, 178); background-color: rgba(8, 11, 16, 0.82); }
+.nom-citadelle { top: 130px; }
+.jetons { position: absolute; bottom: 64px; flex-direction: row; justify-content: center; align-items: flex-end; }
+.pion { width: 35px; height: 60px; margin: 0 -5px; -unity-background-scale-mode: scale-to-fit; }
 .heros-lame { background-image: url("../Art/Heroes/pion-lame.png"); }
 .heros-archere { background-image: url("../Art/Heroes/pion-archere.png"); }
 .heros-tisseur { background-image: url("../Art/Heroes/pion-tisseur.png"); }
 .heros-forgeron { background-image: url("../Art/Heroes/pion-forgeron.png"); }
-
-.colonne-heros { width: 336px; }
-.heros { flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
-.fiche { width: 154px; margin: 0 0 8px 0; padding: 4px; align-items: stretch; -unity-text-align: upper-center; border-width: 2px; border-color: rgba(0, 0, 0, 0); border-radius: 8px; background-color: rgb(33, 39, 49); color: rgb(226, 230, 236); }
-.fiche:hover { background-color: rgb(43, 51, 64); }
-.choisi { border-color: rgb(240, 205, 120); background-color: rgb(50, 60, 76); }
-.termine { opacity: 0.5; }
-.image-carte { width: 142px; height: 211px; -unity-background-scale-mode: scale-to-fit; }
-.force, .volonte { position: absolute; left: 33.3%; width: 56.4%; height: 9.9%; margin: 0; padding: 0; font-size: 17px; -unity-font-style: bold; -unity-text-align: middle-center; }
-.force { top: 69.2%; color: rgb(150, 205, 255); }
-.volonte { top: 82.6%; color: rgb(150, 235, 160); }
 .carte-lame { background-image: url("../Art/Heroes/carte-lame.png"); }
 .carte-archere { background-image: url("../Art/Heroes/carte-archere.png"); }
 .carte-tisseur { background-image: url("../Art/Heroes/carte-tisseur.png"); }
 .carte-forgeron { background-image: url("../Art/Heroes/carte-forgeron.png"); }
-.detail-heros { width: 100%; padding: 10px; border-radius: 6px; background-color: rgb(33, 39, 49); }
-.nom-heros { font-size: 15px; -unity-font-style: bold; white-space: normal; }
+.creature { margin: 0 2px; padding: 0; border-width: 2px; border-color: rgb(214, 82, 70); border-radius: 8px; background-color: rgb(112, 44, 40); }
+.creature-rampant { width: 48px; height: 50px; background-image: url("../Art/Creatures/pion-rampant.png"); }
+.creature-sentinelle-endommagee, .creature-sentinelle-rouillee { width: 46px; height: 64px; background-image: url("../Art/Creatures/pion-sentinelle.png"); }
+.creature-colosse { width: 60px; height: 70px; background-image: url("../Art/Creatures/pion-colosse.png"); }
+.jeton-actif { transition-property: scale; transition-duration: 0.12s; }
+.jeton-actif:hover { scale: 1.12; }
+.etiquette-action { position: absolute; bottom: -9px; left: -12px; right: -12px; margin: 0; padding: 1px 0; border-radius: 6px; font-size: 11px; -unity-font-style: bold; -unity-text-align: middle-center; background-color: rgb(201, 162, 88); color: rgb(20, 17, 10); }
+.objet { width: 32px; height: 32px; margin: 0 3px; padding: 0; border-width: 2px; border-radius: 16px; border-color: rgb(255, 236, 180); background-color: rgb(176, 132, 52); }
+.initiale { position: absolute; left: 0; top: 0; right: 0; bottom: 0; margin: 0; padding: 0; font-size: 15px; -unity-font-style: bold; -unity-text-align: middle-center; color: rgb(24, 18, 8); }
+.fiche-region { position: absolute; width: 320px; margin: 26px 62px; padding: 12px 14px; border-width: 1px; border-color: rgba(214, 178, 106, 0.6); border-radius: 10px; background-color: rgba(14, 18, 25, 0.96); }
+.nom-fiche { font-size: 16px; margin-bottom: 4px; white-space: normal; color: rgb(214, 178, 106); }
+.fiche-region .texte { font-size: 14px; }
+.fiche-region .bouton { margin-right: 8px; }
+.cout-fiche { font-size: 14px; white-space: normal; -unity-font-style: bold; color: rgb(150, 220, 234); }
+.cout-fiche-cher { color: rgb(255, 150, 120); }
 
-.ligne { flex-direction: row; align-items: center; }
+.panneau-objectif { position: absolute; left: 14px; top: 14px; width: 250px; padding: 12px 14px; border-width: 1px; border-color: rgba(214, 178, 106, 0.6); border-radius: 10px; background-color: rgba(14, 18, 25, 0.92); font-size: 14px; }
+.journal { position: absolute; right: 0; top: 0; bottom: 0; width: 330px; padding: 14px; background-color: rgba(12, 16, 22, 0.97); border-left-width: 1px; border-left-color: rgba(214, 178, 106, 0.45); }
+.ligne-journal { white-space: normal; font-size: 13px; margin-bottom: 3px; color: rgb(200, 206, 215); }
+.derniers-faits { position: absolute; left: 14px; bottom: 10px; font-size: 13px; color: rgb(190, 198, 210); }
+.alerte { position: absolute; left: 0; right: 0; bottom: 14px; -unity-text-align: middle-center; -unity-font-style: bold; color: rgb(255, 140, 112); }
+.annonce { position: absolute; left: 0; right: 0; top: 38%; height: 110px; font-size: 54px; -unity-text-align: middle-center; opacity: 0; color: rgb(214, 178, 106); background-color: rgba(6, 8, 12, 0.8); transition-property: opacity; transition-duration: 0.4s; }
+.annonce-visible { opacity: 1; }
+
+.piste-rouille { width: 72px; flex-shrink: 0; padding: 8px; align-items: center; background-color: rgb(13, 17, 23); border-left-width: 1px; border-left-color: rgba(214, 178, 106, 0.35); }
+.titre-piste { font-size: 13px; margin: 0 -6px 4px -6px; color: rgb(232, 142, 96); }
+.cran { flex-grow: 1; flex-basis: 0; width: 46px; margin: 2px 0; padding: 0; border-width: 1px; border-color: rgba(255, 255, 255, 0.1); border-radius: 7px; font-size: 14px; -unity-text-align: middle-center; background-color: rgb(24, 30, 39); color: rgb(140, 150, 164); }
+.cran-fatal { border-color: rgb(214, 82, 70); color: rgb(255, 140, 120); -unity-font-style: bold; }
+.cran-atteint { background-color: rgb(96, 48, 28); color: rgb(222, 170, 140); }
+.cran-actuel { background-color: rgb(205, 98, 54); border-color: rgb(255, 200, 160); border-width: 2px; color: rgb(255, 255, 255); font-size: 19px; -unity-font-style: bold; }
+
 .combat { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgb(8, 10, 14); color: rgb(226, 230, 236); font-size: 15px; }
 .combat-fond { position: absolute; top: 0; left: 50%; width: 1440px; height: 656px; margin-left: -720px; background-image: url("../Art/combat.png"); }
 
@@ -83,7 +146,9 @@
 .portrait { width: 96px; height: 132px; margin-right: 12px; border-radius: 6px; background-size: 137px auto; background-position: center top; background-repeat: no-repeat; }
 .combattant-texte { flex-grow: 1; flex-shrink: 1; justify-content: space-between; }
 .nom-combattant { font-size: 17px; -unity-font-style: bold; margin-right: 10px; }
-.combattant .bouton, .pied-combat .bouton { margin: 0 8px 0 0; padding: 4px 18px; }
+.combattant .bouton, .pied-combat .bouton { min-height: 34px; margin: 0 8px 0 0; padding: 4px 18px; }
+.combattant .bouton { background-color: rgba(30, 37, 48, 0.95); border-color: rgba(214, 178, 106, 0.6); color: rgb(228, 230, 234); }
+.combattant .bouton:hover { background-color: rgb(48, 58, 74); }
 .perte { font-size: 20px; -unity-font-style: bold; margin-left: 10px; color: rgb(255, 112, 96); }
 .total { font-size: 20px; -unity-font-style: bold; margin-left: 6px; }
 
@@ -109,9 +174,8 @@
 .vaincu { opacity: 0.3; }
 .fiche-creature { width: 500px; height: 148px; margin-bottom: 10px; padding: 12px; justify-content: space-between; border-left-width: 5px; border-left-color: rgb(214, 82, 70); border-radius: 8px; background-color: rgba(10, 13, 18, 0.85); }
 .nom-creature { font-size: 20px; -unity-font-style: bold; margin-right: 10px; color: rgb(255, 150, 120); }
-.volonte-fond { height: 10px; border-radius: 5px; overflow: hidden; background-color: rgb(56, 40, 40); }
-.volonte-pleine { height: 10px; background-color: rgb(214, 82, 70); }
 
+.pied-combat .alerte { position: relative; bottom: 0; }
 .pied-combat { position: absolute; left: 0; right: 0; bottom: 0; height: 220px; padding: 10px; align-items: center; }
 .resultat { font-size: 24px; -unity-font-style: bold; margin-bottom: 8px; }
 .question { font-size: 17px; margin-bottom: 14px; color: rgb(240, 205, 120); }

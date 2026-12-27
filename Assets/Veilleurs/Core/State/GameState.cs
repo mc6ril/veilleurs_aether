@@ -33,6 +33,8 @@ namespace Veilleurs.Core
 
         public List<string> TriggeredEvents { get; set; } = new List<string>();
 
+        public List<HeroState> UndoableMoves { get; set; } = new List<HeroState>();
+
         public FightState Fight { get; set; }
 
         public RewardState Reward { get; set; }
@@ -46,6 +48,7 @@ namespace Veilleurs.Core
             copy.Items = Items.Select(item => item.Copy()).ToList();
             copy.Fogs = new List<string>(Fogs);
             copy.TriggeredEvents = new List<string>(TriggeredEvents);
+            copy.UndoableMoves = UndoableMoves.Select(hero => hero.Copy()).ToList();
             copy.Fight = Fight?.Copy();
             copy.Reward = Reward?.Copy();
             return copy;
