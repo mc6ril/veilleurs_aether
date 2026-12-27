@@ -12,11 +12,15 @@ namespace Veilleurs.Core.Tests
         public const string Tisseur = "tisseur";
         public const string Forgeron = "forgeron";
 
+        public const string Rampant = "rampant";
+        public const string Sentinelle = "sentinelle";
+
         public static readonly string[] AllHeroes = { Lame, Archere, Tisseur, Forgeron };
 
         private readonly Dictionary<string, RegionDefinition> _regions = new Dictionary<string, RegionDefinition>();
         private readonly List<string> _regionOrder = new List<string>();
         private readonly Dictionary<string, int> _costs = new Dictionary<string, int>();
+        private readonly List<CreaturePlacement> _creatures = new List<CreaturePlacement>();
         private string _citadel;
         private string _start;
 
@@ -57,12 +61,26 @@ namespace Veilleurs.Core.Tests
             return this;
         }
 
+        public World Creature(string key, string creatureId, string regionId, bool immobile = false)
+        {
+            _creatures.Add(new CreaturePlacement(key, creatureId, regionId, immobile));
+            return this;
+        }
+
         public GameDefinition Definition()
         {
             return new GameDefinition(
                 _regionOrder.Select(id => _regions[id] with { EntryCost = _costs.TryGetValue(id, out int cost) ? cost : 1 }).ToList(),
                 Heroes(),
-                new ChronicleDefinition("test", 1, _citadel, _start));
+                Creatures(),
+                new ChronicleDefinition
+                {
+                    Id = "test",
+                    Version = 1,
+                    CitadelId = _citadel,
+                    StartRegionId = _start,
+                    Creatures = _creatures
+                });
         }
 
         public Game Start(params int[] dice)
@@ -78,6 +96,15 @@ namespace Veilleurs.Core.Tests
                 new HeroDefinition(Archere, HeroRange.Ranged, 3, HeroAbility.RerollOnes),
                 new HeroDefinition(Tisseur, HeroRange.Ranged, 1, HeroAbility.FlipDie),
                 new HeroDefinition(Forgeron, HeroRange.Melee, 3, HeroAbility.DiceCountAtLeastThree)
+            };
+        }
+
+        private static List<CreatureDefinition> Creatures()
+        {
+            return new List<CreatureDefinition>
+            {
+                new CreatureDefinition(Rampant, 2, 6, 1, 10, 1, 3),
+                new CreatureDefinition(Sentinelle, 2, 8, 5, 16, 2, 5)
             };
         }
 

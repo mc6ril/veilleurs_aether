@@ -7,6 +7,13 @@ namespace Veilleurs.Core
         DayEnded,
         UnknownRegion,
         AlreadyThere,
-        NotEnoughCycles
+        NotEnoughCycles,
+        UnknownCreature,
+        CreatureOutOfRange,
+        FightInProgress,
+        NotAwaited,
+        UnknownDie,
+        RewardPending,
+        InvalidShare
     }
 }
