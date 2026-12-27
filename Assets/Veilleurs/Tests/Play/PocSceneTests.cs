@@ -72,7 +72,9 @@ namespace Veilleurs.Play.Tests
             yield return Click("quitter");
             yield return Click("reprendre");
 
-            Assert.That(_root.Q("region-allee").parent.Q(className: "heros-archere"), Is.Not.Null);
+            VisualElement pawn = _root.Q("region-allee").parent.Q(className: "heros-archere");
+            Assert.That(pawn, Is.Not.Null);
+            Assert.That(pawn.resolvedStyle.backgroundImage.texture, Is.Not.Null);
         }
 
         [UnityTest]

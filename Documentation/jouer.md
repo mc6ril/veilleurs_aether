@@ -16,7 +16,7 @@ La nuit tombe quand la journée des quatre héros est terminée.
 ## Lire la carte
 | Signe | Sens |
 |---|---|
-| Rond coloré | Un héros, avec son initiale |
+| Pion sur socle | Un héros : épée bleue (Lame), flèche verte (Archère), cristal violet (Tisseur), marteau (Forgeron) |
 | Carré rouge | Une créature |
 | Carré jaune | Un objet |
 | ? | Un brouillard : il se dissipe quand un héros s'y arrête |

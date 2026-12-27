@@ -6,7 +6,7 @@
 .sous-titre { font-size: 17px; -unity-font-style: bold; margin-top: 6px; margin-bottom: 6px; color: rgb(140, 205, 215); }
 .texte { white-space: normal; margin-bottom: 4px; }
 .discret { white-space: normal; font-size: 13px; color: rgb(164, 173, 186); }
-.objets { white-space: normal; color: rgb(240, 205, 120); }
+.objets { white-space: normal; font-size: 13px; color: rgb(240, 205, 120); }
 .alerte { white-space: normal; color: rgb(245, 140, 110); }
 
 .consigne { white-space: normal; flex-shrink: 0; margin-bottom: 8px; padding: 10px; border-radius: 6px; border-width: 2px; border-color: rgb(240, 205, 120); background-color: rgb(58, 52, 34); -unity-font-style: bold; }
@@ -40,24 +40,32 @@
 .choisie { border-color: rgb(240, 205, 120); border-width: 4px; }
 .nom-region { position: absolute; top: 66px; font-size: 12px; color: rgb(164, 173, 186); -unity-text-align: upper-center; }
 .nom-lieu { top: 73px; font-size: 14px; -unity-font-style: bold; color: rgb(226, 230, 236); }
-.jetons { position: absolute; top: 4px; flex-direction: row; justify-content: center; }
+.jetons { position: absolute; bottom: 70px; flex-direction: row; justify-content: center; align-items: flex-end; }
+.pion { width: 33px; height: 57px; margin: 0 -5px; -unity-background-scale-mode: scale-to-fit; }
 .jeton { width: 24px; height: 24px; margin: 1px; border-radius: 12px; font-size: 13px; -unity-font-style: bold; -unity-text-align: middle-center; color: rgb(16, 19, 25); }
 .creature { border-radius: 3px; background-color: rgb(214, 82, 70); color: rgb(255, 255, 255); }
 .objet { border-radius: 6px; background-color: rgb(240, 205, 120); }
-.heros-lame { background-color: rgb(238, 148, 132); }
-.heros-archere { background-color: rgb(140, 206, 130); }
-.heros-tisseur { background-color: rgb(178, 160, 240); }
-.heros-forgeron { background-color: rgb(236, 180, 96); }
+.heros-lame { background-image: url("../Art/Heroes/pion-lame.png"); }
+.heros-archere { background-image: url("../Art/Heroes/pion-archere.png"); }
+.heros-tisseur { background-image: url("../Art/Heroes/pion-tisseur.png"); }
+.heros-forgeron { background-image: url("../Art/Heroes/pion-forgeron.png"); }
 
-.fiche { margin: 0 0 8px 0; padding: 8px 10px; align-items: stretch; -unity-text-align: upper-left; border-width: 0 0 0 6px; border-radius: 6px; background-color: rgb(33, 39, 49); color: rgb(226, 230, 236); }
+.colonne-heros { width: 336px; }
+.heros { flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
+.fiche { width: 154px; margin: 0 0 8px 0; padding: 4px; align-items: stretch; -unity-text-align: upper-center; border-width: 2px; border-color: rgba(0, 0, 0, 0); border-radius: 8px; background-color: rgb(33, 39, 49); color: rgb(226, 230, 236); }
 .fiche:hover { background-color: rgb(43, 51, 64); }
-.choisi { background-color: rgb(50, 60, 76); }
-.termine { opacity: 0.6; }
-.nom-heros { font-size: 16px; -unity-font-style: bold; }
-.bord-lame { border-left-color: rgb(238, 148, 132); }
-.bord-archere { border-left-color: rgb(140, 206, 130); }
-.bord-tisseur { border-left-color: rgb(178, 160, 240); }
-.bord-forgeron { border-left-color: rgb(236, 180, 96); }
+.choisi { border-color: rgb(240, 205, 120); background-color: rgb(50, 60, 76); }
+.termine { opacity: 0.5; }
+.image-carte { width: 142px; height: 211px; -unity-background-scale-mode: scale-to-fit; }
+.force, .volonte { position: absolute; left: 33.3%; width: 56.4%; height: 9.9%; margin: 0; padding: 0; font-size: 17px; -unity-font-style: bold; -unity-text-align: middle-center; }
+.force { top: 69.2%; color: rgb(150, 205, 255); }
+.volonte { top: 82.6%; color: rgb(150, 235, 160); }
+.carte-lame { background-image: url("../Art/Heroes/carte-lame.png"); }
+.carte-archere { background-image: url("../Art/Heroes/carte-archere.png"); }
+.carte-tisseur { background-image: url("../Art/Heroes/carte-tisseur.png"); }
+.carte-forgeron { background-image: url("../Art/Heroes/carte-forgeron.png"); }
+.detail-heros { width: 100%; padding: 10px; border-radius: 6px; background-color: rgb(33, 39, 49); }
+.nom-heros { font-size: 15px; -unity-font-style: bold; white-space: normal; }
 
 .combat { position: absolute; left: 20px; right: 20px; bottom: 16px; padding: 14px; background-color: rgb(33, 39, 49); border-width: 2px; border-color: rgb(214, 82, 70); border-radius: 8px; }
 .ligne { flex-direction: row; align-items: center; margin-bottom: 4px; }

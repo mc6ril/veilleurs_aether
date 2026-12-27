@@ -60,9 +60,10 @@ namespace Veilleurs.UI
             spot.text = Symbol(region);
 
             VisualElement tokens = Build.Box("jetons");
+            tokens.pickingMode = PickingMode.Ignore;
             foreach (TokenView hero in region.Heroes)
             {
-                tokens.Add(Token(hero, "heros-" + hero.Id));
+                tokens.Add(Pawn(hero));
             }
 
             foreach (TokenView creature in region.Creatures)
@@ -94,11 +95,20 @@ namespace Veilleurs.UI
             return region.EntryCost > 1 ? region.EntryCost.ToString() : string.Empty;
         }
 
+        private static VisualElement Pawn(TokenView hero)
+        {
+            VisualElement pawn = Build.Box("pion");
+            pawn.AddToClassList("heros-" + hero.Id);
+            pawn.pickingMode = PickingMode.Ignore;
+            return pawn;
+        }
+
         private static Label Token(TokenView token, string className)
         {
             Label label = Build.Text(token.Initial, "jeton");
             label.AddToClassList(className);
             label.tooltip = token.Name;
+            label.pickingMode = PickingMode.Ignore;
             return label;
         }
     }
