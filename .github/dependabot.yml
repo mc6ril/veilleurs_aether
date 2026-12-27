@@ -1,0 +1,23 @@
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /dotnet
+    target-branch: main-dev
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Paris
+    open-pull-requests-limit: 5
+    # Versions imposées par Unity : NUnit 3 et la version de Newtonsoft de son paquet.
+    ignore:
+      - dependency-name: NUnit
+        update-types: [version-update:semver-major]
+      - dependency-name: Newtonsoft.Json
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: main-dev
+    schedule:
+      interval: monthly

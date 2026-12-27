@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Core/Veilleurs.Core.csproj" />
+  <Project Path="Adapters/Veilleurs.Adapters.csproj" />
+  <Project Path="Core.Tests/Veilleurs.Core.Tests.csproj" />
+  <Project Path="Adapters.Tests/Veilleurs.Adapters.Tests.csproj" />
+</Solution>

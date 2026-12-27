@@ -1,0 +1,16 @@
+{
+    "name": "Veilleurs.UI",
+    "rootNamespace": "Veilleurs.UI",
+    "references": [
+        "Veilleurs.Adapters"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
