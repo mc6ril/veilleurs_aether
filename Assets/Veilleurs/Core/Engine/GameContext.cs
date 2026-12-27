@@ -24,6 +24,10 @@ namespace Veilleurs.Core
 
         public IDice Dice { get; }
 
+        public ChronicleDefinition Chronicle => Definition.Chronicle;
+
+        public bool IsOver => State.Status != GameStatus.InProgress;
+
         public void Emit(Fact fact)
         {
             _facts.Add(fact);

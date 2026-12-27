@@ -3,6 +3,7 @@ namespace Veilleurs.Core
     public enum Refusal
     {
         None,
+        GameOver,
         NotYourHero,
         DayEnded,
         UnknownRegion,
@@ -14,6 +15,9 @@ namespace Veilleurs.Core
         NotAwaited,
         UnknownDie,
         RewardPending,
-        InvalidShare
+        InvalidShare,
+        ItemNotHere,
+        ItemNotCarried,
+        HeroNotHere
     }
 }

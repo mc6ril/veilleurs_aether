@@ -4,17 +4,28 @@ namespace Veilleurs.Core
     {
         private readonly GameContext _context;
         private readonly HeroCondition _condition;
+        private readonly CreatureMarch _march;
+        private readonly RustClock _rust;
 
-        public Night(GameContext context, HeroCondition condition)
+        public Night(GameContext context, HeroCondition condition, CreatureMarch march, RustClock rust)
         {
             _context = context;
             _condition = condition;
+            _march = march;
+            _rust = rust;
         }
 
         public void Fall()
         {
             GameState state = _context.State;
             _context.Emit(new NightFell(state.Day));
+            _march.Advance();
+            _rust.Advance();
+            if (_context.IsOver)
+            {
+                return;
+            }
+
             state.Day++;
             state.Heroes.ForEach(_condition.StartDay);
             _context.Emit(new DayStarted(state.Day));

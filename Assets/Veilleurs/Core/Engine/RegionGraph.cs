@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -34,7 +35,12 @@ namespace Veilleurs.Core
             return Path(from, to, EntryCost);
         }
 
-        private IReadOnlyList<string> Path(string from, string to, System.Func<string, int> costOf)
+        public IReadOnlyList<string> ShortestPath(string from, string to)
+        {
+            return Path(from, to, _ => 1);
+        }
+
+        private IReadOnlyList<string> Path(string from, string to, Func<string, int> costOf)
         {
             Dictionary<string, int> distances = new Dictionary<string, int> { [from] = 0 };
             Dictionary<string, string> previous = new Dictionary<string, string>();
