@@ -21,6 +21,7 @@ namespace Veilleurs.UI
         private readonly Label _objective = Build.Text(string.Empty, "objectif");
         private readonly Label _details = Build.Text(string.Empty, "texte");
         private readonly Label _notice = Build.Text(string.Empty, "alerte");
+        private readonly Label _prompt = Build.Text(string.Empty, "consigne");
         private readonly ScrollView _commands = new ScrollView();
         private readonly ScrollView _journal = new ScrollView();
         private readonly VisualElement _dialog = Build.Box("voile");
@@ -49,7 +50,7 @@ namespace Veilleurs.UI
                     "corps",
                     Build.Box("colonne", _heroes.Root),
                     Build.Box("centre", _map.Root, _fight.Root),
-                    Build.Box("colonne", Build.Box("cadre", _details), _notice, _commands, Build.Text("Journal", "sous-titre"), _journal))));
+                    Build.Box("colonne", Build.Box("cadre", _details), _notice, _prompt, _commands, Build.Text("Journal", "sous-titre"), _journal))));
             _root.Add(_dialog);
         }
 
@@ -68,6 +69,8 @@ namespace Veilleurs.UI
             _objective.text = view.Objective;
             _details.text = view.RegionDetails;
             _notice.text = view.Notice;
+            _prompt.text = view.Prompt;
+            _prompt.style.display = view.Prompt.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             _map.Show(view);
             _heroes.Show(view);
             _fight.Show(view.Fight);

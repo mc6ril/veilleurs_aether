@@ -27,6 +27,7 @@ namespace Veilleurs.Adapters.Tests
         {
             if (action is ShareReward share)
             {
+                Press(CommandIds.ResetShare);
                 foreach (KeyValuePair<string, int> part in share.Shares)
                 {
                     for (int point = 0; point < part.Value; point++)

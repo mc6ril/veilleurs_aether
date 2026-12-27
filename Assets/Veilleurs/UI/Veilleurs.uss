@@ -9,6 +9,8 @@
 .objets { white-space: normal; color: rgb(240, 205, 120); }
 .alerte { white-space: normal; color: rgb(245, 140, 110); }
 
+.consigne { white-space: normal; flex-shrink: 0; margin-bottom: 8px; padding: 10px; border-radius: 6px; border-width: 2px; border-color: rgb(240, 205, 120); background-color: rgb(58, 52, 34); -unity-font-style: bold; }
+
 .bandeau { flex-direction: row; align-items: center; height: 54px; flex-shrink: 0; padding-left: 14px; padding-right: 14px; background-color: rgb(28, 33, 42); }
 .etat { font-size: 18px; -unity-font-style: bold; margin-right: 18px; }
 .objectif { flex-grow: 1; flex-shrink: 1; white-space: normal; font-size: 16px; color: rgb(240, 205, 120); }

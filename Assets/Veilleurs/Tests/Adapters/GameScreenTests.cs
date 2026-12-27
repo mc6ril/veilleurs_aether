@@ -88,12 +88,22 @@ namespace Veilleurs.Adapters.Tests
         }
 
         [Test]
-        public void A_share_is_confirmed_only_once_every_point_is_given()
+        public void An_equal_share_is_ready_to_confirm()
         {
-            _player.ReadEverything();
-            PlayUntil(_ => _store.State?.Reward != null);
+            ReachReward();
+
+            _player.Press(CommandIds.ConfirmShare);
+
+            Assert.That(_store.State.Reward, Is.Null);
+        }
+
+        [Test]
+        public void A_share_can_be_redone_and_needs_every_point()
+        {
+            ReachReward();
             string winner = _store.State.Reward.HeroIds[0];
 
+            _player.Press(CommandIds.ResetShare);
             Assert.That(IsEnabled(CommandIds.ConfirmShare), Is.False);
             for (int point = 0; point < _store.State.Reward.Amount; point++)
             {
@@ -102,8 +112,19 @@ namespace Veilleurs.Adapters.Tests
 
             Assert.That(IsEnabled(CommandIds.ConfirmShare), Is.True);
             Assert.That(IsEnabled(CommandIds.GivePoint(winner)), Is.False);
-            _player.Press(CommandIds.ResetShare);
-            Assert.That(IsEnabled(CommandIds.ConfirmShare), Is.False);
+        }
+
+        [Test]
+        public void A_prompt_explains_every_awaited_choice()
+        {
+            _player.ReadEverything();
+            Assert.That(_screen.View.Prompt, Is.Empty);
+
+            PlayUntil(_ => _store.State?.Fight != null);
+            Assert.That(_screen.View.Prompt, Is.Not.Empty);
+
+            PlayUntil(_ => _store.State?.Reward != null);
+            Assert.That(_screen.View.Prompt, Is.Not.Empty);
         }
 
         [Test]
@@ -115,6 +136,12 @@ namespace Veilleurs.Adapters.Tests
 
             Assert.That(_screen.View.End, Is.EqualTo(GameEnd.Victory));
             Assert.That(_screen.View.Commands, Is.Empty);
+        }
+
+        private void ReachReward()
+        {
+            _player.ReadEverything();
+            PlayUntil(_ => _store.State?.Reward != null);
         }
 
         private void PlayUntil(System.Func<GameView, bool> reached)
