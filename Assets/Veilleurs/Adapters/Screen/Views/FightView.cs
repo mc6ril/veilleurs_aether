@@ -10,6 +10,7 @@ namespace Veilleurs.Adapters
         int CreatureForce,
         int CreatureLoss,
         IReadOnlyList<int> CreatureDice,
+        int CreatureCountedValue,
         int CreatureScore,
         int HeroScore,
         int Round,

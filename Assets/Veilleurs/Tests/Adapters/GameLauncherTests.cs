@@ -94,7 +94,7 @@ namespace Veilleurs.Adapters.Tests
             Assert.That(archere.Force, Is.EqualTo(2));
             Assert.That(archere.Score, Is.EqualTo(archere.Dice.Max() + 2));
             Assert.That(fight.HeroScore, Is.EqualTo(archere.Score));
-            Assert.That(fight.CreatureScore, Is.EqualTo(fight.CreatureDice.Max() + 18));
+            Assert.That(fight.CreatureScore, Is.EqualTo(CreatureScore.Of(_data.Definition.Creatures.Single(creature => creature.Id == "colosse"), fight.CreatureDice)));
             Assert.That((archere.Loss, archere.Willpower), Is.EqualTo((7, 3)));
             Assert.That(fight.CreatureLoss, Is.EqualTo(0));
         }
@@ -143,7 +143,7 @@ namespace Veilleurs.Adapters.Tests
             screen.Press(CommandIds.Attack("rampant-foret"));
 
             Assert.That(screen.View.Fight.IsOver, Is.True);
-            Assert.That(screen.View.Fight.CreatureMaximumWillpower, Is.EqualTo(10));
+            Assert.That(screen.View.Fight.CreatureMaximumWillpower, Is.EqualTo(8));
             Assert.That(screen.View.Fight.CreatureWillpower, Is.EqualTo(0));
         }
 

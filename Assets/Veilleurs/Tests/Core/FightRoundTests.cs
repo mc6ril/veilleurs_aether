@@ -150,7 +150,7 @@ namespace Veilleurs.Core.Tests
         {
             Game game = Duel(World.Lame, 6, 1, 1, 1, 1);
             game.Attack(World.Lame);
-            Assert.That(game.Snapshot().Creatures.Single().Willpower, Is.EqualTo(4));
+            Assert.That(game.Snapshot().Creatures.Single().Willpower, Is.EqualTo(5));
 
             game.Leave(World.Lame);
 

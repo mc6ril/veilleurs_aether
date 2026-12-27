@@ -48,11 +48,11 @@ Contenus fixes, pour que chaque leçon arrive au bon moment.
 | Prudent, à deux | 10 % | 100.0 % | 4.3 (4-9) | 6.3 | 0.0 |
 | Prudent, à trois | 10 % | 100.0 % | 4.5 (4-9) | 6.5 | 0.0 |
 | Acharné, à deux | 10 % | 100.0 % | 4.3 (4-9) | 6.3 | 0.0 |
-| Prudent, à deux | 20 % | 99.8 % | 4.8 (4-10) | 6.8 | 0.0 |
+| Prudent, à deux | 20 % | 99.9 % | 4.8 (4-10) | 6.8 | 0.0 |
 | Prudent, à trois | 20 % | 99.7 % | 5.2 (4-10) | 7.2 | 0.0 |
 | Acharné, à deux | 20 % | 99.9 % | 4.7 (4-9) | 6.7 | 0.0 |
-| Prudent, à deux | 30 % | 97.8 % | 5.6 (4-10) | 7.6 | 0.1 |
-| Prudent, à trois | 30 % | 95.5 % | 6.3 (4-11) | 8.2 | 0.0 |
-| Acharné, à deux | 30 % | 98.9 % | 5.5 (4-10) | 7.5 | 0.0 |
+| Prudent, à deux | 30 % | 97.9 % | 5.6 (4-10) | 7.6 | 0.1 |
+| Prudent, à trois | 30 % | 95.6 % | 6.2 (4-11) | 8.2 | 0.0 |
+| Acharné, à deux | 30 % | 99.1 % | 5.4 (4-10) | 7.4 | 0.1 |
 
 Limites : le joueur automatique ne fait pas le détour par le Désert des Échos, n'intercepte jamais le second Rampant et n'attaque jamais seul. Il connaît aussi le but à chaque instant. Un débutant sera plus lent.
