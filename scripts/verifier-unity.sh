@@ -1,45 +1,71 @@
 #!/usr/bin/env bash
-# Compile le projet et lance les tests dans Unity, sur une copie : le projet peut rester ouvert.
+# Compile le projet et lance les tests dans Unity, sur des copies : le projet peut rester ouvert.
+# EditMode (règles, adapters) et PlayMode (la vraie scène, avec de vrais clics) tournent en même temps,
+# chacun sur sa copie, car Unity n'ouvre pas deux fois le même projet.
 # Usage : scripts/verifier-unity.sh [chemin-de-l-application-à-produire.app]
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 VERSION=$(sed -n 's/^m_EditorVersion: //p' ProjectSettings/ProjectVersion.txt)
 UNITY="${UNITY:-/Applications/Unity/Hub/Editor/$VERSION/Unity.app/Contents/MacOS/Unity}"
-COPY="${VEILLEURS_COPIE:-${TMPDIR:-/tmp}/veilleurs-unity}"
+COPIES="${VEILLEURS_COPIE:-${TMPDIR:-/tmp}/veilleurs-unity}"
 [ -x "$UNITY" ] || { echo "✗ Unity $VERSION introuvable : $UNITY" >&2; exit 1; }
 
-mkdir -p "$COPY"
-[ -d "$COPY/Library" ] || { [ -d Library ] && cp -cR Library "$COPY/Library"; } || true
-rsync -a --delete Assets "$COPY/"
-# Unity réécrit ces deux dossiers dans la copie. Les écraser sans raison lui ferait tout recompiler.
-for FOLDER in Packages ProjectSettings; do
-  if ! diff -rq "$FOLDER" "$COPY/.source/$FOLDER" >/dev/null 2>&1; then
-    mkdir -p "$COPY/.source"
-    rsync -a --delete "$FOLDER" "$COPY/"
-    rsync -a --delete "$FOLDER" "$COPY/.source/"
+synchronize() {
+  local COPY=$1
+  mkdir -p "$COPY/.source"
+  if [ ! -d "$COPY/Library" ]; then
+    local MODEL=Library
+    [ -d "$COPIES-EditMode/Library" ] && MODEL="$COPIES-EditMode/Library"
+    [ ! -d "$MODEL" ] || cp -cR "$MODEL" "$COPY/Library"
   fi
-done
-
-run() {
-  "$UNITY" -batchmode -projectPath "$COPY" -logFile "$COPY/unity.log" "$@" || {
-    grep -E 'error CS|Exception|Aborting|Error building' "$COPY/unity.log" | sort -u | head -40 >&2
-    echo "✗ Échec Unity, journal : $COPY/unity.log" >&2
-    [ ! -f "$COPY/tests.xml" ] || grep -A6 '<failure>' "$COPY/tests.xml" | head -40 >&2
-    exit 1
-  }
+  rsync -a --delete Assets "$COPY/"
+  # Unity réécrit ces deux dossiers dans la copie. Les écraser sans raison lui ferait tout recompiler.
+  for FOLDER in Packages ProjectSettings; do
+    if ! diff -rq "$FOLDER" "$COPY/.source/$FOLDER" >/dev/null 2>&1; then
+      rsync -a --delete "$FOLDER" "$COPY/"
+      rsync -a --delete "$FOLDER" "$COPY/.source/"
+    fi
+  done
 }
 
-rm -f "$COPY/tests.xml"
-run -nographics -runTests -testPlatform EditMode -testResults "$COPY/tests.xml"
-sed -n 's/.*<test-run .*total="\([0-9]*\)" passed="\([0-9]*\)" failed="\([0-9]*\)".*/✔ Unity : \2 tests réussis sur \1, \3 en échec/p' "$COPY/tests.xml"
+run() {
+  local COPY=$1
+  "$UNITY" -batchmode -projectPath "$COPY" -logFile "$COPY/unity.log" "${@:2}" && return 0
+  {
+    echo "✗ Échec Unity, journal : $COPY/unity.log"
+    grep -E 'error CS|Aborting|Error building' "$COPY/unity.log" | sort -u | head -40
+    [ ! -f "$COPY/tests.xml" ] || sed -n '/<test-case .*result="Failed"/,/<\/test-case>/p' "$COPY/tests.xml" | grep -v property | head -60
+  } >&2 || true
+  return 1
+}
+
+run_tests() {
+  local MODE=$1 COPY="$COPIES-$1"
+  rm -f "$COPY/tests.xml"
+  run "$COPY" "${@:2}" -runTests -testPlatform "$MODE" -testResults "$COPY/tests.xml" || return 1
+  local COUNTS
+  COUNTS=$(sed -n 's/.*<test-run .* total="\([0-9]*\)" passed="\([0-9]*\)".*/\2 sur \1/p' "$COPY/tests.xml")
+  [ -n "$COUNTS" ] && [ "${COUNTS%% *}" -gt 0 ] || { echo "✗ $MODE : aucun test lancé" >&2; return 1; }
+  echo "✔ $MODE : $COUNTS tests réussis"
+}
+
+synchronize "$COPIES-EditMode"
+synchronize "$COPIES-PlayMode"
+
+run_tests EditMode -nographics & EDIT=$!
+run_tests PlayMode & PLAY=$!
+FAILED=0
+wait "$EDIT" || FAILED=1
+wait "$PLAY" || FAILED=1
+[ "$FAILED" -eq 0 ] || exit 1
 
 # Unity crée les .meta manquants dans la copie : on les rapporte dans le projet.
-(cd "$COPY" && find Assets -name '*.meta' -print0) | while IFS= read -r -d '' META; do
-  [ -e "$META" ] || cp "$COPY/$META" "$META"
+(cd "$COPIES-EditMode" && find Assets -name '*.meta' -print0) | while IFS= read -r -d '' META; do
+  [ -e "$META" ] || cp "$COPIES-EditMode/$META" "$META"
 done
 
 if [ $# -gt 0 ]; then
-  run -quit -executeMethod Veilleurs.Editor.PocBuilder.Build -sortie "$1"
+  run "$COPIES-EditMode" -nographics -quit -executeMethod Veilleurs.Editor.PocBuilder.Build -sortie "$1"
   echo "✔ Application : $1"
 fi

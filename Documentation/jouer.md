@@ -1,0 +1,29 @@
+# Jouer au POC
+
+## Lancer
+- **Dans Unity :** ouvrir `Assets/Veilleurs/Scenes/Poc.unity`, puis Play. Afficher la vue Game en 16:10 ou en 16:9.
+- **En application Mac :** `scripts/verifier-unity.sh Builds/VeilleursAether.app`, puis ouvrir l'application.
+
+Tu contrôles les quatre héros. La partie s'enregistre après chaque action : « Menu », puis « Reprendre la partie ».
+
+## Un tour
+1. Choisir un héros à gauche.
+2. Toucher une région : son contenu s'affiche à droite.
+3. Choisir une action à droite. Seules les actions possibles sont proposées.
+
+La nuit tombe quand la journée des quatre héros est terminée.
+
+## Lire la carte
+| Signe | Sens |
+|---|---|
+| Rond coloré | Un héros, avec son initiale |
+| Carré rouge | Une créature |
+| Carré jaune | Un objet |
+| ? | Un brouillard : il se dissipe quand un héros s'y arrête |
+| 2 | Une route abîmée : 2 Cycles pour entrer |
+
+## À observer en jouant
+- Sait-on toujours quoi faire ensuite ?
+- Les combats laissent-ils un vrai choix, ou suffit-il de venir à quatre ?
+- Intercepter le second Rampant et faire le détour par le Désert des Échos sont-ils tentants ?
+- La Rouille met-elle la pression ?

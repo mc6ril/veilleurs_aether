@@ -1,0 +1,64 @@
+.page, .voile { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.page { background-color: rgb(20, 24, 31); color: rgb(226, 230, 236); font-size: 15px; }
+.voile { background-color: rgba(8, 10, 14, 0.75); align-items: center; justify-content: center; }
+.fenetre { width: 560px; padding: 28px; background-color: rgb(33, 39, 49); border-radius: 10px; color: rgb(226, 230, 236); font-size: 16px; }
+.titre { font-size: 26px; -unity-font-style: bold; margin-bottom: 12px; white-space: normal; }
+.sous-titre { font-size: 17px; -unity-font-style: bold; margin-top: 6px; margin-bottom: 6px; color: rgb(140, 205, 215); }
+.texte { white-space: normal; margin-bottom: 4px; }
+.discret { white-space: normal; font-size: 13px; color: rgb(164, 173, 186); }
+.objets { white-space: normal; color: rgb(240, 205, 120); }
+.alerte { white-space: normal; color: rgb(245, 140, 110); }
+
+.bandeau { flex-direction: row; align-items: center; height: 54px; flex-shrink: 0; padding-left: 14px; padding-right: 14px; background-color: rgb(28, 33, 42); }
+.etat { font-size: 18px; -unity-font-style: bold; margin-right: 18px; }
+.objectif { flex-grow: 1; flex-shrink: 1; white-space: normal; font-size: 16px; color: rgb(240, 205, 120); }
+.rouille { width: 150px; height: 14px; margin-right: 24px; background-color: rgb(56, 63, 75); border-radius: 7px; overflow: hidden; }
+.rouille-pleine { height: 14px; background-color: rgb(205, 98, 54); }
+
+.corps { flex-grow: 1; flex-shrink: 1; flex-direction: row; }
+.colonne { width: 270px; flex-shrink: 0; padding: 10px; background-color: rgb(25, 30, 38); }
+.centre { flex-grow: 1; flex-shrink: 1; }
+.cadre { min-height: 90px; padding: 10px; background-color: rgb(33, 39, 49); border-radius: 6px; margin-bottom: 8px; }
+.commandes { flex-grow: 1; flex-shrink: 1; min-height: 200px; }
+.journal { height: 210px; flex-shrink: 0; }
+.ligne-journal { white-space: normal; font-size: 13px; margin-bottom: 2px; color: rgb(196, 203, 213); }
+
+.bouton { min-height: 34px; margin: 0 0 6px 0; padding: 6px 10px; white-space: normal; border-width: 0; border-radius: 6px; font-size: 15px; background-color: rgb(43, 96, 112); color: rgb(240, 244, 248); }
+.bouton:hover { background-color: rgb(56, 120, 139); }
+.bouton:focus { border-width: 2px; border-color: rgb(240, 205, 120); }
+.bouton:disabled { opacity: 0.45; }
+
+.carte { position: absolute; left: 60px; top: 45px; right: 60px; bottom: 45px; }
+.couche { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.ancre { position: absolute; width: 130px; height: 100px; margin-left: -65px; margin-top: -50px; align-items: center; justify-content: center; }
+.region { width: 30px; height: 30px; margin: 0; padding: 0; border-radius: 15px; border-width: 2px; border-color: rgb(120, 134, 152); background-color: rgb(60, 69, 83); color: rgb(226, 230, 236); font-size: 13px; }
+.region:hover { background-color: rgb(90, 104, 124); }
+.lieu { width: 42px; height: 42px; border-radius: 21px; background-color: rgb(54, 88, 101); border-color: rgb(140, 205, 215); font-size: 18px; }
+.brouillard { background-color: rgb(134, 138, 150); color: rgb(20, 24, 31); -unity-font-style: bold; }
+.choisie { border-color: rgb(240, 205, 120); border-width: 4px; }
+.nom-region { position: absolute; top: 66px; font-size: 12px; color: rgb(164, 173, 186); -unity-text-align: upper-center; }
+.nom-lieu { top: 73px; font-size: 14px; -unity-font-style: bold; color: rgb(226, 230, 236); }
+.jetons { position: absolute; top: 4px; flex-direction: row; justify-content: center; }
+.jeton { width: 24px; height: 24px; margin: 1px; border-radius: 12px; font-size: 13px; -unity-font-style: bold; -unity-text-align: middle-center; color: rgb(16, 19, 25); }
+.creature { border-radius: 3px; background-color: rgb(214, 82, 70); color: rgb(255, 255, 255); }
+.objet { border-radius: 6px; background-color: rgb(240, 205, 120); }
+.heros-lame { background-color: rgb(238, 148, 132); }
+.heros-archere { background-color: rgb(140, 206, 130); }
+.heros-tisseur { background-color: rgb(178, 160, 240); }
+.heros-forgeron { background-color: rgb(236, 180, 96); }
+
+.fiche { margin: 0 0 8px 0; padding: 8px 10px; align-items: stretch; -unity-text-align: upper-left; border-width: 0 0 0 6px; border-radius: 6px; background-color: rgb(33, 39, 49); color: rgb(226, 230, 236); }
+.fiche:hover { background-color: rgb(43, 51, 64); }
+.choisi { background-color: rgb(50, 60, 76); }
+.termine { opacity: 0.6; }
+.nom-heros { font-size: 16px; -unity-font-style: bold; }
+.bord-lame { border-left-color: rgb(238, 148, 132); }
+.bord-archere { border-left-color: rgb(140, 206, 130); }
+.bord-tisseur { border-left-color: rgb(178, 160, 240); }
+.bord-forgeron { border-left-color: rgb(236, 180, 96); }
+
+.combat { position: absolute; left: 20px; right: 20px; bottom: 16px; padding: 14px; background-color: rgb(33, 39, 49); border-width: 2px; border-color: rgb(214, 82, 70); border-radius: 8px; }
+.ligne { flex-direction: row; align-items: center; margin-bottom: 4px; }
+.nom-jet { width: 330px; }
+.de { width: 30px; height: 30px; margin-right: 6px; border-radius: 5px; background-color: rgb(235, 238, 242); color: rgb(20, 24, 31); font-size: 17px; -unity-font-style: bold; -unity-text-align: middle-center; }
+.statut { font-size: 17px; -unity-font-style: bold; margin-top: 4px; }

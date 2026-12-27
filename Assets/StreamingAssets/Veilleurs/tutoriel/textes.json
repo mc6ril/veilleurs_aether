@@ -1,6 +1,6 @@
 {
   "title": "La Première Lueur",
-  "introduction": "Le Cœur-Citadelle s'éteint. Quatre Veilleurs partent chercher de quoi le rallumer avant que la Rouille n'atteigne ses murs.",
+  "introduction": "Le Cœur-Citadelle s'éteint. Quatre Veilleurs partent chercher de quoi le rallumer avant que la Rouille n'atteigne ses murs.\n\nChoisissez un héros à gauche, touchez une région, puis « Aller » à droite. Sur la carte, « ? » signale un brouillard et « 2 » une route abîmée, qui coûte 2 Cycles.",
   "victory": "La Relique retrouve sa place et le Cœur-Citadelle s'illumine. Au loin, dans les Gouffres Corrompus, quelque chose d'immense ouvre les yeux.",
   "defeat": "La Rouille a atteint le Cœur-Citadelle. Sa lumière s'éteint.",
   "heroes": {
