@@ -87,7 +87,9 @@
 .nom-lieu { top: 118px; font-size: 14px; color: rgb(240, 222, 178); background-color: rgba(8, 11, 16, 0.82); }
 .nom-citadelle { top: 130px; }
 .jetons { position: absolute; bottom: 64px; flex-direction: row; justify-content: center; align-items: flex-end; }
-.pion { width: 35px; height: 60px; margin: 0 -5px; -unity-background-scale-mode: scale-to-fit; }
+.jetons-lieu { bottom: 48px; }
+.pion { width: 52px; height: 92px; margin: 0 -7px; -unity-background-scale-mode: scale-to-fit; }
+.pion-choisi { width: 64px; height: 113px; }
 .heros-lame { background-image: url("../Art/Heroes/pion-lame.png"); }
 .heros-archere { background-image: url("../Art/Heroes/pion-archere.png"); }
 .heros-tisseur { background-image: url("../Art/Heroes/pion-tisseur.png"); }

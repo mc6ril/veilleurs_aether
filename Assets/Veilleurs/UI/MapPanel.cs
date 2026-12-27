@@ -153,11 +153,13 @@ namespace Veilleurs.UI
         private VisualElement CreateTokens(RegionView region)
         {
             VisualElement tokens = Build.Box("jetons");
+            tokens.EnableInClassList("jetons-lieu", region.IsPlace);
             tokens.pickingMode = PickingMode.Ignore;
             foreach (TokenView hero in region.Heroes)
             {
                 VisualElement pawn = Build.Box("pion");
                 pawn.AddToClassList("heros-" + hero.Id);
+                pawn.EnableInClassList("pion-choisi", _view.Heroes.Any(candidate => candidate.IsSelected && candidate.Id == hero.Id));
                 pawn.pickingMode = PickingMode.Ignore;
                 tokens.Add(pawn);
             }
