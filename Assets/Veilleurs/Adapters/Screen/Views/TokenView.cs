@@ -1,4 +1,4 @@
 namespace Veilleurs.Adapters
 {
-    public sealed record TokenView(string Id, string Initial, string Name);
+    public sealed record TokenView(string Id, string Initial, string Name, string CommandId);
 }

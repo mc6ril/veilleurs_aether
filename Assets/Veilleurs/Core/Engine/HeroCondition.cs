@@ -4,16 +4,12 @@ namespace Veilleurs.Core
 {
     internal sealed class HeroCondition
     {
-        public const int CyclesPerDay = 6;
         public const int StartingWillpower = 7;
         public const int StartingForce = 2;
 
         private const int MaximumWillpower = 20;
-        private const int FullDiceWillpower = 7;
         private const int WillpowerAfterFall = 3;
         private const int MinimumForce = 1;
-        private const int OvertimePerDay = 3;
-        private const int OvertimeWillpowerCost = 2;
 
         private readonly GameContext _context;
 
@@ -24,18 +20,16 @@ namespace Veilleurs.Core
 
         public bool CanPay(HeroState hero, int cycles)
         {
-            int overtime = Math.Max(0, cycles - hero.Cycles);
-            return hero.OvertimeUsed + overtime <= OvertimePerDay
-                && hero.Willpower > overtime * OvertimeWillpowerCost;
+            return HeroCycles.CanPay(hero, cycles);
         }
 
         public void Pay(HeroState hero, int cycles)
         {
-            int overtime = Math.Max(0, cycles - hero.Cycles);
+            int overtime = HeroCycles.OvertimeFor(hero, cycles);
             hero.Cycles -= cycles - overtime;
             hero.OvertimeUsed += overtime;
             _context.Emit(new CyclesSpent(hero.Id, cycles - overtime, overtime));
-            ChangeWillpower(hero, -overtime * OvertimeWillpowerCost);
+            ChangeWillpower(hero, -overtime * HeroCycles.OvertimeWillpowerCost);
         }
 
         public void ChangeWillpower(HeroState hero, int delta)
@@ -53,8 +47,7 @@ namespace Veilleurs.Core
 
         public int DiceCount(HeroState hero)
         {
-            int dice = _context.DefinitionOf(hero).Dice;
-            return hero.Willpower < FullDiceWillpower ? Math.Max(1, dice - 1) : dice;
+            return HeroDiceCount.Of(_context.DefinitionOf(hero), hero.Willpower);
         }
 
         public void ChangeForce(HeroState hero, int delta)
@@ -85,7 +78,7 @@ namespace Veilleurs.Core
 
         public void StartDay(HeroState hero)
         {
-            hero.Cycles = CyclesPerDay;
+            hero.Cycles = HeroCycles.PerDay;
             hero.OvertimeUsed = 0;
             hero.DayEnded = false;
         }

@@ -48,6 +48,12 @@ namespace Veilleurs.Adapters.Tests
             if (action is MoveHero move)
             {
                 _screen.SelectRegion(move.RegionId);
+                if (_screen.View.Commands.Any(command => command.Id == CommandIds.Move))
+                {
+                    Press(CommandIds.Move);
+                }
+
+                return;
             }
 
             Press(IdOf(action));
@@ -68,8 +74,6 @@ namespace Veilleurs.Adapters.Tests
         {
             switch (action)
             {
-                case MoveHero _:
-                    return CommandIds.Move;
                 case EndDay _:
                     return CommandIds.EndDay;
                 case PickItem pick:

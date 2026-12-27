@@ -10,11 +10,13 @@ namespace Veilleurs.Adapters
 
         private readonly GameData _data;
         private readonly GameNames _names;
+        private readonly MovePlanner _planner;
 
         public MapPresenter(GameData data, GameNames names)
         {
             _data = data;
             _names = names;
+            _planner = new MovePlanner(new RegionGraph(data.Definition.Regions));
             Dictionary<string, RegionLayout> layout = data.Layout.ToDictionary(region => region.Id);
             Links = data.Definition.Regions
                 .SelectMany(region => region.Neighbors.Where(other => string.CompareOrdinal(region.Id, other) < 0).Select(other => (region.Id, other)))
@@ -24,7 +26,7 @@ namespace Veilleurs.Adapters
 
         public IReadOnlyList<LinkView> Links { get; }
 
-        public IReadOnlyList<RegionView> Regions(GameState state, string selectedRegionId)
+        public IReadOnlyList<RegionView> Regions(GameState state, HeroState mover, string pendingRegionId, ISet<string> commandIds)
         {
             Dictionary<string, int> costs = _data.Definition.Regions.ToDictionary(region => region.Id, region => region.EntryCost);
             return _data.Layout.Select(region => new RegionView(
@@ -34,21 +36,34 @@ namespace Veilleurs.Adapters
                 region.Y,
                 region.IsPlace,
                 costs[region.Id],
+                Details(state, region.Id),
+                ToView(mover, region.Id),
                 state.Fogs.Contains(region.Id),
-                region.Id == selectedRegionId,
-                state.Heroes.Where(hero => hero.RegionId == region.Id).Select(hero => Token(hero.Id, _names.Hero(hero.Id))).ToList(),
-                state.Creatures.Where(creature => creature.RegionId == region.Id).Select(creature => Token(creature.DefinitionId, _names.Creature(creature.DefinitionId))).ToList(),
-                state.Items.Where(item => item.RegionId == region.Id).Select(item => Token(item.ItemId, _names.Item(item.ItemId))).ToList())).ToList();
+                region.Id == pendingRegionId,
+                state.Heroes.Where(hero => hero.RegionId == region.Id).Select(hero => Token(hero.Id, _names.Hero(hero.Id), null)).ToList(),
+                state.Creatures.Where(creature => creature.RegionId == region.Id).Select(creature => Token(creature.DefinitionId, _names.Creature(creature.DefinitionId), Offered(CommandIds.Attack(creature.Key), commandIds))).ToList(),
+                state.Items.Where(item => item.RegionId == region.Id).Select(item => Token(item.ItemId, _names.Item(item.ItemId), item.RegionId == mover?.RegionId ? Offered(CommandIds.Pick(item.ItemId), commandIds) : null)).ToList())).ToList();
         }
 
-        public string Details(GameState state, string regionId)
+        private static string Offered(string commandId, ISet<string> commandIds)
         {
-            if (regionId == null)
+            return commandIds.Contains(commandId) ? commandId : null;
+        }
+
+        private MoveView ToView(HeroState mover, string regionId)
+        {
+            if (mover == null || mover.RegionId == regionId)
             {
-                return "Touchez une région pour voir ce qu'elle contient.";
+                return null;
             }
 
-            List<string> lines = new List<string> { _names.Region(regionId) };
+            MovePlan plan = _planner.Plan(mover, regionId);
+            return plan.IsPossible ? new MoveView(plan.Cycles, plan.Overtime, plan.WillpowerCost, plan.Arrives, plan.Steps) : null;
+        }
+
+        private string Details(GameState state, string regionId)
+        {
+            List<string> lines = new List<string>();
             int cost = _data.Definition.Regions.Single(region => region.Id == regionId).EntryCost;
             if (cost > 1)
             {
@@ -65,16 +80,16 @@ namespace Veilleurs.Adapters
             return string.Join("\n", lines);
         }
 
-        private static TokenView Token(string id, string name)
+        private static TokenView Token(string id, string name, string commandId)
         {
-            return new TokenView(id, name.Split(' ', '\'').First(word => !Articles.Contains(word)).Substring(0, 1), name);
+            return new TokenView(id, name.Split(' ', '\'').First(word => !Articles.Contains(word)).Substring(0, 1), name, commandId);
         }
 
         private string Describe(CreatureState creature)
         {
             CreatureDefinition definition = _data.Definition.Creatures.Single(candidate => candidate.Id == creature.DefinitionId);
             string movement = creature.Immobile ? "ne bouge pas" : "avance chaque nuit";
-            return $"{_names.Creature(definition.Id)} : {definition.Dice}d{definition.Sides}, force {definition.Force}, "
+            return $"{_names.Creature(definition.Id)} : {definition.Dice} dés à {definition.Sides} faces, force {definition.Force}, "
                 + $"volonté {creature.Willpower}/{definition.Willpower}, récompense {definition.Reward}, {movement}.";
         }
     }

@@ -1,0 +1,24 @@
+using UnityEngine.UIElements;
+using Veilleurs.Adapters;
+
+namespace Veilleurs.UI
+{
+    internal sealed class RustTrack
+    {
+        public VisualElement Root { get; } = Build.Box("piste-rouille");
+
+        public void Show(GameView view)
+        {
+            Root.Clear();
+            Root.Add(Build.Text("Rouille", "titre-piste"));
+            for (int level = view.RustLimit; level >= 0; level--)
+            {
+                VisualElement cell = Build.Text(level == view.RustLimit ? "Fin" : level.ToString(), "cran");
+                cell.EnableInClassList("cran-fatal", level == view.RustLimit);
+                cell.EnableInClassList("cran-atteint", level < view.Rust);
+                cell.EnableInClassList("cran-actuel", level == view.Rust);
+                Root.Add(cell);
+            }
+        }
+    }
+}

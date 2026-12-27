@@ -9,45 +9,95 @@ namespace Veilleurs.UI
 {
     internal sealed class MapPanel
     {
+        private static readonly Color RoadShadow = new Color(0.02f, 0.03f, 0.05f, 0.8f);
+        private static readonly Color Road = new Color(0.45f, 0.53f, 0.62f, 0.75f);
+        private static readonly Color Route = new Color(0.94f, 0.79f, 0.45f);
+        private static readonly Color CostlyRoute = new Color(0.93f, 0.45f, 0.32f);
+
         private readonly IGameScreen _screen;
+        private readonly Action<MoveView> _preview;
         private readonly VisualElement _roads;
         private readonly VisualElement _regions = Build.Box("couche");
-        private IReadOnlyList<LinkView> _links = Array.Empty<LinkView>();
+        private readonly VisualElement _card = Build.Box("fiche-region");
+        private GameView _view;
+        private MoveView _route;
+        private RegionView _described;
 
-        public MapPanel(IGameScreen screen)
+        public MapPanel(IGameScreen screen, Action<MoveView> preview)
         {
             _screen = screen;
+            _preview = preview;
             _roads = Build.Box("couche");
             _roads.generateVisualContent += DrawRoads;
-            Root = Build.Box("carte", _roads, _regions);
+            _regions.pickingMode = PickingMode.Ignore;
+            Root = Build.Box("carte", _roads, _regions, _card);
         }
 
         public VisualElement Root { get; }
 
         public void Show(GameView view)
         {
-            _links = view.Links;
-            _roads.MarkDirtyRepaint();
+            _view = view;
             _regions.Clear();
             foreach (RegionView region in view.Regions)
             {
                 _regions.Add(CreateRegion(region));
             }
+
+            Restore();
+        }
+
+        private static string CostOf(MoveView move)
+        {
+            if (!move.Arrives)
+            {
+                return $"Trop loin pour aujourd'hui : le héros s'arrête en chemin, après {move.Cycles} Cycle(s).";
+            }
+
+            return move.Overtime > 0
+                ? $"{move.Cycles + move.Overtime} Cycle(s), dont {move.Overtime} supplémentaire(s) : -{move.WillpowerCost} de volonté"
+                : $"{move.Cycles} Cycle(s)";
         }
 
         private void DrawRoads(MeshGenerationContext context)
         {
-            Rect area = _roads.contentRect;
             Painter2D painter = context.painter2D;
-            painter.lineWidth = 3;
-            painter.strokeColor = new Color(0.36f, 0.42f, 0.5f);
-            foreach (LinkView link in _links)
+            painter.lineCap = LineCap.Round;
+            foreach (LinkView link in _view.Links)
             {
-                painter.BeginPath();
-                painter.MoveTo(new Vector2(area.width * link.FromX / 100f, area.height * link.FromY / 100f));
-                painter.LineTo(new Vector2(area.width * link.ToX / 100f, area.height * link.ToY / 100f));
-                painter.Stroke();
+                Draw(painter, RoadShadow, 11, new Vector2(link.FromX, link.FromY), new Vector2(link.ToX, link.ToY));
             }
+
+            foreach (LinkView link in _view.Links)
+            {
+                Draw(painter, Road, 4, new Vector2(link.FromX, link.FromY), new Vector2(link.ToX, link.ToY));
+            }
+
+            HeroView hero = _view.Heroes.First(candidate => candidate.IsSelected);
+            Vector2 from = PositionOf(hero.RegionId);
+            foreach (string step in _route?.Steps ?? Array.Empty<string>())
+            {
+                Vector2 to = PositionOf(step);
+                Draw(painter, _route.NeedsConfirmation ? CostlyRoute : Route, 7, from, to);
+                from = to;
+            }
+        }
+
+        private void Draw(Painter2D painter, Color color, float width, Vector2 from, Vector2 to)
+        {
+            Vector2 scale = _roads.contentRect.size / 100f;
+            painter.strokeColor = color;
+            painter.lineWidth = width;
+            painter.BeginPath();
+            painter.MoveTo(from * scale);
+            painter.LineTo(to * scale);
+            painter.Stroke();
+        }
+
+        private Vector2 PositionOf(string regionId)
+        {
+            RegionView region = _view.Regions.First(candidate => candidate.Id == regionId);
+            return new Vector2(region.X, region.Y);
         }
 
         private VisualElement CreateRegion(RegionView region)
@@ -55,63 +105,173 @@ namespace Veilleurs.UI
             Button spot = new Button(() => _screen.SelectRegion(region.Id)) { name = "region-" + region.Id };
             spot.AddToClassList("region");
             spot.EnableInClassList("lieu", region.IsPlace);
-            spot.EnableInClassList("brouillard", region.HasFog);
-            spot.EnableInClassList("choisie", region.IsSelected);
-            spot.text = Symbol(region);
+            spot.AddToClassList("lieu-" + region.Id);
+            spot.EnableInClassList("abimee", region.EntryCost > 1);
+            spot.EnableInClassList("a-portee", region.Move != null && !region.Move.NeedsConfirmation);
+            spot.EnableInClassList("a-portee-chere", region.Move != null && region.Move.Arrives && region.Move.NeedsConfirmation);
+            WatchPointer(spot, region);
+            if (region.HasFog)
+            {
+                spot.Add(Build.Text("?", "brouillard"));
+            }
 
+            Label caption = Build.Text(region.Name, "nom-region");
+            caption.EnableInClassList("nom-lieu", region.IsPlace);
+            caption.EnableInClassList("nom-citadelle", region.Id == "citadelle");
+            caption.pickingMode = PickingMode.Ignore;
+            VisualElement anchor = Build.Box("ancre", spot, caption, CreateTokens(region));
+            anchor.pickingMode = PickingMode.Ignore;
+            anchor.style.left = Length.Percent(region.X);
+            anchor.style.top = Length.Percent(region.Y);
+            if (region.Move != null && region.Move.Arrives)
+            {
+                anchor.Add(CreateCost(region));
+            }
+
+            return anchor;
+        }
+
+        private static Label CreateCost(RegionView region)
+        {
+            Label cost = Build.Text((region.Move.Cycles + region.Move.Overtime).ToString(), "cout");
+            cost.EnableInClassList("cout-lieu", region.IsPlace);
+            cost.EnableInClassList("cout-cher", region.Move.NeedsConfirmation);
+            cost.pickingMode = PickingMode.Ignore;
+            return cost;
+        }
+
+        private VisualElement CreateTokens(RegionView region)
+        {
             VisualElement tokens = Build.Box("jetons");
             tokens.pickingMode = PickingMode.Ignore;
             foreach (TokenView hero in region.Heroes)
             {
-                tokens.Add(Pawn("heros-" + hero.Id));
+                VisualElement pawn = Build.Box("pion");
+                pawn.AddToClassList("heros-" + hero.Id);
+                pawn.pickingMode = PickingMode.Ignore;
+                tokens.Add(pawn);
             }
 
             foreach (TokenView creature in region.Creatures)
             {
-                VisualElement pawn = Pawn("creature-" + creature.Id);
+                VisualElement pawn = CreateToken(creature, region, "Attaquer");
                 pawn.AddToClassList("creature");
+                pawn.AddToClassList("creature-" + creature.Id);
                 tokens.Add(pawn);
             }
 
             foreach (TokenView item in region.Items)
             {
-                tokens.Add(Token(item));
+                VisualElement token = CreateToken(item, region, "Ramasser");
+                token.AddToClassList("objet");
+                token.Add(Build.Text(item.Initial, "initiale"));
+                tokens.Add(token);
             }
 
-            Label caption = Build.Text(region.Name, "nom-region");
-            caption.EnableInClassList("nom-lieu", region.IsPlace);
-            VisualElement anchor = Build.Box("ancre", tokens, spot, caption);
-            anchor.pickingMode = PickingMode.Ignore;
-            anchor.style.left = Length.Percent(region.X);
-            anchor.style.top = Length.Percent(region.Y);
-            return anchor;
+            return tokens;
         }
 
-        private static string Symbol(RegionView region)
+        private VisualElement CreateToken(TokenView token, RegionView region, string action)
         {
-            if (region.HasFog)
+            if (token.CommandId == null)
             {
-                return "?";
+                VisualElement idle = new VisualElement();
+                idle.pickingMode = PickingMode.Ignore;
+                return idle;
             }
 
-            return region.EntryCost > 1 ? region.EntryCost.ToString() : string.Empty;
-        }
-
-        private static VisualElement Pawn(string className)
-        {
-            VisualElement pawn = Build.Box("pion");
-            pawn.AddToClassList(className);
-            pawn.pickingMode = PickingMode.Ignore;
-            return pawn;
-        }
-
-        private static Label Token(TokenView token)
-        {
-            Label label = Build.Text(token.Initial, "jeton");
-            label.AddToClassList("objet");
-            label.tooltip = token.Name;
+            Button button = new Button(() => _screen.Press(token.CommandId)) { name = token.CommandId };
+            button.AddToClassList("jeton-actif");
+            Label label = Build.Text(action, "etiquette-action");
             label.pickingMode = PickingMode.Ignore;
-            return label;
+            button.Add(label);
+            WatchPointer(button, region);
+            return button;
+        }
+
+        private void WatchPointer(VisualElement element, RegionView region)
+        {
+            element.RegisterCallback<PointerEnterEvent>(_ => Describe(region));
+            element.RegisterCallback<PointerLeaveEvent>(_ => Restore());
+        }
+
+        private void Restore()
+        {
+            RegionView pending = _view.Regions.FirstOrDefault(region => region.IsAwaitingConfirmation);
+            if (pending == null)
+            {
+                Leave();
+            }
+            else
+            {
+                Describe(pending);
+            }
+        }
+
+        private void Leave()
+        {
+            _described = null;
+            _card.style.display = DisplayStyle.None;
+            Trace(null);
+        }
+
+        private void Trace(MoveView route)
+        {
+            _route = route;
+            _roads.MarkDirtyRepaint();
+            _preview(route);
+        }
+
+        private void Describe(RegionView region)
+        {
+            if (ReferenceEquals(region, _described))
+            {
+                return;
+            }
+
+            _described = region;
+            Trace(region.Move);
+            _card.Clear();
+            _card.Add(Build.Text(region.Name, "nom-fiche"));
+            if (region.Details.Length > 0)
+            {
+                _card.Add(Build.Text(region.Details, "texte"));
+            }
+
+            if (region.Move != null)
+            {
+                Label cost = Build.Text(CostOf(region.Move), "cout-fiche");
+                cost.EnableInClassList("cout-fiche-cher", region.Move.NeedsConfirmation);
+                _card.Add(cost);
+            }
+
+            if (region.IsAwaitingConfirmation)
+            {
+                _card.Add(Build.Box("ligne", _view.Commands
+                    .Where(command => command.Id == CommandIds.Move || command.Id == CommandIds.CancelMove)
+                    .Select(CreateAnswer).ToArray()));
+            }
+
+            Place(region);
+        }
+
+        private Button CreateAnswer(CommandView command)
+        {
+            Button button = Build.Button(command.Id, command.Label, () => _screen.Press(command.Id));
+            button.EnableInClassList("bouton-discret", command.Id == CommandIds.CancelMove);
+            return button;
+        }
+
+        private void Place(RegionView region)
+        {
+            bool isRight = region.X > 55;
+            bool isLow = region.Y > 60;
+            _card.style.display = _card.childCount > 1 ? DisplayStyle.Flex : DisplayStyle.None;
+            _card.pickingMode = region.IsAwaitingConfirmation ? PickingMode.Position : PickingMode.Ignore;
+            _card.style.left = isRight ? StyleKeyword.Auto : Length.Percent(region.X);
+            _card.style.right = isRight ? Length.Percent(100 - region.X) : StyleKeyword.Auto;
+            _card.style.top = isLow ? StyleKeyword.Auto : Length.Percent(region.Y);
+            _card.style.bottom = isLow ? Length.Percent(100 - region.Y) : StyleKeyword.Auto;
         }
     }
 }

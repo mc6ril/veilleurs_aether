@@ -25,6 +25,7 @@ namespace Veilleurs.UI
                 "nouvelle-partie",
                 launcher.CanResume ? "Nouvelle partie (remplace la partie en cours)" : "Nouvelle partie",
                 () => open(launcher.NewGame())));
+            root.Add(Build.Box("accueil", Build.Box("combat-fond")));
             root.Add(Build.Box("voile", panel));
         }
     }

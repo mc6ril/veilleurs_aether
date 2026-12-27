@@ -10,9 +10,10 @@ namespace Veilleurs.Adapters
         string RegionName,
         int Willpower,
         int Force,
+        int Dice,
         int Cycles,
         int OvertimeUsed,
         bool DayEnded,
         bool IsSelected,
-        IReadOnlyList<string> Items);
+        IReadOnlyList<ItemView> Items);
 }

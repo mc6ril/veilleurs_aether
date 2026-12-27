@@ -19,6 +19,7 @@ namespace Veilleurs.Core
         ItemNotHere,
         ItemNotCarried,
         HeroNotHere,
-        DieTooHigh
+        DieTooHigh,
+        NothingToUndo
     }
 }

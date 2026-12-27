@@ -31,18 +31,66 @@ namespace Veilleurs.Adapters.Tests
         }
 
         [Test]
-        public void Choosing_a_region_offers_to_go_there()
+        public void Choosing_a_region_moves_the_hero_at_once()
         {
             _player.ReadEverything();
-            Assert.That(CommandIdsShown(), Does.Not.Contain(CommandIds.Move));
 
             _screen.SelectHero("archere");
             _screen.SelectRegion("allee");
-            _player.Press(CommandIds.Move);
 
             Assert.That(HeroShown("archere").RegionId, Is.EqualTo("allee"));
             Assert.That(HeroShown("archere").Cycles, Is.EqualTo(5));
             Assert.That(_store.State, Is.Not.Null);
+        }
+
+        [Test]
+        public void R4_3_A_move_that_does_not_arrive_must_be_confirmed()
+        {
+            _player.ReadEverything();
+            _screen.SelectHero("lame");
+            _screen.SelectRegion("allee");
+            _screen.SelectHero("lame");
+
+            _screen.SelectRegion("ravin");
+            _player.Press(CommandIds.CancelMove);
+            Assert.That(HeroShown("lame").RegionId, Is.EqualTo("allee"));
+            Assert.That(CommandIdsShown(), Does.Not.Contain(CommandIds.Move));
+
+            _screen.SelectRegion("ravin");
+            _player.Press(CommandIds.Move);
+            Assert.That(HeroShown("lame").RegionId, Is.EqualTo("plateaux"));
+        }
+
+        [Test]
+        public void R4_7_A_move_can_be_undone()
+        {
+            _player.ReadEverything();
+            _screen.SelectHero("lame");
+            _screen.SelectRegion("foret");
+            _screen.SelectHero("archere");
+
+            _player.Press(CommandIds.UndoMove);
+
+            Assert.That(HeroShown("lame").RegionId, Is.EqualTo("citadelle"));
+            Assert.That(HeroShown("lame").Cycles, Is.EqualTo(6));
+            Assert.That(HeroShown("lame").IsSelected, Is.True);
+            Assert.That(CommandIdsShown(), Does.Not.Contain(CommandIds.UndoMove));
+        }
+
+        [Test]
+        public void R3_3_A_move_that_costs_willpower_must_be_confirmed()
+        {
+            GameState state = Game.Create(_data.Definition, new[] { "joueur-1" }, new SeededDice(1)).Snapshot();
+            state.Heroes.Single(hero => hero.Id == "lame").Cycles = 0;
+            IGameScreen screen = new GameLauncher(_data, new MemorySaveStore { State = state }, () => 1).Resume();
+            screen.SelectHero("lame");
+
+            screen.SelectRegion("sentier");
+
+            Assert.That(screen.View.Regions.Single(region => region.Id == "sentier").Move.WillpowerCost, Is.EqualTo(2));
+            Assert.That(screen.View.Heroes.Single(hero => hero.Id == "lame").Willpower, Is.EqualTo(7));
+            screen.Press(CommandIds.Move);
+            Assert.That(screen.View.Heroes.Single(hero => hero.Id == "lame").Willpower, Is.EqualTo(5));
         }
 
         [Test]
@@ -75,14 +123,14 @@ namespace Veilleurs.Adapters.Tests
         }
 
         [Test]
-        public void A_fight_won_in_one_round_stays_on_screen_until_closed()
+        public void A_fight_won_in_one_round_stays_on_screen_until_the_reward_is_shared()
         {
             _player.ReadEverything();
-            PlayUntil(view => view.Fight != null && view.Fight.IsOver && !view.Commands.Any(command => command.Id == CommandIds.ConfirmShare));
+            PlayUntil(view => view.Fight != null && view.Fight.IsOver);
 
             Assert.That(_screen.View.Fight.Fighters, Is.Not.Empty);
             Assert.That(_screen.View.Fight.CreatureDice, Is.Not.Empty);
-            _player.Press(CommandIds.CloseFight);
+            _player.Press(CommandIds.ConfirmShare);
 
             Assert.That(_screen.View.Fight, Is.Null);
         }

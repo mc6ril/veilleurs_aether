@@ -7,22 +7,28 @@
 Tu contrôles les quatre héros. La partie s'enregistre après chaque action : « Menu », puis « Reprendre la partie ».
 
 ## Un tour
-1. Choisir un héros à gauche.
-2. Toucher une région : son contenu s'affiche à droite.
-3. Choisir une action à droite. Seules les actions possibles sont proposées.
+1. Choisir un héros à gauche. Les régions à sa portée s'éclairent, avec leur coût en Cycles.
+2. Toucher une région : il y va. Toucher « Attaquer » ou « Ramasser » : il le fait.
+3. « Annuler le déplacement » le ramène, tant que le trajet n'a rien révélé et qu'aucune autre action n'a suivi.
+
+Une confirmation n'est demandée que si le trajet coûte de la volonté ou s'arrête en chemin. Survoler une région montre son contenu et le trajet. Toucher un objet porté permet de le donner ou de le déposer.
 
 Un combat s'ouvre sur son propre écran : chaque héros répond dans sa rangée. Le dé retenu reste vif, les autres sont estompés. Un dé bordé d'or peut être retourné par le Tisseur : le toucher.
 
 La nuit tombe quand la journée des quatre héros est terminée.
 
-## Lire la carte
+## Lire le plateau
 | Signe | Sens |
 |---|---|
+| Piste du haut | La journée de chaque héros, de l'aube à la nuit. Les cases rouges coûtent de la volonté |
+| Piste de droite | La Rouille : à « Fin », la partie est perdue |
+| Trait sur la barre de volonté | En dessous, le héros lance un dé de moins |
+| Numéro sur une région | Son coût pour le héros choisi. Orange : il coûte aussi de la volonté |
 | Pion sur socle | Un héros : épée bleue (Lame), flèche verte (Archère), cristal violet (Tisseur), marteau (Forgeron) |
 | Pion sur fond rouge | Une créature : araignée (Rampant), lance et bouclier (Sentinelle), géant au marteau (Colosse) |
-| Carré jaune | Un objet |
+| Rond doré | Un objet |
 | ? | Un brouillard : il se dissipe quand un héros s'y arrête |
-| 2 | Une route abîmée : 2 Cycles pour entrer |
+| Région brune | Une route abîmée : 2 Cycles pour entrer |
 
 ## À observer en jouant
 - Sait-on toujours quoi faire ensuite ?

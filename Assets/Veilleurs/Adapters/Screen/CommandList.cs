@@ -8,7 +8,6 @@ namespace Veilleurs.Adapters
     internal sealed class CommandList
     {
         private readonly GameNames _names;
-        private readonly RegionGraph _graph;
         private readonly ActionPreview _preview;
         private readonly RewardDraft _draft;
         private readonly Action<GameAction> _send;
@@ -17,14 +16,13 @@ namespace Veilleurs.Adapters
         public CommandList(GameDefinition definition, GameNames names, RewardDraft draft, Action<GameAction> send, Action refresh)
         {
             _names = names;
-            _graph = new RegionGraph(definition.Regions);
             _preview = new ActionPreview(definition);
             _draft = draft;
             _send = send;
             _refresh = refresh;
         }
 
-        public IEnumerable<Command> For(GameState state, string selectedHeroId, string selectedRegionId)
+        public IEnumerable<Command> For(GameState state, string selectedHeroId, string pendingRegionId)
         {
             if (state.Reward != null)
             {
@@ -33,7 +31,7 @@ namespace Veilleurs.Adapters
 
             return state.Fight != null
                 ? state.Fight.Awaited.SelectMany(heroId => ForFight(state, heroId)).Concat(ForEveryone(state))
-                : ForHero(state, state.Heroes.Single(hero => hero.Id == selectedHeroId), selectedRegionId);
+                : ForHero(state, state.Heroes.Single(hero => hero.Id == selectedHeroId), pendingRegionId);
         }
 
         private static string PlayerOf(GameState state, string heroId)
@@ -116,7 +114,7 @@ namespace Veilleurs.Adapters
             }
         }
 
-        private IEnumerable<Command> ForHero(GameState state, HeroState hero, string selectedRegionId)
+        private IEnumerable<Command> ForHero(GameState state, HeroState hero, string pendingRegionId)
         {
             string player = PlayerOf(state, hero.Id);
             List<(Command Command, GameAction Action)> candidates = new List<(Command, GameAction)>();
@@ -125,47 +123,39 @@ namespace Veilleurs.Adapters
                 candidates.Add((Sending(id, label, action), action));
             }
 
-            if (selectedRegionId != null && selectedRegionId != hero.RegionId)
+            if (pendingRegionId != null)
             {
-                Add(CommandIds.Move, MoveLabel(hero, selectedRegionId), new MoveHero(player, hero.Id, selectedRegionId));
+                Add(CommandIds.Move, "Y aller quand même", new MoveHero(player, hero.Id, pendingRegionId));
             }
 
             foreach (CreatureState creature in state.Creatures)
             {
-                Add(CommandIds.Attack(creature.Key), $"Attaquer : {_names.Creature(creature.DefinitionId)}", new StartFight(player, hero.Id, creature.Key));
+                Add(CommandIds.Attack(creature.Key), "Attaquer", new StartFight(player, hero.Id, creature.Key));
             }
 
             foreach (string itemId in state.Items.Select(item => item.ItemId).Distinct())
             {
-                Add(CommandIds.Pick(itemId), $"Ramasser : {_names.Item(itemId)}", new PickItem(player, hero.Id, itemId));
+                Add(CommandIds.Pick(itemId), "Ramasser", new PickItem(player, hero.Id, itemId));
             }
 
             foreach (string itemId in hero.Items.Distinct())
             {
                 foreach (HeroState other in state.Heroes)
                 {
-                    Add(CommandIds.Give(itemId, other.Id), $"Donner à {_names.Hero(other.Id)} : {_names.Item(itemId)}", new GiveItem(player, hero.Id, itemId, other.Id));
+                    Add(CommandIds.Give(itemId, other.Id), $"Donner à {_names.Hero(other.Id)}", new GiveItem(player, hero.Id, itemId, other.Id));
                 }
 
-                Add(CommandIds.Drop(itemId), $"Déposer : {_names.Item(itemId)}", new DropItem(player, hero.Id, itemId));
+                Add(CommandIds.Drop(itemId), "Déposer", new DropItem(player, hero.Id, itemId));
+            }
+
+            if (state.UndoableMoves.Count > 0)
+            {
+                string moved = state.UndoableMoves[state.UndoableMoves.Count - 1].Id;
+                Add(CommandIds.UndoMove, $"Annuler le déplacement : {_names.Hero(moved)}", new UndoMove(PlayerOf(state, moved), moved));
             }
 
             Add(CommandIds.EndDay, "Terminer sa journée", new EndDay(player, hero.Id));
             return candidates.Where(candidate => _preview.IsAllowed(state, candidate.Action)).Select(candidate => candidate.Command).ToList();
-        }
-
-        private string MoveLabel(HeroState hero, string regionId)
-        {
-            int cost = _graph.CheapestPath(hero.RegionId, regionId).Sum(_graph.EntryCost);
-            string name = _names.Region(regionId);
-            if (cost <= hero.Cycles)
-            {
-                return $"Aller : {name} ({cost} Cycle(s))";
-            }
-
-            return _graph.AreNeighbors(hero.RegionId, regionId)
-                ? $"Aller : {name} ({cost - hero.Cycles} Cycle(s) supplémentaire(s), {2 * (cost - hero.Cycles)} de volonté)"
-                : $"Avancer vers : {name} ({cost} Cycles, il n'arrivera pas aujourd'hui)";
         }
 
         private Command Sending(string id, string label, GameAction action)
