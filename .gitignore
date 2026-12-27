@@ -55,3 +55,8 @@ crashlytics-build.properties
 # OS
 .DS_Store
 Thumbs.db
+
+# Vérification du core et des adapters sans Unity
+!/dotnet/**/*.csproj
+/dotnet/**/bin/
+/dotnet/**/obj/

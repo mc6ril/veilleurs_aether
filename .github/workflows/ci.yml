@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main, main-dev]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: dotnet/global.json
+      # L'écran Unity n'est pas compilé ici : il faudrait une licence Unity en secret.
+      # scripts/verifier-unity.sh s'en charge sur l'ordinateur, avant la PR.
+      - name: Structure, format, compilation, tests et audit des dépendances
+        run: scripts/verifier.sh
