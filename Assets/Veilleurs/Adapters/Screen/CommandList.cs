@@ -32,7 +32,7 @@ namespace Veilleurs.Adapters
             }
 
             return state.Fight != null
-                ? state.Fight.Awaited.SelectMany(heroId => ForFight(state, heroId))
+                ? state.Fight.Awaited.SelectMany(heroId => ForFight(state, heroId)).Concat(ForEveryone(state))
                 : ForHero(state, state.Heroes.Single(hero => hero.Id == selectedHeroId), selectedRegionId);
         }
 
@@ -65,6 +65,25 @@ namespace Veilleurs.Adapters
         {
             change();
             _refresh();
+        }
+
+        private IEnumerable<Command> ForEveryone(GameState state)
+        {
+            List<string> awaited = state.Fight.Awaited.ToList();
+            if (awaited.Count < 2)
+            {
+                yield break;
+            }
+
+            switch (state.Fight.Phase)
+            {
+                case FightPhase.Gathering:
+                    yield return new Command(CommandIds.JoinAll, "Tous participent", () => awaited.ForEach(heroId => _send(new JoinFight(PlayerOf(state, heroId), heroId))));
+                    break;
+                case FightPhase.Deciding:
+                    yield return new Command(CommandIds.ContinueAll, "Tous continuent", () => awaited.ForEach(heroId => _send(new ContinueFight(PlayerOf(state, heroId), heroId))));
+                    break;
+            }
         }
 
         private IEnumerable<Command> ForFight(GameState state, string heroId)

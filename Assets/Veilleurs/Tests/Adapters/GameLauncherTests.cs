@@ -114,6 +114,24 @@ namespace Veilleurs.Adapters.Tests
         }
 
         [Test]
+        public void R5_2_and_R5_11_All_awaited_heroes_can_answer_at_once()
+        {
+            GameState state = Game.Create(_data.Definition, new[] { "joueur-1" }, new SeededDice(1)).Snapshot();
+            state.Creatures.Add(new CreatureState { Key = "test", DefinitionId = "colosse", RegionId = "citadelle", Willpower = 30, Immobile = true });
+            state.Heroes.ForEach(hero => (hero.Willpower, hero.DayEnded) = (20, hero.Id == "tisseur"));
+            IGameScreen screen = new GameLauncher(_data, new MemorySaveStore { State = state }, () => 1).Resume();
+            screen.SelectHero("lame");
+            screen.Press(CommandIds.Attack("test"));
+
+            screen.Press(CommandIds.JoinAll);
+            Assert.That(screen.View.Fight.Fighters.Count(fighter => fighter.Dice.Count > 0), Is.EqualTo(3));
+            Assert.That(screen.View.Fight.Round, Is.EqualTo(1));
+
+            screen.Press(CommandIds.ContinueAll);
+            Assert.That(screen.View.Fight.Round, Is.EqualTo(2));
+        }
+
+        [Test]
         public void A_creature_beaten_by_the_very_first_action_is_still_shown()
         {
             GameState state = Game.Create(_data.Definition, new[] { "joueur-1" }, new SeededDice(1)).Snapshot();
