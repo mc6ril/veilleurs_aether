@@ -49,6 +49,7 @@ namespace Veilleurs.Adapters.Tests
             _player.ReadEverything();
             _screen.SelectHero("lame");
             _screen.SelectRegion("allee");
+            _player.ReadEverything();
             _screen.SelectHero("lame");
 
             _screen.SelectRegion("ravin");
@@ -123,6 +124,18 @@ namespace Veilleurs.Adapters.Tests
         }
 
         [Test]
+        public void The_map_shows_where_the_quest_leads_then_the_way_home()
+        {
+            Assert.That(ObjectivesShown(), Is.EqualTo(new[] { "allee" }));
+
+            PlayUntil(_ => _store.State?.ObjectiveId == "carte");
+            Assert.That(ObjectivesShown(), Is.EqualTo(new[] { "foret" }));
+
+            PlayUntil(_ => _store.State.Heroes.Any(hero => hero.Items.Contains("carte")));
+            Assert.That(ObjectivesShown(), Is.EqualTo(new[] { "citadelle" }));
+        }
+
+        [Test]
         public void A_fight_won_in_one_round_stays_on_screen_until_the_reward_is_shared()
         {
             _player.ReadEverything();
@@ -184,6 +197,11 @@ namespace Veilleurs.Adapters.Tests
 
             Assert.That(_screen.View.End, Is.EqualTo(GameEnd.Victory));
             Assert.That(_screen.View.Commands, Is.Empty);
+        }
+
+        private string[] ObjectivesShown()
+        {
+            return _screen.View.Regions.Where(region => region.IsObjective).Select(region => region.Id).ToArray();
         }
 
         private void ReachReward()

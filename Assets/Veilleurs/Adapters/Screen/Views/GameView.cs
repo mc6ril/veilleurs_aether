@@ -11,7 +11,7 @@ namespace Veilleurs.Adapters
         int OvertimePerDay,
         int OvertimeWillpowerCost,
         int FullDiceWillpower,
-        string Objective,
+        ObjectiveView Objective,
         string Notice,
         string Prompt,
         GameEnd End,

@@ -21,6 +21,7 @@ namespace Veilleurs.UI
         private readonly Label _day = Build.Text(string.Empty, "jour");
         private readonly Label _cycles = Build.Text(string.Empty, "nombre-cycles");
         private readonly Label _cyclesOwner = Build.Text(string.Empty, "discret");
+        private readonly Label _objectiveName = Build.Text(string.Empty, "sous-titre");
         private readonly Label _objectiveText = Build.Text(string.Empty, "texte");
         private readonly VisualElement _objective;
         private readonly ScrollView _journal = new ScrollView();
@@ -28,7 +29,7 @@ namespace Veilleurs.UI
         private readonly Label _notice = Build.Text(string.Empty, "alerte");
         private readonly Label _banner = Build.Text(string.Empty, "annonce");
         private readonly VisualElement _dialog = Build.Box("voile");
-        private string _knownObjective;
+        private ObjectiveView _knownObjective;
         private int _knownDay;
         private Tooltips _tooltips;
 
@@ -41,7 +42,7 @@ namespace Veilleurs.UI
             _map = new MapPanel(screen, _time.Preview);
             _heroes = new HeroPanel(screen);
             _fight = new FightWindow(screen);
-            _objective = Build.Box("panneau-objectif", Build.Text("Objectif", "sous-titre"), _objectiveText);
+            _objective = Build.Box("panneau-objectif", Build.Text("Votre quête", "discret"), _objectiveName, _objectiveText);
             _journal.AddToClassList("journal");
             _journal.style.display = DisplayStyle.None;
             _recent.pickingMode = PickingMode.Ignore;
@@ -68,7 +69,7 @@ namespace Veilleurs.UI
                     _time.Root,
                     Build.Box(
                         "menus",
-                        CreateMenu("objectif", "Objectif", "Affiche ou cache ce que vous devez faire maintenant.", () => Toggle(_objective)),
+                        CreateMenu("objectif", "Quête", "Affiche ou cache ce que vous devez faire maintenant.", () => Toggle(_objective)),
                         CreateMenu("journal", "Journal", "Tout ce qui s'est passé depuis le début.", () => Toggle(_journal)),
                         CreateMenu("quitter", "Menu", "Revient à l'accueil. La partie est déjà enregistrée.", Leave))),
                 Build.Box(
@@ -120,7 +121,8 @@ namespace Veilleurs.UI
 
         private void ShowObjective(GameView view)
         {
-            _objectiveText.text = view.Objective;
+            _objectiveName.text = view.Objective.Name;
+            _objectiveText.text = view.Objective.Text;
             if (view.Objective != _knownObjective)
             {
                 _knownObjective = view.Objective;
@@ -163,6 +165,17 @@ namespace Veilleurs.UI
             }
         }
 
+        private static VisualElement CreateStory(StoryView story)
+        {
+            VisualElement window = Build.Box("fenetre", Build.Text(story.Title, "titre"), Build.Text(story.Text, "texte"));
+            if (story.Lesson.Length > 0)
+            {
+                window.Add(Build.Box("lecon", Build.Text("À savoir", "titre-lecon"), Build.Text(story.Lesson, "texte")));
+            }
+
+            return window;
+        }
+
         private VisualElement CreateDialog(GameView view)
         {
             if (view.End != GameEnd.None)
@@ -187,7 +200,7 @@ namespace Veilleurs.UI
             }
 
             VisualElement window = hasStory
-                ? Build.Box("fenetre", Build.Text(view.Story.Title, "titre"), Build.Text(view.Story.Text, "texte"))
+                ? CreateStory(view.Story)
                 : Build.Box("fenetre", Build.Text(view.Prompt, "sous-titre"));
             foreach (CommandView command in view.Commands)
             {

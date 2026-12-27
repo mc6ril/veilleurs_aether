@@ -65,6 +65,8 @@ namespace Veilleurs.Play.Tests
             yield return Click("fermer-recit");
             yield return Click("heros-archere");
             yield return Click("region-allee");
+            yield return Capture("lanterne");
+            yield return Click("fermer-recit");
             Assert.That(File.Exists(Path.Combine(_folder, "partie-poc.json")), Is.True);
             yield return Capture("jeu", "region-laboratoires");
             yield return Capture("infobulle", "journal");
@@ -102,7 +104,8 @@ namespace Veilleurs.Play.Tests
             yield return Click("nouvelle-partie");
             yield return Capture("introduction");
             yield return Click("fermer-recit");
-            yield return Click("heros-lame");
+            yield return Go("lame", "allee");
+            yield return Click("fermer-recit");
             yield return Click("region-jardins");
             yield return Capture("recit");
             yield return Click("fermer-recit");
@@ -125,6 +128,8 @@ namespace Veilleurs.Play.Tests
         public IEnumerator Four_heroes_fight_and_a_die_is_flipped_by_clicking_it()
         {
             yield return Click("nouvelle-partie");
+            yield return Click("fermer-recit");
+            yield return Go("lame", "allee");
             yield return Click("fermer-recit");
             yield return Go("lame", "jardins");
             yield return Click("fermer-recit");

@@ -26,14 +26,14 @@ namespace Veilleurs.Adapters.Tests
             Assert.That(resumed.View.Story, Is.Null);
         }
 
-        [TestCase(GameStatus.Won, 1, false)]
-        [TestCase(GameStatus.InProgress, 99, false)]
-        [TestCase(GameStatus.InProgress, 1, true)]
-        public void Only_an_unfinished_game_of_this_version_is_resumed(GameStatus status, int version, bool expected)
+        [TestCase(GameStatus.Won, 0, false)]
+        [TestCase(GameStatus.InProgress, 1, false)]
+        [TestCase(GameStatus.InProgress, 0, true)]
+        public void Only_an_unfinished_game_of_this_version_is_resumed(GameStatus status, int versionGap, bool expected)
         {
             GameState state = Game.Create(_data.Definition, new[] { "joueur-1" }, new SeededDice(1)).Snapshot();
             state.Status = status;
-            state.ChronicleVersion = version;
+            state.ChronicleVersion += versionGap;
 
             Assert.That(new GameLauncher(_data, new MemorySaveStore { State = state }, () => 1).CanResume, Is.EqualTo(expected));
         }

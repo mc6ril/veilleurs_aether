@@ -172,9 +172,19 @@ namespace Veilleurs.Adapters.Tests
                 return guardian.RegionId;
             }
 
+            if (state.ObjectiveId == "lanternes" && hero.Id == "lame")
+            {
+                return "allee";
+            }
+
             if (state.Fogs.Contains("jardins"))
             {
                 return "jardins";
+            }
+
+            if (state.ObjectiveId != "sceaux")
+            {
+                return state.TriggeredEvents.Contains("sentinelle-vaincue") ? null : citadel;
             }
 
             string teamPlace = CouronneTeam.Contains(hero.Id) ? "couronne" : "plateaux";
@@ -183,7 +193,7 @@ namespace Veilleurs.Adapters.Tests
                 return teamPlace;
             }
 
-            return state.TriggeredEvents.Contains("sentinelle-vaincue") ? null : citadel;
+            return citadel;
         }
     }
 }

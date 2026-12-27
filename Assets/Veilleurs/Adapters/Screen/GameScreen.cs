@@ -37,7 +37,7 @@ namespace Veilleurs.Adapters
             _commandList = new CommandList(data.Definition, _names, _draft, transport.Send, Refresh);
             if (isNewGame)
             {
-                _stories.Enqueue(new StoryView(data.Texts.Title, data.Texts.Introduction));
+                _stories.Enqueue(_names.Introduction());
             }
 
             transport.Received += Receive;
@@ -128,9 +128,9 @@ namespace Veilleurs.Adapters
                 _journal.RemoveRange(0, Math.Max(0, _journal.Count - JournalLength));
             }
 
-            if (fact is EventTriggered triggered)
+            if (fact is EventTriggered triggered && _names.Event(triggered.EventId) is StoryView story)
             {
-                _stories.Enqueue(_names.Event(triggered.EventId));
+                _stories.Enqueue(story);
             }
 
             if (fact is MoveUndone undone)

@@ -131,6 +131,7 @@ namespace Veilleurs.UI
             spot.EnableInClassList("abimee", region.EntryCost > 1);
             spot.EnableInClassList("a-portee", region.Move != null && !region.Move.NeedsConfirmation);
             spot.EnableInClassList("a-portee-chere", region.Move != null && region.Move.Arrives && region.Move.NeedsConfirmation);
+            spot.EnableInClassList("region-objectif", region.IsObjective);
             WatchPointer(spot, region);
             if (region.HasFog)
             {
@@ -145,6 +146,14 @@ namespace Veilleurs.UI
             anchor.pickingMode = PickingMode.Ignore;
             anchor.style.left = Length.Percent(region.X);
             anchor.style.top = Length.Percent(region.Y);
+            if (region.IsObjective)
+            {
+                Label mark = Build.Text("!", "repere");
+                mark.EnableInClassList("repere-lieu", region.IsPlace);
+                mark.pickingMode = PickingMode.Ignore;
+                anchor.Add(mark);
+            }
+
             if (region.Move != null && region.Move.Arrives)
             {
                 anchor.Add(CreateCost(region));

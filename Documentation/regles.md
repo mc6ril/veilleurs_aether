@@ -1,6 +1,6 @@
 # Les Veilleurs d'Æther : règles du jeu
 
-Version 0.8, 27 décembre 2026. Ce document fait foi. En cas d'écart avec le code ou avec `veilleurs-aether.html`, c'est lui qui a raison.
+Version 0.9, 27 décembre 2026. Ce document fait foi. En cas d'écart avec le code ou avec `veilleurs-aether.html`, c'est lui qui a raison.
 
 - Chaque règle a un numéro stable, repris dans le nom de son test. Une règle supprimée ne libère pas son numéro.
 - **[Plus tard]** : hors de la première version jouable.
@@ -153,6 +153,7 @@ Intention de chaque créature, à respecter si les valeurs changent. Chances de 
 - **R10.4** Les effets d'un événement s'appliquent dans l'ordre où ils sont écrits.
 - **R10.5** La partie est gagnée dès que la condition de victoire est remplie. Dans la Chronique 1 : un héros porte la Relique du Cœur au Cœur-Citadelle.
 - **R10.6** La première condition de fin remplie, victoire ou défaite, arrête la partie.
+- **R10.8** Un événement peut demander l'objet qu'un héros apporte : le héros le remet, et l'objet quitte la partie.
 - **R10.7 [Plus tard]** Dans une Chronique à chute définitive (R2.10), la partie est aussi perdue quand tous les héros sont tombés.
 
 ## 11. Brouillard
@@ -166,7 +167,7 @@ Intention de chaque créature, à respecter si les valeurs changent. Chances de 
 
 ## Difficulté des Chroniques
 
-- **Tutoriel : 100 % de victoires visé.** Il apprend les règles une par une et pardonne les erreurs. Il dure 4 jours au mieux, 5 à 6 en découvrant le jeu. Voir `chroniques/tutoriel.md`.
+- **Tutoriel : 100 % de victoires visé.** Il apprend les règles une par une et pardonne les erreurs. Il dure 4 jours au mieux, 5 à 7 en découvrant le jeu. Voir `chroniques/tutoriel.md`.
 - **Scénario 1 : 50 à 60 % de victoires visé.** Il reprend toutes les règles du tutoriel et ajoute les mécaniques avancées une à une.
 - La Rouille garde les mêmes règles partout : on règle la difficulté par les ennemis, le brouillard, les objectifs et les distances.
 - Chaque Chronique est simulée en entier avant d'être acceptée.
