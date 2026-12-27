@@ -1,0 +1,442 @@
+{
+  "id": "chronique-1",
+  "version": 1,
+  "citadelId": "citadelle",
+  "startRegionId": "citadelle",
+  "rustStart": 0,
+  "rustLimit": 14,
+  "objectiveId": "edric",
+  "creatures": [
+    {
+      "key": "colosse",
+      "creatureId": "colosse",
+      "regionId": "gouffres",
+      "immobile": true
+    },
+    {
+      "key": "gardienne",
+      "creatureId": "sentinelle-rouillee",
+      "regionId": "foret",
+      "immobile": true
+    },
+    {
+      "key": "rampant-quais",
+      "creatureId": "rampant",
+      "regionId": "roseliere",
+      "immobile": true
+    }
+  ],
+  "items": [],
+  "fogs": [
+    {
+      "regionId": "sanctuaire",
+      "effects": [
+        {
+          "type": "HeroGainsWillpower",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "regionId": "laboratoires",
+      "effects": [
+        {
+          "type": "HeroReceivesItem",
+          "itemId": "carnet"
+        }
+      ]
+    },
+    {
+      "regionId": "plateaux",
+      "effects": [
+        {
+          "type": "HeroReceivesItem",
+          "itemId": "cloche"
+        }
+      ]
+    },
+    {
+      "regionId": "digue",
+      "effects": [
+        {
+          "type": "HeroGainsWillpower",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "regionId": "verger",
+      "effects": [
+        {
+          "type": "GoldFound",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "regionId": "glacier",
+      "effects": [
+        {
+          "type": "HeroGainsForce",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "regionId": "bastion",
+      "effects": [
+        {
+          "type": "HeroGainsWillpower",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "regionId": "tunnel",
+      "effects": [
+        {
+          "type": "CreatureAppears",
+          "placement": {
+            "key": "rampant-tunnel",
+            "creatureId": "rampant",
+            "regionId": "tunnel",
+            "immobile": false
+          }
+        }
+      ]
+    },
+    {
+      "regionId": "mines",
+      "effects": [
+        {
+          "type": "HeroGainsForce",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "regionId": "crete",
+      "effects": [
+        {
+          "type": "HeroGainsWillpower",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "regionId": "dunes",
+      "effects": [
+        {
+          "type": "GoldFound",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "regionId": "cendres",
+      "effects": [
+        {
+          "type": "CreatureAppears",
+          "placement": {
+            "key": "rampant-cendres",
+            "creatureId": "rampant",
+            "regionId": "cendres",
+            "immobile": false
+          }
+        }
+      ]
+    }
+  ],
+  "merchants": [
+    {
+      "regionId": "port",
+      "offers": [
+        {
+          "id": "force",
+          "price": 3,
+          "effects": [
+            {
+              "type": "HeroGainsForce",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "elixir",
+          "price": 2,
+          "effects": [
+            {
+              "type": "HeroGainsWillpower",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "wells": [
+    {
+      "regionId": "sanctuaire",
+      "willpower": 3
+    },
+    {
+      "regionId": "plateaux",
+      "willpower": 5
+    }
+  ],
+  "breaches": [
+    {
+      "regionId": "jardins",
+      "creatureId": "rampant",
+      "closingCost": 3
+    },
+    {
+      "regionId": "desert",
+      "creatureId": "rampant",
+      "closingCost": 3
+    },
+    {
+      "regionId": "foret",
+      "creatureId": "rampant",
+      "closingCost": 3
+    }
+  ],
+  "events": [
+    {
+      "id": "port",
+      "trigger": {
+        "type": "HeroEntered",
+        "regionId": "port",
+        "itemId": null
+      },
+      "effects": []
+    },
+    {
+      "id": "edric",
+      "trigger": {
+        "type": "FogRevealed",
+        "regionId": "sanctuaire"
+      },
+      "effects": [
+        {
+          "type": "ObjectiveChanges",
+          "objectiveId": "breches"
+        }
+      ]
+    },
+    {
+      "id": "breche-jardins",
+      "trigger": {
+        "type": "BreachClosed",
+        "regionId": "jardins"
+      },
+      "effects": [
+        {
+          "type": "CreatureWeakens",
+          "creatureKey": "colosse",
+          "force": 5
+        }
+      ]
+    },
+    {
+      "id": "breche-desert",
+      "trigger": {
+        "type": "BreachClosed",
+        "regionId": "desert"
+      },
+      "effects": [
+        {
+          "type": "CreatureWeakens",
+          "creatureKey": "colosse",
+          "force": 5
+        }
+      ]
+    },
+    {
+      "id": "breche-foret",
+      "trigger": {
+        "type": "BreachClosed",
+        "regionId": "foret"
+      },
+      "effects": [
+        {
+          "type": "CreatureWeakens",
+          "creatureKey": "colosse",
+          "force": 5
+        }
+      ]
+    },
+    {
+      "id": "souffle-coupe",
+      "trigger": {
+        "type": "EventsCompleted",
+        "eventIds": [
+          "edric",
+          "breche-jardins",
+          "breche-desert",
+          "breche-foret"
+        ]
+      },
+      "effects": [
+        {
+          "type": "ObjectiveChanges",
+          "objectiveId": "colosse"
+        }
+      ]
+    },
+    {
+      "id": "gardienne",
+      "trigger": {
+        "type": "CreatureDefeated",
+        "creatureKey": "gardienne",
+        "creatureId": null
+      },
+      "effects": []
+    },
+    {
+      "id": "carnet",
+      "trigger": {
+        "type": "FogRevealed",
+        "regionId": "laboratoires"
+      },
+      "effects": []
+    },
+    {
+      "id": "carnet-rendu",
+      "trigger": {
+        "type": "HeroEntered",
+        "regionId": "sanctuaire",
+        "itemId": "carnet"
+      },
+      "effects": [
+        {
+          "type": "HeroDeliversItem",
+          "itemId": "carnet"
+        },
+        {
+          "type": "CreatureWeakens",
+          "creatureKey": "colosse",
+          "force": 2
+        }
+      ]
+    },
+    {
+      "id": "cloche",
+      "trigger": {
+        "type": "FogRevealed",
+        "regionId": "plateaux"
+      },
+      "effects": []
+    },
+    {
+      "id": "cloche-rendue",
+      "trigger": {
+        "type": "HeroEntered",
+        "regionId": "port",
+        "itemId": "cloche"
+      },
+      "effects": [
+        {
+          "type": "HeroDeliversItem",
+          "itemId": "cloche"
+        },
+        {
+          "type": "GoldFound",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "id": "embuscade-tunnel",
+      "trigger": {
+        "type": "FogRevealed",
+        "regionId": "tunnel"
+      },
+      "effects": []
+    },
+    {
+      "id": "embuscade-cendres",
+      "trigger": {
+        "type": "FogRevealed",
+        "regionId": "cendres"
+      },
+      "effects": []
+    },
+    {
+      "id": "gouffres",
+      "trigger": {
+        "type": "HeroEntered",
+        "regionId": "gouffres",
+        "itemId": null
+      },
+      "effects": []
+    },
+    {
+      "id": "patrouille",
+      "trigger": {
+        "type": "RustReached",
+        "rust": 3
+      },
+      "effects": [
+        {
+          "type": "CreatureAppears",
+          "placement": {
+            "key": "sentinelle-marche",
+            "creatureId": "sentinelle-rouillee",
+            "regionId": "plateaux",
+            "immobile": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "meute",
+      "trigger": {
+        "type": "RustReached",
+        "rust": 6
+      },
+      "effects": [
+        {
+          "type": "CreatureAppears",
+          "placement": {
+            "key": "rampant-meute-1",
+            "creatureId": "rampant",
+            "regionId": "laboratoires",
+            "immobile": false
+          }
+        },
+        {
+          "type": "CreatureAppears",
+          "placement": {
+            "key": "rampant-meute-2",
+            "creatureId": "rampant",
+            "regionId": "terres",
+            "immobile": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "rouille-menace",
+      "trigger": {
+        "type": "RustReached",
+        "rust": 11
+      },
+      "effects": []
+    },
+    {
+      "id": "colosse-vaincu",
+      "trigger": {
+        "type": "CreatureDefeated",
+        "creatureKey": "colosse",
+        "creatureId": null
+      },
+      "effects": [
+        {
+          "type": "HeroesWin"
+        }
+      ]
+    }
+  ],
+  "victory": null
+}

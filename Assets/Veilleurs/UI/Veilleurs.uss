@@ -74,6 +74,7 @@
 .carte { position: absolute; left: 85px; top: 64px; right: 85px; bottom: 74px; }
 .terrain { position: absolute; left: -12%; top: -12%; right: -12%; bottom: -12%; -unity-background-scale-mode: stretch-to-fill; }
 .terrain-tutoriel { background-image: url("../Art/terrain-tutoriel.png"); }
+.terrain-chronique-1 { background-image: url("../Art/terrain-chronique-1.png"); }
 .couche { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .ancre { position: absolute; width: 160px; height: 160px; margin-left: -80px; margin-top: -80px; align-items: center; justify-content: center; }
 .region { width: 32px; height: 32px; margin: 0; padding: 0; border-width: 2px; border-radius: 18px; border-color: rgba(200, 176, 130, 0.45); background-color: rgba(16, 18, 20, 0.6); transition-property: scale, border-color; transition-duration: 0.12s; }

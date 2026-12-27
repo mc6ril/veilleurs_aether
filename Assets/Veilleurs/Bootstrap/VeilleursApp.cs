@@ -15,7 +15,8 @@ namespace Veilleurs.Bootstrap
     {
         private static readonly (string ChronicleId, string SaveFile)[] Chronicles =
         {
-            ("tutoriel", "partie-poc.json")
+            ("tutoriel", "partie-poc.json"),
+            ("chronique-1", "partie-chronique-1.json")
         };
 
         [SerializeField]

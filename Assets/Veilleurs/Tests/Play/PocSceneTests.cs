@@ -153,6 +153,36 @@ namespace Veilleurs.Play.Tests
             Assert.That(_root.Q(className: "combat-fond").resolvedStyle.backgroundImage.texture, Is.Not.Null);
         }
 
+        [UnityTest]
+        public IEnumerator The_first_chronicle_is_played_by_clicking()
+        {
+            yield return Capture("accueil");
+            yield return Click("nouvelle-partie-chronique-1");
+            yield return Capture("chronique-introduction");
+            yield return Click("fermer-recit");
+            yield return Capture("chronique-carte");
+            yield return Go("lame", "port");
+            yield return Capture("chronique-port");
+            yield return Click("fermer-recit");
+            yield return Capture("chronique-marchand");
+            Assert.That(_root.Q("action-acheter:force").enabledSelf, Is.False);
+
+            yield return Go("tisseur", "sanctuaire");
+            yield return Click("fermer-recit");
+            yield return Capture("chronique-puits", "region-jardins");
+            yield return Click("boire");
+            Assert.That(_root.Q("boire"), Is.Null);
+
+            yield return Go("forgeron", "jardins");
+            yield return Capture("chronique-breche");
+            yield return Click("refermer-breche");
+            yield return Click("fermer-recit");
+            yield return Capture("chronique-fermee", "region-gouffres");
+            Assert.That(_root.Q(className: "terrain-chronique-1"), Is.Not.Null);
+            Assert.That(File.Exists(Path.Combine(_folder, "partie-chronique-1.json")), Is.True);
+            Assert.That(File.Exists(Path.Combine(_folder, "partie-poc.json")), Is.False);
+        }
+
         private IEnumerator Go(string heroId, string regionId)
         {
             yield return Click("heros-" + heroId);

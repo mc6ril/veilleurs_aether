@@ -1,0 +1,29 @@
+[
+  {
+    "id": "rampant",
+    "dice": 2,
+    "sides": 6,
+    "force": 2,
+    "willpower": 8,
+    "moveOrder": 1,
+    "reward": 4
+  },
+  {
+    "id": "sentinelle-rouillee",
+    "dice": 2,
+    "sides": 8,
+    "force": 10,
+    "willpower": 15,
+    "moveOrder": 2,
+    "reward": 7
+  },
+  {
+    "id": "colosse",
+    "dice": 4,
+    "sides": 8,
+    "force": 29,
+    "willpower": 36,
+    "moveOrder": 3,
+    "reward": 10
+  }
+]

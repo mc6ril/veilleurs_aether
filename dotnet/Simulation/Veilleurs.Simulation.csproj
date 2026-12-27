@@ -5,7 +5,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />
-    <Compile Include="$(Sources)Tests/Adapters/Support/ProjectFiles.cs;$(Sources)Tests/Adapters/Support/TutorialBot.cs;$(Sources)Tests/Adapters/Support/BotStyle.cs" LinkBase="Bot" />
+    <Compile Include="$(Sources)Tests/Adapters/Support/ProjectFiles.cs;$(Sources)Tests/Adapters/Support/TutorialBot.cs;$(Sources)Tests/Adapters/Support/ChronicleOneBot.cs;$(Sources)Tests/Adapters/Support/BotReflexes.cs;$(Sources)Tests/Adapters/Support/BotStyle.cs" LinkBase="Bot" />
     <ProjectReference Include="../Adapters/Veilleurs.Adapters.csproj" />
   </ItemGroup>
 </Project>

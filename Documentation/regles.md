@@ -98,6 +98,8 @@ Version 0.10, 27 décembre 2026. Ce document fait foi. En cas d'écart avec le c
 | Sentinelle Rouillée | 2d8 | 12 | 15 | 2 | 5 |
 | Colosse Corrompu | 4d8 | 16 | 30 | 1 | 10 |
 
+Ces valeurs sont celles du tutoriel. Chaque Chronique a les siennes, dans son fichier `creatures.json`.
+
 Intention de chaque créature, à respecter si les valeurs changent. Chances de victoire mesurées par simulation (4 000 combats par équipe), en jeu prudent puis acharné :
 
 | Créature | Intention | Héros en forme (6 Cycles) | Héros fatigués (3 Cycles) |
@@ -193,19 +195,13 @@ Intention de chaque créature, à respecter si les valeurs changent. Chances de 
 ## Difficulté des Chroniques
 
 - **Tutoriel : 100 % de victoires visé.** Il apprend les règles une par une et pardonne les erreurs. Il dure 4 jours au mieux, 5 à 7 en découvrant le jeu. Voir `chroniques/tutoriel.md`.
-- **Scénario 1 : 50 à 60 % de victoires visé.** Il reprend toutes les règles du tutoriel et ajoute les mécaniques avancées une à une.
+- **Scénario 1 : 50 à 60 % de victoires visé.** Il reprend toutes les règles du tutoriel et ajoute l'or, les puits et les brèches. Voir `chroniques/chronique-1.md`.
 - La Rouille garde les mêmes règles partout : on règle la difficulté par les ennemis, le brouillard, les objectifs et les distances.
 - Chaque Chronique est simulée en entier avant d'être acceptée.
 
 ## Carte
 
-Chaque Chronique a sa carte. Celle du tutoriel est volontairement petite. Celle du scénario 1 reste à dessiner. Aucun test de règle ne dépend de leur forme : ces tests utilisent de petites cartes écrites pour eux.
-
-Objectifs de la carte du scénario 1 :
-- plus de régions, et au moins deux accès par lieu ;
-- de nouveaux territoires, chacun avec une raison d'y aller ;
-- plus d'interactions : brouillard, objets, puis marchand et puits ;
-- plusieurs points d'apparition, pour que les menaces ne viennent pas toujours du même côté.
+Chaque Chronique a sa carte. Celle du tutoriel est volontairement petite ; celle du scénario 1 est décrite dans `chroniques/chronique-1.md`. Aucun test de règle ne dépend de leur forme : ces tests utilisent de petites cartes écrites pour eux.
 
 ## Prévu plus tard
 

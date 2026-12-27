@@ -53,7 +53,7 @@ Contenus fixes, pour que chaque leçon arrive au bon moment. Les six premiers so
 
 ## Résultats de simulation
 
-5 000 parties par ligne, jouées par un joueur automatique avec les vraies règles (`scripts/simuler.sh 5000`). « Temps perdu » : part des journées où un héros ne fait rien. Entre parenthèses, la partie la plus courte et la plus longue.
+5 000 parties par ligne, jouées par un joueur automatique avec les vraies règles (`scripts/simuler.sh tutoriel 5000`). « Temps perdu » : part des journées où un héros ne fait rien. Entre parenthèses, la partie la plus courte et la plus longue.
 
 | Façon de jouer | Temps perdu | Victoires | Jours | Rouille finale | Chutes de héros |
 |---|---|---|---|---|---|

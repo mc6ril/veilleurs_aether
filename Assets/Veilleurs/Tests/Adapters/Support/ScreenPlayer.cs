@@ -36,6 +36,11 @@ namespace Veilleurs.Adapters.Tests
                     }
                 }
 
+                for (int point = 0; point < share.Gold; point++)
+                {
+                    Press(CommandIds.GiveGold);
+                }
+
                 Press(CommandIds.ConfirmShare);
                 return;
             }
@@ -90,6 +95,12 @@ namespace Veilleurs.Adapters.Tests
                     return CommandIds.Leave(leave.HeroId);
                 case FlipDie flip:
                     return CommandIds.Flip(flip.TargetHeroId, flip.DieIndex);
+                case BuyOffer buy:
+                    return CommandIds.Buy(buy.OfferId);
+                case DrinkWell _:
+                    return CommandIds.Drink;
+                case CloseBreach _:
+                    return CommandIds.CloseBreach;
                 case KeepDice _:
                     return CommandIds.KeepDice;
                 default:
