@@ -1,6 +1,6 @@
 # Les Veilleurs d'Æther : règles du jeu
 
-Version 0.7, 27 décembre 2026. Ce document fait foi. En cas d'écart avec le code ou avec `veilleurs-aether.html`, c'est lui qui a raison.
+Version 0.8, 27 décembre 2026. Ce document fait foi. En cas d'écart avec le code ou avec `veilleurs-aether.html`, c'est lui qui a raison.
 
 - Chaque règle a un numéro stable, repris dans le nom de son test. Une règle supprimée ne libère pas son numéro.
 - **[Plus tard]** : hors de la première version jouable.
@@ -75,7 +75,7 @@ Version 0.7, 27 décembre 2026. Ce document fait foi. En cas d'écart avec le co
 ### Un round
 - **R5.4** Chaque participant paie 1 Cycle, supplémentaire si besoin (R3.3). S'il ne peut pas payer, il se retire.
 - **R5.5** Chaque participant lance ses dés, garde le meilleur et ajoute sa force. Le score du groupe est la somme de ces résultats.
-- **R5.6** La créature lance ses dés, garde le meilleur et ajoute sa force.
+- **R5.6** La créature lance ses dés, garde le meilleur et ajoute sa force. Ses dés identiques s'additionnent : un double 4 vaut 8. Cela ne vaut pas pour les héros.
 - **R5.7** Le camp au score le plus faible encaisse la **différence** entre les deux scores.
 - **R5.8** En cas d'égalité, personne n'encaisse.
 
@@ -93,19 +93,19 @@ Version 0.7, 27 décembre 2026. Ce document fait foi. En cas d'écart avec le co
 
 | Créature | Dés | Force | Volonté | Ordre de déplacement | Récompense |
 |---|---|---|---|---|---|
-| Rampant | 2d6 | 1 | 10 | 1 | 3 |
-| Sentinelle Endommagée | 2d8 | 5 | 16 | 2 | 5 |
-| Sentinelle Rouillée | 2d8 | 12 | 18 | 2 | 5 |
-| Colosse Corrompu | 4d8 | 18 | 30 | 1 | 10 |
+| Rampant | 2d6 | 1 | 8 | 1 | 3 |
+| Sentinelle Endommagée | 2d8 | 5 | 13 | 2 | 5 |
+| Sentinelle Rouillée | 2d8 | 12 | 15 | 2 | 5 |
+| Colosse Corrompu | 4d8 | 16 | 30 | 1 | 10 |
 
-Intention de chaque créature, à respecter si les valeurs changent. Chances de victoire mesurées par simulation (40 000 combats par équipe), en jeu prudent puis acharné :
+Intention de chaque créature, à respecter si les valeurs changent. Chances de victoire mesurées par simulation (4 000 combats par équipe), en jeu prudent puis acharné :
 
 | Créature | Intention | Héros en forme (6 Cycles) | Héros fatigués (3 Cycles) |
 |---|---|---|---|
-| Rampant | Un pari pour un héros seul, sans danger à deux | 1 héros : 53 %, 78 % | 1 héros : 6 %, 41 % |
-| Sentinelle Endommagée (tutoriel) | Apprendre à combattre en groupe | 2 héros : 82 %, 97 % | 2 héros : 10 %, 71 % |
-| Sentinelle Rouillée | Impossible à deux, disputée à trois, sûre à quatre | 3 héros : 80 %, 96 % | 3 héros : 7 %, 66 % |
-| Colosse | Impossible à trois, dangereux à quatre | 4 héros : 16 %, 73 % | 4 héros : 0 %, 7 % |
+| Rampant | Un pari pour un héros seul, sans danger à deux | 1 héros : 50 %, 66 % | 1 héros : 11 %, 40 % |
+| Sentinelle Endommagée (tutoriel) | Apprendre à combattre en groupe | 2 héros : 79 %, 91 % | 2 héros : 21 %, 69 % |
+| Sentinelle Rouillée | Impossible à deux, disputée à trois, sûre à quatre | 3 héros : 78 %, 91 % | 3 héros : 16 %, 64 % |
+| Colosse | Impossible à trois, dangereux à quatre | 4 héros : 30 %, 58 % | 4 héros : 0 %, 17 % |
 
 - *Prudent* : retrait à 3 de volonté ou moins, aucun Cycle supplémentaire.
 - *Acharné* : aucun retrait volontaire, Cycles supplémentaires utilisés.

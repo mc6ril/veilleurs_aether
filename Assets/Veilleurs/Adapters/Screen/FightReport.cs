@@ -79,7 +79,8 @@ namespace Veilleurs.Adapters
                 _creature.Force,
                 _creatureLoss,
                 _creatureDice,
-                CreatureScore(),
+                CountedValue(),
+                ScoreOfCreature(),
                 fighters.Sum(fighter => fighter.Score),
                 _round,
                 IsOver,
@@ -215,9 +216,14 @@ namespace Veilleurs.Adapters
             }
         }
 
-        private int CreatureScore()
+        private int CountedValue()
         {
-            return _creatureDice.Count == 0 ? 0 : _creatureDice.Max() + _creature.Force;
+            return _creatureDice.Count == 0 ? 0 : CreatureScore.CountedValue(_creatureDice);
+        }
+
+        private int ScoreOfCreature()
+        {
+            return _creatureDice.Count == 0 ? 0 : CreatureScore.Of(_creature, _creatureDice);
         }
 
         private string Status(IReadOnlyList<FighterView> fighters)
@@ -237,7 +243,7 @@ namespace Veilleurs.Adapters
                 return string.Empty;
             }
 
-            int lead = fighters.Sum(fighter => fighter.Score) - CreatureScore();
+            int lead = fighters.Sum(fighter => fighter.Score) - ScoreOfCreature();
             if (lead == 0)
             {
                 return "Égalité : personne n'est blessé.";
@@ -245,7 +251,7 @@ namespace Veilleurs.Adapters
 
             return lead > 0
                 ? $"Round gagné : {FrenchText.Inside(_names.Creature(_creature.Id))} perd {_creatureLoss} de volonté."
-                : $"Round perdu : les héros encaissent {FrenchText.Count(-lead, "dégât")}.";
+                : $"{(_creatureDice.Count(die => die == CountedValue()) > 1 ? "Dés identiques ! " : string.Empty)}Round perdu : les héros encaissent {FrenchText.Count(-lead, "dégât")}.";
         }
     }
 }

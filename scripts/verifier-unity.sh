@@ -24,6 +24,10 @@ synchronize() {
   for FOLDER in Packages ProjectSettings; do
     if ! diff -rq "$FOLDER" "$COPY/.source/$FOLDER" >/dev/null 2>&1; then
       rsync -a --delete "$FOLDER" "$COPY/"
+      # L'assistant IA de Unity cherche un serveur et fait échouer les tests au hasard : les copies s'en passent.
+      if [ "$FOLDER" = Packages ]; then
+        jq 'del(.dependencies["com.unity.ai.assistant"])' Packages/manifest.json >"$COPY/Packages/manifest.json"
+      fi
       rsync -a --delete "$FOLDER" "$COPY/.source/"
     fi
   done

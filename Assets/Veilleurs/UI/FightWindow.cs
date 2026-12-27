@@ -164,7 +164,8 @@ namespace Veilleurs.UI
             {
                 Label die = Build.Text(fight.CreatureDice[index].ToString(), "de");
                 die.AddToClassList("de-creature");
-                die.EnableInClassList("de-ecarte", index != IndexOfBest(fight.CreatureDice));
+                die.tooltip = "Le meilleur dé de la créature s'ajoute à sa force. Ses dés identiques s'additionnent : un double 4 compte pour 8.";
+                die.EnableInClassList("de-ecarte", fight.CreatureDice[index] != fight.CreatureCountedValue);
                 if (fight.Round != _creatureThrownRound)
                 {
                     Throw(die, CreatureThrowDelay + (60 * index));
