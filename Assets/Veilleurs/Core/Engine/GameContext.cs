@@ -1,0 +1,48 @@
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Veilleurs.Core
+{
+    internal sealed class GameContext
+    {
+        private readonly Dictionary<string, HeroDefinition> _heroes;
+        private readonly List<Fact> _facts = new List<Fact>();
+
+        public GameContext(GameDefinition definition, GameState state, IDice dice)
+        {
+            Definition = definition;
+            State = state;
+            Dice = dice;
+            _heroes = definition.Heroes.ToDictionary(hero => hero.Id);
+        }
+
+        public GameDefinition Definition { get; }
+
+        public GameState State { get; }
+
+        public IDice Dice { get; }
+
+        public void Emit(Fact fact)
+        {
+            _facts.Add(fact);
+        }
+
+        public IReadOnlyList<Fact> TakeFacts()
+        {
+            List<Fact> facts = new List<Fact>(_facts);
+            _facts.Clear();
+            State.NextFactNumber += facts.Count;
+            return facts;
+        }
+
+        public HeroState Hero(string heroId)
+        {
+            return State.Heroes.Single(hero => hero.Id == heroId);
+        }
+
+        public HeroDefinition DefinitionOf(HeroState hero)
+        {
+            return _heroes[hero.Id];
+        }
+    }
+}
