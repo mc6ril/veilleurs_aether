@@ -67,12 +67,12 @@ namespace Veilleurs.Adapters
             int cost = _data.Definition.Regions.Single(region => region.Id == regionId).EntryCost;
             if (cost > 1)
             {
-                lines.Add($"Route abîmée : {cost} Cycles pour entrer.");
+                lines.Add($"Route abîmée : y entrer coûte {cost} Cycles.");
             }
 
             if (state.Fogs.Contains(regionId))
             {
-                lines.Add("Brouillard : il se dissipe quand un héros s'y arrête.");
+                lines.Add("Du brouillard cache quelque chose, en bien ou en mal. Arrêtez-y un héros pour le savoir.");
             }
 
             lines.AddRange(state.Creatures.Where(creature => creature.RegionId == regionId).Select(Describe));
@@ -88,9 +88,9 @@ namespace Veilleurs.Adapters
         private string Describe(CreatureState creature)
         {
             CreatureDefinition definition = _data.Definition.Creatures.Single(candidate => candidate.Id == creature.DefinitionId);
-            string movement = creature.Immobile ? "ne bouge pas" : "avance chaque nuit";
-            return $"{_names.Creature(definition.Id)} : {definition.Dice} dés à {definition.Sides} faces, force {definition.Force}, "
-                + $"volonté {creature.Willpower}/{definition.Willpower}, récompense {definition.Reward}, {movement}.";
+            string movement = creature.Immobile ? "Reste sur place." : "Avance chaque nuit vers le Cœur-Citadelle.";
+            return $"{_names.Creature(definition.Id)} : volonté {creature.Willpower} sur {definition.Willpower}, force {definition.Force}, "
+                + $"{definition.Dice} dés à {definition.Sides} faces. {movement} Victoire : +{definition.Reward} de volonté.";
         }
     }
 }

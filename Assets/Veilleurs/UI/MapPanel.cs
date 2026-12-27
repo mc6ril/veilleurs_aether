@@ -51,12 +51,12 @@ namespace Veilleurs.UI
         {
             if (!move.Arrives)
             {
-                return $"Trop loin pour aujourd'hui : le héros s'arrête en chemin, après {move.Cycles} Cycle(s).";
+                return $"Trop loin pour aujourd'hui : il s'arrêtera en chemin, après {FrenchText.Count(move.Cycles, "Cycle")}.";
             }
 
             return move.Overtime > 0
-                ? $"{move.Cycles + move.Overtime} Cycle(s), dont {move.Overtime} supplémentaire(s) : -{move.WillpowerCost} de volonté"
-                : $"{move.Cycles} Cycle(s)";
+                ? $"{FrenchText.Count(move.Cycles + move.Overtime, "Cycle")}, dont {move.Overtime} en plus de sa journée : -{move.WillpowerCost} de volonté"
+                : FrenchText.Count(move.Cycles, "Cycle");
         }
 
         private void DrawRoads(MeshGenerationContext context)

@@ -7,7 +7,7 @@ namespace Veilleurs.UI
 {
     internal sealed class HeroPanel
     {
-        private const float MaximumWillpower = 20f;
+        private const float MaximumWillpower = 20;
 
         private readonly IGameScreen _screen;
         private GameView _view;
@@ -34,6 +34,9 @@ namespace Veilleurs.UI
             {
                 Button button = Build.Button(command.Id, command.Label, () => _screen.Press(command.Id), command.IsEnabled);
                 button.EnableInClassList("bouton-discret", command.Id == CommandIds.UndoMove);
+                button.tooltip = command.Id == CommandIds.UndoMove
+                    ? "Le héros revient où il était et récupère ses Cycles. Impossible si le trajet a révélé quelque chose."
+                    : "Ce héros ne fera plus rien avant l'aube. La nuit tombe quand les quatre ont terminé.";
                 actions.Add(button);
             }
 
@@ -48,7 +51,7 @@ namespace Veilleurs.UI
                 "fiche-texte",
                 Build.Text(hero.Name, "nom-heros"),
                 CreateWillpower(hero),
-                Build.Box("ligne", Build.Text($"Force {hero.Force}", "valeur"), CreateDice(hero)),
+                Build.Box("ligne", CreateForce(hero), CreateDice(hero)),
                 CreateItems(hero));
             if (hero.DayEnded)
             {
@@ -78,12 +81,22 @@ namespace Veilleurs.UI
             fill.EnableInClassList("volonte-basse", hero.Willpower < _view.FullDiceWillpower);
             VisualElement threshold = Build.Box("seuil");
             threshold.style.left = Length.Percent(100f * _view.FullDiceWillpower / MaximumWillpower);
-            return Build.Box("volonte-ligne", Build.Text($"Volonté {hero.Willpower}", "valeur"), Build.Box("volonte-fond", fill, threshold));
+            VisualElement line = Build.Box("volonte-ligne", Build.Text($"Volonté {hero.Willpower}", "valeur"), Build.Box("volonte-fond", fill, threshold));
+            line.tooltip = $"La vie du héros, jusqu'à {MaximumWillpower}. Sous le trait ({_view.FullDiceWillpower}), il lance un dé de moins. À 0, il s'effondre et sort du combat affaibli.";
+            return line;
+        }
+
+        private static Label CreateForce(HeroView hero)
+        {
+            Label force = Build.Text($"Force {hero.Force}", "valeur");
+            force.tooltip = "En combat, la force s'ajoute au meilleur dé du héros.";
+            return force;
         }
 
         private static VisualElement CreateDice(HeroView hero)
         {
             VisualElement dice = Build.Box("ligne");
+            dice.tooltip = $"{FrenchText.Count(hero.Dice, "dé")} en combat. Seul le meilleur compte.";
             for (int count = 0; count < hero.Dice; count++)
             {
                 VisualElement die = Build.Box("petit-de");
@@ -99,7 +112,7 @@ namespace Veilleurs.UI
             VisualElement items = Build.Box("sac");
             foreach (ItemView item in hero.Items)
             {
-                Button chip = new Button(() => Open(hero, item.Id)) { name = "objet-" + item.Id, text = item.Name };
+                Button chip = new Button(() => Open(hero, item.Id)) { name = "objet-" + item.Id, text = item.Name, tooltip = "Touchez cet objet pour le donner à un héros de la même région ou le déposer." };
                 chip.AddToClassList("objet-porte");
                 chip.EnableInClassList("objet-ouvert", hero.IsSelected && item.Id == _openItemId);
                 items.Add(chip);

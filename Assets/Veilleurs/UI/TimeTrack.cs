@@ -24,18 +24,18 @@ namespace Veilleurs.UI
             Root.Clear();
             _cells.Clear();
             _cyclesPerDay = view.CyclesPerDay;
-            AddCell("Aube", "case-aube");
+            AddCell("Aube", "case-aube", $"Chaque matin, les héros partent d'ici avec {view.CyclesPerDay} Cycles. Chaque pas et chaque round de combat les fait avancer d'une case.");
             for (int cycle = 1; cycle <= view.CyclesPerDay; cycle++)
             {
-                AddCell(cycle.ToString(), "case-jour");
+                AddCell(cycle.ToString(), "case-jour", $"Cycle {cycle} de la journée. Le portrait montre où en est chaque héros.");
             }
 
             for (int overtime = 1; overtime <= view.OvertimePerDay; overtime++)
             {
-                AddCell($"-{view.OvertimeWillpowerCost} vol.", "case-supplementaire");
+                AddCell($"-{view.OvertimeWillpowerCost} volonté", "case-supplementaire", $"La journée est finie, mais un héros peut forcer l'allure. Chaque case rouge lui coûte {view.OvertimeWillpowerCost} de volonté.");
             }
 
-            AddCell("Nuit", "case-nuit");
+            AddCell("Nuit", "case-nuit", "Les héros qui ont terminé leur journée. Quand les quatre y sont, la nuit tombe : les créatures avancent, puis la Rouille.");
             foreach (HeroView hero in view.Heroes)
             {
                 int position = PositionOf(hero);
@@ -58,10 +58,11 @@ namespace Veilleurs.UI
             }
         }
 
-        private void AddCell(string text, string className)
+        private void AddCell(string text, string className, string explanation)
         {
             VisualElement cell = Build.Box("case", Build.Text(text, "numero-case"), Build.Box("marqueurs"));
             cell.AddToClassList(className);
+            cell.tooltip = explanation;
             _cells.Add(cell);
             Root.Add(cell);
         }
@@ -73,7 +74,7 @@ namespace Veilleurs.UI
 
         private VisualElement CreateMarker(HeroView hero)
         {
-            Button marker = new Button(() => _screen.SelectHero(hero.Id));
+            Button marker = new Button(() => _screen.SelectHero(hero.Id)) { tooltip = hero.Name };
             marker.AddToClassList("marqueur");
             marker.AddToClassList("carte-" + hero.Id);
             marker.AddToClassList("contour-" + hero.Id);

@@ -30,6 +30,7 @@ namespace Veilleurs.UI
         private readonly VisualElement _dialog = Build.Box("voile");
         private string _knownObjective;
         private int _knownDay;
+        private Tooltips _tooltips;
 
         public GameWindow(VisualElement root, IGameScreen screen, Action leave)
         {
@@ -67,9 +68,9 @@ namespace Veilleurs.UI
                     _time.Root,
                     Build.Box(
                         "menus",
-                        CreateMenu("objectif", "Objectif", () => Toggle(_objective)),
-                        CreateMenu("journal", "Journal", () => Toggle(_journal)),
-                        CreateMenu("quitter", "Menu", Leave))),
+                        CreateMenu("objectif", "Objectif", "Affiche ou cache ce que vous devez faire maintenant.", () => Toggle(_objective)),
+                        CreateMenu("journal", "Journal", "Tout ce qui s'est passé depuis le début.", () => Toggle(_journal)),
+                        CreateMenu("quitter", "Menu", "Revient à l'accueil. La partie est déjà enregistrée.", Leave))),
                 Build.Box(
                     "corps",
                     _heroes.Root,
@@ -77,26 +78,32 @@ namespace Veilleurs.UI
                     _rust.Root)));
             _root.Add(_fight.Root);
             _root.Add(_dialog);
+            _tooltips = new Tooltips(_root);
         }
 
-        private static Button CreateMenu(string id, string text, Action press)
+        private static Button CreateMenu(string id, string text, string explanation, Action press)
         {
             Button button = Build.Button(id, text, press);
             button.AddToClassList("bouton-discret");
+            button.tooltip = explanation;
             return button;
         }
 
         private void Leave()
         {
             _screen.Changed -= Show;
+            _tooltips.Detach();
             _leave();
         }
 
         private void Show()
         {
+            _tooltips.Hide();
             GameView view = _screen.View;
             HeroView hero = view.Heroes.First(candidate => candidate.IsSelected);
             _day.text = $"Jour {view.Day}";
+            _day.tooltip = "Un jour dure jusqu'à ce que les quatre héros aient terminé leur journée.";
+            _cycles.parent.tooltip = "Ce que ce héros peut encore faire aujourd'hui. Un pas ou un round de combat coûte 1 Cycle.";
             _cycles.text = hero.Cycles.ToString();
             _cyclesOwner.text = hero.Name;
             _notice.text = view.Notice;
