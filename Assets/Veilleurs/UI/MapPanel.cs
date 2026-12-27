@@ -9,10 +9,12 @@ namespace Veilleurs.UI
 {
     internal sealed class MapPanel
     {
-        private static readonly Color RoadShadow = new Color(0.02f, 0.03f, 0.05f, 0.8f);
-        private static readonly Color Road = new Color(0.45f, 0.53f, 0.62f, 0.75f);
-        private static readonly Color Route = new Color(0.94f, 0.79f, 0.45f);
-        private static readonly Color CostlyRoute = new Color(0.93f, 0.45f, 0.32f);
+        private const float RoadBend = 0.09f;
+
+        private static readonly Color RoadShadow = new Color(0.03f, 0.03f, 0.03f, 0.45f);
+        private static readonly Color Road = new Color(0.78f, 0.68f, 0.5f, 0.5f);
+        private static readonly Color Route = new Color(0.96f, 0.82f, 0.5f, 0.9f);
+        private static readonly Color CostlyRoute = new Color(0.93f, 0.45f, 0.32f, 0.9f);
 
         private readonly IGameScreen _screen;
         private readonly Action<MoveView> _preview;
@@ -68,19 +70,19 @@ namespace Veilleurs.UI
             painter.lineCap = LineCap.Round;
             foreach (LinkView link in _view.Links)
             {
-                Draw(painter, RoadShadow, 11, link.FromId, link.ToId);
+                Draw(painter, RoadShadow, 8, link.FromId, link.ToId);
             }
 
             foreach (LinkView link in _view.Links)
             {
-                Draw(painter, Road, 4, link.FromId, link.ToId);
+                Draw(painter, Road, 2.5f, link.FromId, link.ToId);
             }
 
             HeroView hero = _view.Heroes.First(candidate => candidate.IsSelected);
             string from = hero.RegionId;
             foreach (string step in _route?.Steps ?? Array.Empty<string>())
             {
-                Draw(painter, _route.NeedsConfirmation ? CostlyRoute : Route, 7, from, step);
+                Draw(painter, _route.NeedsConfirmation ? CostlyRoute : Route, 4, from, step);
                 from = step;
             }
         }
@@ -93,9 +95,19 @@ namespace Veilleurs.UI
             painter.strokeColor = color;
             painter.lineWidth = width;
             painter.BeginPath();
-            painter.MoveTo(from + direction * RadiusOf(fromId));
-            painter.LineTo(to - direction * RadiusOf(toId));
+            Vector2 start = from + direction * RadiusOf(fromId);
+            Vector2 end = to - direction * RadiusOf(toId);
+            painter.MoveTo(start);
+            painter.QuadraticCurveTo((start + end) / 2 + BendOf(fromId, toId, end - start), end);
             painter.Stroke();
+        }
+
+        private static Vector2 BendOf(string fromId, string toId, Vector2 road)
+        {
+            bool isForward = string.CompareOrdinal(fromId, toId) < 0;
+            Vector2 side = isForward ? new Vector2(-road.y, road.x) : new Vector2(road.y, -road.x);
+            bool isLeft = (fromId.Length + toId.Length) % 2 == 0;
+            return side * (isLeft ? RoadBend : -RoadBend);
         }
 
         private Vector2 PositionOf(string regionId)
