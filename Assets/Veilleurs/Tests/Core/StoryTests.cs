@@ -133,6 +133,32 @@ namespace Veilleurs.Core.Tests
             Assert.That(game.Snapshot().Status, Is.EqualTo(GameStatus.InProgress));
         }
 
+        [Test]
+        public void R10_2_A_fight_abandoned_by_all_heroes_triggers()
+        {
+            Game game = World.Line("a").Creature("cible", World.Rampant, "a", immobile: true)
+                .Event("fuite", new FightLostTrigger("cible"), Mark).Start(1, 1, 1, 1, 2);
+            game.EndDays(World.Archere, World.Tisseur, World.Forgeron);
+            game.Attack(World.Lame);
+            Assert.That(Marks(game), Is.EqualTo(0));
+
+            game.Leave(World.Lame);
+
+            Assert.That(Marks(game), Is.EqualTo(1));
+        }
+
+        [Test]
+        public void R10_2_A_creature_reaching_the_citadel_can_end_the_story_before_the_rust_rises()
+        {
+            Game game = World.Line("a", "b").Creature("cible", World.Rampant, "b")
+                .Event("arrivee", new CitadelReachedTrigger("cible"), new HeroesWin()).Rust(11).Start();
+
+            game.EndDays(World.AllHeroes);
+
+            Assert.That(game.Snapshot().Status, Is.EqualTo(GameStatus.Won));
+            Assert.That(game.Snapshot().Rust, Is.EqualTo(11));
+        }
+
         private static int Marks(Game game)
         {
             return game.Snapshot().Items.Count(item => item.ItemId == "marque");

@@ -8,12 +8,14 @@ namespace Veilleurs.Core
         private readonly GameContext _context;
         private readonly RegionGraph _graph;
         private readonly RustClock _rust;
+        private readonly Story _story;
 
-        public CreatureMarch(GameContext context, RegionGraph graph, RustClock rust)
+        public CreatureMarch(GameContext context, RegionGraph graph, RustClock rust, Story story)
         {
             _context = context;
             _graph = graph;
             _rust = rust;
+            _story = story;
         }
 
         public void Advance()
@@ -37,6 +39,7 @@ namespace Veilleurs.Core
             {
                 _context.State.Creatures.Remove(creature);
                 _context.Emit(new CreatureReachedCitadel(creature.Key));
+                _story.CitadelReached(creature.Key);
                 _rust.Advance();
                 return;
             }

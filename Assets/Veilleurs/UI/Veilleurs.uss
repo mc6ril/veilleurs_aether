@@ -110,6 +110,7 @@
 .creature-rampant { width: 48px; height: 50px; background-image: url("../Art/Creatures/pion-rampant.png"); }
 .creature-sentinelle-endommagee, .creature-sentinelle-rouillee { width: 46px; height: 64px; background-image: url("../Art/Creatures/pion-sentinelle.png"); }
 .creature-colosse { width: 60px; height: 70px; background-image: url("../Art/Creatures/pion-colosse.png"); }
+.creature-premiere { width: 58px; height: 80px; background-image: url("../Art/Creatures/pion-sentinelle.png"); }
 .jeton-actif { transition-property: scale; transition-duration: 0.12s; }
 .jeton-actif:hover { scale: 1.12; }
 .etiquette-action { position: absolute; bottom: -9px; left: -12px; right: -12px; margin: 0; padding: 1px 0; border-radius: 6px; font-size: 11px; -unity-font-style: bold; -unity-text-align: middle-center; background-color: rgb(201, 162, 88); color: rgb(20, 17, 10); }

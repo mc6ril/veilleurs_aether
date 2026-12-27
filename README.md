@@ -6,6 +6,7 @@ Jeu de plateau coopératif, de 1 à 4 joueurs, inspiré d'Andor. Unity 6000.5.4f
 |---|---|
 | Jouer au POC | [Documentation/jouer.md](Documentation/jouer.md) |
 | Les règles, qui font foi | [Documentation/regles.md](Documentation/regles.md) |
+| Le monde et les personnages, sans révélation | [monde.md](Documentation/histoire/monde.md), [personnages.md](Documentation/histoire/personnages.md) |
 | Le tutoriel et sa difficulté mesurée | [Documentation/chroniques/tutoriel.md](Documentation/chroniques/tutoriel.md) |
 | Les décisions d'architecture | [Documentation/adr/](Documentation/adr/) |
 

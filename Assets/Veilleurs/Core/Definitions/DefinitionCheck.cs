@@ -137,6 +137,12 @@ namespace Veilleurs.Core
                 case BreachClosedTrigger closed when Chronicle.Breaches.All(breach => breach.RegionId != closed.RegionId):
                     Report(DefinitionProblemKind.MissingBreach, closed.RegionId);
                     break;
+                case FightLostTrigger lost:
+                    CheckCreatureKey(lost.CreatureKey);
+                    break;
+                case CitadelReachedTrigger reached:
+                    CheckCreatureKey(reached.CreatureKey);
+                    break;
                 case EventsCompletedTrigger completed:
                     foreach (string id in completed.EventIds.Where(id => Chronicle.Events.All(other => other.Id != id)))
                     {

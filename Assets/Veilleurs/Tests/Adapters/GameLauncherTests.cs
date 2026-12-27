@@ -117,7 +117,7 @@ namespace Veilleurs.Adapters.Tests
         public void R5_2_and_R5_11_All_awaited_heroes_can_answer_at_once()
         {
             GameState state = Game.Create(_data.Definition, new[] { "joueur-1" }, new SeededDice(1)).Snapshot();
-            state.Creatures.Add(new CreatureState { Key = "test", DefinitionId = "colosse", RegionId = "citadelle", Willpower = 30, Immobile = true });
+            state.Creatures.Add(new CreatureState { Key = "test", DefinitionId = "sentinelle-rouillee", RegionId = "citadelle", Willpower = 30, Immobile = true });
             state.Heroes.ForEach(hero => (hero.Willpower, hero.DayEnded) = (20, hero.Id == "tisseur"));
             IGameScreen screen = new GameLauncher(_data, new MemorySaveStore { State = state }, () => 1).Resume();
             screen.SelectHero("lame");

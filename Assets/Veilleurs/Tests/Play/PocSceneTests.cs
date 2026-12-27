@@ -168,6 +168,7 @@ namespace Veilleurs.Play.Tests
             Assert.That(_root.Q("action-acheter:force").enabledSelf, Is.False);
 
             yield return Go("tisseur", "sanctuaire");
+            yield return Capture("chronique-edric");
             yield return Click("fermer-recit");
             yield return Capture("chronique-puits", "region-jardins");
             yield return Click("boire");

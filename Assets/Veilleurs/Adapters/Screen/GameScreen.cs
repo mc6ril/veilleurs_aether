@@ -169,6 +169,7 @@ namespace Veilleurs.Adapters
                 _notice,
                 _prompt.For(_state),
                 End(),
+                _state.Status == GameStatus.Won ? _data.Texts.VictoryTitle : "Défaite",
                 EndText(),
                 _fight.IsShown && _fight.IsOver ? null : _stories.FirstOrDefault(),
                 _fight.View(_state),
@@ -182,7 +183,7 @@ namespace Veilleurs.Adapters
 
         private HeroState Mover()
         {
-            bool isBusy = _stories.Count > 0 || _fight.IsShown || _state.Fight != null || _state.Reward != null || End() != GameEnd.None;
+            bool isBusy = _stories.Count > 0 || _fight.IsShown || _state.Fight != null || _state.Reward != null || _state.Status != GameStatus.InProgress;
             return isBusy ? null : _state.Heroes.Find(hero => hero.Id == _selectedHeroId && !hero.DayEnded);
         }
 
@@ -227,6 +228,11 @@ namespace Veilleurs.Adapters
 
         private GameEnd End()
         {
+            if (_fight.IsShown || _stories.Count > 0)
+            {
+                return GameEnd.None;
+            }
+
             switch (_state.Status)
             {
                 case GameStatus.Won:
@@ -240,7 +246,7 @@ namespace Veilleurs.Adapters
 
         private string EndText()
         {
-            return End() == GameEnd.Victory ? _data.Texts.Victory : _data.Texts.Defeat;
+            return _state.Status == GameStatus.Won ? _data.Texts.Victory : _data.Texts.Defeat;
         }
 
         private HeroView ToView(HeroState hero)

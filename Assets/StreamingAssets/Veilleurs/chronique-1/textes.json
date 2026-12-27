@@ -3,10 +3,11 @@
   "title": "Ce qui bat sous la terre",
   "introduction": {
     "name": "Ce qui bat sous la terre",
-    "description": "Le Cœur s'est rallumé depuis trois jours. Personne ne dort. La nuit, quand la ville se tait, on entend un second battement, lent, énorme, qui monte des Gouffres Corrompus.\n\nCe matin, le sol s'est fendu en deux, et les terres ont dérivé. Les Jardins ont glissé au sud, les Laboratoires au nord. La Couronne Brisée a disparu. Vos anciennes cartes ne valent plus rien.\n\nSur le seuil d'Oriane, quelqu'un a déposé un sécateur de jardinier, encore tiède.\n« Edric est vivant, dit-elle. On l'a vu traverser le Port Englouti, puis prendre la route du Sanctuaire. Trouvez-le. Il sait ce qui bat là-dessous. Il l'a toujours su. »",
-    "lesson": "Trois brèches se sont ouvertes sur la carte. Chaque matin, l'une d'elles gronde : une créature en sortira la nuit suivante. Vous savez donc toujours d'où vient le danger."
+    "description": "Trois jours ont passé depuis la Déchirure. La Citadelle tient debout, et c'est tout ce qui est resté à sa place. Les Jardins ont glissé au sud, les Laboratoires au nord. Une faille coupe le monde en deux. Le Colosse, lui, est redescendu sous les Gouffres Corrompus. Une porte s'est refermée derrière lui.\n\nCe matin, sur le seuil d'Oriane, quelqu'un a déposé un sécateur de jardinier, encore tiède.\n« Edric est vivant, dit-elle. On l'a vu traverser le Port Englouti, puis prendre la route du Sanctuaire. Trouvez-le. Lui sait ce qu'il y a derrière cette porte. »",
+    "lesson": "La Déchirure a repris la force que vous aviez gagnée : chacun repart avec 2. Vous en achèterez au Port Englouti, avec l'or des créatures vaincues. Trois brèches sont ouvertes : chaque matin, l'une d'elles gronde, et une créature en sortira la nuit suivante."
   },
-  "victory": "Le Colosse tombe à genoux, puis en morceaux. Dans sa poitrine, il n'y a pas de monstre : il y a un cœur, le jumeau du vôtre. Il bat encore deux fois. Puis il se tait, et pour la première fois depuis quarante ans, le silence est doux.\n\nÀ la Citadelle, Edric plante un pommier devant la porte d'Oriane. Ils ne se parlent pas. C'est un début.\n\nMais au fond du Gouffre, là où se tenait le Colosse, vos lanternes éclairent une porte. Elle est verrouillée. De ce côté-ci.\n\nÀ suivre…",
+  "victoryTitle": "Victoire",
+  "victory": "La Première ne tombe pas. Elle s'assoit, lentement, le dos contre la porte, comme au bout d'une très longue garde. Sa poitrine s'ouvre d'elle-même. Dedans bat un éclat de lumière violette, pas plus grand qu'une main d'enfant.\n\n« Un morceau du second cœur, dit Edric. Je le lui avais donné pour qu'elle vive. C'est le seul que le Colosse n'ait pas. »\n\nLa porte s'entrouvre. Des marches descendent plus bas que vos lanternes. Tout au fond, quelque chose d'immense respire, et dort. Vous refermez sans un bruit. Pas ce soir. Pas avec un seul éclat.\n\nAu Port Englouti, une cloche s'est mise à sonner. Toute seule. En mer, une autre lui répond.\n\nÀ suivre…",
   "defeat": "Les deux cœurs battent à l'unisson, et la Rouille marche à leur pas. Elle entre par toutes les portes à la fois.\n\nOriane souffle la dernière lanterne elle-même. « Pas comme ça, murmure-t-elle. Recommencez. »",
   "heroes": {
     "lame": {
@@ -29,7 +30,7 @@
   "creatures": {
     "rampant": "Le Rampant",
     "sentinelle-rouillee": "La Sentinelle Rouillée",
-    "colosse": "Le Colosse Corrompu"
+    "premiere": "La Première"
   },
   "regions": {
     "citadelle": "Cœur-Citadelle",
@@ -66,7 +67,8 @@
   },
   "items": {
     "carnet": "Carnet d'Edric",
-    "cloche": "Cloche du Phare"
+    "cloche": "Cloche du Phare",
+    "sifflet": "Sifflet d'Edric"
   },
   "offers": {
     "force": "1 de force",
@@ -75,24 +77,24 @@
   "objectives": {
     "edric": {
       "name": "La trace du jardinier",
-      "description": "Déplacez un héros jusqu'au Sanctuaire des Eaux pour y retrouver Edric. Le Port Englouti, sur l'autre route, abrite une marchande.",
+      "description": "Déplacez un héros jusqu'au Sanctuaire des Eaux pour y retrouver Edric. Sur l'autre route, le Port Englouti abrite une marchande : elle vend de la force.",
       "regions": [
         "port",
         "sanctuaire"
       ]
     },
     "breches": {
-      "name": "Le souffle du Colosse",
-      "description": "Refermez les trois brèches : chacune retire 5 de force au Colosse. Vous pouvez l'attaquer avant, à vos risques. Les laboratoires cachent peut-être un autre moyen de l'affaiblir.",
+      "name": "Celle qui garde la porte",
+      "description": "Refermez les trois brèches : chacune retire 5 de force à la Première. Achetez de la force au Port, portez le sifflet aux Gouffres, et frappez à quatre quand vous serez prêts.",
       "regions": [
         "jardins",
         "desert",
         "foret"
       ]
     },
-    "colosse": {
-      "name": "Le second cœur",
-      "description": "Les brèches sont closes. Réunissez les quatre héros aux Gouffres Corrompus et abattez le Colosse.",
+    "premiere": {
+      "name": "La porte du Gouffre",
+      "description": "Les brèches sont closes. Réunissez les quatre héros aux Gouffres Corrompus et battez la Première.",
       "regions": [
         "gouffres"
       ]
@@ -106,28 +108,28 @@
     },
     "edric": {
       "name": "Edric",
-      "description": "Il est assis au bord du bassin, les mains bandées. Il ne se lève pas.\n\n« Il y avait deux cœurs, et à eux deux, ils tenaient les terres en place. Oriane a gardé le premier. Moi, j'ai donné le second à une machine, pour qu'elle porte la Rouille à notre place. Quarante ans qu'elle la porte. Elle est devenue folle, et le monde glisse avec elle. »\nIl montre la Faille. « Les brèches sont ses poumons. Refermez-les, et le Colosse étouffera. La carte dans le Rampant, c'était moi. Je n'ai pas eu le courage de vous le demander en face. »",
-      "lesson": "Pour refermer une brèche, il faut un héros sur place, 3 Cycles, et aucune créature dans la région. Au Sanctuaire, un puits rend 3 de volonté à un héros, une fois par jour."
+      "description": "Il est assis au bord du bassin, les mains bandées. Il ne se lève pas.\n\n« Il y avait deux cœurs, et à eux deux, ils tenaient les terres en place. Oriane a gardé le premier. Moi, j'ai donné le second à une machine, pour qu'elle porte la Rouille à notre place. Quarante ans qu'elle la porte. Elle a senti le Cœur se rallumer, et elle est venue le retrouver. C'est tout. »\nIl baisse les yeux. « La carte dans le Rampant, c'était moi. Je n'ai pas eu le courage de vous le demander en face. »\n\n« Sa porte a une gardienne : la Première. Ma première sentinelle. Je l'avais postée là pour qu'il ne sorte pas. Maintenant, elle veille à ce que personne n'entre, et la Rouille des brèches la nourrit. » Il vous tend un sifflet de bois. « Elle venait, quand je sifflais. »",
+      "lesson": "La Première a 40 de force. Portez le sifflet jusqu'aux Gouffres : elle en perdra 5. Pour refermer une brèche, il faut un héros sur place, 3 Cycles, et aucune créature dans la région. Ici, le puits rend 3 de volonté à un héros, une fois par jour."
     },
     "breche-jardins": {
       "name": "Les Jardins se taisent",
       "description": "La terre se recoud dans un soupir. Sous les ronces, les vieux pommiers d'Edric sont encore debout. L'un d'eux a fleuri.\n\nTrès loin à l'est, quelque chose tousse.",
-      "lesson": "Le Colosse perd 5 de force pour toute la partie. Et si cette brèche est tirée au sort un matin, la nuit sera calme."
+      "lesson": "La Première perd 5 de force pour toute la partie. Et si cette brèche est tirée au sort un matin, la nuit sera calme."
     },
     "breche-desert": {
       "name": "Le Désert retient son souffle",
       "description": "Le sable coule dans la plaie, longtemps, jusqu'à la combler. Le vent tombe. Dans le silence, les échos répètent un mot que personne n'a prononcé : « Pourquoi ? »",
-      "lesson": "Le Colosse perd 5 de force pour toute la partie."
+      "lesson": "La Première perd 5 de force pour toute la partie."
     },
     "breche-foret": {
       "name": "La Forêt se referme",
       "description": "Les arbres de verre se penchent et leurs racines se nouent au-dessus du vide. Une à une, les feuilles cessent de trembler.\n\nSous vos pieds, le battement vient de rater un temps.",
-      "lesson": "Le Colosse perd 5 de force pour toute la partie."
+      "lesson": "La Première perd 5 de force pour toute la partie."
     },
     "souffle-coupe": {
-      "name": "Il ne respire plus",
-      "description": "Les trois brèches sont closes. Pendant un instant, plus rien ne bat, ni là-bas ni ici. Puis un seul coup, sourd, furieux.\n\n« Il sait que vous venez », dit Edric.",
-      "lesson": "Le Colosse compte ses dés identiques ensemble : un mauvais jet peut faire très mal. Arrivez à quatre, reposés, avec tous vos Cycles."
+      "name": "Plus rien ne souffle",
+      "description": "Les trois brèches sont closes. Le vent tombe d'un coup, d'un bord à l'autre de la Faille. Puis, très loin à l'est, le bruit d'une lance qu'on plante dans la pierre.\n\n« Elle sait que vous venez », dit Edric.",
+      "lesson": "La Première compte ses dés identiques ensemble : un mauvais jet peut faire très mal. Arrivez à quatre, reposés, avec tous vos Cycles."
     },
     "gardienne": {
       "name": "La sentinelle de verre",
@@ -136,13 +138,13 @@
     },
     "carnet": {
       "name": "Le carnet d'Edric",
-      "description": "Des plans, des ratures, des pages arrachées. À la dernière, un schéma du Colosse, et une croix rouge juste sous le bras gauche. À côté : « Pardonne-moi. »",
+      "description": "Des plans, des ratures, des pages arrachées. À la dernière, le schéma d'une sentinelle, le numéro 1, et une croix rouge juste sous le bras gauche. À côté : « Pardonne-moi. »",
       "lesson": "Quête facultative : rapportez le carnet à Edric, au Sanctuaire des Eaux. Il saura vous dire où frapper."
     },
     "carnet-rendu": {
       "name": "Le point faible",
       "description": "Edric regarde la croix rouge sans la toucher.\n\n« J'avais laissé une soudure ouverte. Au cas où. On se croit prudent, on est seulement lâche. »\nIl vous montre, sur son propre flanc, l'endroit exact.",
-      "lesson": "Le Colosse perd 2 de force de plus."
+      "lesson": "La Première perd 2 de force de plus."
     },
     "cloche": {
       "name": "La Cloche du Phare",
@@ -166,8 +168,8 @@
     },
     "gouffres": {
       "name": "Le bord du Gouffre",
-      "description": "Il est plus grand que la Citadelle. Il se tient accroupi, les bras serrés autour de sa poitrine, comme on protège une flamme du vent.\n\nIl ne vous attaque pas. Il vous regarde arriver.",
-      "lesson": "Le Colosse ne bouge pas : choisissez votre moment. Si tous les héros se retirent, il récupère toute sa volonté."
+      "description": "La porte est plus haute que la Citadelle. Devant, une sentinelle, debout, si vieille que la roche lui a pris les pieds. Sur son épaule, un numéro : 1.\n\nElle ne vous attaque pas. Elle abaisse sa lance en travers du passage, et elle attend.",
+      "lesson": "La Première ne bouge pas : choisissez votre moment. Si tous les héros se retirent, elle récupère toute sa volonté."
     },
     "patrouille": {
       "name": "Une sentinelle en marche",
@@ -182,7 +184,12 @@
     "rouille-menace": {
       "name": "La dernière porte",
       "description": "Oriane a fait monter les enfants au sommet de la tour. Elle est restée en bas, avec une lanterne et une chaise.",
-      "lesson": "Il ne reste que trois crans. S'il faut frapper le Colosse, c'est maintenant."
+      "lesson": "Il ne reste que trois crans. S'il faut affronter la Première, c'est maintenant."
+    },
+    "sifflet-entendu": {
+      "name": "Elle se souvient",
+      "description": "Deux notes, maladroites. La lance hésite.\n\nLa Première tourne la tête vers l'ouest, vers les Jardins, comme on cherche quelqu'un dans une foule. Personne ne vient. Mais ses épaules se sont relâchées.",
+      "lesson": "La Première perd 5 de force."
     }
   }
 }

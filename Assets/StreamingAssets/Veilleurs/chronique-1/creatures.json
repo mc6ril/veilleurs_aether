@@ -18,10 +18,10 @@
     "reward": 7
   },
   {
-    "id": "colosse",
+    "id": "premiere",
     "dice": 4,
     "sides": 8,
-    "force": 29,
+    "force": 40,
     "willpower": 36,
     "moveOrder": 3,
     "reward": 10

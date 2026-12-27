@@ -1,15 +1,15 @@
 {
   "id": "chronique-1",
-  "version": 1,
+  "version": 3,
   "citadelId": "citadelle",
   "startRegionId": "citadelle",
   "rustStart": 0,
-  "rustLimit": 14,
+  "rustLimit": 16,
   "objectiveId": "edric",
   "creatures": [
     {
-      "key": "colosse",
-      "creatureId": "colosse",
+      "key": "premiere",
+      "creatureId": "premiere",
       "regionId": "gouffres",
       "immobile": true
     },
@@ -32,8 +32,8 @@
       "regionId": "sanctuaire",
       "effects": [
         {
-          "type": "HeroGainsWillpower",
-          "amount": 3
+          "type": "HeroReceivesItem",
+          "itemId": "sifflet"
         }
       ]
     },
@@ -153,7 +153,7 @@
       "offers": [
         {
           "id": "force",
-          "price": 3,
+          "price": 2,
           "effects": [
             {
               "type": "HeroGainsForce",
@@ -233,7 +233,7 @@
       "effects": [
         {
           "type": "CreatureWeakens",
-          "creatureKey": "colosse",
+          "creatureKey": "premiere",
           "force": 5
         }
       ]
@@ -247,7 +247,7 @@
       "effects": [
         {
           "type": "CreatureWeakens",
-          "creatureKey": "colosse",
+          "creatureKey": "premiere",
           "force": 5
         }
       ]
@@ -261,7 +261,7 @@
       "effects": [
         {
           "type": "CreatureWeakens",
-          "creatureKey": "colosse",
+          "creatureKey": "premiere",
           "force": 5
         }
       ]
@@ -280,7 +280,7 @@
       "effects": [
         {
           "type": "ObjectiveChanges",
-          "objectiveId": "colosse"
+          "objectiveId": "premiere"
         }
       ]
     },
@@ -315,7 +315,7 @@
         },
         {
           "type": "CreatureWeakens",
-          "creatureKey": "colosse",
+          "creatureKey": "premiere",
           "force": 2
         }
       ]
@@ -372,6 +372,25 @@
       "effects": []
     },
     {
+      "id": "sifflet-entendu",
+      "trigger": {
+        "type": "HeroEntered",
+        "regionId": "gouffres",
+        "itemId": "sifflet"
+      },
+      "effects": [
+        {
+          "type": "HeroDeliversItem",
+          "itemId": "sifflet"
+        },
+        {
+          "type": "CreatureWeakens",
+          "creatureKey": "premiere",
+          "force": 5
+        }
+      ]
+    },
+    {
       "id": "patrouille",
       "trigger": {
         "type": "RustReached",
@@ -420,15 +439,15 @@
       "id": "rouille-menace",
       "trigger": {
         "type": "RustReached",
-        "rust": 11
+        "rust": 13
       },
       "effects": []
     },
     {
-      "id": "colosse-vaincu",
+      "id": "premiere-vaincue",
       "trigger": {
         "type": "CreatureDefeated",
-        "creatureKey": "colosse",
+        "creatureKey": "premiere",
         "creatureId": null
       },
       "effects": [

@@ -8,7 +8,7 @@ namespace Veilleurs.Adapters.Tests
     {
         private const int MaximumActions = 2000;
 
-        private static readonly string[] Optional = { "forge-ensablee", "marteau-rapporte", "traces", "embuscade", "rouille-monte", "rouille-menace" };
+        private static readonly string[] Optional = { "forge-ensablee", "marteau-rapporte", "traces", "embuscade", "colosse-passe", "rouille-monte", "rouille-menace" };
 
         private readonly GameDefinition _definition = new GameDataReader(ProjectFiles.DataFolder).Read("tutoriel").Definition;
 
@@ -55,6 +55,40 @@ namespace Veilleurs.Adapters.Tests
 
             Assert.That(store.State.NextFactNumber, Is.EqualTo(expected.NextFactNumber));
             Assert.That((store.State.Status, store.State.Day, store.State.Rust), Is.EqualTo((expected.Status, expected.Day, expected.Rust)));
+        }
+
+        [Test]
+        public void The_Colosse_of_the_tutorial_wins_every_round_even_against_four_heroes_at_their_best()
+        {
+            ChronicleDefinition chronicle = _definition.Chronicle;
+            int gained = chronicle.Fogs.SelectMany(fog => fog.Effects).Concat(chronicle.Events.SelectMany(item => item.Effects))
+                .OfType<HeroGainsForce>().Sum(effect => effect.Amount);
+            CreatureDefinition colosse = _definition.Creatures.Single(creature => creature.Id == "colosse");
+            HeroState hero = Game.Create(_definition, new[] { "joueur-1" }, new SeededDice(1)).Snapshot().Heroes[0];
+
+            int best = (_definition.Heroes.Count * (hero.Force + 6)) + gained;
+            int worst = CreatureScore.Of(colosse.Force, Enumerable.Repeat(1, colosse.Dice).ToList());
+
+            Assert.That(worst, Is.GreaterThan(best));
+        }
+
+        [Test]
+        public void The_tutorial_also_ends_when_nobody_faces_the_Colosse()
+        {
+            GameState state = Game.Create(_definition, new[] { "joueur-1" }, new SeededDice(1)).Snapshot();
+            state.Rust = _definition.Chronicle.RustLimit - 2;
+            state.Heroes[0].RegionId = "gue";
+            state.Heroes[0].Items.Add("relique");
+            Game game = Game.Restore(_definition, state, new SeededDice(1));
+
+            game.Execute(new MoveHero("joueur-1", state.Heroes[0].Id, "citadelle"));
+            foreach (string heroId in state.Heroes.Concat(state.Heroes).Select(hero => hero.Id))
+            {
+                game.Execute(new EndDay("joueur-1", heroId));
+            }
+
+            Assert.That(game.Snapshot().TriggeredEvents, Does.Contain("colosse-passe"));
+            Assert.That(game.Snapshot().Status, Is.EqualTo(GameStatus.Won));
         }
 
         private TutorialBot CreateBot(BotStyle style = null)

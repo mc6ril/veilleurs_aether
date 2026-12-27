@@ -96,7 +96,7 @@ Version 0.10, 27 décembre 2026. Ce document fait foi. En cas d'écart avec le c
 | Rampant | 2d6 | 1 | 8 | 1 | 3 |
 | Sentinelle Endommagée | 2d8 | 5 | 13 | 2 | 5 |
 | Sentinelle Rouillée | 2d8 | 12 | 15 | 2 | 5 |
-| Colosse Corrompu | 4d8 | 16 | 30 | 1 | 10 |
+| Colosse Corrompu | 4d8 | 50 | 36 | 0 | 10 |
 
 Ces valeurs sont celles du tutoriel. Chaque Chronique a les siennes, dans son fichier `creatures.json`.
 
@@ -107,7 +107,7 @@ Intention de chaque créature, à respecter si les valeurs changent. Chances de 
 | Rampant | Un pari pour un héros seul, sans danger à deux | 1 héros : 50 %, 66 % | 1 héros : 11 %, 40 % |
 | Sentinelle Endommagée (tutoriel) | Apprendre à combattre en groupe | 2 héros : 79 %, 91 % | 2 héros : 21 %, 69 % |
 | Sentinelle Rouillée | Impossible à deux, disputée à trois, sûre à quatre | 3 héros : 78 %, 91 % | 3 héros : 16 %, 64 % |
-| Colosse | Impossible à trois, dangereux à quatre | 4 héros : 30 %, 58 % | 4 héros : 0 %, 17 % |
+| Colosse | Hors d'atteinte dans le tutoriel : c'est l'adversaire final de toute la saga | 4 héros : 0 % | 4 héros : 0 % |
 
 - *Prudent* : retrait à 3 de volonté ou moins, aucun Cycle supplémentaire.
 - *Acharné* : aucun retrait volontaire, Cycles supplémentaires utilisés.
@@ -149,17 +149,20 @@ Intention de chaque créature, à respecter si les valeurs changent. Chances de 
   - la Rouille atteint un cran ;
   - un héros entre dans une région, avec un objet précis si la Chronique le demande ;
   - une créature est vaincue, désignée par son type ou précisément ;
+  - tous les héros ont quitté un combat contre une créature précise ;
+  - une créature précise atteint le Cœur-Citadelle, avant que la Rouille avance ;
   - un objet est ramassé dans une région (le recevoir du brouillard ou d'un héros ne compte pas) ;
   - un brouillard est dévoilé ;
   - une brèche est refermée ;
   - plusieurs étapes de l'histoire sont accomplies.
 - **R10.3** Un événement ne se déclenche qu'une fois, sauf indication contraire.
 - **R10.4** Les effets d'un événement s'appliquent dans l'ordre où ils sont écrits.
-- **R10.5** La partie est gagnée dès que la condition de victoire est remplie. Dans la Chronique 1 : un héros porte la Relique du Cœur au Cœur-Citadelle.
+- **R10.5** La partie est gagnée dès que la condition de victoire est remplie.
 - **R10.6** La première condition de fin remplie, victoire ou défaite, arrête la partie.
 - **R10.8** Un événement peut demander l'objet qu'un héros apporte : le héros le remet, et l'objet quitte la partie.
 - **R10.9** Un événement peut faire perdre de la force à une créature, pour toute la partie, avec un minimum de 0.
-- **R10.10** Un événement peut donner la victoire, par exemple à la mort d'une créature précise.
+- **R10.10** Un événement peut donner la victoire. Un combat perdu peut donc terminer une Chronique gagnée, comme dans le tutoriel.
+- **R10.11** Chaque Chronique commence avec les valeurs de R2.2 : la force et l'or gagnés ailleurs ne suivent pas.
 - **R10.7 [Plus tard]** Dans une Chronique à chute définitive (R2.10), la partie est aussi perdue quand tous les héros sont tombés.
 
 ## 11. Brouillard
@@ -194,7 +197,7 @@ Intention de chaque créature, à respecter si les valeurs changent. Chances de 
 
 ## Difficulté des Chroniques
 
-- **Tutoriel : 100 % de victoires visé.** Il apprend les règles une par une et pardonne les erreurs. Il dure 4 jours au mieux, 5 à 7 en découvrant le jeu. Voir `chroniques/tutoriel.md`.
+- **Tutoriel : 100 % de victoires visé.** Il apprend les règles une par une et pardonne les erreurs. Il dure 5 jours au mieux, 6 à 8 en découvrant le jeu. Voir `chroniques/tutoriel.md`.
 - **Scénario 1 : 50 à 60 % de victoires visé.** Il reprend toutes les règles du tutoriel et ajoute l'or, les puits et les brèches. Voir `chroniques/chronique-1.md`.
 - La Rouille garde les mêmes règles partout : on règle la difficulté par les ennemis, le brouillard, les objectifs et les distances.
 - Chaque Chronique est simulée en entier avant d'être acceptée.
@@ -205,4 +208,4 @@ Chaque Chronique a sa carte. Celle du tutoriel est volontairement petite ; celle
 
 ## Prévu plus tard
 
-Équipement, Rouille qui envahit les routes.
+Équipement, potions et runes, une famille par Chronique (`histoire/fil-conducteur.md`). Rouille qui envahit les routes.
