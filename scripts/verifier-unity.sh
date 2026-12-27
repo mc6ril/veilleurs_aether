@@ -6,6 +6,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+# Unity lirait un chemin relatif depuis sa copie : l'application partirait ailleurs sans prévenir.
+OUTPUT="${1:-}"
+case "$OUTPUT" in "" | /*) ;; *) OUTPUT="$PWD/$OUTPUT" ;; esac
+
 VERSION=$(sed -n 's/^m_EditorVersion: //p' ProjectSettings/ProjectVersion.txt)
 UNITY="${UNITY:-/Applications/Unity/Hub/Editor/$VERSION/Unity.app/Contents/MacOS/Unity}"
 COPIES="${VEILLEURS_COPIE:-${TMPDIR:-/tmp}/veilleurs-unity}"
@@ -69,7 +73,7 @@ wait "$PLAY" || FAILED=1
   [ -e "$META" ] || cp "$COPIES-EditMode/$META" "$META"
 done
 
-if [ $# -gt 0 ]; then
-  run "$COPIES-EditMode" -nographics -quit -executeMethod Veilleurs.Editor.PocBuilder.Build -sortie "$1"
-  echo "✔ Application : $1"
+if [ -n "$OUTPUT" ]; then
+  run "$COPIES-EditMode" -nographics -quit -executeMethod Veilleurs.Editor.PocBuilder.Build -sortie "$OUTPUT"
+  echo "✔ Application : $OUTPUT"
 fi
