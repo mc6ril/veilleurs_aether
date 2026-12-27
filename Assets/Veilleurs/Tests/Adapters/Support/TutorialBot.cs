@@ -88,6 +88,11 @@ namespace Veilleurs.Adapters.Tests
         private string GoalOf(GameState state, HeroState hero)
         {
             string citadel = _definition.Chronicle.CitadelId;
+            if (state.ObjectiveId == "colosse")
+            {
+                return state.Creatures.Find(creature => creature.Key == "colosse")?.RegionId;
+            }
+
             if (hero.Items.Contains("relique"))
             {
                 return citadel;

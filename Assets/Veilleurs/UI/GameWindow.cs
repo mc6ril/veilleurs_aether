@@ -186,7 +186,7 @@ namespace Veilleurs.UI
             {
                 return Build.Box(
                     "fenetre",
-                    Build.Text(view.End == GameEnd.Victory ? "Victoire" : "Défaite", "titre"),
+                    Build.Text(view.EndTitle, "titre"),
                     Build.Text(view.EndText, "texte"),
                     Build.Text($"Jour {view.Day}, Rouille {view.Rust} sur {view.RustLimit}.", "discret"),
                     Build.Button("retour-menu", "Retour au menu", Leave));

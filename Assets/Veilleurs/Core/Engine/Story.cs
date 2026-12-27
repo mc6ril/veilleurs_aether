@@ -41,6 +41,16 @@ namespace Veilleurs.Core
                 null);
         }
 
+        public bool FightLost(string creatureKey)
+        {
+            return Raise(trigger => trigger is FightLostTrigger lost && lost.CreatureKey == creatureKey, null);
+        }
+
+        public bool CitadelReached(string creatureKey)
+        {
+            return Raise(trigger => trigger is CitadelReachedTrigger reached && reached.CreatureKey == creatureKey, null);
+        }
+
         public bool ItemPicked(HeroState hero, string itemId)
         {
             return Raise(trigger => trigger is ItemPickedTrigger picked && picked.ItemId == itemId, hero);

@@ -6,6 +6,7 @@ namespace Veilleurs.Adapters
         string Chapter,
         string Title,
         StoryText Introduction,
+        string VictoryTitle,
         string Victory,
         string Defeat,
         IReadOnlyDictionary<string, NamedText> Heroes,

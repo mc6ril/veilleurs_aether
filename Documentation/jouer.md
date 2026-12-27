@@ -38,4 +38,4 @@ La nuit tombe quand la journée des quatre héros est terminée.
 - Les combats laissent-ils un vrai choix, ou suffit-il de venir à quatre ?
 - Intercepter le second Rampant et faire le détour par le Désert des Échos sont-ils tentants ?
 - La Rouille met-elle la pression ?
-- Chronique 1 : hésite-t-on entre soigner et acheter, entre refermer une brèche de plus et attaquer le Colosse ?
+- Chronique 1 : hésite-t-on entre soigner et acheter, entre refermer une brèche de plus et attaquer la Première ?

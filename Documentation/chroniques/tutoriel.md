@@ -1,6 +1,6 @@
 # Tutoriel : La Première Lueur
 
-Version 0.4, 27 décembre 2026. Les règles citées sont dans `../regles.md`.
+Version 0.5, 27 décembre 2026. Les règles citées sont dans `../regles.md`.
 
 **But :** apprendre les règles de base, une à la fois, au moment où elles servent. Tout ce qui est appris ici resservira dans le scénario 1.
 
@@ -10,7 +10,11 @@ Version 0.4, 27 décembre 2026. Les règles citées sont dans `../regles.md`.
 
 Le Cœur-Citadelle a cessé de battre. Oriane, sa vieille gardienne, envoie les quatre Veilleurs le rallumer. Ils suivent la trace d'Edric, le jardinier disparu, et trouvent une carte laissée exprès pour eux.
 
-Restent ouverts pour la suite : qui a caché la carte, pourquoi le nom d'Edric est sur un Sceau, et ce qui bat aux Gouffres Corrompus (le Colosse, accroche du scénario 1).
+Le Cœur repart, et réveille le Colosse. Il traverse les héros sans les voir, touche la Citadelle, et les terres se déchirent : c'est la Déchirure, qui explique la nouvelle carte de la Chronique 1.
+
+Ce combat est perdu d'avance, et la partie est gagnée quand même. Le joueur doit en retenir trois choses : il faudra de la force, il faudra être quatre, il faudra des objets. Les héros y perdent la force gagnée en route.
+
+Restent ouverts pour la suite : qui a caché la carte, pourquoi le nom d'Edric est sur un Sceau, et ce que venait chercher le Colosse.
 
 ## Déroulé
 
@@ -24,7 +28,8 @@ Les quatre héros partent du Cœur-Citadelle. Un « ! » montre le lieu de la qu
 | 4. Ce que cachait la bête | Ramasse la carte et la rapporte avec la Fiole | Ramasser et livrer, le prix d'une mise à mort |
 | 5. Les deux Sceaux | Se sépare en deux groupes ; un Rampant marche sur la Citadelle | Se répartir, les routes abîmées, la nuit, choisir ses combats |
 | 6. La gardienne endormie | Bat la Sentinelle à deux ou plus | La mêlée protège, se retirer |
-| 7. Rendre son souffle au Cœur | Rapporte la Relique | Donner un objet, la victoire |
+| 7. Rendre son souffle au Cœur | Rapporte la Relique | Donner un objet |
+| 8. Ce qui vient de l'Allée | Affronte le Colosse, ou le laisse passer | On ne gagne pas tout par le courage |
 
 Quête facultative, « La forge ensablée » : le marteau du Désert des Échos, rapporté à la Citadelle, donne 2 de force à son porteur.
 
@@ -47,7 +52,7 @@ Contenus fixes, pour que chaque leçon arrive au bon moment. Les six premiers so
 | Lisière Bleue | 1 de force, entre les Jardins et la Forêt |
 | Muraille Effondrée | 3 de volonté |
 | Corniche | 3 de volonté |
-| Terres Oxydées | 1 de force et des traces du Colosse, qui annoncent le scénario 1 |
+| Terres Oxydées | 1 de force et des traces du Colosse, qui annoncent la fin |
 | Plaine de Cendre | 1 de force |
 | Marais Salé | Un Rampant, qui marche vers la Citadelle |
 
@@ -57,23 +62,25 @@ Contenus fixes, pour que chaque leçon arrive au bon moment. Les six premiers so
 
 | Façon de jouer | Temps perdu | Victoires | Jours | Rouille finale | Chutes de héros |
 |---|---|---|---|---|---|
-| Prudent, à deux | 0 % | 100.0 % | 4.0 (4-4) | 5.0 | 0.0 |
-| Prudent, à trois | 0 % | 100.0 % | 4.0 (4-4) | 5.0 | 0.0 |
-| Acharné, à deux | 0 % | 100.0 % | 4.0 (4-4) | 5.0 | 0.0 |
-| Curieux, à deux | 0 % | 100.0 % | 5.0 (5-6) | 7.0 | 0.0 |
-| Prudent, à deux | 10 % | 100.0 % | 4.7 (4-10) | 6.2 | 0.0 |
-| Prudent, à trois | 10 % | 100.0 % | 4.8 (4-10) | 6.3 | 0.0 |
-| Acharné, à deux | 10 % | 100.0 % | 4.7 (4-10) | 6.2 | 0.0 |
-| Curieux, à deux | 10 % | 100.0 % | 5.7 (5-10) | 7.6 | 0.0 |
-| Prudent, à deux | 20 % | 99.9 % | 5.6 (4-12) | 7.3 | 0.0 |
-| Prudent, à trois | 20 % | 99.9 % | 5.8 (4-12) | 7.5 | 0.0 |
-| Acharné, à deux | 20 % | 100.0 % | 5.6 (4-12) | 7.3 | 0.0 |
-| Curieux, à deux | 20 % | 99.5 % | 6.4 (5-11) | 8.6 | 0.0 |
-| Prudent, à deux | 30 % | 98.5 % | 6.7 (4-13) | 8.6 | 0.1 |
-| Prudent, à trois | 30 % | 97.8 % | 7.0 (4-13) | 8.9 | 0.0 |
-| Acharné, à deux | 30 % | 98.9 % | 6.6 (4-13) | 8.5 | 0.0 |
-| Curieux, à deux | 30 % | 95.0 % | 7.4 (5-13) | 9.8 | 0.0 |
+| Prudent, à deux | 0 % | 100.0 % | 5.0 (5-5) | 7.0 | 3.8 |
+| Prudent, à trois | 0 % | 100.0 % | 5.0 (5-5) | 7.0 | 3.8 |
+| Acharné, à deux | 0 % | 100.0 % | 5.0 (5-5) | 7.0 | 4.0 |
+| Curieux, à deux | 0 % | 100.0 % | 6.0 (6-7) | 8.1 | 3.7 |
+| Prudent, à deux | 10 % | 100.0 % | 5.7 (4-11) | 7.7 | 3.3 |
+| Prudent, à trois | 10 % | 100.0 % | 5.8 (5-11) | 7.8 | 3.0 |
+| Acharné, à deux | 10 % | 100.0 % | 5.7 (4-11) | 7.7 | 3.6 |
+| Curieux, à deux | 10 % | 99.9 % | 6.5 (5-10) | 8.9 | 3.1 |
+| Prudent, à deux | 20 % | 99.8 % | 6.6 (4-12) | 8.6 | 2.8 |
+| Prudent, à trois | 20 % | 99.7 % | 6.8 (5-12) | 8.8 | 2.0 |
+| Acharné, à deux | 20 % | 99.9 % | 6.5 (4-12) | 8.4 | 3.1 |
+| Curieux, à deux | 20 % | 98.5 % | 7.3 (5-11) | 9.9 | 2.6 |
+| Prudent, à deux | 30 % | 96.7 % | 7.6 (4-13) | 9.6 | 2.2 |
+| Prudent, à trois | 30 % | 95.0 % | 8.0 (5-13) | 10.0 | 1.2 |
+| Acharné, à deux | 30 % | 97.8 % | 7.5 (4-13) | 9.5 | 2.6 |
+| Curieux, à deux | 30 % | 89.9 % | 8.2 (5-13) | 11.0 | 2.0 |
 
 « Curieux » : s'arrête à chaque brouillard voisin de son chemin.
+
+Les chutes viennent toutes du dernier combat, ou presque : elles sont voulues.
 
 Limites : les autres joueurs automatiques ignorent les brouillards facultatifs. Aucun n'intercepte le second Rampant ni n'attaque seul. Tous connaissent le but à chaque instant. Un débutant sera plus lent.

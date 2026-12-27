@@ -9,15 +9,15 @@ string chronicleId = args[0];
 int games = int.Parse(args[1]);
 GameDefinition definition = new GameDataReader(ProjectFiles.DataFolder).Read(chronicleId).Definition;
 Console.WriteLine($"{chronicleId}, {games} parties par ligne");
-Console.WriteLine("| Façon de jouer | Temps perdu | Victoires | Jours | Rouille finale | Chutes de héros |");
-Console.WriteLine("|---|---|---|---|---|---|");
+Console.WriteLine("| Façon de jouer | Temps perdu | Victoires | Jours | Rouille finale | Chutes de héros | Achats |");
+Console.WriteLine("|---|---|---|---|---|---|---|");
 foreach (double idle in new[] { 0, 0.1, 0.2, 0.3 })
 {
     foreach ((BotStyle style, Func<int, Func<GameState, GameAction>> createBot) in chronicleId == "tutoriel" ? Tutorial(idle) : ChronicleOne(idle))
     {
         var results = Enumerable.Range(1, games).AsParallel().Select(seed => Play(createBot(seed), seed)).ToList();
         Console.WriteLine(FormattableString.Invariant(
-            $"| {style.Name} | {idle:P0} | {results.Average(item => item.Won ? 1.0 : 0.0):P1} | {results.Average(item => item.Day):F1} ({results.Min(item => item.Day)}-{results.Max(item => item.Day)}) | {results.Average(item => item.Rust):F1} | {results.Average(item => item.Falls):F1} |"));
+            $"| {style.Name} | {idle:P0} | {results.Average(item => item.Won ? 1.0 : 0.0):P1} | {results.Average(item => item.Day):F1} ({results.Min(item => item.Day)}-{results.Max(item => item.Day)}) | {results.Average(item => item.Rust):F1} | {results.Average(item => item.Falls):F1} | {results.Average(item => item.Purchases):F1} |"));
     }
 }
 
@@ -41,11 +41,12 @@ IEnumerable<(BotStyle, Func<int, Func<GameState, GameAction>>)> ChronicleOne(dou
     }
 }
 
-(bool Won, int Day, int Rust, int Falls) Play(Func<GameState, GameAction> next, int seed)
+(bool Won, int Day, int Rust, int Falls, int Purchases) Play(Func<GameState, GameAction> next, int seed)
 {
     Game game = Game.Create(definition, new[] { "joueur-1" }, new SeededDice((ulong)seed * 7919));
     GameState state = game.PublicSnapshot();
     int falls = 0;
+    int purchases = 0;
     for (int count = 0; state.Status == GameStatus.InProgress; count++)
     {
         GameAction action = next(state);
@@ -56,8 +57,9 @@ IEnumerable<(BotStyle, Func<int, Func<GameState, GameAction>>)> ChronicleOne(dou
         }
 
         falls += result.Facts.Count(fact => fact is HeroFell);
+        purchases += result.Facts.Count(fact => fact is OfferBought);
         state = game.PublicSnapshot();
     }
 
-    return (state.Status == GameStatus.Won, state.Day, state.Rust, falls);
+    return (state.Status == GameStatus.Won, state.Day, state.Rust, falls, purchases);
 }

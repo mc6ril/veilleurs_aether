@@ -6,7 +6,8 @@
     "description": "Cette nuit, le Cœur-Citadelle a cessé de battre.\n\nUne à une, les lanternes se sont éteintes. Derrière les murs, la Rouille s'est remise à ramper. Elle ronge la pierre, les machines, et ceux qui restent trop longtemps immobiles.\n\nIl ne reste que quatre Veilleurs, et Oriane, la vieille gardienne du Cœur.\n« Il bat encore, tout bas. Rallumez-le avant que la Rouille ne passe nos murs. Et commencez par l'Allée : sans lanternes, personne ne retrouve le chemin du retour. »",
     "lesson": "Choisissez un héros à gauche, puis cliquez sur une région pour l'y déplacer. Chaque pas coûte 1 Cycle, et il en a 6 par jour. Le « ! » doré montre où mène votre quête."
   },
-  "victory": "La Relique retrouve sa place. Un battement, puis mille. Les lanternes se rallument jusqu'au bout de l'Allée, et la Rouille reflue sous les murs.\n\nOriane ne sourit pas. Sur la carte, un point vient de s'allumer là où personne n'a rien dessiné : les Gouffres Corrompus. Sous la terre, quelque chose d'immense s'est mis à battre, lui aussi. Au même rythme que le Cœur.\n\nÀ suivre…",
+  "victoryTitle": "La Déchirure",
+  "victory": "Alors le monde se déchire.\n\nPas de flamme, pas de fracas : un silence, puis la terre qui se soulève comme un drap qu'on secoue. Vous voyez les Jardins passer au-dessus des tours. Vous voyez la Couronne Brisée se replier sur elle-même et disparaître. Puis vous ne voyez plus rien.\n\nQuand vous ouvrez les yeux, il fait jour. La Citadelle est debout. Oriane est assise près de vous, la vieille carte sur les genoux. Elle la regarde, elle regarde l'horizon, et elle la déchire en deux.\n\nVous voulez vous lever. Vos bras pèsent comme au premier jour : la force gagnée en chemin, la Déchirure l'a reprise. Dans les débris tombés du ciel, il y a une moitié de marteau, signée Ilvar.\n\n« Plus rien n'est à sa place, dit-elle. Il va falloir tout réapprendre. »\n\nÀ suivre : Ce qui bat sous la terre.",
   "defeat": "La Rouille passe les murs sans un bruit. Le Cœur bat une dernière fois, puis se tait.\n\nMais sous la cendre, une braise tient toujours. Reprenez la garde.",
   "heroes": {
     "lame": {
@@ -122,6 +123,14 @@
       "regions": [
         "laboratoires"
       ]
+    },
+    "colosse": {
+      "name": "Ce qui vient de l'Allée",
+      "description": "Le Colosse descend vers l'Allée des Lanternes. Rejoignez-le et tenez-lui tête, tous les quatre si vous le pouvez.",
+      "regions": [
+        "verger",
+        "allee"
+      ]
     }
   },
   "events": {
@@ -194,6 +203,21 @@
       "name": "Les murs rougissent",
       "description": "La Rouille est dans l'escalier. Oriane a fermé les portes une à une, et s'est assise devant la dernière.\n\n« Dépêchez-vous », dit-elle seulement.",
       "lesson": "Il ne reste que trois crans."
+    },
+    "relique-rapportee": {
+      "name": "Deux battements",
+      "description": "La Relique retrouve sa place. Un battement, puis mille. Les lanternes se rallument, une à une, jusqu'au bout de l'Allée. Quelqu'un rit. Oriane, elle, a pâli.\n\n« Écoutez. »\n\nUn second battement répond au premier. Plus lent. Plus grand. Il vient de dehors, et il se rapproche. Au bout de l'Allée, la dernière lanterne s'éteint. Puis celle d'avant.\n\nCe qui marche entre elles est plus haut que les murs.",
+      "lesson": "Voici le Colosse Corrompu. En restant à quatre, vous serez au plus fort de vos chances. S'il n'est pas arrêté, il entrera dans la Citadelle dans deux nuits."
+    },
+    "colosse-ignore": {
+      "name": "Il ne vous a pas vus",
+      "description": "Vos coups portent. Ils ne laissent pas une marque.\n\nD'un revers, sans même baisser les yeux, le Colosse vous balaie. Puis il vous enjambe comme on enjambe une flaque, et la poussière de son pas vous couvre tous les quatre. Il n'est pas venu pour vous.\n\nIl s'agenouille devant la Citadelle. Il pose une main immense sur la pierre, tout doucement, à l'endroit du Cœur. Et les deux battements n'en font plus qu'un.",
+      "lesson": "Il a 50 de force : votre score ne l'atteindra pas. Pour l'arrêter un jour, il vous en faudra bien plus, à tous les quatre, et de quoi l'affaiblir."
+    },
+    "colosse-passe": {
+      "name": "Il est entré",
+      "description": "Personne ne s'est dressé devant lui. Il traverse la porte nord sans la voir, passe entre vous sans un regard, et la foule s'ouvre en silence.\n\nIl s'agenouille au pied du Cœur. Il pose une main immense sur la pierre, tout doucement. Et les deux battements n'en font plus qu'un.",
+      "lesson": "Le Colosse a 50 de force. Pour l'arrêter un jour, il vous en faudra bien plus, à tous les quatre, et de quoi l'affaiblir."
     }
   }
 }

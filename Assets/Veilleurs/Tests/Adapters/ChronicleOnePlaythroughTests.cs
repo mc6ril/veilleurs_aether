@@ -27,7 +27,7 @@ namespace Veilleurs.Adapters.Tests
             }
 
             Assert.That(state.Status, Is.EqualTo(GameStatus.Won));
-            Assert.That(state.TriggeredEvents, Is.SupersetOf(new[] { "edric", "breche-jardins", "breche-desert", "colosse-vaincu" }));
+            Assert.That(state.TriggeredEvents, Is.SupersetOf(new[] { "edric", "breche-jardins", "breche-desert", "premiere-vaincue" }));
         }
 
         [Test]

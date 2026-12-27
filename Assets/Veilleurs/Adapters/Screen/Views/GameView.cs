@@ -18,6 +18,7 @@ namespace Veilleurs.Adapters
         string Notice,
         string Prompt,
         GameEnd End,
+        string EndTitle,
         string EndText,
         StoryView Story,
         FightView Fight,

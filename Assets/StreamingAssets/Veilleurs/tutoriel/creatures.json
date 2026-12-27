@@ -30,9 +30,9 @@
     "id": "colosse",
     "dice": 4,
     "sides": 8,
-    "force": 16,
-    "willpower": 30,
-    "moveOrder": 1,
+    "force": 50,
+    "willpower": 36,
+    "moveOrder": 0,
     "reward": 10
   }
 ]

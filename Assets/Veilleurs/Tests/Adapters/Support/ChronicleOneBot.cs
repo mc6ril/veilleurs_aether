@@ -7,7 +7,7 @@ namespace Veilleurs.Adapters.Tests
 {
     public sealed class ChronicleOneBot
     {
-        private const string Colosse = "colosse";
+        private const string Premiere = "premiere";
         private const string Lair = "gouffres";
         private const string GuardedBreach = "foret";
         private const string Port = "port";
@@ -117,7 +117,7 @@ namespace Veilleurs.Adapters.Tests
             {
                 int rounds = creature.DefinitionId == "rampant" ? 2 : 4;
                 List<HeroState> ready = free.Where(hero => hero.Cycles >= rounds && IsInRange(hero, creature)).ToList();
-                if (ready.Count >= TeamFor(state, creature) && (creature.Key != Colosse || IsStriking(state)))
+                if (ready.Count >= TeamFor(state, creature) && (creature.Key != Premiere || IsStriking(state)))
                 {
                     return new StartFight(BotReflexes.PlayerOf(state, ready[0].Id), ready[0].Id, creature.Key);
                 }
@@ -132,7 +132,7 @@ namespace Veilleurs.Adapters.Tests
             {
                 case "rampant":
                     return _style.MinimumTeam;
-                case Colosse:
+                case Premiere:
                     return state.Rust >= Chronicle.RustLimit - 1 ? 1 : 4;
                 default:
                     return 3;

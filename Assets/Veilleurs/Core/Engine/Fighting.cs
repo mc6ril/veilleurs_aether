@@ -254,6 +254,7 @@ namespace Veilleurs.Core
 
             _context.Emit(new FightEnded(creature.Key));
             _context.State.Fight = null;
+            _story.FightLost(creature.Key);
         }
 
         private void Leave(string heroId)

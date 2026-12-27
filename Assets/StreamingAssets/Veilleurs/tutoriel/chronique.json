@@ -1,6 +1,6 @@
 {
   "id": "tutoriel",
-  "version": 2,
+  "version": 3,
   "citadelId": "citadelle",
   "startRegionId": "citadelle",
   "rustStart": 0,
@@ -320,6 +320,57 @@
       ]
     },
     {
+      "id": "relique-rapportee",
+      "trigger": {
+        "type": "HeroEntered",
+        "regionId": "citadelle",
+        "itemId": "relique"
+      },
+      "effects": [
+        {
+          "type": "HeroDeliversItem",
+          "itemId": "relique"
+        },
+        {
+          "type": "CreatureAppears",
+          "placement": {
+            "key": "colosse",
+            "creatureId": "colosse",
+            "regionId": "verger",
+            "immobile": false
+          }
+        },
+        {
+          "type": "ObjectiveChanges",
+          "objectiveId": "colosse"
+        }
+      ]
+    },
+    {
+      "id": "colosse-ignore",
+      "trigger": {
+        "type": "FightLost",
+        "creatureKey": "colosse"
+      },
+      "effects": [
+        {
+          "type": "HeroesWin"
+        }
+      ]
+    },
+    {
+      "id": "colosse-passe",
+      "trigger": {
+        "type": "CitadelReached",
+        "creatureKey": "colosse"
+      },
+      "effects": [
+        {
+          "type": "HeroesWin"
+        }
+      ]
+    },
+    {
       "id": "forge-ensablee",
       "trigger": {
         "type": "FogRevealed",
@@ -378,8 +429,5 @@
       "effects": []
     }
   ],
-  "victory": {
-    "itemId": "relique",
-    "regionId": "citadelle"
-  }
+  "victory": null
 }
