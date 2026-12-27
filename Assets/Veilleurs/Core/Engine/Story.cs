@@ -51,12 +51,24 @@ namespace Veilleurs.Core
             return Raise(trigger => trigger is FogRevealedTrigger revealed && revealed.RegionId == hero.RegionId, hero);
         }
 
+        public bool BreachClosed(HeroState hero)
+        {
+            return Raise(trigger => trigger is BreachClosedTrigger closed && closed.RegionId == hero.RegionId, hero);
+        }
+
         public void Apply(Effect effect, HeroState hero)
         {
             switch (effect)
             {
                 case CreatureAppears creature:
                     _creatures.Add(creature.Placement);
+                    break;
+                case CreatureWeakens weakened:
+                    _creatures.Weaken(weakened.CreatureKey, weakened.Force);
+                    break;
+                case HeroesWin _:
+                    _context.State.Status = GameStatus.Won;
+                    _context.Emit(new GameWon());
                     break;
                 case ItemAppears item:
                     _context.State.Items.Add(new ItemState { ItemId = item.ItemId, RegionId = item.RegionId });

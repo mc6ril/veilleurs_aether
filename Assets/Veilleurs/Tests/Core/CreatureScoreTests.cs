@@ -14,7 +14,7 @@ namespace Veilleurs.Core.Tests
         public void R5_6_Identical_dice_of_a_creature_add_up(int[] dice, int counted, int sum)
         {
             Assert.That(CreatureScore.CountedValue(dice), Is.EqualTo(counted));
-            Assert.That(CreatureScore.Of(Creature, dice), Is.EqualTo(sum + Creature.Force));
+            Assert.That(CreatureScore.Of(Creature.Force, dice), Is.EqualTo(sum + Creature.Force));
         }
     }
 }

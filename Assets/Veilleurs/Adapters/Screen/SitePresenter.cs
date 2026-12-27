@@ -34,6 +34,12 @@ namespace Veilleurs.Adapters
                 sites.Add(new SiteView(isDried ? "puits-vide" : "puits", "Puits", Offered(CommandIds.Drink), "Boire"));
             }
 
+            if (state.OpenBreaches.Contains(regionId))
+            {
+                bool rumbles = state.RumblingBreach == regionId;
+                sites.Add(new SiteView(rumbles ? "breche-gronde" : "breche", rumbles ? "Brèche !" : "Brèche", Offered(CommandIds.CloseBreach), "Refermer"));
+            }
+
             return sites;
         }
 
@@ -49,6 +55,13 @@ namespace Veilleurs.Adapters
                 yield return state.DriedWells.Contains(regionId)
                     ? "Puits à sec. Il se remplit à l'aube."
                     : $"Puits : un héros peut y boire pour gagner {well.Willpower} de volonté. Un seul par jour.";
+            }
+
+            foreach (BreachDefinition breach in _chronicle.Breaches.Where(breach => state.OpenBreaches.Contains(breach.RegionId) && breach.RegionId == regionId))
+            {
+                string creature = FrenchText.Inside(_names.Creature(breach.CreatureId));
+                yield return (state.RumblingBreach == regionId ? $"La brèche gronde : {creature} en sortira cette nuit. " : "Brèche ouverte, calme pour cette nuit. ")
+                    + $"Un héros la referme pour {FrenchText.Count(breach.ClosingCost, "Cycle")}, si aucune créature ne la garde.";
             }
         }
     }

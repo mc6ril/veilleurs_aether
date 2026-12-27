@@ -46,6 +46,7 @@ namespace Veilleurs.UI
             return command.Id == CommandIds.UndoMove
                 || command.Id == CommandIds.EndDay
                 || command.Id == CommandIds.Drink
+                || command.Id == CommandIds.CloseBreach
                 || command.Id.StartsWith(CommandIds.Buy(string.Empty));
         }
 
@@ -59,6 +60,8 @@ namespace Veilleurs.UI
                     return "Ce héros ne fera plus rien avant l'aube. La nuit tombe quand les quatre ont terminé.";
                 case CommandIds.Drink:
                     return "Rend de la volonté à ce héros, sans dépenser de Cycle. Un seul héros par jour et par puits.";
+                case CommandIds.CloseBreach:
+                    return "Plus rien n'en sortira. Impossible tant qu'une créature est dans la région.";
                 default:
                     return "Payé par la bourse commune. Seul le héros choisi en profite. Aucun Cycle dépensé.";
             }

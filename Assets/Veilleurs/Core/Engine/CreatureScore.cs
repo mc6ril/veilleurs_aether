@@ -5,9 +5,9 @@ namespace Veilleurs.Core
 {
     public static class CreatureScore
     {
-        public static int Of(CreatureDefinition creature, IReadOnlyList<int> dice)
+        public static int Of(int force, IReadOnlyList<int> dice)
         {
-            return SumOf(dice, CountedValue(dice)) + creature.Force;
+            return SumOf(dice, CountedValue(dice)) + force;
         }
 
         public static int CountedValue(IReadOnlyList<int> dice)

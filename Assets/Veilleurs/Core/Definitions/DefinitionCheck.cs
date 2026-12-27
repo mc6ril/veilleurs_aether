@@ -94,6 +94,12 @@ namespace Veilleurs.Core
                 CheckRegion(regionId);
             }
 
+            foreach (BreachDefinition breach in Chronicle.Breaches)
+            {
+                CheckRegion(breach.RegionId);
+                CheckCreatureId(breach.CreatureId);
+            }
+
             CheckEffects(Offers.SelectMany(offer => offer.Effects));
         }
 
@@ -128,6 +134,9 @@ namespace Veilleurs.Core
                     CheckCreatureKey(defeated.CreatureKey);
                     CheckCreatureId(defeated.CreatureId);
                     break;
+                case BreachClosedTrigger closed when Chronicle.Breaches.All(breach => breach.RegionId != closed.RegionId):
+                    Report(DefinitionProblemKind.MissingBreach, closed.RegionId);
+                    break;
                 case EventsCompletedTrigger completed:
                     foreach (string id in completed.EventIds.Where(id => Chronicle.Events.All(other => other.Id != id)))
                     {
@@ -149,6 +158,10 @@ namespace Veilleurs.Core
                 else if (effect is ItemAppears item)
                 {
                     CheckRegion(item.RegionId);
+                }
+                else if (effect is CreatureWeakens weakened)
+                {
+                    CheckCreatureKey(weakened.CreatureKey);
                 }
                 else if (effect is HeroDeliversItem delivered)
                 {
@@ -177,6 +190,7 @@ namespace Veilleurs.Core
                 Chronicle.Merchants.Select(merchant => merchant.RegionId),
                 Offers.Select(offer => offer.Id),
                 Chronicle.Wells.Select(well => well.RegionId),
+                Chronicle.Breaches.Select(breach => breach.RegionId),
                 Chronicle.Events.Select(definedEvent => definedEvent.Id)
             };
             foreach (string id in families.SelectMany(ids => ids.GroupBy(id => id).Where(group => group.Count() > 1).Select(group => group.Key)))
@@ -187,7 +201,7 @@ namespace Veilleurs.Core
 
         private static bool HasHero(Trigger trigger)
         {
-            return trigger is HeroEnteredTrigger || trigger is ItemPickedTrigger || trigger is FogRevealedTrigger;
+            return trigger is HeroEnteredTrigger || trigger is ItemPickedTrigger || trigger is FogRevealedTrigger || trigger is BreachClosedTrigger;
         }
 
         private void CheckCreature(CreaturePlacement creature)

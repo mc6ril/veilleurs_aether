@@ -10,6 +10,8 @@ namespace Veilleurs.Core
 
         public int Willpower { get; set; }
 
+        public int ForceLost { get; set; }
+
         public bool Immobile { get; set; }
 
         public CreatureState Copy()

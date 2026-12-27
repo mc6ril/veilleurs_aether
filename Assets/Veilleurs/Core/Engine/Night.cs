@@ -7,14 +7,16 @@ namespace Veilleurs.Core
         private readonly CreatureMarch _march;
         private readonly RustClock _rust;
         private readonly WellDrinking _wells;
+        private readonly Breaches _breaches;
 
-        public Night(GameContext context, HeroCondition condition, CreatureMarch march, RustClock rust, WellDrinking wells)
+        public Night(GameContext context, HeroCondition condition, CreatureMarch march, RustClock rust, WellDrinking wells, Breaches breaches)
         {
             _context = context;
             _condition = condition;
             _march = march;
             _rust = rust;
             _wells = wells;
+            _breaches = breaches;
         }
 
         public void Fall()
@@ -22,6 +24,7 @@ namespace Veilleurs.Core
             GameState state = _context.State;
             _context.Emit(new NightFell(state.Day));
             _march.Advance();
+            _breaches.Erupt();
             _rust.Advance();
             if (_context.IsOver)
             {
@@ -32,6 +35,7 @@ namespace Veilleurs.Core
             state.Heroes.ForEach(_condition.StartDay);
             _wells.Refill();
             _context.Emit(new DayStarted(state.Day));
+            _breaches.Rumble();
         }
     }
 }

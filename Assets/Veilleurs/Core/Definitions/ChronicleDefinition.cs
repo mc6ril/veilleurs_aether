@@ -29,6 +29,8 @@ namespace Veilleurs.Core
 
         public IReadOnlyList<WellDefinition> Wells { get; init; } = Array.Empty<WellDefinition>();
 
+        public IReadOnlyList<BreachDefinition> Breaches { get; init; } = Array.Empty<BreachDefinition>();
+
         public IReadOnlyList<EventDefinition> Events { get; init; } = Array.Empty<EventDefinition>();
 
         public VictoryCondition Victory { get; init; }

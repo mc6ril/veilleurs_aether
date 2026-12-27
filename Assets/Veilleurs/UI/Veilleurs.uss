@@ -127,6 +127,8 @@
 .site-marchand { border-color: rgb(240, 210, 145); background-color: rgba(92, 70, 26, 0.92); }
 .site-puits { border-color: rgb(120, 205, 222); background-color: rgba(18, 74, 92, 0.92); }
 .site-puits-vide { border-color: rgb(96, 106, 126); background-color: rgba(40, 46, 56, 0.9); color: rgb(158, 168, 182); }
+.site-breche { border-color: rgb(176, 122, 232); background-color: rgba(62, 30, 96, 0.92); }
+.site-breche-gronde { border-color: rgb(255, 132, 100); background-color: rgba(140, 40, 52, 0.95); }
 .site-actif { border-width: 2px; font-size: 13px; }
 .site-actif:hover { background-color: rgb(233, 197, 122); color: rgb(20, 17, 10); }
 .bourse { position: absolute; right: 14px; top: 14px; margin: 0; padding: 7px 14px; border-width: 1px; border-color: rgba(240, 210, 145, 0.8); border-radius: 14px; font-size: 15px; -unity-font-style: bold; background-color: rgba(52, 40, 16, 0.94); color: rgb(244, 220, 160); }

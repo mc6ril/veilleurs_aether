@@ -196,7 +196,7 @@ namespace Veilleurs.Core
             _context.Emit(new CreatureRolled(creature.Key, dice));
 
             int heroScore = Fight.Rolls.Sum(_dice.Score);
-            int creatureScore = CreatureScore.Of(definition, dice);
+            int creatureScore = CreatureScore.Of(CreatureForce.Of(definition, creature), dice);
             _context.Emit(new RoundResolved(heroScore, creatureScore));
 
             if (heroScore > creatureScore)

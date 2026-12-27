@@ -13,6 +13,7 @@ namespace Veilleurs.Adapters
         public const string ResetShare = "refaire-partage";
         public const string GiveGold = "point-or";
         public const string Drink = "boire";
+        public const string CloseBreach = "refermer-breche";
         public const string CloseStory = "fermer-recit";
         public const string CloseFight = "fermer-combat";
 
