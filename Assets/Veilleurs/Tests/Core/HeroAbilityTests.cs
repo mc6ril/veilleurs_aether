@@ -86,6 +86,43 @@ namespace Veilleurs.Core.Tests
             game.AssertRefused(new FlipDie(World.Player, World.Tisseur, World.Lame, 0), Refusal.UnknownDie);
         }
 
+        [TestCase(1, 6)]
+        [TestCase(2, 5)]
+        [TestCase(3, 4)]
+        public void R2_7_A_low_die_becomes_its_opposite(int rolled, int flipped)
+        {
+            Game game = Alone(World.Tisseur, rolled, 1, 1);
+            game.Attack(World.Tisseur);
+
+            ActionResult result = game.Do(new FlipDie(World.Player, World.Tisseur, World.Tisseur, 0));
+
+            Assert.That(result.Single<DieFlipped>().Value, Is.EqualTo(flipped));
+        }
+
+        [TestCase(4)]
+        [TestCase(5)]
+        [TestCase(6)]
+        public void R2_7_A_die_is_never_flipped_to_a_lower_value(int rolled)
+        {
+            Game game = World.Line("a").Creature("cible", World.Rampant, "a").Start(rolled, 1, 1, 1);
+            game.EndDays(World.Archere, World.Forgeron);
+            game.Attack(World.Lame);
+            game.Join(World.Tisseur);
+
+            game.AssertRefused(new FlipDie(World.Player, World.Tisseur, World.Lame, 0), Refusal.DieTooHigh);
+        }
+
+        [Test]
+        public void R2_11_The_Tisseur_is_not_awaited_when_no_die_can_be_flipped()
+        {
+            Game game = Alone(World.Tisseur, 4, 1, 1);
+
+            ActionResult result = game.Attack(World.Tisseur);
+
+            Assert.That(result.Single<RoundResolved>().HeroScore, Is.EqualTo(4 + 2));
+            Assert.That(game.Snapshot().Fight.Phase, Is.EqualTo(FightPhase.Deciding));
+        }
+
         [Test]
         public void R2_8_A_die_of_the_Forgeron_counts_at_least_three()
         {

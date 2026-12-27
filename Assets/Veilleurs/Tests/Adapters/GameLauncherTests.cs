@@ -44,7 +44,7 @@ namespace Veilleurs.Adapters.Tests
             Game game = Game.Create(_data.Definition, new[] { "joueur-1" }, new SeededDice(1));
             GameState state = game.Snapshot();
             state.Creatures.Add(new CreatureState { Key = "test", DefinitionId = "sentinelle-endommagee", RegionId = "citadelle", Willpower = 16, Immobile = true });
-            Game fighting = Game.Restore(_data.Definition, state, new SeededDice(1));
+            Game fighting = Game.Restore(_data.Definition, state, new SeededDice(5));
             fighting.Execute(new StartFight("joueur-1", "tisseur", "test"));
             foreach (string hero in new[] { "lame", "archere", "forgeron" })
             {
@@ -55,6 +55,28 @@ namespace Veilleurs.Adapters.Tests
 
             Assert.That(resumed.View.Fight.HeroRolls.Single().Dice.Count, Is.EqualTo(1));
             Assert.That(resumed.View.Commands.Select(command => command.Id), Does.Contain(CommandIds.KeepDice));
+        }
+
+        [Test]
+        public void R2_7_Only_low_dice_are_offered_to_the_Tisseur()
+        {
+            GameState state = Game.Create(_data.Definition, new[] { "joueur-1" }, new SeededDice(1)).Snapshot();
+            state.Creatures.Add(new CreatureState { Key = "test", DefinitionId = "rampant", RegionId = "citadelle", Willpower = 10, Immobile = true });
+            state.Fight = new FightState
+            {
+                CreatureKey = "test",
+                Phase = FightPhase.Flipping,
+                Round = 1,
+                Participants = { "lame", "tisseur" },
+                Awaited = { "tisseur" },
+                Rolls = { new HeroRollState { HeroId = "lame", Dice = { 6, 3, 4 } }, new HeroRollState { HeroId = "tisseur", Dice = { 1 } } }
+            };
+
+            IGameScreen screen = new GameLauncher(_data, new MemorySaveStore { State = state }, () => 1).Resume();
+
+            Assert.That(
+                screen.View.Commands.Select(command => command.Id),
+                Is.EqualTo(new[] { CommandIds.Flip("lame", 1), CommandIds.Flip("tisseur", 0), CommandIds.KeepDice }));
         }
 
         [Test]

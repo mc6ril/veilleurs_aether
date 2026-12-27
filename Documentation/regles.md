@@ -1,6 +1,6 @@
 # Les Veilleurs d'Æther : règles du jeu
 
-Version 0.5, 27 décembre 2026. Ce document fait foi. En cas d'écart avec le code ou avec `veilleurs-aether.html`, c'est lui qui a raison.
+Version 0.6, 27 décembre 2026. Ce document fait foi. En cas d'écart avec le code ou avec `veilleurs-aether.html`, c'est lui qui a raison.
 
 - Chaque règle a un numéro stable, repris dans le nom de son test. Une règle supprimée ne libère pas son numéro.
 - **[Plus tard]** : hors de la première version jouable.
@@ -37,10 +37,10 @@ Version 0.5, 27 décembre 2026. Ce document fait foi. En cas d'écart avec le co
 |---|---|---|---|
 | La Lame | Mêlée | 3 | **R2.5** Elle encaisse 1 dégât de moins à chaque round perdu. |
 | L'Archère-Traqueuse | Distance | 3 | **R2.6** Chaque dé qui fait 1 est relancé une fois. |
-| Le Tisseur d'Æther | Distance | 1 | **R2.7** Une fois par round, il peut retourner un dé, le sien ou celui d'un allié du combat (1↔6, 2↔5, 3↔4). |
+| Le Tisseur d'Æther | Distance | 1 | **R2.7** Une fois par round, il peut retourner un petit dé, le sien ou celui d'un allié du combat : 1→6, 2→5, 3→4. |
 | Le Forgeron-Nain | Mêlée | 3 | **R2.8** Un dé ne compte jamais pour moins de 3. |
 
-- **R2.11** Le Tisseur choisit après les jets de tous les héros et avant celui de la créature. Il retourne le dé tel qu'il est tombé, relance de l'Archère comprise. Le minimum du Forgeron (R2.8) s'applique ensuite.
+- **R2.11** Le Tisseur choisit après les jets de tous les héros et avant celui de la créature. Il retourne le dé tel qu'il est tombé, relance de l'Archère comprise. Si aucun dé ne vaut 3 ou moins, il n'a rien à choisir et le round continue. Le minimum du Forgeron (R2.8) s'applique ensuite.
 - **R2.9** Un héros qui tombe à 0 de volonté quitte le combat, perd 1 de force (minimum 1) et revient à 3 de volonté. Il reste dans sa région et garde ses objets.
 - **R2.10 [Plus tard]** Une Chronique peut remplacer R2.9 par une chute définitive. Le héros dépose alors ses objets dans sa région.
 
