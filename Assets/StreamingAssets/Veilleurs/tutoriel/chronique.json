@@ -1,0 +1,207 @@
+{
+  "id": "tutoriel",
+  "version": 1,
+  "citadelId": "citadelle",
+  "startRegionId": "citadelle",
+  "rustStart": 0,
+  "rustLimit": 12,
+  "objectiveId": "jardins",
+  "creatures": [],
+  "items": [],
+  "fogs": [
+    {
+      "regionId": "allee",
+      "effects": [
+        {
+          "type": "HeroGainsWillpower",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "regionId": "jardins",
+      "effects": [
+        {
+          "type": "HeroReceivesItem",
+          "itemId": "fiole"
+        }
+      ]
+    },
+    {
+      "regionId": "couronne",
+      "effects": [
+        {
+          "type": "HeroReceivesItem",
+          "itemId": "sceau-aube"
+        }
+      ]
+    },
+    {
+      "regionId": "plateaux",
+      "effects": [
+        {
+          "type": "HeroReceivesItem",
+          "itemId": "sceau-nuit"
+        }
+      ]
+    },
+    {
+      "regionId": "galerie",
+      "effects": [
+        {
+          "type": "HeroGainsWillpower",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "regionId": "desert",
+      "effects": [
+        {
+          "type": "HeroGainsForce",
+          "amount": 1
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "fiole-trouvee",
+      "trigger": {
+        "type": "FogRevealed",
+        "regionId": "jardins"
+      },
+      "effects": [
+        {
+          "type": "CreatureAppears",
+          "placement": {
+            "key": "rampant-foret",
+            "creatureId": "rampant",
+            "regionId": "foret",
+            "immobile": true
+          }
+        },
+        {
+          "type": "ObjectiveChanges",
+          "objectiveId": "rampant"
+        }
+      ]
+    },
+    {
+      "id": "rampant-vaincu",
+      "trigger": {
+        "type": "CreatureDefeated",
+        "creatureKey": "rampant-foret",
+        "creatureId": null
+      },
+      "effects": [
+        {
+          "type": "CreatureAppears",
+          "placement": {
+            "key": "rampant-terres",
+            "creatureId": "rampant",
+            "regionId": "terres",
+            "immobile": false
+          }
+        },
+        {
+          "type": "ObjectiveChanges",
+          "objectiveId": "sceaux"
+        }
+      ]
+    },
+    {
+      "id": "fiole-rapportee",
+      "trigger": {
+        "type": "HeroEntered",
+        "regionId": "citadelle",
+        "itemId": "fiole"
+      },
+      "effects": []
+    },
+    {
+      "id": "sceau-aube-rapporte",
+      "trigger": {
+        "type": "HeroEntered",
+        "regionId": "citadelle",
+        "itemId": "sceau-aube"
+      },
+      "effects": []
+    },
+    {
+      "id": "sceau-nuit-rapporte",
+      "trigger": {
+        "type": "HeroEntered",
+        "regionId": "citadelle",
+        "itemId": "sceau-nuit"
+      },
+      "effects": []
+    },
+    {
+      "id": "sentinelle-eveillee",
+      "trigger": {
+        "type": "EventsCompleted",
+        "eventIds": [
+          "rampant-vaincu",
+          "fiole-rapportee",
+          "sceau-aube-rapporte",
+          "sceau-nuit-rapporte"
+        ]
+      },
+      "effects": [
+        {
+          "type": "CreatureAppears",
+          "placement": {
+            "key": "sentinelle",
+            "creatureId": "sentinelle-endommagee",
+            "regionId": "laboratoires",
+            "immobile": true
+          }
+        },
+        {
+          "type": "ObjectiveChanges",
+          "objectiveId": "sentinelle"
+        }
+      ]
+    },
+    {
+      "id": "sentinelle-vaincue",
+      "trigger": {
+        "type": "CreatureDefeated",
+        "creatureKey": "sentinelle",
+        "creatureId": null
+      },
+      "effects": [
+        {
+          "type": "ItemAppears",
+          "itemId": "relique",
+          "regionId": "laboratoires"
+        },
+        {
+          "type": "ObjectiveChanges",
+          "objectiveId": "relique"
+        }
+      ]
+    },
+    {
+      "id": "rouille-monte",
+      "trigger": {
+        "type": "RustReached",
+        "rust": 4
+      },
+      "effects": []
+    },
+    {
+      "id": "rouille-menace",
+      "trigger": {
+        "type": "RustReached",
+        "rust": 9
+      },
+      "effects": []
+    }
+  ],
+  "victory": {
+    "itemId": "relique",
+    "regionId": "citadelle"
+  }
+}

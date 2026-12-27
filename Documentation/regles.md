@@ -1,6 +1,6 @@
 # Les Veilleurs d'Æther : règles du jeu
 
-Version 0.4, 27 décembre 2026. Ce document fait foi. En cas d'écart avec le code ou avec `veilleurs-aether.html`, c'est lui qui a raison.
+Version 0.5, 27 décembre 2026. Ce document fait foi. En cas d'écart avec le code ou avec `veilleurs-aether.html`, c'est lui qui a raison.
 
 - Chaque règle a un numéro stable, repris dans le nom de son test. Une règle supprimée ne libère pas son numéro.
 - **[Plus tard]** : hors de la première version jouable.
@@ -24,7 +24,7 @@ Version 0.4, 27 décembre 2026. Ce document fait foi. En cas d'écart avec le co
 - **R1.3** Les 4 héros sont toujours en jeu, répartis entre les joueurs : 4 pour un joueur seul, 2 et 2 à deux, 2, 1 et 1 à trois, 1 chacun à quatre.
 - **R1.4** Seul le joueur qui contrôle un héros décide pour lui.
 - **R1.5** Toutes les informations de la partie sont visibles par tous les joueurs, sauf ce que cache le brouillard (§ 11).
-- **R1.6** Si un joueur se déconnecte, ses héros sont confiés à un autre joueur jusqu'à son retour.
+- **R1.6 [Plus tard]** Si un joueur se déconnecte, ses héros sont confiés à un autre joueur jusqu'à son retour.
 
 ## 2. Héros
 
@@ -42,7 +42,7 @@ Version 0.4, 27 décembre 2026. Ce document fait foi. En cas d'écart avec le co
 
 - **R2.11** Le Tisseur choisit après les jets de tous les héros et avant celui de la créature. Il retourne le dé tel qu'il est tombé, relance de l'Archère comprise. Le minimum du Forgeron (R2.8) s'applique ensuite.
 - **R2.9** Un héros qui tombe à 0 de volonté quitte le combat, perd 1 de force (minimum 1) et revient à 3 de volonté. Il reste dans sa région et garde ses objets.
-- **R2.10** Une Chronique peut remplacer R2.9 par une chute définitive. Le héros dépose alors ses objets dans sa région.
+- **R2.10 [Plus tard]** Une Chronique peut remplacer R2.9 par une chute définitive. Le héros dépose alors ses objets dans sa région.
 
 ## 3. Le jour
 
@@ -51,7 +51,7 @@ Version 0.4, 27 décembre 2026. Ce document fait foi. En cas d'écart avec le co
 - **R3.3** Quand il n'a plus de Cycle, un héros peut utiliser jusqu'à 3 Cycles supplémentaires par jour. Chacun lui coûte 2 de volonté.
 - **R3.4** Un Cycle supplémentaire ne peut jamais faire tomber un héros à 0 de volonté.
 - **R3.5** Un joueur peut terminer la journée de son héros à tout moment. Ce héros n'agit plus et ne combat plus jusqu'à l'aube.
-- **R3.6** La journée d'un héros se termine d'elle-même quand il ne peut plus dépenser aucun Cycle, supplémentaire ou non.
+- **R3.6** La journée d'un héros se termine d'elle-même quand il ne peut plus dépenser aucun Cycle, supplémentaire ou non. Pendant un combat, on attend la fin du combat et le partage de la récompense.
 - **R3.7** La nuit tombe quand la journée de tous les héros est terminée.
 - **R3.8** En ligne, les actions sont résolues une par une, dans leur ordre d'arrivée. Une action devenue impossible est refusée et ne coûte rien.
 
@@ -59,7 +59,7 @@ Version 0.4, 27 décembre 2026. Ce document fait foi. En cas d'écart avec le co
 
 - **R4.1** Un héros se déplace de région voisine en région voisine.
 - **R4.2** Entrer dans une région coûte son coût d'entrée en Cycles : 1, sauf indication de la carte.
-- **R4.3** Si le joueur vise une région éloignée, le héros prend le chemin le moins cher. Il s'arrête quand il n'a plus de Cycle normal.
+- **R4.3** Si le joueur vise une région éloignée, le héros prend le chemin le moins cher. Il s'arrête quand il n'a plus assez de Cycles normaux. Un Cycle supplémentaire ne sert qu'à entrer dans une région voisine, choisie exprès.
 - **R4.4** Un déplacement s'interrompt dès qu'un événement se déclenche.
 - **R4.5** Plusieurs héros peuvent occuper la même région.
 - **R4.6** Une créature ne bloque pas le passage et ne déclenche pas de combat.
@@ -68,7 +68,7 @@ Version 0.4, 27 décembre 2026. Ce document fait foi. En cas d'écart avec le co
 
 ### Engager
 - **R5.1** Un héros peut attaquer une créature de sa région. Un héros à distance peut aussi attaquer depuis une région voisine.
-- **R5.2** L'attaquant participe forcément. Les autres héros à portée, dont la journée n'est pas terminée, choisissent de participer ou non.
+- **R5.2** L'attaquant participe forcément. Les autres héros à portée, dont la journée n'est pas terminée, choisissent de participer ou non. Le premier round commence quand tous ont répondu.
 - **R5.3** Pendant un combat, aucune autre action n'est possible dans la partie.
 
 ### Un round
@@ -86,7 +86,7 @@ Version 0.4, 27 décembre 2026. Ce document fait foi. En cas d'écart avec le co
 - **R5.11** Après chaque round, chaque participant choisit de continuer ou de se retirer. Le retrait est gratuit et définitif pour ce combat.
 - **R5.12** S'il ne reste aucun participant, le combat s'arrête et la créature récupère toute sa volonté.
 - **R5.13** À 0 de volonté, la créature est vaincue et retirée de la carte. Les événements liés à sa mort se déclenchent, puis la Rouille avance de 1.
-- **R5.14** Les participants du dernier round se partagent librement la récompense de la créature, en volonté. **[Plus tard]** Ils pourront choisir de l'or.
+- **R5.14** Les participants du dernier round se partagent librement la récompense de la créature, en volonté. L'un d'eux annonce le partage pour tous. Rien d'autre n'est possible avant. **[Plus tard]** Ils pourront choisir de l'or.
 
 ## 6. Créatures
 
@@ -145,14 +145,14 @@ Intention de chaque créature, à respecter si les valeurs changent. Chances de 
   - la Rouille atteint un cran ;
   - un héros entre dans une région, avec un objet précis si la Chronique le demande ;
   - une créature est vaincue, désignée par son type ou précisément ;
-  - un objet est ramassé ;
+  - un objet est ramassé dans une région (le recevoir du brouillard ou d'un héros ne compte pas) ;
   - un brouillard est dévoilé ;
   - plusieurs étapes de l'histoire sont accomplies.
 - **R10.3** Un événement ne se déclenche qu'une fois, sauf indication contraire.
 - **R10.4** Les effets d'un événement s'appliquent dans l'ordre où ils sont écrits.
 - **R10.5** La partie est gagnée dès que la condition de victoire est remplie. Dans la Chronique 1 : un héros porte la Relique du Cœur au Cœur-Citadelle.
 - **R10.6** La première condition de fin remplie, victoire ou défaite, arrête la partie.
-- **R10.7** Dans une Chronique à chute définitive (R2.10), la partie est aussi perdue quand tous les héros sont tombés.
+- **R10.7 [Plus tard]** Dans une Chronique à chute définitive (R2.10), la partie est aussi perdue quand tous les héros sont tombés.
 
 ## 11. Brouillard
 
@@ -160,23 +160,21 @@ Intention de chaque créature, à respecter si les valeurs changent. Chances de 
 - **R11.2** Un héros qui **termine** son déplacement dans une région couverte dévoile le brouillard. La traverser ne le dévoile pas.
 - **R11.3** L'effet s'applique aussitôt au héros qui l'a dévoilé, puis le brouillard disparaît. Cela ne coûte pas de Cycle.
 - **R11.4** Un brouillard peut cacher de la volonté, un point de force, un objet, une créature ou un événement.
-- **R11.5** La Chronique fixe la place de chaque contenu, ou les mélange au début de la partie.
+- **R11.5** La Chronique fixe la place de chaque contenu. **[Plus tard]** Elle pourra les mélanger au début de la partie.
 - **R11.6** Une créature dans la région n'empêche pas de dévoiler le brouillard. Une créature cachée apparaît sans déclencher de combat.
 
 ## Difficulté des Chroniques
 
-- **Tutoriel : 100 % de victoires visé.** Il apprend les règles une par une et pardonne les erreurs. Il dure 5 à 6 jours. Voir `chroniques/tutoriel.md`.
+- **Tutoriel : 100 % de victoires visé.** Il apprend les règles une par une et pardonne les erreurs. Il dure 4 jours au mieux, 5 à 6 en découvrant le jeu. Voir `chroniques/tutoriel.md`.
 - **Scénario 1 : 50 à 60 % de victoires visé.** Il reprend toutes les règles du tutoriel et ajoute les mécaniques avancées une à une.
 - La Rouille garde les mêmes règles partout : on règle la difficulté par les ennemis, le brouillard, les objectifs et les distances.
 - Chaque Chronique est simulée en entier avant d'être acceptée.
 
 ## Carte
 
-La carte actuelle (39 régions, dont 30 cases de chemin) est **provisoire**. Elle sera revue avant le scénario 1. Aucune règle ni aucun test ne dépend de sa forme : les tests utilisent de petites cartes écrites pour eux.
+Chaque Chronique a sa carte. Celle du tutoriel est volontairement petite. Celle du scénario 1 reste à dessiner. Aucun test de règle ne dépend de leur forme : ces tests utilisent de petites cartes écrites pour eux.
 
-Constat à corriger : 4 des 9 lieux (Forêt de Verre, Hauts-Plateaux, Laboratoires Déchus, Gouffres Corrompus) n'ont qu'un seul accès. On y va et on en revient par le même chemin, donc avec peu de choix.
-
-Objectifs de la nouvelle carte :
+Objectifs de la carte du scénario 1 :
 - plus de régions, et au moins deux accès par lieu ;
 - de nouveaux territoires, chacun avec une raison d'y aller ;
 - plus d'interactions : brouillard, objets, puis marchand et puits ;

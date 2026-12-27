@@ -1,0 +1,81 @@
+using System;
+using System.IO;
+using System.Linq;
+using NUnit.Framework;
+using Veilleurs.Core;
+
+namespace Veilleurs.Adapters.Tests
+{
+    public sealed class GameDataReaderTests
+    {
+        private readonly GameData _data = new GameDataReader(ProjectFiles.DataFolder).Read("tutoriel");
+
+        [Test]
+        public void The_tutorial_data_is_sound()
+        {
+            Assert.That(new DefinitionCheck(_data.Definition).Problems(), Is.Empty);
+        }
+
+        [Test]
+        public void Every_place_of_the_tutorial_has_two_accesses()
+        {
+            string[] deadEnds = _data.Definition.Regions.Where(region => region.Neighbors.Count < 2).Select(region => region.Id).ToArray();
+
+            Assert.That(deadEnds, Is.Empty);
+        }
+
+        [Test]
+        public void Everything_shown_has_a_text()
+        {
+            ChronicleDefinition chronicle = _data.Definition.Chronicle;
+            Effect[] effects = chronicle.Events.SelectMany(item => item.Effects).Concat(chronicle.Fogs.SelectMany(fog => fog.Effects)).ToArray();
+
+            Assert.That(_data.Definition.Regions.Select(region => region.Id).Except(_data.Texts.Regions.Keys), Is.Empty);
+            Assert.That(_data.Definition.Heroes.Select(hero => hero.Id).Except(_data.Texts.Heroes.Keys), Is.Empty);
+            Assert.That(_data.Definition.Creatures.Select(creature => creature.Id).Except(_data.Texts.Creatures.Keys), Is.Empty);
+            Assert.That(chronicle.Events.Select(item => item.Id).Except(_data.Texts.Events.Keys), Is.Empty);
+            Assert.That(effects.OfType<ObjectiveChanges>().Select(effect => effect.ObjectiveId).Append(chronicle.ObjectiveId)
+                .Except(_data.Texts.Objectives.Keys), Is.Empty);
+            Assert.That(chronicle.Items.Select(item => item.ItemId)
+                .Concat(effects.OfType<ItemAppears>().Select(effect => effect.ItemId))
+                .Concat(effects.OfType<HeroReceivesItem>().Select(effect => effect.ItemId))
+                .Except(_data.Texts.Items.Keys), Is.Empty);
+        }
+
+        [Test]
+        public void Every_region_has_a_place_on_the_screen()
+        {
+            Assert.That(_data.Layout.Select(region => region.Id), Is.EquivalentTo(_data.Definition.Regions.Select(region => region.Id)));
+            Assert.That(_data.Layout.Select(region => (region.X, region.Y)).Distinct().Count(), Is.EqualTo(_data.Layout.Count));
+        }
+
+        [TestCase("creatures.json", "\"dice\"", "\"dise\"")]
+        [TestCase("heros.json", "\"Melee\"", "\"Mele\"")]
+        [TestCase("tutoriel/chronique.json", "\"type\": \"RustReached\"", "\"type\": \"RustReach\"")]
+        public void A_typing_mistake_stops_the_reading_and_names_the_file(string file, string before, string after)
+        {
+            string copy = Path.Combine(Path.GetTempPath(), "veilleurs-" + Guid.NewGuid().ToString("N"));
+            try
+            {
+                foreach (string source in Directory.GetFiles(ProjectFiles.DataFolder, "*.json", SearchOption.AllDirectories))
+                {
+                    string target = Path.Combine(copy, source.Substring(ProjectFiles.DataFolder.Length + 1));
+                    Directory.CreateDirectory(Path.GetDirectoryName(target));
+                    File.Copy(source, target);
+                }
+
+                string path = Path.Combine(copy, file);
+                string content = File.ReadAllText(path);
+                Assert.That(content, Does.Contain(before));
+                File.WriteAllText(path, content.Replace(before, after));
+
+                Assert.That(() => new GameDataReader(copy).Read("tutoriel"),
+                    Throws.InstanceOf<GameDataException>().With.Message.Contains(Path.GetFileName(file)));
+            }
+            finally
+            {
+                Directory.Delete(copy, true);
+            }
+        }
+    }
+}

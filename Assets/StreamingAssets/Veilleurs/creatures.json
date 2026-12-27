@@ -1,0 +1,38 @@
+[
+  {
+    "id": "rampant",
+    "dice": 2,
+    "sides": 6,
+    "force": 1,
+    "willpower": 10,
+    "moveOrder": 1,
+    "reward": 3
+  },
+  {
+    "id": "sentinelle-endommagee",
+    "dice": 2,
+    "sides": 8,
+    "force": 5,
+    "willpower": 16,
+    "moveOrder": 2,
+    "reward": 5
+  },
+  {
+    "id": "sentinelle-rouillee",
+    "dice": 2,
+    "sides": 8,
+    "force": 12,
+    "willpower": 18,
+    "moveOrder": 2,
+    "reward": 5
+  },
+  {
+    "id": "colosse",
+    "dice": 4,
+    "sides": 8,
+    "force": 18,
+    "willpower": 30,
+    "moveOrder": 1,
+    "reward": 10
+  }
+]
