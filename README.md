@@ -17,6 +17,6 @@ Le nouveau code est dans `Assets/Veilleurs/` : `UI → Adapters → Core`, branc
 |---|---|
 | `scripts/verifier.sh` | Structure, format, compilation et tests, sans Unity (comme la CI) |
 | `scripts/verifier-unity.sh` | Compilation et tests dans Unity, écran compris |
-| `scripts/simuler.sh` | Mesure la difficulté du tutoriel |
+| `scripts/simuler.sh` | Mesure la difficulté d'une Chronique |
 
 Une branche par ajout, partie de `main-dev`. `main` n'avance que par le workflow Release.
