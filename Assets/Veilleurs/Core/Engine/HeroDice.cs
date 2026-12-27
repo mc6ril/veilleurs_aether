@@ -29,7 +29,7 @@ namespace Veilleurs.Core
 
         public int Flip(HeroRollState roll, int dieIndex)
         {
-            roll.Dice[dieIndex] = Sides + 1 - roll.Dice[dieIndex];
+            roll.Dice[dieIndex] = DieFlip.Opposite(roll.Dice[dieIndex]);
             return roll.Dice[dieIndex];
         }
 

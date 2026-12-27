@@ -18,6 +18,7 @@ namespace Veilleurs.Core
         InvalidShare,
         ItemNotHere,
         ItemNotCarried,
-        HeroNotHere
+        HeroNotHere,
+        DieTooHigh
     }
 }

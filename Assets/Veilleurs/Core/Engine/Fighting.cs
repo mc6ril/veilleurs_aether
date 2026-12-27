@@ -72,9 +72,10 @@ namespace Veilleurs.Core
                 return Refusal.NotAwaited;
             }
 
-            if (answer is FlipDie flip && !Flip(flip))
+            Refusal refusal = answer is FlipDie flip ? Flip(flip) : Refusal.None;
+            if (refusal != Refusal.None)
             {
-                return Refusal.UnknownDie;
+                return refusal;
             }
 
             Fight.Awaited.Remove(answer.HeroId);
@@ -162,23 +163,29 @@ namespace Veilleurs.Core
             }
 
             Fight.Rolls = Participants.Select(_dice.Roll).ToList();
-            Await(FightPhase.Flipping, Participants.Where(hero => _context.DefinitionOf(hero).Ability == HeroAbility.FlipDie));
+            bool canFlip = Fight.Rolls.Any(roll => roll.Dice.Any(DieFlip.IsAllowed));
+            Await(FightPhase.Flipping, Participants.Where(hero => canFlip && _context.DefinitionOf(hero).Ability == HeroAbility.FlipDie));
             if (Fight.Awaited.Count == 0)
             {
                 Resolve();
             }
         }
 
-        private bool Flip(FlipDie flip)
+        private Refusal Flip(FlipDie flip)
         {
             HeroRollState roll = Fight.Rolls.Find(candidate => candidate.HeroId == flip.TargetHeroId);
             if (roll == null || flip.DieIndex < 0 || flip.DieIndex >= roll.Dice.Count)
             {
-                return false;
+                return Refusal.UnknownDie;
+            }
+
+            if (!DieFlip.IsAllowed(roll.Dice[flip.DieIndex]))
+            {
+                return Refusal.DieTooHigh;
             }
 
             _context.Emit(new DieFlipped(flip.HeroId, flip.TargetHeroId, flip.DieIndex, _dice.Flip(roll, flip.DieIndex)));
-            return true;
+            return Refusal.None;
         }
 
         private void Resolve()

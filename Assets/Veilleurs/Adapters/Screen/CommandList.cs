@@ -84,11 +84,11 @@ namespace Veilleurs.Adapters
                 default:
                     foreach (HeroRollState roll in state.Fight.Rolls)
                     {
-                        for (int index = 0; index < roll.Dice.Count; index++)
+                        foreach (int index in Enumerable.Range(0, roll.Dice.Count).Where(index => DieFlip.IsAllowed(roll.Dice[index])))
                         {
                             yield return Sending(
                                 CommandIds.Flip(roll.HeroId, index),
-                                $"{_names.Hero(roll.HeroId)} : retourner le {roll.Dice[index]} en {7 - roll.Dice[index]}",
+                                $"{_names.Hero(roll.HeroId)} : retourner le {roll.Dice[index]} en {DieFlip.Opposite(roll.Dice[index])}",
                                 new FlipDie(player, heroId, roll.HeroId, index));
                         }
                     }
