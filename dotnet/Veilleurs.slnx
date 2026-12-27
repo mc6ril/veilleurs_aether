@@ -3,4 +3,5 @@
   <Project Path="Adapters/Veilleurs.Adapters.csproj" />
   <Project Path="Core.Tests/Veilleurs.Core.Tests.csproj" />
   <Project Path="Adapters.Tests/Veilleurs.Adapters.Tests.csproj" />
+  <Project Path="Simulation/Veilleurs.Simulation.csproj" />
 </Solution>

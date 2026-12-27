@@ -11,7 +11,7 @@ Le jeu se joue de 1 à 4, en ligne entre amis. Le réseau arrive après la premi
 - Chaque action indique son joueur. Le core refuse une action sur un héros que ce joueur ne contrôle pas (R1.4).
 - L'arbitre traite les actions une par une, dans leur ordre d'arrivée (R3.8).
 - Les faits sont numérotés. Un joueur qui en a manqué, ou qui revient, reçoit la photo complète (ADR 0005), sans l'état des dés ni le contenu du brouillard non dévoilé.
-- L'envoi passe par un port de transport. En local, il relie directement l'interface au core : une partie solo suit le même chemin qu'une partie en ligne.
+- L'envoi passe par un port de transport. En local, il relie directement l'interface au core : une partie solo suit le même chemin qu'une partie en ligne. Les messages passent même par leur forme texte en local : une action ou un fait qui ne saurait pas voyager se voit tout de suite.
 
 ## Ce qui reste ouvert
 - **Hébergement :** la machine d'un joueur, avec un relais pour traverser les box internet, ou un petit serveur.

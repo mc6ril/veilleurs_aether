@@ -1,0 +1,112 @@
+{
+  "title": "La Première Lueur",
+  "introduction": "Le Cœur-Citadelle s'éteint. Quatre Veilleurs partent chercher de quoi le rallumer avant que la Rouille n'atteigne ses murs.",
+  "victory": "La Relique retrouve sa place et le Cœur-Citadelle s'illumine. Au loin, dans les Gouffres Corrompus, quelque chose d'immense ouvre les yeux.",
+  "defeat": "La Rouille a atteint le Cœur-Citadelle. Sa lumière s'éteint.",
+  "heroes": {
+    "lame": {
+      "name": "La Lame",
+      "description": "Encaisse 1 dégât de moins à chaque round perdu."
+    },
+    "archere": {
+      "name": "L'Archère-Traqueuse",
+      "description": "Attaque aussi depuis une région voisine. Chacun de ses dés qui fait 1 est relancé une fois."
+    },
+    "tisseur": {
+      "name": "Le Tisseur d'Æther",
+      "description": "Attaque aussi depuis une région voisine. Une fois par round, retourne un dé, le sien ou celui d'un allié."
+    },
+    "forgeron": {
+      "name": "Le Forgeron-Nain",
+      "description": "Ses dés ne comptent jamais pour moins de 3."
+    }
+  },
+  "creatures": {
+    "rampant": "Rampant",
+    "sentinelle-endommagee": "Sentinelle Endommagée",
+    "sentinelle-rouillee": "Sentinelle Rouillée",
+    "colosse": "Colosse Corrompu"
+  },
+  "regions": {
+    "citadelle": "Cœur-Citadelle",
+    "jardins": "Jardins Oubliés",
+    "foret": "Forêt de Verre",
+    "terres": "Terres Oxydées",
+    "plateaux": "Hauts-Plateaux",
+    "laboratoires": "Laboratoires Déchus",
+    "desert": "Désert des Échos",
+    "couronne": "Couronne Brisée",
+    "allee": "Allée des Lanternes",
+    "verger": "Verger Gris",
+    "sentier": "Sentier de Givre",
+    "clairiere": "Clairière Muette",
+    "chaussee": "Chaussée Fendue",
+    "viaduc": "Viaduc Rouillé",
+    "escalier": "Grand Escalier",
+    "belvedere": "Belvédère",
+    "galerie": "Galerie Basse",
+    "conduites": "Les Conduites",
+    "gue": "Gué de Cuivre",
+    "dunes": "Dunes Murmurantes",
+    "pont": "Pont des Veilleurs",
+    "remparts": "Vieux Remparts",
+    "lisiere": "Lisière Bleue",
+    "corniche": "Corniche",
+    "faille": "La Faille",
+    "ravin": "Ravin des Câbles",
+    "plaine": "Plaine de Cendre",
+    "marais": "Marais Salé",
+    "muraille": "Muraille Effondrée"
+  },
+  "items": {
+    "fiole": "Fiole d'Æther",
+    "sceau-aube": "Sceau de l'Aube",
+    "sceau-nuit": "Sceau de la Nuit",
+    "relique": "Relique du Cœur"
+  },
+  "objectives": {
+    "jardins": "Arrêter un héros dans les Jardins Oubliés pour dissiper leur brouillard.",
+    "rampant": "Vaincre le Rampant de la Forêt de Verre.",
+    "sceaux": "Rapporter au Cœur-Citadelle la Fiole et les deux sceaux, cachés à la Couronne Brisée et aux Hauts-Plateaux.",
+    "sentinelle": "Vaincre la Sentinelle aux Laboratoires Déchus, à deux héros ou plus.",
+    "relique": "Rapporter la Relique du Cœur au Cœur-Citadelle."
+  },
+  "events": {
+    "fiole-trouvee": {
+      "name": "La Fiole d'Æther",
+      "description": "Sa lueur attire un Rampant, à la Forêt de Verre. Il ne bouge pas : prenez le temps de l'attaquer ensemble."
+    },
+    "rampant-vaincu": {
+      "name": "Une carte dans les cendres",
+      "description": "Elle montre deux sceaux, à la Couronne Brisée et aux Hauts-Plateaux. Mais un autre Rampant quitte les Terres Oxydées : il avancera d'une région chaque nuit vers la Citadelle. L'arrêter coûte du temps, le laisser passer coûte un cran de Rouille."
+    },
+    "fiole-rapportee": {
+      "name": "La Fiole est à l'abri",
+      "description": "Elle rejoint le Cœur-Citadelle."
+    },
+    "sceau-aube-rapporte": {
+      "name": "Le Sceau de l'Aube",
+      "description": "Il rejoint le Cœur-Citadelle."
+    },
+    "sceau-nuit-rapporte": {
+      "name": "Le Sceau de la Nuit",
+      "description": "Il rejoint le Cœur-Citadelle."
+    },
+    "sentinelle-eveillee": {
+      "name": "La Sentinelle s'éveille",
+      "description": "Les sceaux révèlent la Relique, gardée aux Laboratoires Déchus. Une Sentinelle endommagée la défend. Un héros seul n'a aucune chance : les héros en mêlée protègent ceux qui attaquent à distance."
+    },
+    "sentinelle-vaincue": {
+      "name": "La Relique du Cœur",
+      "description": "La Sentinelle tombe et la Relique apparaît. Ramassez-la et rentrez."
+    },
+    "rouille-monte": {
+      "name": "La Rouille monte",
+      "description": "Elle avance d'un cran chaque nuit et à chaque créature vaincue. À 12, tout est perdu."
+    },
+    "rouille-menace": {
+      "name": "La Rouille menace",
+      "description": "Les murs du Cœur-Citadelle commencent à rougir. Il reste peu de temps."
+    }
+  }
+}

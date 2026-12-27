@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace Veilleurs.Core
 {
-    internal sealed class RegionGraph
+    public sealed class RegionGraph
     {
         private readonly Dictionary<string, RegionDefinition> _regions;
         private readonly List<string> _order;

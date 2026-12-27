@@ -1,0 +1,26 @@
+[
+  {
+    "id": "lame",
+    "range": "Melee",
+    "dice": 3,
+    "ability": "AbsorbOneDamage"
+  },
+  {
+    "id": "archere",
+    "range": "Ranged",
+    "dice": 3,
+    "ability": "RerollOnes"
+  },
+  {
+    "id": "tisseur",
+    "range": "Ranged",
+    "dice": 1,
+    "ability": "FlipDie"
+  },
+  {
+    "id": "forgeron",
+    "range": "Melee",
+    "dice": 3,
+    "ability": "DiceCountAtLeastThree"
+  }
+]
