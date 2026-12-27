@@ -80,7 +80,9 @@ namespace Veilleurs.UI
             {
                 if (commands.Remove(id, out CommandView command))
                 {
-                    answers.Add(CreateCommand(command));
+                    Button answer = CreateCommand(command);
+                    answer.tooltip = ExplanationOf(id, fighter.HeroId);
+                    answers.Add(answer);
                 }
             }
 
@@ -108,6 +110,9 @@ namespace Veilleurs.UI
                 die.Add(Build.Text(flip.Label, "retournement"));
             }
 
+            die.tooltip = canFlip
+                ? "Le Tisseur peut retourner ce dé. Touchez-le pour changer sa valeur."
+                : "Le meilleur dé du héros s'ajoute à sa force. Les autres ne comptent pas.";
             if (fight.Round != _heroesThrownRound)
             {
                 Throw(die, 60 * index);
@@ -127,12 +132,14 @@ namespace Veilleurs.UI
                 Throw(creature, CreatureThrowDelay);
             }
 
-            return Build.Box(
+            VisualElement scores = Build.Box(
                 "scores",
                 Build.Text(fight.Round > 0 ? $"Round {fight.Round}" : "Combat", "sous-titre"),
                 heroes,
                 Build.Text("contre", "discret"),
                 creature);
+            scores.tooltip = "Les scores des héros s'additionnent. Le camp le plus faible perd la différence en volonté.";
+            return scores;
         }
 
         private VisualElement CreateCreature(FightView fight)
@@ -190,6 +197,28 @@ namespace Veilleurs.UI
             Button button = Build.Button(command.Id, command.Label, () => _screen.Press(command.Id), command.IsEnabled);
             button.EnableInClassList("bouton-discret", command.Id == CommandIds.ResetShare);
             return button;
+        }
+
+        private static string ExplanationOf(string commandId, string heroId)
+        {
+            if (commandId == CommandIds.Join(heroId))
+            {
+                return "Ce héros se bat. Chaque round lui coûte 1 Cycle, et il risque de perdre de la volonté.";
+            }
+
+            if (commandId == CommandIds.Decline(heroId))
+            {
+                return "Ce héros ne risque rien, mais n'aide pas dans ce combat.";
+            }
+
+            if (commandId == CommandIds.Continue(heroId))
+            {
+                return "Un round de plus, contre 1 Cycle. S'il n'en a plus, il lui en coûte 2 de volonté.";
+            }
+
+            return commandId == CommandIds.Leave(heroId)
+                ? "Il quitte ce combat pour de bon, sans autre perte. La créature garde ses blessures tant qu'un allié reste."
+                : "Donne 1 de volonté à ce héros.";
         }
 
         private static int IndexOfBest(IReadOnlyList<int> dice)

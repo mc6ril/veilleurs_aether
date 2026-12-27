@@ -1,6 +1,6 @@
 {
   "title": "La Première Lueur",
-  "introduction": "Le Cœur-Citadelle s'éteint. Quatre Veilleurs partent chercher de quoi le rallumer avant que la Rouille n'atteigne ses murs.\n\nChoisissez un héros à gauche, puis touchez une région : il y va. Le petit numéro est le coût en Cycles, et la piste du haut montre ce qu'il lui reste pour la journée. « ? » signale un brouillard.",
+  "introduction": "Le Cœur-Citadelle s'éteint. Quatre Veilleurs partent chercher de quoi le rallumer avant que la Rouille n'atteigne ses murs.\n\nChoisissez un héros à gauche, puis touchez une région : il y va. Chaque pas lui coûte 1 Cycle, sur les 6 de sa journée.\n\nUn doute ? Laissez la souris sur un élément pour savoir à quoi il sert.",
   "victory": "La Relique retrouve sa place et le Cœur-Citadelle s'illumine. Au loin, dans les Gouffres Corrompus, quelque chose d'immense ouvre les yeux.",
   "defeat": "La Rouille a atteint le Cœur-Citadelle. Sa lumière s'éteint.",
   "heroes": {
@@ -14,7 +14,7 @@
     },
     "tisseur": {
       "name": "Le Tisseur d'Æther",
-      "description": "Attaque aussi depuis une région voisine. Une fois par round, retourne un petit dé (1→6, 2→5, 3→4), le sien ou celui d'un allié."
+      "description": "Attaque aussi depuis une région voisine. Une fois par round, retourne un petit dé, le sien ou celui d'un allié : un 1 devient 6, un 2 devient 5, un 3 devient 4."
     },
     "forgeron": {
       "name": "Le Forgeron-Nain",
@@ -22,10 +22,10 @@
     }
   },
   "creatures": {
-    "rampant": "Rampant",
-    "sentinelle-endommagee": "Sentinelle Endommagée",
-    "sentinelle-rouillee": "Sentinelle Rouillée",
-    "colosse": "Colosse Corrompu"
+    "rampant": "Le Rampant",
+    "sentinelle-endommagee": "La Sentinelle Endommagée",
+    "sentinelle-rouillee": "La Sentinelle Rouillée",
+    "colosse": "Le Colosse Corrompu"
   },
   "regions": {
     "citadelle": "Cœur-Citadelle",
@@ -65,11 +65,11 @@
     "relique": "Relique du Cœur"
   },
   "objectives": {
-    "jardins": "Arrêter un héros dans les Jardins Oubliés pour dissiper leur brouillard.",
-    "rampant": "Vaincre le Rampant de la Forêt de Verre.",
-    "sceaux": "Rapporter au Cœur-Citadelle la Fiole et les deux sceaux, cachés à la Couronne Brisée et aux Hauts-Plateaux.",
-    "sentinelle": "Vaincre la Sentinelle aux Laboratoires Déchus, à deux héros ou plus.",
-    "relique": "Rapporter la Relique du Cœur au Cœur-Citadelle."
+    "jardins": "Envoyez un héros dans les Jardins Oubliés et découvrez ce que cache leur brouillard.",
+    "rampant": "Battez le Rampant de la Forêt de Verre. À plusieurs, c'est plus sûr.",
+    "sceaux": "Rapportez au Cœur-Citadelle la Fiole et les deux sceaux, cachés à la Couronne Brisée et aux Hauts-Plateaux.",
+    "sentinelle": "Battez la Sentinelle des Laboratoires Déchus. Venez à deux héros au moins.",
+    "relique": "Rapportez la Relique du Cœur au Cœur-Citadelle."
   },
   "events": {
     "fiole-trouvee": {

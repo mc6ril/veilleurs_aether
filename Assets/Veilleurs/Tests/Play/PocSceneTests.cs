@@ -67,6 +67,10 @@ namespace Veilleurs.Play.Tests
             yield return Click("region-allee");
             Assert.That(File.Exists(Path.Combine(_folder, "partie-poc.json")), Is.True);
             yield return Capture("jeu", "region-laboratoires");
+            yield return Capture("infobulle", "journal");
+            yield return Hover("journal");
+            yield return new WaitForSecondsRealtime(0.6f);
+            Assert.That(_root.Q(className: "infobulle").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
             yield return Click("region-chaussee");
             yield return Click("annuler-deplacement");
             Assert.That(_root.Q("region-allee").parent.Q(className: "heros-archere"), Is.Not.Null);
@@ -203,7 +207,7 @@ namespace Veilleurs.Play.Tests
             if (hovered != null)
             {
                 yield return Hover(hovered);
-                yield return new WaitForSecondsRealtime(0.4f);
+                yield return new WaitForSecondsRealtime(0.7f);
             }
 
             yield return null;

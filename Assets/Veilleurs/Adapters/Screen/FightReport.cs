@@ -191,7 +191,7 @@ namespace Veilleurs.Adapters
         {
             if (_fallen.Contains(heroId))
             {
-                return "Tombé : -1 de force, revient à 3 de volonté";
+                return "À terre : perd 1 de force et revient à 3 de volonté";
             }
 
             if (fight == null || fight.Awaited.Contains(heroId))
@@ -224,12 +224,12 @@ namespace Veilleurs.Adapters
         {
             if (_isWon)
             {
-                return $"Victoire ! {_names.Creature(_creature.Id)} : hors de combat.";
+                return $"Victoire contre {FrenchText.Inside(_names.Creature(_creature.Id))} !";
             }
 
             if (IsOver)
             {
-                return $"Plus aucun héros ne combat. {_names.Creature(_creature.Id)} : toute sa volonté revient.";
+                return $"Plus personne au combat : {FrenchText.Inside(_names.Creature(_creature.Id))} récupère toute sa volonté.";
             }
 
             if (!_isResolved)
@@ -244,8 +244,8 @@ namespace Veilleurs.Adapters
             }
 
             return lead > 0
-                ? $"Round gagné : {_names.Creature(_creature.Id)} perd {_creatureLoss} de volonté."
-                : $"Round perdu : {-lead} dégât(s) pour les héros.";
+                ? $"Round gagné : {FrenchText.Inside(_names.Creature(_creature.Id))} perd {_creatureLoss} de volonté."
+                : $"Round perdu : les héros encaissent {FrenchText.Count(-lead, "dégât")}.";
         }
     }
 }

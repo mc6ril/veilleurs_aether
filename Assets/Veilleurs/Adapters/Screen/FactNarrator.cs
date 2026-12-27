@@ -18,23 +18,23 @@ namespace Veilleurs.Adapters
             switch (fact)
             {
                 case HeroMoved moved:
-                    return $"{_names.Hero(moved.HeroId)} entre : {_names.Region(moved.ToRegionId)}.";
+                    return $"{_names.Hero(moved.HeroId)} arrive : {_names.Region(moved.ToRegionId)}.";
                 case MoveUndone undone:
                     return $"{_names.Hero(undone.HeroId)} revient : {_names.Region(undone.RegionId)}.";
                 case CyclesSpent spent when spent.Overtime > 0:
-                    return $"{_names.Hero(spent.HeroId)} utilise {spent.Overtime} Cycle(s) supplémentaire(s).";
+                    return $"{_names.Hero(spent.HeroId)} force l'allure : {FrenchText.Count(spent.Overtime, "Cycle")} de plus.";
                 case HeroWillpowerChanged willpower:
                     return $"{_names.Hero(willpower.HeroId)} : {Signed(willpower.Delta)} de volonté ({willpower.Willpower}).";
                 case HeroForceChanged force:
                     return $"{_names.Hero(force.HeroId)} : {Signed(force.Delta)} de force ({force.Force}).";
                 case HeroFell fell:
-                    return $"{_names.Hero(fell.HeroId)} tombe et quitte le combat.";
+                    return $"{_names.Hero(fell.HeroId)} s'effondre et quitte le combat.";
                 case HeroDayEnded ended:
                     return $"{_names.Hero(ended.HeroId)} termine sa journée.";
                 case NightFell night:
-                    return $"— Nuit du jour {night.Day} —";
+                    return $"La nuit tombe sur le jour {night.Day}.";
                 case DayStarted day:
-                    return $"— Jour {day.Day} —";
+                    return $"L'aube se lève : jour {day.Day}.";
                 case CreatureAppeared appeared:
                     return $"{_names.Creature(appeared.CreatureId)} apparaît : {_names.Region(appeared.RegionId)}.";
                 case CreatureMoved creature:
@@ -42,11 +42,11 @@ namespace Veilleurs.Adapters
                 case CreatureReachedCitadel reached:
                     return $"{_names.CreatureByKey(reached.CreatureKey)} atteint le Cœur-Citadelle.";
                 case CreatureDefeated defeated:
-                    return $"{_names.Creature(defeated.CreatureId)} est vaincu(e).";
+                    return $"Victoire contre {FrenchText.Inside(_names.Creature(defeated.CreatureId))} !";
                 case CreatureWillpowerChanged creatureWillpower:
                     return $"{_names.CreatureByKey(creatureWillpower.CreatureKey)} : {Signed(creatureWillpower.Delta)} de volonté ({creatureWillpower.Willpower}).";
                 case RustAdvanced rust:
-                    return $"La Rouille avance : {rust.Rust}.";
+                    return $"La Rouille gagne du terrain : {rust.Rust}.";
                 case FogRevealed fog:
                     return $"{_names.Hero(fog.HeroId)} dissipe le brouillard : {_names.Region(fog.RegionId)}.";
                 case ItemAppeared item:
@@ -58,11 +58,11 @@ namespace Veilleurs.Adapters
                 case ItemDropped dropped:
                     return $"{_names.Hero(dropped.HeroId)} dépose : {_names.Item(dropped.ItemId)}.";
                 case ItemGiven given:
-                    return $"{_names.Hero(given.HeroId)} donne à {_names.Hero(given.ReceiverHeroId)} : {_names.Item(given.ItemId)}.";
+                    return $"{_names.Hero(given.HeroId)} donne {FrenchText.To(_names.Hero(given.ReceiverHeroId))} : {_names.Item(given.ItemId)}.";
                 case EventTriggered triggered:
                     return $"★ {_names.Event(triggered.EventId).Title}";
                 case FightStarted fight:
-                    return $"{_names.Hero(fight.HeroId)} attaque {_names.CreatureByKey(fight.CreatureKey)}.";
+                    return $"{_names.Hero(fight.HeroId)} attaque {FrenchText.Inside(_names.CreatureByKey(fight.CreatureKey))}.";
                 case HeroJoinedFight joined:
                     return $"{_names.Hero(joined.HeroId)} rejoint le combat.";
                 case HeroLeftFight left:
@@ -72,13 +72,13 @@ namespace Veilleurs.Adapters
                 case HeroRolled rolled:
                     return Roll(rolled);
                 case DieFlipped flipped:
-                    return $"{_names.Hero(flipped.HeroId)} retourne un dé de {_names.Hero(flipped.TargetHeroId)} : {flipped.Value}.";
+                    return $"{_names.Hero(flipped.HeroId)} retourne un dé {FrenchText.Of(_names.Hero(flipped.TargetHeroId))} : {flipped.Value}.";
                 case CreatureRolled creatureRoll:
                     return $"{_names.CreatureByKey(creatureRoll.CreatureKey)} lance {Dice(creatureRoll.Dice)}.";
                 case RoundResolved resolved:
-                    return $"Héros {resolved.HeroScore} contre {resolved.CreatureScore}.";
+                    return $"Score : {resolved.HeroScore} pour les héros, {resolved.CreatureScore} pour la créature.";
                 case FightEnded over:
-                    return $"Plus aucun héros : {_names.CreatureByKey(over.CreatureKey)} récupère toute sa volonté.";
+                    return $"Plus personne au combat : {FrenchText.Inside(_names.CreatureByKey(over.CreatureKey))} récupère toute sa volonté.";
                 case RewardOffered reward:
                     return $"{reward.Amount} de volonté à partager.";
                 default:

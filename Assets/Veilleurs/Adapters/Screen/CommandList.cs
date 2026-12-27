@@ -142,7 +142,7 @@ namespace Veilleurs.Adapters
             {
                 foreach (HeroState other in state.Heroes)
                 {
-                    Add(CommandIds.Give(itemId, other.Id), $"Donner à {_names.Hero(other.Id)}", new GiveItem(player, hero.Id, itemId, other.Id));
+                    Add(CommandIds.Give(itemId, other.Id), $"Donner {FrenchText.To(_names.Hero(other.Id))}", new GiveItem(player, hero.Id, itemId, other.Id));
                 }
 
                 Add(CommandIds.Drop(itemId), "Déposer", new DropItem(player, hero.Id, itemId));
@@ -151,10 +151,10 @@ namespace Veilleurs.Adapters
             if (state.UndoableMoves.Count > 0)
             {
                 string moved = state.UndoableMoves[state.UndoableMoves.Count - 1].Id;
-                Add(CommandIds.UndoMove, $"Annuler le déplacement : {_names.Hero(moved)}", new UndoMove(PlayerOf(state, moved), moved));
+                Add(CommandIds.UndoMove, $"Annuler le trajet {FrenchText.Of(_names.Hero(moved))}", new UndoMove(PlayerOf(state, moved), moved));
             }
 
-            Add(CommandIds.EndDay, "Terminer sa journée", new EndDay(player, hero.Id));
+            Add(CommandIds.EndDay, "Terminer la journée", new EndDay(player, hero.Id));
             return candidates.Where(candidate => _preview.IsAllowed(state, candidate.Action)).Select(candidate => candidate.Command).ToList();
         }
 

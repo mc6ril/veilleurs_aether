@@ -113,10 +113,10 @@ namespace Veilleurs.Adapters
         {
             if (update.Refusal != Refusal.None)
             {
-                return "Action impossible.";
+                return "Ce n'est pas possible pour l'instant.";
             }
 
-            return update.IsSaved ? string.Empty : "La partie n'a pas pu être enregistrée.";
+            return update.IsSaved ? string.Empty : "Attention, la partie n'a pas pu être enregistrée.";
         }
 
         private void Record(Fact fact)

@@ -13,17 +13,17 @@ namespace Veilleurs.Adapters
 
             if (state.Reward != null)
             {
-                return $"Partagez {state.Reward.Amount} de volonté entre les vainqueurs, puis validez.";
+                return $"Partagez {state.Reward.Amount} de volonté entre les vainqueurs.";
             }
 
             switch (state.Fight?.Phase)
             {
                 case FightPhase.Gathering:
-                    return "Qui participe ? Chaque héros à portée doit répondre.";
+                    return "Qui se bat ? Chaque héros à portée choisit.";
                 case FightPhase.Flipping:
-                    return "Le Tisseur peut retourner un petit dé : touchez-le, ou gardez les dés.";
+                    return "Le Tisseur peut retourner un dé entouré d'or : touchez-le, ou gardez les dés.";
                 case FightPhase.Deciding:
-                    return "Continuer coûte 1 Cycle par héros. Si tous se retirent, la créature récupère toute sa volonté.";
+                    return "Un round de plus coûte 1 Cycle à chaque héros. Si tous se retirent, la créature récupère toute sa volonté.";
                 default:
                     return string.Empty;
             }
