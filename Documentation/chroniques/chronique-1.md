@@ -10,6 +10,8 @@ Version 0.1, 27 décembre 2026. Les règles citées sont dans `../regles.md`.
 
 Le Cœur avait un jumeau. Il y a quarante ans, Edric l'a donné à une machine, pour qu'elle porte la Rouille à la place des hommes : le Colosse. Elle est devenue folle. Les brèches sont ses poumons.
 
+Les deux cœurs tenaient les terres en place. Le réveil du second les a fait dériver : les lieux du tutoriel ne sont plus au même endroit, et la Couronne Brisée a disparu.
+
 Répond au tutoriel : Edric a caché la carte dans le Rampant, et il a forgé les Sceaux avec Oriane.
 Reste ouvert : la porte verrouillée au fond du Gouffre.
 
