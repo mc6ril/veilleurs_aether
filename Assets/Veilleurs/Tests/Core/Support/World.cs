@@ -175,7 +175,7 @@ namespace Veilleurs.Core.Tests
             {
                 new HeroDefinition(Lame, HeroRange.Melee, 3, HeroAbility.AbsorbOneDamage),
                 new HeroDefinition(Archere, HeroRange.Ranged, 3, HeroAbility.RerollOnes),
-                new HeroDefinition(Tisseur, HeroRange.Ranged, 1, HeroAbility.FlipDie),
+                new HeroDefinition(Tisseur, HeroRange.Melee, 1, HeroAbility.FlipDie),
                 new HeroDefinition(Forgeron, HeroRange.Melee, 3, HeroAbility.DiceCountAtLeastThree)
             };
         }

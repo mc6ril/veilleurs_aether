@@ -20,7 +20,7 @@
     },
     "tisseur": {
       "name": "Le Tisseur d'Æther",
-      "description": "Attaque aussi depuis une région voisine. Une fois par round, retourne un petit dé, le sien ou celui d'un allié : un 1 devient 6, un 2 devient 5, un 3 devient 4."
+      "description": "Une fois par round, retourne un petit dé, le sien ou celui d'un allié : un 1 devient 6, un 2 devient 5, un 3 devient 4."
     },
     "forgeron": {
       "name": "Le Forgeron-Nain",
@@ -149,7 +149,7 @@
     "cloche": {
       "name": "La Cloche du Phare",
       "description": "Au sommet des plateaux, à des lieues de la mer, une cloche de bronze. Elle porte des algues sèches, et le nom d'un navire que tout le monde croit rentré.",
-      "lesson": "Quête facultative : rapportez-la à la Passeuse, au Port Englouti. Elle paiera bien. Et profitez du puits : il rend 5 de volonté."
+      "lesson": "Quête facultative : rapportez-la à la Passeuse, au Port Englouti. Elle paiera bien. Et profitez du puits : il rend 3 de volonté."
     },
     "cloche-rendue": {
       "name": "Le prix d'un nom",

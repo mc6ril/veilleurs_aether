@@ -16,7 +16,7 @@ namespace Veilleurs.Core.Tests
         [Test]
         public void R5_1_A_ranged_hero_also_attacks_from_a_neighbouring_region()
         {
-            Game game = World.Line("a", "b", "c").Creature("cible", World.Rampant, "b").Creature("loin", World.Rampant, "c").Start();
+            Game game = World.Line("a", "b", "c").Creature("cible", World.Rampant, "b").Creature("loin", World.Rampant, "c").Start(2, 2, 2, 1, 1);
 
             game.AssertRefused(new StartFight(World.Player, World.Archere, "loin"), Refusal.CreatureOutOfRange);
             game.Attack(World.Archere);
@@ -37,7 +37,6 @@ namespace Veilleurs.Core.Tests
         {
             Game game = World.Line("a", "b").Creature("cible", World.Rampant, "b").Start();
             game.Move(World.Lame, "b");
-            game.EndDays(World.Tisseur);
 
             game.Attack(World.Lame);
 

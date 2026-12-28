@@ -104,18 +104,18 @@ namespace Veilleurs.Core.Tests
         [Test]
         public void R5_10_Damage_is_split_and_the_rest_goes_to_the_highest_willpower()
         {
-            Game game = World.Line("a", "b", "c", "d", "e", "f", "g", "h").Creature("cible", World.Sentinelle, "h")
+            Game game = World.Line("a", "b", "c", "d", "e", "f", "g").Creature("cible", World.Sentinelle, "f")
                 .Start(4, 2, 2, 8, 1);
-            game.Move(World.Archere, "g");
-            game.Move(World.Archere, "h");
-            game.Move(World.Tisseur, "g");
+            game.Move(World.Forgeron, "g");
+            game.Move(World.Forgeron, "f");
+            game.Move(World.Tisseur, "f");
 
-            game.Attack(World.Archere);
+            game.Attack(World.Forgeron);
             game.Join(World.Tisseur);
-            Assert.That((game.Hero(World.Archere).Willpower, game.Hero(World.Tisseur).Willpower), Is.EqualTo((3, 5)));
+            Assert.That((game.Hero(World.Forgeron).Willpower, game.Hero(World.Tisseur).Willpower), Is.EqualTo((3, 7)));
             game.Do(new KeepDice(World.Player, World.Tisseur));
 
-            Assert.That((game.Hero(World.Archere).Willpower, game.Hero(World.Tisseur).Willpower), Is.EqualTo((2, 3)));
+            Assert.That((game.Hero(World.Forgeron).Willpower, game.Hero(World.Tisseur).Willpower), Is.EqualTo((2, 5)));
         }
 
         [Test]

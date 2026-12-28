@@ -28,7 +28,7 @@ Version 0.10, 27 décembre 2026. Ce document fait foi. En cas d'écart avec le c
 
 ## 2. Héros
 
-- **R2.1** Un héros a une volonté, une force, un nombre de dés, une portée (mêlée ou distance) et une aptitude.
+- **R2.1** Un héros a une volonté, une force, un nombre de dés, une portée (mêlée ou distance) et une aptitude. Seule l'Archère attaque à distance ; plus tard, un objet pourra le permettre à un autre.
 - **R2.2** Il commence avec 7 de volonté et 2 de force.
 - **R2.3** Sa volonté ne dépasse jamais 20.
 - **R2.4** Sous 7 de volonté, il lance un dé de moins, avec un minimum d'un dé.
@@ -37,7 +37,7 @@ Version 0.10, 27 décembre 2026. Ce document fait foi. En cas d'écart avec le c
 |---|---|---|---|
 | La Lame | Mêlée | 3 | **R2.5** Elle encaisse 1 dégât de moins à chaque round perdu. |
 | L'Archère-Traqueuse | Distance | 3 | **R2.6** Chaque dé qui fait 1 est relancé une fois. |
-| Le Tisseur d'Æther | Distance | 1 | **R2.7** Une fois par round, il peut retourner un petit dé, le sien ou celui d'un allié du combat : 1→6, 2→5, 3→4. |
+| Le Tisseur d'Æther | Mêlée | 1 | **R2.7** Une fois par round, il peut retourner un petit dé, le sien ou celui d'un allié du combat : 1→6, 2→5, 3→4. |
 | Le Forgeron-Nain | Mêlée | 3 | **R2.8** Un dé ne compte jamais pour moins de 3. |
 
 - **R2.11** Le Tisseur choisit après les jets de tous les héros et avant celui de la créature. Il retourne le dé tel qu'il est tombé, relance de l'Archère comprise. Si aucun dé ne vaut 3 ou moins, il n'a rien à choisir et le round continue. Le minimum du Forgeron (R2.8) s'applique ensuite.
@@ -187,7 +187,7 @@ Intention de chaque créature, à respecter si les valeurs changent. Chances de 
 
 ## 13. Puits de volonté
 
-- **R13.1** Un héros dans la région d'un puits peut y boire pour gagner de la volonté, sans dépenser de Cycle.
+- **R13.1** Un héros dans la région d'un puits peut y boire pour gagner 3 de volonté, sans dépenser de Cycle.
 - **R13.2** Chaque puits sert une fois par jour, pour un seul héros. Il se remplit à l'aube.
 - **R13.3** Un héros à 20 de volonté ne peut pas y boire.
 
