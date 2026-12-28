@@ -1,10 +1,10 @@
 {
   "id": "chronique-1",
-  "version": 5,
+  "version": 6,
   "citadelId": "citadelle",
   "startRegionId": "citadelle",
   "rustStart": 0,
-  "rustLimit": 16,
+  "rustLimit": 17,
   "objectiveId": "edric",
   "creatures": [
     {
@@ -190,6 +190,10 @@
     {
       "itemId": "edric",
       "breachDiscount": 2
+    },
+    {
+      "itemId": "lise",
+      "breachDiscount": 0
     }
   ],
   "events": [
@@ -368,6 +372,42 @@
       "effects": []
     },
     {
+      "id": "edric-sohane",
+      "trigger": {
+        "type": "HeroEntered",
+        "regionId": "port",
+        "itemId": "edric"
+      },
+      "effects": [
+        {
+          "type": "GoldFound",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "lise-sauvee",
+      "trigger": {
+        "type": "HeroEntered",
+        "regionId": "citadelle",
+        "itemId": "lise"
+      },
+      "effects": [
+        {
+          "type": "HeroDeliversItem",
+          "itemId": "lise"
+        },
+        {
+          "type": "HeroGainsForce",
+          "amount": 1
+        },
+        {
+          "type": "GoldFound",
+          "amount": 2
+        }
+      ]
+    },
+    {
       "id": "edric-oriane",
       "trigger": {
         "type": "HeroEntered",
@@ -397,6 +437,22 @@
       ]
     },
     {
+      "id": "lanterne-de-trop",
+      "trigger": {
+        "type": "RustReached",
+        "rust": 2
+      },
+      "effects": []
+    },
+    {
+      "id": "premiere-intrusion",
+      "trigger": {
+        "type": "CitadelReached",
+        "creatureKey": null
+      },
+      "effects": []
+    },
+    {
       "id": "patrouille",
       "trigger": {
         "type": "RustReached",
@@ -411,6 +467,20 @@
             "regionId": "plateaux",
             "immobile": false
           }
+        }
+      ]
+    },
+    {
+      "id": "lise",
+      "trigger": {
+        "type": "RustReached",
+        "rust": 4
+      },
+      "effects": [
+        {
+          "type": "ItemAppears",
+          "itemId": "lise",
+          "regionId": "bastion"
         }
       ]
     },
@@ -442,10 +512,50 @@
       ]
     },
     {
+      "id": "premiere-se-nourrit",
+      "trigger": {
+        "type": "RustReached",
+        "rust": 8
+      },
+      "effects": [
+        {
+          "type": "CreatureStrengthens",
+          "creatureKey": "premiere",
+          "force": 3
+        }
+      ]
+    },
+    {
+      "id": "sorti-de-la-mer",
+      "trigger": {
+        "type": "RustReached",
+        "rust": 10
+      },
+      "effects": [
+        {
+          "type": "CreatureAppears",
+          "placement": {
+            "key": "rampant-mer",
+            "creatureId": "rampant",
+            "regionId": "port",
+            "immobile": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "coeur-begaie",
+      "trigger": {
+        "type": "RustReached",
+        "rust": 12
+      },
+      "effects": []
+    },
+    {
       "id": "rouille-menace",
       "trigger": {
         "type": "RustReached",
-        "rust": 13
+        "rust": 14
       },
       "effects": []
     },

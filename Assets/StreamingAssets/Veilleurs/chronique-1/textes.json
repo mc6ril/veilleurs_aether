@@ -68,7 +68,8 @@
   "items": {
     "carnet": "Carnet d'Edric",
     "cloche": "Cloche du Phare",
-    "edric": "Edric"
+    "edric": "Edric",
+    "lise": "Lise"
   },
   "offers": {
     "force": "1 de force"
@@ -108,7 +109,7 @@
     "edric": {
       "name": "Edric",
       "description": "Il est assis au bord du bassin, les mains bandées. Il ne se lève pas.\n\n« Il y avait deux cœurs, et à eux deux, ils tenaient les terres en place. Oriane a gardé le premier. Moi, j'ai donné le second à une machine, pour qu'elle porte la Rouille à notre place. Quarante ans qu'elle la porte. Elle a senti le Cœur se rallumer, et elle est venue le retrouver. C'est tout. »\nIl baisse les yeux. « La carte dans le Rampant, c'était moi. Je n'ai pas eu le courage de vous le demander en face. »\n\n« Sa porte a une gardienne : la Première. Ma première sentinelle. Je l'avais postée là pour qu'il ne sorte pas. Maintenant, elle veille à ce que personne n'entre, et la Rouille des brèches la nourrit. »\n\nIl se lève enfin. Dans sa main, un sifflet de bois. « Elle venait, quand je sifflais. Emmenez-moi. »",
-      "lesson": "Un héros peut emmener Edric. Avec lui, refermer une brèche coûte 1 Cycle au lieu de 3. Aux Gouffres, il fera perdre 5 de force à la Première, qui en a 40. Mais il ne se bat pas : si une créature le trouve seul la nuit, il s'enfuit à la Citadelle."
+      "lesson": "Un héros peut emmener Edric. Avec lui, refermer une brèche coûte 1 Cycle au lieu de 3. Aux Gouffres, il fera perdre 5 de force à la Première, qui en a 38. Mais il ne se bat pas : si une créature le trouve seul la nuit, il s'enfuit à la Citadelle."
     },
     "breche-jardins": {
       "name": "Les Jardins se taisent",
@@ -194,6 +195,46 @@
       "name": "Quarante ans",
       "description": "Edric s'arrête sur le seuil. Oriane est là, avec sa lanterne. Personne ne dit bonjour.\n\nIl regarde la chaise vide, près de la porte. « Tu l'as gardée. »\n« Quelqu'un devait bien », répond-elle.\n\nElle verse deux bols de soupe. Elle en verse un troisième, par habitude, et le repousse aussitôt.",
       "lesson": "Le héros qui accompagne Edric gagne 4 de volonté."
+    },
+    "lanterne-de-trop": {
+      "name": "Une lanterne de trop",
+      "description": "Chaque soir, Oriane allume une lanterne par absent. Ce soir, vous comptez : il y en a une de plus que de noms.\n\n« Je me suis trompée », dit-elle sans se retourner.\n\nElle ne l'éteint pas.",
+      "lesson": "La Rouille raconte l'histoire. Sur la piste de droite, chaque « ! » annonce un événement, en bien ou en mal."
+    },
+    "lise": {
+      "name": "La petite au bastion",
+      "description": "Un fanal clignote au Bastion Perdu. Trois brefs, une pause, trois brefs. Ce n'est pas un code. C'est quelqu'un qui tremble.\n\n« Lise, souffle Oriane. La fille de l'allumeur. Elle était dehors, la nuit où tout s'est déchiré. »",
+      "lesson": "Quête facultative : emmenez Lise au Cœur-Citadelle. Le héros qui la ramène y gagnera 1 de force et 2 or. Si une créature la trouve seule la nuit, elle s'enfuira sans vous attendre."
+    },
+    "lise-sauvee": {
+      "name": "Ce que Lise a vu",
+      "description": "Elle a sept ans et n'a pas lâché son fanal. Elle ne pleure pas. Elle raconte.\n\n« Le géant, il est passé juste au-dessus de moi. Il a vu ma lumière. Il a levé le pied très haut, et il l'a posé plus loin. » Elle réfléchit. « Il faisait attention. »\n\nOriane sort de la pièce.",
+      "lesson": "Le héros qui l'a ramenée gagne 1 de force et 2 or."
+    },
+    "premiere-se-nourrit": {
+      "name": "Elle se redresse",
+      "description": "Le battement a changé. Il ne court plus : il avale. Aux Gouffres, la Première arrache un pied à la roche, puis l'autre.\n\nLes brèches encore ouvertes rougeoient toutes en même temps.",
+      "lesson": "La Première gagne 3 de force. Plus vous attendez, plus elle sera prête."
+    },
+    "sorti-de-la-mer": {
+      "name": "Ce qui sort de l'eau",
+      "description": "Au Port Englouti, la mer se retire d'un coup, comme on reprend son souffle. Quelque chose marche sur le fond, vers la rive. Ses pattes sont couvertes de coquillages.\n\nSohane a déjà remonté sa passerelle. « Celui-là ne vient pas de vos brèches, dit-elle. Il vient de mon navire. »",
+      "lesson": "Un Rampant sort au Port, à deux nuits de la Citadelle. Gardez un héros à l'arrière."
+    },
+    "coeur-begaie": {
+      "name": "Le Cœur bégaie",
+      "description": "Un battement. Rien. Un battement. Toute la Citadelle retient son souffle avec lui.\n\nOriane a posé sa main sur la pierre, tout doucement, à un endroit que le temps a usé. « Tiens bon, murmure-t-elle. On arrive. »\n\nVous n'êtes pas sûrs que ce soit au Cœur qu'elle parle.",
+      "lesson": "Le temps presse : tout ce qui n'aide pas à vaincre la Première peut attendre."
+    },
+    "premiere-intrusion": {
+      "name": "La porte nord",
+      "description": "Elle est entrée. Elle n'a blessé personne : elle a traversé la cour, elle s'est couchée contre le Cœur, et elle est tombée en poussière rousse. La poussière, elle, s'est mise à ramper.",
+      "lesson": "Une créature qui atteint la Citadelle disparaît et fait avancer la Rouille d'un cran, sans rien vous rapporter. Les flèches rouges montrent leur route : interceptez-les."
+    },
+    "edric-sohane": {
+      "name": "La corde",
+      "description": "« Tu m'as pris vingt brasses de corde, dit Sohane.\n— J'en ai eu besoin pour descendre.\n— Et pour remonter ? »\n\nEdric ne répond pas. Elle le regarde un moment, puis pousse deux pièces vers vous. « Pour que vous le rameniez, cette fois. »",
+      "lesson": "Le héros qui accompagne Edric gagne 2 or."
     }
   }
 }

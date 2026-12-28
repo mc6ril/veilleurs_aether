@@ -22,7 +22,7 @@ namespace Veilleurs.Core
             _context.Emit(new CreatureAppeared(placement.Key, placement.CreatureId, placement.RegionId));
         }
 
-        public void Weaken(string key, int force)
+        public void ChangeForce(string key, int delta)
         {
             CreatureState creature = _context.FindCreature(key);
             if (creature == null)
@@ -32,7 +32,7 @@ namespace Veilleurs.Core
 
             CreatureDefinition definition = _context.DefinitionOf(creature);
             int before = CreatureForce.Of(definition, creature);
-            creature.ForceLost += force;
+            creature.ForceLost -= delta;
             int after = CreatureForce.Of(definition, creature);
             _context.Emit(new CreatureForceChanged(key, after - before, after));
         }

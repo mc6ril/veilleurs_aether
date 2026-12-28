@@ -64,7 +64,7 @@ namespace Veilleurs.Core
 
         public bool CitadelReached(string creatureKey)
         {
-            return Raise(trigger => trigger is CitadelReachedTrigger reached && reached.CreatureKey == creatureKey, null);
+            return Raise(trigger => trigger is CitadelReachedTrigger reached && (reached.CreatureKey == null || reached.CreatureKey == creatureKey), null);
         }
 
         public bool ItemPicked(HeroState hero, string itemId)
@@ -90,7 +90,10 @@ namespace Veilleurs.Core
                     _creatures.Add(creature.Placement);
                     break;
                 case CreatureWeakens weakened:
-                    _creatures.Weaken(weakened.CreatureKey, weakened.Force);
+                    _creatures.ChangeForce(weakened.CreatureKey, -weakened.Force);
+                    break;
+                case CreatureStrengthens strengthened:
+                    _creatures.ChangeForce(strengthened.CreatureKey, strengthened.Force);
                     break;
                 case HeroesWin _:
                     _context.State.Status = GameStatus.Won;

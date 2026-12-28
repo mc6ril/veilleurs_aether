@@ -59,6 +59,14 @@ namespace Veilleurs.Adapters.Tests
             Assert.That(screen.View.Regions.Where(region => region.IsObjective).Select(region => region.Id), Is.EquivalentTo(new[] { "port", "sanctuaire" }));
         }
 
+        [Test]
+        public void The_rust_track_announces_the_events_to_come()
+        {
+            IGameScreen screen = new GameLauncher(_data, new MemorySaveStore(), () => 1).NewGame();
+
+            Assert.That(screen.View.RustEvents, Is.Not.Empty.And.All.LessThan(screen.View.RustLimit));
+        }
+
         private ChronicleOneBot CreateBot(int breachesToClose)
         {
             return new ChronicleOneBot(_data.Definition, new BotStyle("acharné", 0, 0, true, 2, true), breachesToClose, 1);

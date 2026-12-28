@@ -43,5 +43,8 @@ Avant les pommiers, il fabriquait des sentinelles. Il a été lâche une fois, i
 ### Sohane, la Passeuse
 Elle vend au Port ce que la marée lui rend. Elle sait le nom de chaque épave et ne marchande jamais avec les morts.
 
+### Lise
+Sept ans, fille de l'allumeur de lanternes. Elle n'a jamais lâché son fanal, et elle dit ce qu'elle voit, même quand les grands préféreraient qu'elle se taise.
+
 ### Ilvar
 Premier forgeron des Veilleurs, mort depuis deux siècles. On connaît de lui un marteau et une phrase : « Une arme, ça se prête. »
