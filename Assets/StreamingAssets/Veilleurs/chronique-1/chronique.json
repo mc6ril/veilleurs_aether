@@ -1,6 +1,6 @@
 {
   "id": "chronique-1",
-  "version": 4,
+  "version": 5,
   "citadelId": "citadelle",
   "startRegionId": "citadelle",
   "rustStart": 0,
@@ -30,12 +30,7 @@
   "fogs": [
     {
       "regionId": "sanctuaire",
-      "effects": [
-        {
-          "type": "HeroReceivesItem",
-          "itemId": "sifflet"
-        }
-      ]
+      "effects": []
     },
     {
       "regionId": "laboratoires",
@@ -191,6 +186,12 @@
       "closingCost": 3
     }
   ],
+  "companions": [
+    {
+      "itemId": "edric",
+      "breachDiscount": 2
+    }
+  ],
   "events": [
     {
       "id": "port",
@@ -208,6 +209,11 @@
         "regionId": "sanctuaire"
       },
       "effects": [
+        {
+          "type": "ItemAppears",
+          "itemId": "edric",
+          "regionId": "sanctuaire"
+        },
         {
           "type": "ObjectiveChanges",
           "objectiveId": "breches"
@@ -294,9 +300,9 @@
     {
       "id": "carnet-rendu",
       "trigger": {
-        "type": "HeroEntered",
-        "regionId": "sanctuaire",
-        "itemId": "carnet"
+        "type": "ItemsMet",
+        "itemId": "carnet",
+        "otherItemId": "edric"
       },
       "effects": [
         {
@@ -362,17 +368,27 @@
       "effects": []
     },
     {
-      "id": "sifflet-entendu",
+      "id": "edric-oriane",
       "trigger": {
         "type": "HeroEntered",
-        "regionId": "gouffres",
-        "itemId": "sifflet"
+        "regionId": "citadelle",
+        "itemId": "edric"
       },
       "effects": [
         {
-          "type": "HeroDeliversItem",
-          "itemId": "sifflet"
-        },
+          "type": "HeroGainsWillpower",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "id": "edric-siffle",
+      "trigger": {
+        "type": "HeroEntered",
+        "regionId": "gouffres",
+        "itemId": "edric"
+      },
+      "effects": [
         {
           "type": "CreatureWeakens",
           "creatureKey": "premiere",

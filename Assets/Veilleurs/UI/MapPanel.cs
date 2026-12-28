@@ -218,7 +218,7 @@ namespace Veilleurs.UI
                 anchor.Add(mark);
             }
 
-            anchor.Add(CreateSites(region));
+            anchor.Add(CreateSites(region, anchor));
             if (region.Move != null && region.Move.Arrives)
             {
                 anchor.Add(CreateCost(region));
@@ -236,13 +236,19 @@ namespace Veilleurs.UI
             return cost;
         }
 
-        private VisualElement CreateSites(RegionView region)
+        private VisualElement CreateSites(RegionView region, VisualElement anchor)
         {
             VisualElement sites = Build.Box("sites");
             sites.EnableInClassList("sites-lieu", region.IsPlace);
             sites.pickingMode = PickingMode.Ignore;
             foreach (SiteView site in region.Sites)
             {
+                if (site.Kind.StartsWith("puits"))
+                {
+                    anchor.Add(CreateWell(region, site));
+                    continue;
+                }
+
                 bool isActive = site.CommandId != null;
                 VisualElement mark = isActive
                     ? Build.Button(site.CommandId, site.Action, () => _screen.Press(site.CommandId))
@@ -255,6 +261,21 @@ namespace Veilleurs.UI
             }
 
             return sites;
+        }
+
+        private VisualElement CreateWell(RegionView region, SiteView site)
+        {
+            bool isActive = site.CommandId != null;
+            VisualElement well = isActive ? new Button(() => _screen.Press(site.CommandId)) { name = site.CommandId } : Build.Box("puits-decor");
+            well.AddToClassList("puits-dessin");
+            well.AddToClassList("site-" + site.Kind);
+            well.EnableInClassList("jeton-actif", isActive);
+            Label caption = Build.Text(isActive ? site.Action : site.Name, "puits-legende");
+            caption.EnableInClassList("etiquette-action", isActive);
+            caption.pickingMode = PickingMode.Ignore;
+            well.Add(caption);
+            WatchPointer(well, region);
+            return well;
         }
 
         private VisualElement CreateTokens(RegionView region)
@@ -276,6 +297,14 @@ namespace Veilleurs.UI
                 VisualElement pawn = CreateToken(creature, region, "Attaquer");
                 pawn.AddToClassList("creature");
                 pawn.AddToClassList("creature-" + creature.Id);
+                tokens.Add(pawn);
+            }
+
+            foreach (TokenView companion in region.Companions)
+            {
+                VisualElement pawn = CreateToken(companion, region, "Emmener");
+                pawn.AddToClassList("compagnon");
+                pawn.AddToClassList("compagnon-" + companion.Id);
                 tokens.Add(pawn);
             }
 

@@ -143,7 +143,7 @@ namespace Veilleurs.UI
             VisualElement items = Build.Box("sac");
             foreach (ItemView item in hero.Items)
             {
-                Button chip = new Button(() => Open(hero, item.Id)) { name = "objet-" + item.Id, text = item.Name, tooltip = "Touchez cet objet pour le donner à un héros de la même région ou le déposer." };
+                Button chip = new Button(() => Open(hero, item.Id)) { name = "objet-" + item.Id, text = item.Name, tooltip = "Touchez pour donner à un héros de la même région, ou laisser ici." };
                 chip.AddToClassList("objet-porte");
                 chip.EnableInClassList("objet-ouvert", hero.IsSelected && item.Id == _openItemId);
                 items.Add(chip);

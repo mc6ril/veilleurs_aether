@@ -27,6 +27,7 @@ namespace Veilleurs.Core.Tests
         private readonly List<MerchantDefinition> _merchants = new List<MerchantDefinition>();
         private readonly List<WellDefinition> _wells = new List<WellDefinition>();
         private readonly List<BreachDefinition> _breaches = new List<BreachDefinition>();
+        private readonly List<CompanionDefinition> _companions = new List<CompanionDefinition>();
         private VictoryCondition _victory;
         private int _rustStart;
         private int _rustLimit = 12;
@@ -106,6 +107,12 @@ namespace Veilleurs.Core.Tests
             return this;
         }
 
+        public World Companion(string itemId, string regionId, int breachDiscount = 0)
+        {
+            _companions.Add(new CompanionDefinition(itemId, breachDiscount));
+            return Item(itemId, regionId);
+        }
+
         public World Event(string id, Trigger trigger, params Effect[] effects)
         {
             _events.Add(new EventDefinition(id, trigger, effects));
@@ -146,6 +153,7 @@ namespace Veilleurs.Core.Tests
                     Merchants = _merchants,
                     Wells = _wells,
                     Breaches = _breaches,
+                    Companions = _companions,
                     Events = _events,
                     Victory = _victory
                 });

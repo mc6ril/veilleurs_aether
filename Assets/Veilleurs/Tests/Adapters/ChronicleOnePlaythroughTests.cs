@@ -7,6 +7,7 @@ namespace Veilleurs.Adapters.Tests
     public sealed class ChronicleOnePlaythroughTests
     {
         private const int MaximumActions = 3000;
+        private const ulong Seed = 2027;
 
         private readonly GameData _data = new GameDataReader(ProjectFiles.DataFolder).Read("chronique-1");
 
@@ -15,7 +16,7 @@ namespace Veilleurs.Adapters.Tests
         public void The_first_chronicle_is_won_from_start_to_finish(int playerCount)
         {
             string[] players = Enumerable.Range(1, playerCount).Select(number => "joueur-" + number).ToArray();
-            Arbiter arbiter = new Arbiter(Game.Create(_data.Definition, players, new SeededDice(2026)), new MemorySaveStore());
+            Arbiter arbiter = new Arbiter(Game.Create(_data.Definition, players, new SeededDice(Seed)), new MemorySaveStore());
             ChronicleOneBot bot = CreateBot(3);
             GameState state = arbiter.Current().State;
 
@@ -34,11 +35,11 @@ namespace Veilleurs.Adapters.Tests
         public void The_first_chronicle_is_playable_from_the_screen()
         {
             MemorySaveStore store = new MemorySaveStore();
-            IGameScreen screen = new GameLauncher(_data, store, () => 2026).NewGame();
+            IGameScreen screen = new GameLauncher(_data, store, () => Seed).NewGame();
             ScreenPlayer player = new ScreenPlayer(screen);
             ChronicleOneBot bot = CreateBot(3);
             player.ReadEverything();
-            GameState state = Game.Create(_data.Definition, new[] { "joueur-1" }, new SeededDice(2026)).PublicSnapshot();
+            GameState state = Game.Create(_data.Definition, new[] { "joueur-1" }, new SeededDice(Seed)).PublicSnapshot();
 
             for (int count = 0; screen.View.End == GameEnd.None && count < MaximumActions; count++)
             {

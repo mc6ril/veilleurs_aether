@@ -100,6 +100,11 @@ namespace Veilleurs.Core
                 CheckCreatureId(breach.CreatureId);
             }
 
+            foreach (CompanionDefinition companion in Chronicle.Companions)
+            {
+                CheckItem(companion.ItemId);
+            }
+
             CheckEffects(Offers.SelectMany(offer => offer.Effects));
         }
 
@@ -126,6 +131,10 @@ namespace Veilleurs.Core
                     break;
                 case ItemPickedTrigger picked:
                     CheckItem(picked.ItemId);
+                    break;
+                case ItemsMetTrigger met:
+                    CheckItem(met.ItemId);
+                    CheckItem(met.OtherItemId);
                     break;
                 case FogRevealedTrigger revealed when Chronicle.Fogs.All(fog => fog.RegionId != revealed.RegionId):
                     Report(DefinitionProblemKind.MissingFog, revealed.RegionId);
@@ -197,6 +206,7 @@ namespace Veilleurs.Core
                 Offers.Select(offer => offer.Id),
                 Chronicle.Wells.Select(well => well.RegionId),
                 Chronicle.Breaches.Select(breach => breach.RegionId),
+                Chronicle.Companions.Select(companion => companion.ItemId),
                 Chronicle.Events.Select(definedEvent => definedEvent.Id)
             };
             foreach (string id in families.SelectMany(ids => ids.GroupBy(id => id).Where(group => group.Count() > 1).Select(group => group.Key)))
@@ -207,7 +217,7 @@ namespace Veilleurs.Core
 
         private static bool HasHero(Trigger trigger)
         {
-            return trigger is HeroEnteredTrigger || trigger is ItemPickedTrigger || trigger is FogRevealedTrigger || trigger is BreachClosedTrigger;
+            return trigger is HeroEnteredTrigger || trigger is ItemPickedTrigger || trigger is ItemsMetTrigger || trigger is FogRevealedTrigger || trigger is BreachClosedTrigger;
         }
 
         private void CheckCreature(CreaturePlacement creature)

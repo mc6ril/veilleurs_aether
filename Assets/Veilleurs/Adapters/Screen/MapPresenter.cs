@@ -48,7 +48,8 @@ namespace Veilleurs.Adapters
                 _sites.Sites(state, region.Id, mover?.RegionId == region.Id, commandIds),
                 state.Heroes.Where(hero => hero.RegionId == region.Id).Select(hero => Token(hero.Id, _names.Hero(hero.Id), null)).ToList(),
                 state.Creatures.Where(creature => creature.RegionId == region.Id).Select(creature => Token(creature.DefinitionId, _names.Creature(creature.DefinitionId), Offered(CommandIds.Attack(creature.Key), commandIds))).ToList(),
-                state.Items.Where(item => item.RegionId == region.Id).Select(item => Token(item.ItemId, _names.Item(item.ItemId), item.RegionId == mover?.RegionId ? Offered(CommandIds.Pick(item.ItemId), commandIds) : null)).ToList())).ToList();
+                state.Items.Where(item => item.RegionId == region.Id && !_names.IsCompanion(item.ItemId)).Select(item => ToToken(item.ItemId, region.Id, mover, commandIds)).ToList(),
+                CompanionsAt(state, region.Id).Select(companion => ToToken(companion.ItemId, region.Id, mover, commandIds)).ToList())).ToList();
         }
 
         public IReadOnlyList<MarchView> Marches(GameState state)
@@ -74,6 +75,16 @@ namespace Veilleurs.Adapters
                 && entered.RegionId == regionId
                 && entered.ItemId == null
                 && !state.TriggeredEvents.Contains(item.Id));
+        }
+
+        private IEnumerable<CompanionDefinition> CompanionsAt(GameState state, string regionId)
+        {
+            return _data.Definition.Chronicle.Companions.Where(companion => ItemPlace.RegionOf(state, companion.ItemId) == regionId);
+        }
+
+        private TokenView ToToken(string itemId, string regionId, HeroState mover, ISet<string> commandIds)
+        {
+            return Token(itemId, _names.Item(itemId), regionId == mover?.RegionId ? Offered(CommandIds.Pick(itemId), commandIds) : null);
         }
 
         private static string Offered(string commandId, ISet<string> commandIds)
@@ -108,7 +119,8 @@ namespace Veilleurs.Adapters
 
             lines.AddRange(_sites.Details(state, regionId));
             lines.AddRange(state.Creatures.Where(creature => creature.RegionId == regionId).Select(creature => Describe(state, creature)));
-            lines.AddRange(state.Items.Where(item => item.RegionId == regionId).Select(item => _names.Item(item.ItemId)));
+            lines.AddRange(CompanionsAt(state, regionId).Select(Describe));
+            lines.AddRange(state.Items.Where(item => item.RegionId == regionId && !_names.IsCompanion(item.ItemId)).Select(item => _names.Item(item.ItemId)));
             return string.Join("\n", lines);
         }
 
@@ -123,6 +135,12 @@ namespace Veilleurs.Adapters
         private static TokenView Token(string id, string name, string commandId)
         {
             return new TokenView(id, name.Split(' ', '\'').First(word => !Articles.Contains(word)).Substring(0, 1), name, commandId);
+        }
+
+        private string Describe(CompanionDefinition companion)
+        {
+            string help = companion.BreachDiscount > 0 ? $" Avec lui, refermer une brèche coûte {FrenchText.Count(companion.BreachDiscount, "Cycle")} de moins." : string.Empty;
+            return $"{_names.Item(companion.ItemId)} : un héros peut l'emmener ou le laisser.{help} Ne le laissez pas seul la nuit sur la route d'une créature : il s'enfuirait au Cœur-Citadelle.";
         }
 
         private string Describe(GameState state, CreatureState creature)

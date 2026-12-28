@@ -25,11 +25,27 @@ namespace Veilleurs.Core
 
         public bool HeroEntered(HeroState hero)
         {
-            return Raise(
+            bool raised = Raise(
                 trigger => trigger is HeroEnteredTrigger entered
                     && entered.RegionId == hero.RegionId
                     && (entered.ItemId == null || hero.Items.Contains(entered.ItemId)),
                 hero);
+            return ItemsMet() || raised;
+        }
+
+        public bool ItemsMet()
+        {
+            bool raised = false;
+            foreach (ItemsMetTrigger met in _context.Chronicle.Events.Select(definition => definition.Trigger).OfType<ItemsMetTrigger>())
+            {
+                HeroState carrier = _context.State.Heroes.Find(hero => hero.Items.Contains(met.ItemId));
+                if (carrier != null && carrier.RegionId == ItemPlace.RegionOf(_context.State, met.OtherItemId))
+                {
+                    raised |= Raise(trigger => trigger == met, carrier);
+                }
+            }
+
+            return raised;
         }
 
         public bool CreatureDefeated(CreatureState creature)

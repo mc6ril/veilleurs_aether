@@ -144,17 +144,18 @@ namespace Veilleurs.Adapters
 
             foreach (string itemId in state.Items.Select(item => item.ItemId).Distinct())
             {
-                Add(CommandIds.Pick(itemId), "Ramasser", new PickItem(player, hero.Id, itemId));
+                Add(CommandIds.Pick(itemId), _names.IsCompanion(itemId) ? "Emmener" : "Ramasser", new PickItem(player, hero.Id, itemId));
             }
 
             foreach (string itemId in hero.Items.Distinct())
             {
+                bool isCompanion = _names.IsCompanion(itemId);
                 foreach (HeroState other in state.Heroes)
                 {
-                    Add(CommandIds.Give(itemId, other.Id), $"Donner {FrenchText.To(_names.Hero(other.Id))}", new GiveItem(player, hero.Id, itemId, other.Id));
+                    Add(CommandIds.Give(itemId, other.Id), $"{(isCompanion ? "Confier" : "Donner")} {FrenchText.To(_names.Hero(other.Id))}", new GiveItem(player, hero.Id, itemId, other.Id));
                 }
 
-                Add(CommandIds.Drop(itemId), "Déposer", new DropItem(player, hero.Id, itemId));
+                Add(CommandIds.Drop(itemId), isCompanion ? "Laisser ici" : "Déposer", new DropItem(player, hero.Id, itemId));
             }
 
             foreach (int amount in new[] { 1, hero.Gold }.Where(amount => amount > 0).Distinct())
@@ -175,8 +176,9 @@ namespace Veilleurs.Adapters
             BreachDefinition breach = _chronicle.Breaches.FirstOrDefault(candidate => candidate.RegionId == hero.RegionId);
             if (breach != null)
             {
-                int willpower = HeroCycles.OvertimeFor(hero, breach.ClosingCost) * HeroCycles.OvertimeWillpowerCost;
-                string price = FrenchText.Count(breach.ClosingCost, "Cycle") + (willpower > 0 ? $", -{willpower} de volonté" : string.Empty);
+                int cost = BreachCost.Of(_chronicle, state, breach);
+                int willpower = HeroCycles.OvertimeFor(hero, cost) * HeroCycles.OvertimeWillpowerCost;
+                string price = FrenchText.Count(cost, "Cycle") + (willpower > 0 ? $", -{willpower} de volonté" : string.Empty);
                 Add(CommandIds.CloseBreach, $"Refermer la brèche ({price})", new CloseBreach(player, hero.Id));
             }
 

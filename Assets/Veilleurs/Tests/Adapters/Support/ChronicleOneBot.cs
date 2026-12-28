@@ -14,6 +14,8 @@ namespace Veilleurs.Adapters.Tests
         private const string Sanctuary = "sanctuaire";
         private const string Laboratories = "laboratoires";
 
+        private const string Edric = "edric";
+
         private static readonly string[] Scouts = { "lame", "archere" };
 
         private readonly GameDefinition _definition;
@@ -108,13 +110,18 @@ namespace Veilleurs.Adapters.Tests
                 return new GiveGold(player, hero.Id, hero.Gold, banker.Id);
             }
 
+            if (state.Items.Exists(item => item.ItemId == Edric && item.RegionId == hero.RegionId))
+            {
+                return new PickItem(player, hero.Id, Edric);
+            }
+
             if (hero.Willpower <= 14 && Chronicle.Wells.Any(well => well.RegionId == hero.RegionId) && !state.DriedWells.Contains(hero.RegionId))
             {
                 return new DrinkWell(player, hero.Id);
             }
 
             BreachDefinition breach = Chronicle.Breaches.FirstOrDefault(candidate => candidate.RegionId == hero.RegionId && state.OpenBreaches.Contains(hero.RegionId));
-            bool canClose = breach != null && hero.Cycles >= breach.ClosingCost && state.Creatures.All(creature => creature.RegionId != hero.RegionId);
+            bool canClose = breach != null && hero.Cycles >= BreachCost.Of(Chronicle, state, breach) && state.Creatures.All(creature => creature.RegionId != hero.RegionId);
             return canClose ? new CloseBreach(player, hero.Id) : null;
         }
 
@@ -172,7 +179,7 @@ namespace Veilleurs.Adapters.Tests
         {
             if (hero.Items.Contains("carnet"))
             {
-                return Sanctuary;
+                return ItemPlace.RegionOf(state, Edric) ?? Sanctuary;
             }
 
             if (hero.Items.Contains("cloche") && !IsStriking(state))
@@ -184,6 +191,13 @@ namespace Veilleurs.Adapters.Tests
             if (isBuyer)
             {
                 return Port;
+            }
+
+            string edric = ItemPlace.RegionOf(state, Edric);
+            if (!IsLate(state) && state.Items.Exists(item => item.ItemId == Edric) && Distance(hero.RegionId, edric) <= 4
+                && state.Heroes.OrderBy(other => Distance(other.RegionId, edric)).First() == hero)
+            {
+                return edric;
             }
 
             if (IsStriking(state))

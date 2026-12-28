@@ -31,6 +31,8 @@ namespace Veilleurs.Core
 
         public IReadOnlyList<BreachDefinition> Breaches { get; init; } = Array.Empty<BreachDefinition>();
 
+        public IReadOnlyList<CompanionDefinition> Companions { get; init; } = Array.Empty<CompanionDefinition>();
+
         public IReadOnlyList<EventDefinition> Events { get; init; } = Array.Empty<EventDefinition>();
 
         public VictoryCondition Victory { get; init; }

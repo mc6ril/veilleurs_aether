@@ -115,6 +115,9 @@
 .creature-sentinelle-endommagee, .creature-sentinelle-rouillee { width: 46px; height: 64px; background-image: url("../Art/Creatures/pion-sentinelle.png"); }
 .creature-colosse { width: 60px; height: 70px; background-image: url("../Art/Creatures/pion-colosse.png"); }
 .creature-premiere { width: 58px; height: 80px; background-image: url("../Art/Creatures/pion-sentinelle.png"); }
+.compagnon { width: 46px; height: 82px; margin: 0 -4px; padding: 0; border-width: 0; background-color: rgba(0, 0, 0, 0); -unity-background-scale-mode: scale-to-fit; }
+.compagnon-edric { background-image: url("../Art/Companions/pion-edric.png"); }
+.compagnon-lise { background-image: url("../Art/Companions/pion-lise.png"); }
 .jeton-actif { transition-property: scale; transition-duration: 0.12s; }
 .jeton-actif:hover { scale: 1.12; }
 .etiquette-action { position: absolute; bottom: -9px; left: -12px; right: -12px; margin: 0; padding: 1px 0; border-radius: 6px; font-size: 11px; -unity-font-style: bold; -unity-text-align: middle-center; background-color: rgb(201, 162, 88); color: rgb(20, 17, 10); }
@@ -131,8 +134,12 @@
 .sites-lieu { bottom: 40px; }
 .site { min-height: 0; margin: 0 2px; padding: 1px 7px; border-width: 1px; border-radius: 8px; font-size: 11px; -unity-font-style: bold; color: rgb(236, 240, 246); }
 .site-marchand { border-color: rgb(240, 210, 145); background-color: rgba(92, 70, 26, 0.92); }
-.site-puits { border-color: rgb(120, 205, 222); background-color: rgba(18, 74, 92, 0.92); }
-.site-puits-vide { border-color: rgb(96, 106, 126); background-color: rgba(40, 46, 56, 0.9); color: rgb(158, 168, 182); }
+.puits-dessin { position: absolute; left: -16px; top: 46px; width: 62px; height: 70px; margin: 0; padding: 0; border-width: 0; background-color: rgba(0, 0, 0, 0); -unity-background-scale-mode: scale-to-fit; }
+.site-puits { background-image: url("../Art/Sites/puits.png"); }
+.site-puits-vide { background-image: url("../Art/Sites/puits-vide.png"); }
+.puits-legende { position: absolute; bottom: -8px; left: 6px; right: 6px; margin: 0; padding: 1px 0; border-radius: 6px; font-size: 11px; -unity-font-style: bold; -unity-text-align: middle-center; background-color: rgba(18, 74, 92, 0.95); color: rgb(196, 240, 250); }
+.site-puits-vide .puits-legende { background-color: rgba(40, 46, 56, 0.95); color: rgb(170, 178, 190); }
+.puits-dessin .etiquette-action { left: -4px; right: -4px; background-color: rgb(201, 162, 88); color: rgb(20, 17, 10); }
 .site-breche { border-color: rgb(176, 122, 232); background-color: rgba(62, 30, 96, 0.92); }
 .site-breche-gronde { border-color: rgb(255, 132, 100); background-color: rgba(140, 40, 52, 0.95); }
 .site-actif { border-width: 2px; font-size: 13px; }

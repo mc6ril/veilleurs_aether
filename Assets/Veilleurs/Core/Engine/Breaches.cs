@@ -31,7 +31,7 @@ namespace Veilleurs.Core
                 return Refusal.BreachGuarded;
             }
 
-            int cost = DefinitionOf(hero.RegionId).ClosingCost;
+            int cost = BreachCost.Of(_context.Chronicle, State, DefinitionOf(hero.RegionId));
             if (!_condition.CanPay(hero, cost))
             {
                 return Refusal.NotEnoughCycles;

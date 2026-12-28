@@ -66,13 +66,15 @@ namespace Veilleurs.Adapters
                 case ItemAppeared item:
                     return $"{_names.Item(item.ItemId)} apparaît : {_names.Region(item.RegionId)}.";
                 case ItemPicked picked:
-                    return $"{_names.Hero(picked.HeroId)} ramasse : {_names.Item(picked.ItemId)}.";
+                    return $"{_names.Hero(picked.HeroId)} {(_names.IsCompanion(picked.ItemId) ? "part avec" : "ramasse :")} {_names.Item(picked.ItemId)}.";
                 case ItemReceived received:
                     return $"{_names.Hero(received.HeroId)} trouve : {_names.Item(received.ItemId)}.";
                 case ItemDelivered delivered:
                     return $"{_names.Hero(delivered.HeroId)} remet : {_names.Item(delivered.ItemId)}.";
                 case ItemDropped dropped:
-                    return $"{_names.Hero(dropped.HeroId)} dépose : {_names.Item(dropped.ItemId)}.";
+                    return $"{_names.Hero(dropped.HeroId)} {(_names.IsCompanion(dropped.ItemId) ? "laisse sur place" : "dépose")} : {_names.Item(dropped.ItemId)}.";
+                case CompanionFled fled:
+                    return $"{_names.Item(fled.ItemId)} fuit une créature et se réfugie au Cœur-Citadelle.";
                 case ItemGiven given:
                     return $"{_names.Hero(given.HeroId)} donne {FrenchText.To(_names.Hero(given.ReceiverHeroId))} : {_names.Item(given.ItemId)}.";
                 case EventTriggered triggered:
