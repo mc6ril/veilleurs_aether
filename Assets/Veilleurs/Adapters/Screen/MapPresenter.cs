@@ -48,8 +48,8 @@ namespace Veilleurs.Adapters
                 region.Id == pendingRegionId,
                 objectives.Contains(region.Id),
                 SitesOf(state, region.Id, mover, commandIds),
-                state.Heroes.Where(hero => hero.RegionId == region.Id).Select(hero => Token(hero.Id, _names.Hero(hero.Id), null)).ToList(),
-                state.Creatures.Where(creature => creature.RegionId == region.Id).Select(creature => Token(creature.DefinitionId, _names.Creature(creature.DefinitionId), Offered(CommandIds.Attack(creature.Key), commandIds))).ToList(),
+                state.Heroes.Where(hero => hero.RegionId == region.Id).Select(hero => Token(hero.Id, hero.Id, _names.Hero(hero.Id), null)).ToList(),
+                state.Creatures.Where(creature => creature.RegionId == region.Id).Select(creature => Token(creature.Key, creature.DefinitionId, _names.Creature(creature.DefinitionId), Offered(CommandIds.Attack(creature.Key), commandIds))).ToList(),
                 state.Items.Where(item => item.RegionId == region.Id && !_names.IsCompanion(item.ItemId)).Select(item => ToToken(item.ItemId, region.Id, mover, commandIds)).ToList(),
                 CompanionsAt(state, region.Id).Select(companion => ToToken(companion.ItemId, region.Id, mover, commandIds)).ToList())).ToList();
         }
@@ -92,7 +92,7 @@ namespace Veilleurs.Adapters
 
         private TokenView ToToken(string itemId, string regionId, HeroState mover, ISet<string> commandIds)
         {
-            return Token(itemId, _names.Item(itemId), regionId == mover?.RegionId ? Offered(CommandIds.Pick(itemId), commandIds) : null);
+            return Token(itemId, itemId, _names.Item(itemId), regionId == mover?.RegionId ? Offered(CommandIds.Pick(itemId), commandIds) : null);
         }
 
         private static string Offered(string commandId, ISet<string> commandIds)
@@ -144,9 +144,9 @@ namespace Veilleurs.Adapters
                 ?? $"Cette nuit, avance vers : {_names.Region(march.NextRegionId)}. Au Cœur-Citadelle au plus tard dans {FrenchText.Count(march.Path.Count, "nuit")}.";
         }
 
-        private static TokenView Token(string id, string name, string commandId)
+        private static TokenView Token(string key, string id, string name, string commandId)
         {
-            return new TokenView(id, name.Split(' ', '\'').First(word => !Articles.Contains(word)).Substring(0, 1), name, commandId);
+            return new TokenView(key, id, name.Split(' ', '\'').First(word => !Articles.Contains(word)).Substring(0, 1), name, commandId);
         }
 
         private string Describe(CompanionDefinition companion)

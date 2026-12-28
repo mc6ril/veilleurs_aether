@@ -25,6 +25,7 @@ namespace Veilleurs.Adapters
         IReadOnlyList<RegionView> Regions,
         IReadOnlyList<LinkView> Links,
         IReadOnlyList<MarchView> Marches,
+        IReadOnlyList<EffectView> Effects,
         IReadOnlyList<HeroView> Heroes,
         IReadOnlyList<CommandView> Commands,
         IReadOnlyList<string> Journal);

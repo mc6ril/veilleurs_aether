@@ -202,6 +202,7 @@ namespace Veilleurs.Play.Tests
             yield return Click("attaquer:rampant-quais");
             yield return Click("participer:archere");
             yield return Click("refuser:tisseur");
+            yield return Capture("coup", wait: 1.1f);
             yield return Capture("partage");
             yield return Click("piece:forgeron");
             yield return Click("tout-en-or");
@@ -229,6 +230,28 @@ namespace Veilleurs.Play.Tests
 
             yield return Hover("region-roseliere");
             Assert.That(_root.Q(className: "fiche-region").Q<Label>(className: "texte").text, Does.Contain("Cette nuit"));
+        }
+
+        [UnityTest]
+        public IEnumerator Effects_are_played_on_the_map_then_disappear()
+        {
+            yield return Click("nouvelle-partie-chronique-1");
+            yield return Click("fermer-recit");
+            yield return Go("lame", "quais");
+            yield return Click("quitter");
+            ChangeSave("\"Creatures\":\\s*\\[", "\"Creatures\": [{\"Key\":\"intrus\",\"DefinitionId\":\"rampant\",\"RegionId\":\"allee\",\"Willpower\":8},");
+            yield return Click("reprendre-chronique-1");
+            foreach (string hero in new[] { "lame", "archere", "tisseur", "forgeron" })
+            {
+                yield return Click("heros-" + hero);
+                yield return Click("action-fin-journee");
+            }
+
+            yield return Click("fermer-recit");
+            Assert.That(_root.Q(className: "effet-bris"), Is.Not.Null);
+            yield return Capture("effet-bouclier", wait: 0.15f);
+            yield return new WaitForSecondsRealtime(1.5f);
+            Assert.That(_root.Q(className: "effet"), Is.Null);
         }
 
         private void ChangeSave(string pattern, string replacement)
@@ -284,7 +307,7 @@ namespace Veilleurs.Play.Tests
             return new Event { type = type, mousePosition = position, button = 0, clickCount = 1 };
         }
 
-        private IEnumerator Capture(string name, string hovered = null)
+        private IEnumerator Capture(string name, string hovered = null, float wait = 1.2f)
         {
             string folder = Environment.GetEnvironmentVariable("VEILLEURS_CAPTURES");
             if (string.IsNullOrEmpty(folder))
@@ -293,7 +316,7 @@ namespace Veilleurs.Play.Tests
             }
 
             PanelSettings panel = UnityEngine.Object.FindAnyObjectByType<UIDocument>().panelSettings;
-            yield return new WaitForSecondsRealtime(1.2f);
+            yield return new WaitForSecondsRealtime(wait);
             RenderTexture texture = new RenderTexture(1440, 900, 24);
             panel.targetTexture = texture;
             if (hovered != null)

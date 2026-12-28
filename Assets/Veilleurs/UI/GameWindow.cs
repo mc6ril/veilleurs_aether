@@ -8,6 +8,7 @@ namespace Veilleurs.UI
     public sealed class GameWindow
     {
         private const int BannerDuration = 1800;
+        private const int NightDuration = 500;
         private const int RecentLines = 2;
 
         private readonly VisualElement _root;
@@ -28,6 +29,7 @@ namespace Veilleurs.UI
         private readonly Label _recent = Build.Text(string.Empty, "derniers-faits");
         private readonly Label _notice = Build.Text(string.Empty, "alerte");
         private readonly Label _banner = Build.Text(string.Empty, "annonce");
+        private readonly VisualElement _night = Build.Box("nuit");
         private readonly VisualElement _dialog = Build.Box("voile");
         private ObjectiveView _knownObjective;
         private int _knownDay;
@@ -47,6 +49,7 @@ namespace Veilleurs.UI
             _journal.style.display = DisplayStyle.None;
             _recent.pickingMode = PickingMode.Ignore;
             _banner.pickingMode = PickingMode.Ignore;
+            _night.pickingMode = PickingMode.Ignore;
             _knownDay = screen.View.Day;
             Lay();
             screen.Changed += Show;
@@ -75,7 +78,7 @@ namespace Veilleurs.UI
                 Build.Box(
                     "corps",
                     _heroes.Root,
-                    Build.Box("plateau", _map.Root, _recent, _notice, _objective, _journal, _banner),
+                    Build.Box("plateau", _map.Root, _night, _recent, _notice, _objective, _journal, _banner),
                     _rust.Root)));
             _root.Add(_fight.Root);
             _root.Add(_dialog);
@@ -140,6 +143,8 @@ namespace Veilleurs.UI
             _knownDay = view.Day;
             _banner.text = $"Jour {view.Day}";
             _banner.AddToClassList("annonce-visible");
+            _night.AddToClassList("nuit-tombee");
+            _night.schedule.Execute(() => _night.RemoveFromClassList("nuit-tombee")).ExecuteLater(NightDuration);
             _banner.schedule.Execute(() => _banner.RemoveFromClassList("annonce-visible")).ExecuteLater(BannerDuration);
         }
 

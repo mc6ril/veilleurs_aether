@@ -211,3 +211,28 @@
 .pied-combat { position: absolute; left: 0; right: 0; bottom: 0; height: 220px; padding: 10px; align-items: center; }
 .resultat { font-size: 24px; -unity-font-style: bold; margin-bottom: 8px; }
 .question { font-size: 17px; margin-bottom: 14px; color: rgb(240, 205, 120); }
+
+.en-marche { transition-property: translate; transition-duration: 0.6s; transition-timing-function: ease-in-out; }
+.effet { position: absolute; width: 200px; height: 200px; margin-left: -100px; margin-top: -100px; scale: 0.4; opacity: 1; -unity-background-scale-mode: scale-to-fit; transition-property: scale, opacity, rotate; transition-duration: 1s; transition-timing-function: ease-out; }
+.effet-fini { scale: 1.5; opacity: 0; rotate: 50deg; }
+.effet-brume { background-image: url("../Art/Effects/brume.png"); -unity-background-image-tint-color: rgb(206, 216, 232); }
+.effet-apparition { background-image: url("../Art/Effects/tourbillon.png"); -unity-background-image-tint-color: rgb(226, 74, 60); }
+.effet-victoire { background-image: url("../Art/Effects/etincelles.png"); -unity-background-image-tint-color: rgb(255, 206, 110); }
+.effet-fermeture { background-image: url("../Art/Effects/anneau.png"); -unity-background-image-tint-color: rgb(190, 136, 255); }
+.effet-source { background-image: url("../Art/Effects/eclat.png"); -unity-background-image-tint-color: rgb(120, 222, 250); }
+.effet-bris { background-image: url("../Art/Effects/etincelles.png"); -unity-background-image-tint-color: rgb(255, 84, 66); }
+.effet-abri { background-image: url("../Art/Effects/eclat.png"); -unity-background-image-tint-color: rgb(255, 220, 130); }
+.tourbillon { position: absolute; left: 5px; top: 5px; width: 150px; height: 150px; opacity: 0.6; }
+.tourbillon-bras { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-image: url("../Art/Effects/tourbillon.png"); -unity-background-scale-mode: scale-to-fit; -unity-background-image-tint-color: rgb(166, 104, 240); }
+.tourbillon-breche-gronde { opacity: 0.9; }
+.tourbillon-breche-gronde .tourbillon-bras { -unity-background-image-tint-color: rgb(255, 92, 72); }
+.cran { transition-property: scale; transition-duration: 0.5s; transition-timing-function: ease-out-back; }
+.cran-bond { scale: 1.7; }
+.nuit { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgb(6, 8, 24); opacity: 0; transition-property: opacity; transition-duration: 0.8s; }
+.nuit-tombee { opacity: 0.6; transition-duration: 0.2s; }
+.coup { position: absolute; left: 0; top: 0; right: 0; bottom: 0; opacity: 0; scale: 0.7; -unity-background-scale-mode: scale-to-fit; transition-property: opacity, scale; transition-duration: 0.15s; }
+.coup-visible { opacity: 1; scale: 1; }
+.coup-lame { background-image: url("../Art/Effects/lame.png"); -unity-background-image-tint-color: rgb(190, 228, 255); }
+.coup-griffes { background-image: url("../Art/Effects/griffes.png"); -unity-background-image-tint-color: rgb(255, 84, 66); }
+.adversaire, .combattant { transition-property: translate, opacity; transition-duration: 0.06s, 0.6s; }
+.secousse { translate: 12px 0; }
