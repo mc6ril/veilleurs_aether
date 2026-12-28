@@ -12,6 +12,7 @@ namespace Veilleurs.Adapters.Tests
         private readonly RegionGraph _graph;
         private readonly BotStyle _style;
         private readonly BotReflexes _reflexes;
+        private readonly BotDefense _defense;
 
         public TutorialBot(GameDefinition definition, BotStyle style, int seed)
         {
@@ -19,6 +20,7 @@ namespace Veilleurs.Adapters.Tests
             _graph = new RegionGraph(definition.Regions);
             _style = style;
             _reflexes = new BotReflexes(style, seed);
+            _defense = new BotDefense(definition);
         }
 
         public GameAction Next(GameState state)
@@ -91,6 +93,12 @@ namespace Veilleurs.Adapters.Tests
             if (state.ObjectiveId == "colosse")
             {
                 return state.Creatures.Find(creature => creature.Key == "colosse")?.RegionId;
+            }
+
+            string post = _defense.PostOf(state, hero);
+            if (post != null)
+            {
+                return post;
             }
 
             if (hero.Items.Contains("relique"))

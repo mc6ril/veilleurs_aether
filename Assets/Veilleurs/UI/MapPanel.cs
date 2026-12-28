@@ -243,6 +243,12 @@ namespace Veilleurs.UI
             sites.pickingMode = PickingMode.Ignore;
             foreach (SiteView site in region.Sites)
             {
+                if (site.Kind.StartsWith("bouclier"))
+                {
+                    anchor.Add(CreateShields(region, site));
+                    continue;
+                }
+
                 if (site.Kind.StartsWith("puits"))
                 {
                     anchor.Add(CreateWell(region, site));
@@ -261,6 +267,14 @@ namespace Veilleurs.UI
             }
 
             return sites;
+        }
+
+        private VisualElement CreateShields(RegionView region, SiteView site)
+        {
+            Label shields = Build.Text(site.Name, "bouclier");
+            shields.AddToClassList("site-" + site.Kind);
+            WatchPointer(shields, region);
+            return shields;
         }
 
         private VisualElement CreateWell(RegionView region, SiteView site)

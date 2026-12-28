@@ -140,6 +140,8 @@
 .puits-legende { position: absolute; bottom: -8px; left: 6px; right: 6px; margin: 0; padding: 1px 0; border-radius: 6px; font-size: 11px; -unity-font-style: bold; -unity-text-align: middle-center; background-color: rgba(18, 74, 92, 0.95); color: rgb(196, 240, 250); }
 .site-puits-vide .puits-legende { background-color: rgba(40, 46, 56, 0.95); color: rgb(170, 178, 190); }
 .puits-dessin .etiquette-action { left: -4px; right: -4px; background-color: rgb(201, 162, 88); color: rgb(20, 17, 10); }
+.bouclier { position: absolute; left: -18px; top: 52px; width: 50px; height: 56px; margin: 0; padding: 0 0 4px 0; font-size: 21px; -unity-font-style: bold; -unity-text-align: middle-center; background-image: url("../Art/Sites/bouclier.png"); -unity-background-scale-mode: scale-to-fit; -unity-background-image-tint-color: rgb(222, 178, 84); color: rgb(24, 18, 8); }
+.site-bouclier-danger { -unity-background-image-tint-color: rgb(214, 62, 50); color: rgb(255, 255, 255); }
 .site-breche { border-color: rgb(176, 122, 232); background-color: rgba(62, 30, 96, 0.92); }
 .site-breche-gronde { border-color: rgb(255, 132, 100); background-color: rgba(140, 40, 52, 0.95); }
 .site-actif { border-width: 2px; font-size: 13px; }

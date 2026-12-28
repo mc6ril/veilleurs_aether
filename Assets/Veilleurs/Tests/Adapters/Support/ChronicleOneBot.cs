@@ -24,6 +24,7 @@ namespace Veilleurs.Adapters.Tests
         private readonly BotStyle _style;
         private readonly int _breachesToClose;
         private readonly BotReflexes _reflexes;
+        private readonly BotDefense _defense;
 
         public ChronicleOneBot(GameDefinition definition, BotStyle style, int breachesToClose, int seed)
         {
@@ -32,6 +33,7 @@ namespace Veilleurs.Adapters.Tests
             _style = style;
             _breachesToClose = breachesToClose;
             _reflexes = new BotReflexes(style, seed);
+            _defense = new BotDefense(definition);
         }
 
         private ChronicleDefinition Chronicle => _definition.Chronicle;
@@ -179,6 +181,12 @@ namespace Veilleurs.Adapters.Tests
 
         private string GoalOf(GameState state, HeroState hero)
         {
+            string post = _defense.PostOf(state, hero);
+            if (post != null)
+            {
+                return post;
+            }
+
             if (hero.Items.Contains("carnet"))
             {
                 return ItemPlace.RegionOf(state, Edric) ?? Sanctuary;

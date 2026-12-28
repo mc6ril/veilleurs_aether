@@ -1,6 +1,6 @@
 {
   "id": "chronique-1",
-  "version": 7,
+  "version": 8,
   "citadelId": "citadelle",
   "startRegionId": "citadelle",
   "rustStart": 0,
@@ -398,8 +398,7 @@
           "itemId": "lise"
         },
         {
-          "type": "HeroGainsForce",
-          "amount": 1
+          "type": "CitadelGainsShield"
         },
         {
           "type": "GoldFound",

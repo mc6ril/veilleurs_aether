@@ -148,7 +148,7 @@ namespace Veilleurs.Core.Tests
         }
 
         [Test]
-        public void R10_2_A_creature_reaching_the_citadel_can_end_the_story_before_the_rust_rises()
+        public void R10_2_A_creature_reaching_the_citadel_can_end_the_story_before_a_shield_breaks()
         {
             Game game = World.Line("a", "b").Creature("cible", World.Rampant, "b")
                 .Event("arrivee", new CitadelReachedTrigger("cible"), new HeroesWin()).Rust(11).Start();
@@ -156,7 +156,7 @@ namespace Veilleurs.Core.Tests
             game.EndDays(World.AllHeroes);
 
             Assert.That(game.Snapshot().Status, Is.EqualTo(GameStatus.Won));
-            Assert.That(game.Snapshot().Rust, Is.EqualTo(11));
+            Assert.That((game.Snapshot().Rust, game.Snapshot().Shields), Is.EqualTo((11, 1)));
         }
 
         [Test]
@@ -167,6 +167,17 @@ namespace Veilleurs.Core.Tests
             game.EndDays(World.AllHeroes);
 
             Assert.That(Marks(game), Is.EqualTo(1));
+        }
+
+        [Test]
+        public void R6_11_An_event_can_give_the_citadel_a_shield()
+        {
+            Game game = World.Line("a", "b").Event("abri", new HeroEnteredTrigger("b", null), new CitadelGainsShield()).Start();
+
+            ActionResult result = game.Do(new MoveHero(World.Player, World.Lame, "b"));
+
+            Assert.That(result.Single<ShieldGained>().Shields, Is.EqualTo(2));
+            Assert.That(game.Snapshot().Shields, Is.EqualTo(2));
         }
 
         [Test]

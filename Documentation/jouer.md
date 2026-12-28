@@ -33,6 +33,7 @@ La nuit tombe quand la journée des quatre héros est terminée.
 | Région brune | Une route abîmée : 2 Cycles pour entrer |
 | Marchand | Un héros sur place peut acheter, avec son propre or |
 | Puits | Un héros par jour peut y boire. Gris : à sec jusqu'à l'aube |
+| Bouclier | Combien de créatures peuvent encore entrer dans la Citadelle. Rouge : la partie sera perdue cette nuit |
 | Brèche | Violette : calme ce soir. Rouge : une créature en sort cette nuit |
 
 ## À observer en jouant

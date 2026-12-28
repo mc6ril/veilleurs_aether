@@ -9,6 +9,7 @@ namespace Veilleurs.Adapters
         string VictoryTitle,
         string Victory,
         string Defeat,
+        string CitadelLost,
         IReadOnlyDictionary<string, NamedText> Heroes,
         IReadOnlyDictionary<string, string> Creatures,
         IReadOnlyDictionary<string, string> Regions,

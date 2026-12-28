@@ -21,7 +21,7 @@
     "id": "premiere",
     "dice": 4,
     "sides": 8,
-    "force": 38,
+    "force": 36,
     "willpower": 36,
     "moveOrder": 3,
     "reward": 10

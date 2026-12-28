@@ -9,6 +9,7 @@
   "victoryTitle": "La Déchirure",
   "victory": "Alors le monde se déchire.\n\nPas de flamme, pas de fracas : un silence, puis la terre qui se soulève comme un drap qu'on secoue. Vous voyez les Jardins passer au-dessus des tours. Vous voyez la Couronne Brisée se replier sur elle-même et disparaître. Puis vous ne voyez plus rien.\n\nQuand vous ouvrez les yeux, il fait jour. La Citadelle est debout. Oriane est assise près de vous, la vieille carte sur les genoux. Elle la regarde, elle regarde l'horizon, et elle la déchire en deux.\n\nVous voulez vous lever. Vos bras pèsent comme au premier jour : la force gagnée en chemin, la Déchirure l'a reprise. Dans les débris tombés du ciel, il y a une moitié de marteau, signée Ilvar.\n\n« Plus rien n'est à sa place, dit-elle. Il va falloir tout réapprendre. »\n\nÀ suivre : Ce qui bat sous la terre.",
   "defeat": "La Rouille passe les murs sans un bruit. Le Cœur bat une dernière fois, puis se tait.\n\nMais sous la cendre, une braise tient toujours. Reprenez la garde.",
+  "citadelLost": "Elles sont trop nombreuses. Les portes cèdent, puis la cour, puis l'escalier.\n\nOriane se tient devant le Cœur, les bras écartés, comme si cela pouvait suffire. Recommencez, tant qu'il bat encore.",
   "heroes": {
     "lame": {
       "name": "La Lame",
@@ -152,7 +153,7 @@
     "deux-sceaux": {
       "name": "Les deux Sceaux",
       "description": "Oriane verse la Fiole au pied du Cœur et déplie la carte. Un battement. Deux points s'allument sur le parchemin : le Sceau de l'Aube, à la Couronne Brisée, et le Sceau de la Nuit, aux Hauts-Plateaux.\n\n« Ensemble, ils mènent à la Relique. Séparez-vous, le temps manque. » Puis elle se fige, l'oreille contre la pierre. « Quelque chose vient de quitter les Terres Oxydées. »",
-      "lesson": "Ce second Rampant avance d'une région chaque nuit. L'arrêter prend du temps ; le laisser atteindre la Citadelle coûte un cran de Rouille. À vous de choisir. Les régions brunes sont abîmées : y entrer coûte 2 Cycles."
+      "lesson": "Ce second Rampant avance d'une région chaque nuit. La Citadelle a un bouclier : une seule créature peut y entrer sans dommage. Une seconde ferait perdre la partie. L'arrêter ou l'oublier, à vous de choisir. Les régions brunes sont abîmées : y entrer coûte 2 Cycles."
     },
     "sceau-aube-rapporte": {
       "name": "Le Sceau de l'Aube",
@@ -197,7 +198,7 @@
     "rouille-monte": {
       "name": "La Rouille monte",
       "description": "Au matin, une ligne rousse barre la porte nord. Hier, elle n'y était pas.",
-      "lesson": "La Rouille avance d'un cran chaque nuit, à chaque créature vaincue et à chaque créature qui atteint la Citadelle. À 14, tout est perdu."
+      "lesson": "La Rouille avance d'un cran chaque nuit et à chaque créature vaincue. À 14, tout est perdu."
     },
     "rouille-menace": {
       "name": "Les murs rougissent",
