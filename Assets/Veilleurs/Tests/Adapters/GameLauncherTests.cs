@@ -167,6 +167,7 @@ namespace Veilleurs.Adapters.Tests
             IGameScreen screen = new GameLauncher(_data, new MemorySaveStore { State = state }, () => 1).Resume();
             Assert.That(screen.View.Prompt, Is.Not.Empty);
 
+            screen.Press(CommandIds.SpreadWillpower);
             screen.Press(CommandIds.ConfirmShare);
             screen.SelectHero("forgeron");
             screen.SelectRegion("allee");

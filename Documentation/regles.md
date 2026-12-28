@@ -87,7 +87,7 @@ Version 0.10, 27 décembre 2026. Ce document fait foi. En cas d'écart avec le c
 - **R5.11** Après chaque round, chaque participant choisit de continuer ou de se retirer. Le retrait est gratuit et définitif pour ce combat.
 - **R5.12** S'il ne reste aucun participant, le combat s'arrête et la créature récupère toute sa volonté.
 - **R5.13** À 0 de volonté, la créature est vaincue et retirée de la carte. Les événements liés à sa mort se déclenchent, puis la Rouille avance de 1.
-- **R5.14** Les participants du dernier round se partagent librement la récompense de la créature, en volonté, ou en or si la Chronique a un marchand (§ 12). L'un d'eux annonce le partage pour tous. Rien d'autre n'est possible avant.
+- **R5.14** Les participants du dernier round se partagent librement la récompense de la créature, en volonté ou, si la Chronique a un marchand, en or (§ 12). L'un d'eux annonce le partage pour tous. Rien d'autre n'est possible avant.
 
 ## 6. Créatures
 
@@ -176,10 +176,11 @@ Intention de chaque créature, à respecter si les valeurs changent. Chances de 
 
 ## 12. Or et marchand
 
-- **R12.1** Une Chronique qui a un marchand utilise l'or. Il va dans une bourse commune aux quatre héros.
-- **R12.2** Chaque point de récompense devient, au choix, 1 de volonté pour un vainqueur ou 1 or pour la bourse, même avec un seul vainqueur.
-- **R12.3** Un héros dans la région du marchand achète autant d'offres que la bourse le permet. Lui seul en profite. Cela ne coûte pas de Cycle.
-- **R12.4** La Chronique fixe les offres et leur prix.
+- **R12.1** Une Chronique qui a un marchand utilise l'or. Chaque héros a le sien.
+- **R12.2** Chaque point de récompense devient, au choix, 1 de volonté ou 1 or pour un vainqueur, même s'il est seul.
+- **R12.3** Un héros dans la région du marchand achète autant d'offres que son or le permet. Lui seul en profite. Cela ne coûte pas de Cycle.
+- **R12.4** La Chronique fixe les offres et leur prix. Un marchand vend de la force et des objets, jamais de volonté : elle vient des puits (§ 13).
+- **R12.5** Un héros peut donner de l'or à un héros de sa région dont la journée n'est pas terminée, sans dépenser de Cycle.
 
 ## 13. Puits de volonté
 

@@ -9,20 +9,49 @@ namespace Veilleurs.Adapters.Tests
         private readonly GameData _data = WithMerchantAndWell(new GameDataReader(ProjectFiles.DataFolder).Read("tutoriel"));
 
         [Test]
-        public void R12_2_The_reward_can_go_to_the_purse_even_for_a_lone_winner()
+        public void R12_2_The_share_starts_empty_and_the_rest_can_be_given_at_once()
+        {
+            GameState state = Started();
+            state.Reward = new RewardState { Amount = 5, HeroIds = { "lame", "forgeron" } };
+            IGameScreen screen = Resume(state);
+            ScreenPlayer player = new ScreenPlayer(screen);
+            Assert.That(screen.View.Commands.Single(command => command.Id == CommandIds.ConfirmShare).IsEnabled, Is.False);
+            Assert.That(screen.View.Prompt, Does.Contain("5 points"));
+
+            player.Press(CommandIds.GivePoint("lame"));
+            player.Press(CommandIds.SpreadGold);
+            player.Press(CommandIds.ConfirmShare);
+
+            Assert.That(screen.View.Heroes.Select(hero => (hero.Id, hero.Willpower, hero.Gold)), Is.SupersetOf(new[] { ("lame", 8, 2), ("forgeron", 7, 2) }));
+        }
+
+        [Test]
+        public void R12_5_Gold_is_offered_to_the_heroes_of_the_same_region()
+        {
+            GameState state = Started();
+            state.Heroes.Single(hero => hero.Id == "lame").Gold = 3;
+            IGameScreen screen = Resume(state);
+            screen.SelectHero("lame");
+
+            screen.Press(CommandIds.GiveGold("forgeron", 3));
+
+            Assert.That(screen.View.Heroes.Single(hero => hero.Id == "forgeron").Gold, Is.EqualTo(3));
+        }
+
+        [Test]
+        public void R12_2_The_reward_can_become_gold_even_for_a_lone_winner()
         {
             GameState state = Started();
             state.Reward = new RewardState { Amount = 3, HeroIds = { "lame" } };
             IGameScreen screen = Resume(state);
             ScreenPlayer player = new ScreenPlayer(screen);
 
-            player.Press(CommandIds.ResetShare);
-            player.Press(CommandIds.GiveGold);
-            player.Press(CommandIds.GiveGold);
+            player.Press(CommandIds.GiveCoin("lame"));
+            player.Press(CommandIds.GiveCoin("lame"));
             player.Press(CommandIds.GivePoint("lame"));
             player.Press(CommandIds.ConfirmShare);
 
-            Assert.That(screen.View.Gold, Is.EqualTo(2));
+            Assert.That(screen.View.Heroes.Single(hero => hero.Id == "lame").Gold, Is.EqualTo(2));
             Assert.That(screen.View.Heroes.Single(hero => hero.Id == "lame").Willpower, Is.EqualTo(8));
         }
 
@@ -31,7 +60,7 @@ namespace Veilleurs.Adapters.Tests
         public void R12_3_The_offers_are_shown_to_a_hero_at_the_merchant(int gold, bool isEnabled)
         {
             GameState state = Started();
-            state.Gold = gold;
+            state.Heroes.Single(hero => hero.Id == "lame").Gold = gold;
 
             IGameScreen screen = Resume(state);
 

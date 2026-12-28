@@ -24,13 +24,13 @@ namespace Veilleurs.Core
                 return Refusal.OfferNotHere;
             }
 
-            if (!_purse.CanPay(offer.Price))
+            if (hero.Gold < offer.Price)
             {
                 return Refusal.NotEnoughGold;
             }
 
             _context.Emit(new OfferBought(hero.Id, offer.Id));
-            _purse.Change(-offer.Price);
+            _purse.Change(hero, -offer.Price);
             foreach (Effect effect in offer.Effects)
             {
                 _story.Apply(effect, hero);

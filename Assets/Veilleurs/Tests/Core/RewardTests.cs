@@ -42,10 +42,10 @@ namespace Veilleurs.Core.Tests
             game.AssertRefused(Share(1, 1), Refusal.InvalidShare);
             game.AssertRefused(Share(4, -1), Refusal.InvalidShare);
             game.AssertRefused(
-                new ShareReward(World.Player, World.Lame, new Dictionary<string, int> { [World.Archere] = 3 }),
+                new ShareReward(World.Player, World.Lame, new Dictionary<string, int> { [World.Archere] = 3 }, new Dictionary<string, int>()),
                 Refusal.InvalidShare);
             game.AssertRefused(
-                new ShareReward(World.Player, World.Archere, new Dictionary<string, int> { [World.Lame] = 3 }),
+                new ShareReward(World.Player, World.Archere, new Dictionary<string, int> { [World.Lame] = 3 }, new Dictionary<string, int>()),
                 Refusal.NotAwaited);
         }
 
@@ -78,7 +78,7 @@ namespace Veilleurs.Core.Tests
 
         private static ShareReward Share(int lame, int forgeron)
         {
-            return new ShareReward(World.Player, World.Lame, new Dictionary<string, int> { [World.Lame] = lame, [World.Forgeron] = forgeron });
+            return new ShareReward(World.Player, World.Lame, new Dictionary<string, int> { [World.Lame] = lame, [World.Forgeron] = forgeron }, new Dictionary<string, int>());
         }
     }
 }

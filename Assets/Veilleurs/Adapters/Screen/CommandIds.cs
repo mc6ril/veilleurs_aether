@@ -11,7 +11,8 @@ namespace Veilleurs.Adapters
         public const string KeepDice = "garder-des";
         public const string ConfirmShare = "valider-partage";
         public const string ResetShare = "refaire-partage";
-        public const string GiveGold = "point-or";
+        public const string SpreadWillpower = "tout-en-volonte";
+        public const string SpreadGold = "tout-en-or";
         public const string Drink = "boire";
         public const string CloseBreach = "refermer-breche";
         public const string CloseStory = "fermer-recit";
@@ -70,6 +71,16 @@ namespace Veilleurs.Adapters
         public static string GivePoint(string heroId)
         {
             return "point:" + heroId;
+        }
+
+        public static string GiveCoin(string heroId)
+        {
+            return "piece:" + heroId;
+        }
+
+        public static string GiveGold(string heroId, int amount)
+        {
+            return "donner-or:" + heroId + ":" + amount;
         }
     }
 }

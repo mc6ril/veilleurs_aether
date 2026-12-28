@@ -65,7 +65,8 @@ namespace Veilleurs.Adapters.Tests
             }
 
             string sharer = state.Reward.HeroIds[0];
-            return new ShareReward(BotReflexes.PlayerOf(state, sharer), sharer, shares, left);
+            string richest = state.Reward.HeroIds.OrderByDescending(id => state.Heroes.Single(hero => hero.Id == id).Gold).First();
+            return new ShareReward(BotReflexes.PlayerOf(state, sharer), sharer, shares, new Dictionary<string, int> { [richest] = left });
         }
 
         private bool IsLate(GameState state)
@@ -96,9 +97,15 @@ namespace Veilleurs.Adapters.Tests
         private GameAction UseRegion(GameState state, HeroState hero)
         {
             string player = BotReflexes.PlayerOf(state, hero.Id);
-            if (hero.RegionId == Port && state.Gold >= ForcePrice)
+            if (hero.RegionId == Port && hero.Gold >= ForcePrice)
             {
                 return new BuyOffer(player, hero.Id, "force");
+            }
+
+            HeroState banker = state.Heroes.Where(other => other.RegionId == hero.RegionId && !other.DayEnded).OrderByDescending(other => other.Gold).First();
+            if (hero.Gold > 0 && banker != hero)
+            {
+                return new GiveGold(player, hero.Id, hero.Gold, banker.Id);
             }
 
             if (hero.Willpower <= 14 && Chronicle.Wells.Any(well => well.RegionId == hero.RegionId) && !state.DriedWells.Contains(hero.RegionId))
@@ -173,8 +180,7 @@ namespace Veilleurs.Adapters.Tests
                 return Port;
             }
 
-            bool isBuyer = state.Gold >= ForcePrice && !IsLate(state) && Distance(hero.RegionId, Port) <= 5
-                && state.Heroes.Where(other => !_reflexes.IsIdle(other.Id)).OrderBy(other => Distance(other.RegionId, Port)).First() == hero;
+            bool isBuyer = hero.Gold >= ForcePrice && !IsLate(state) && Distance(hero.RegionId, Port) <= hero.Gold;
             if (isBuyer)
             {
                 return Port;

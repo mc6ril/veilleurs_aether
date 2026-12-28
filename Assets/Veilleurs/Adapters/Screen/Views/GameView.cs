@@ -9,7 +9,6 @@ namespace Veilleurs.Adapters
         int Rust,
         int RustLimit,
         bool UsesGold,
-        int Gold,
         int CyclesPerDay,
         int OvertimePerDay,
         int OvertimeWillpowerCost,

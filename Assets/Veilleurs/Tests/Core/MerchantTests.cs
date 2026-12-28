@@ -10,14 +10,14 @@ namespace Veilleurs.Core.Tests
         [TestCase(0, 3)]
         [TestCase(2, 1)]
         [TestCase(3, 0)]
-        public void R12_1_and_R12_2_The_reward_is_split_between_willpower_and_the_common_purse(int willpower, int gold)
+        public void R12_1_and_R12_2_The_winner_takes_willpower_or_gold(int willpower, int gold)
         {
             Game game = Won();
 
             game.Do(Share(willpower, gold));
 
             Assert.That(game.Hero(World.Lame).Willpower, Is.EqualTo(7 + willpower));
-            Assert.That(game.Snapshot().Gold, Is.EqualTo(gold));
+            Assert.That(game.Hero(World.Lame).Gold, Is.EqualTo(gold));
         }
 
         [TestCase(1, 1)]
@@ -46,10 +46,36 @@ namespace Veilleurs.Core.Tests
 
             ActionResult result = game.Do(new BuyOffer(World.Player, World.Lame, "force"));
 
-            Assert.That(result.Facts, Is.EqualTo(new Fact[] { new OfferBought(World.Lame, "force"), new GoldChanged(-2, 1), new HeroForceChanged(World.Lame, 1, 3) }));
+            Assert.That(result.Facts, Is.EqualTo(new Fact[] { new OfferBought(World.Lame, "force"), new GoldChanged(World.Lame, -2, 1), new HeroForceChanged(World.Lame, 1, 3) }));
             Assert.That(game.Hero(World.Lame).Cycles, Is.EqualTo(5));
             game.AssertRefused(new BuyOffer(World.Player, World.Lame, "force"), Refusal.NotEnoughGold);
             game.AssertRefused(new BuyOffer(World.Player, World.Archere, "force"), Refusal.OfferNotHere);
+        }
+
+        [Test]
+        public void R12_1_The_gold_of_a_hero_does_not_pay_for_another()
+        {
+            Game game = World.Line("a", "b").Merchant("b", Force).Fog("b", new GoldFound(3)).Start();
+            game.Move(World.Lame, "b");
+            game.Move(World.Archere, "b");
+
+            game.AssertRefused(new BuyOffer(World.Player, World.Archere, "force"), Refusal.NotEnoughGold);
+        }
+
+        [Test]
+        public void R12_5_A_hero_gives_gold_to_a_hero_of_the_same_region()
+        {
+            Game game = World.Line("a", "b").Merchant("b", Force).Fog("b", new GoldFound(3)).Start();
+            game.Move(World.Lame, "b");
+            game.AssertRefused(new GiveGold(World.Player, World.Lame, 2, World.Archere), Refusal.HeroNotHere);
+            game.Move(World.Archere, "b");
+
+            ActionResult result = game.Do(new GiveGold(World.Player, World.Lame, 2, World.Archere));
+
+            Assert.That(result.Facts, Is.EqualTo(new Fact[] { new GoldGiven(World.Lame, World.Archere, 2) }));
+            Assert.That((game.Hero(World.Lame).Gold, game.Hero(World.Archere).Gold), Is.EqualTo((1, 2)));
+            game.AssertRefused(new GiveGold(World.Player, World.Lame, 2, World.Archere), Refusal.NotEnoughGold);
+            game.AssertRefused(new GiveGold(World.Player, World.Lame, 0, World.Archere), Refusal.NotEnoughGold);
         }
 
         private static Game Won()
@@ -62,7 +88,7 @@ namespace Veilleurs.Core.Tests
 
         private static ShareReward Share(int willpower, int gold)
         {
-            return new ShareReward(World.Player, World.Lame, new Dictionary<string, int> { [World.Lame] = willpower }, gold);
+            return new ShareReward(World.Player, World.Lame, new Dictionary<string, int> { [World.Lame] = willpower }, new Dictionary<string, int> { [World.Lame] = gold });
         }
     }
 }

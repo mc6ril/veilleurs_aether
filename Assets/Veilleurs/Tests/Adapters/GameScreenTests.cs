@@ -143,16 +143,18 @@ namespace Veilleurs.Adapters.Tests
 
             Assert.That(_screen.View.Fight.Fighters, Is.Not.Empty);
             Assert.That(_screen.View.Fight.CreatureDice, Is.Not.Empty);
+            _player.Press(CommandIds.SpreadWillpower);
             _player.Press(CommandIds.ConfirmShare);
 
             Assert.That(_screen.View.Fight, Is.Null);
         }
 
         [Test]
-        public void An_equal_share_is_ready_to_confirm()
+        public void An_equal_share_takes_two_clicks()
         {
             ReachReward();
 
+            _player.Press(CommandIds.SpreadWillpower);
             _player.Press(CommandIds.ConfirmShare);
 
             Assert.That(_store.State.Reward, Is.Null);
@@ -164,6 +166,7 @@ namespace Veilleurs.Adapters.Tests
             ReachReward();
             string winner = _store.State.Reward.HeroIds[0];
 
+            _player.Press(CommandIds.SpreadWillpower);
             _player.Press(CommandIds.ResetShare);
             Assert.That(IsEnabled(CommandIds.ConfirmShare), Is.False);
             for (int point = 0; point < _store.State.Reward.Amount; point++)

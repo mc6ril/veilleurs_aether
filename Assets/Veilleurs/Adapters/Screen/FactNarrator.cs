@@ -26,7 +26,9 @@ namespace Veilleurs.Adapters
                 case HeroWillpowerChanged willpower:
                     return $"{_names.Hero(willpower.HeroId)} : {Signed(willpower.Delta)} de volonté ({willpower.Willpower}).";
                 case GoldChanged gold:
-                    return $"Bourse : {Signed(gold.Delta)} or ({gold.Gold}).";
+                    return $"{_names.Hero(gold.HeroId)} : {Signed(gold.Delta)} or ({gold.Gold}).";
+                case GoldGiven coins:
+                    return $"{_names.Hero(coins.HeroId)} donne {coins.Amount} or {FrenchText.To(_names.Hero(coins.ReceiverHeroId))}.";
                 case OfferBought bought:
                     return $"{_names.Hero(bought.HeroId)} achète : {_names.Offer(bought.OfferId)}.";
                 case WellDrunk drunk:

@@ -12,6 +12,8 @@ namespace Veilleurs.Core
 
         public int Force { get; set; }
 
+        public int Gold { get; set; }
+
         public int Cycles { get; set; }
 
         public int OvertimeUsed { get; set; }

@@ -8,6 +8,7 @@ namespace Veilleurs.UI
     internal sealed class HeroPanel
     {
         private const float MaximumWillpower = 20;
+        private const string Gold = "or";
 
         private readonly IGameScreen _screen;
         private GameView _view;
@@ -63,7 +64,7 @@ namespace Veilleurs.UI
                 case CommandIds.CloseBreach:
                     return "Plus rien n'en sortira. Impossible tant qu'une créature est dans la région.";
                 default:
-                    return "Payé par la bourse commune. Seul le héros choisi en profite. Aucun Cycle dépensé.";
+                    return "Payé avec l'or de ce héros, et lui seul en profite. Aucun Cycle dépensé.";
             }
         }
 
@@ -71,11 +72,17 @@ namespace Veilleurs.UI
         {
             VisualElement picture = Build.Box("portrait");
             picture.AddToClassList("carte-" + hero.Id);
+            VisualElement strength = Build.Box("ligne", CreateForce(hero), CreateDice(hero));
+            if (_view.UsesGold)
+            {
+                strength.Add(CreateGold(hero));
+            }
+
             VisualElement text = Build.Box(
                 "fiche-texte",
                 Build.Text(hero.Name, "nom-heros"),
                 CreateWillpower(hero),
-                Build.Box("ligne", CreateForce(hero), CreateDice(hero)),
+                strength,
                 CreateItems(hero));
             if (hero.DayEnded)
             {
@@ -145,9 +152,24 @@ namespace Veilleurs.UI
             return items;
         }
 
+        private Button CreateGold(HeroView hero)
+        {
+            Button chip = new Button(() => Open(hero, Gold)) { name = "or-" + hero.Id, text = $"{hero.Gold} or", tooltip = "L'or de ce héros. Touchez-le pour en donner à un héros de la même région." };
+            chip.AddToClassList("objet-porte");
+            chip.AddToClassList("or-porte");
+            chip.EnableInClassList("objet-ouvert", hero.IsSelected && _openItemId == Gold);
+            chip.SetEnabled(hero.Gold > 0);
+            return chip;
+        }
+
         private VisualElement CreateItemActions(HeroView hero)
         {
             VisualElement actions = Build.Box("actions-objet");
+            if (_openItemId == Gold)
+            {
+                return CreateGoldActions(hero);
+            }
+
             if (_openItemId == null || hero.Items.All(item => item.Id != _openItemId))
             {
                 return actions;
@@ -159,6 +181,38 @@ namespace Veilleurs.UI
                 Button button = Build.Button(command.Id, command.Label, () => _screen.Press(command.Id), command.IsEnabled);
                 button.AddToClassList("bouton-discret");
                 actions.Add(button);
+            }
+
+            return actions;
+        }
+
+        private VisualElement CreateGoldActions(HeroView hero)
+        {
+            VisualElement actions = Build.Box("actions-objet");
+            foreach (HeroView other in _view.Heroes)
+            {
+                Button[] buttons = new[] { 1, hero.Gold }.Distinct()
+                    .Select(amount => CommandIds.GiveGold(other.Id, amount))
+                    .Where(id => _view.Commands.Any(command => command.Id == id))
+                    .Select((id, index) => Build.Button(id, index == 0 ? "1 or" : $"Tout ({hero.Gold})", () => _screen.Press(id)))
+                    .ToArray();
+                if (buttons.Length > 0)
+                {
+                    VisualElement line = Build.Box("ligne", Build.Text(other.Name, "receveur"));
+                    line.AddToClassList("don");
+                    foreach (Button button in buttons)
+                    {
+                        button.AddToClassList("bouton-discret");
+                        line.Add(button);
+                    }
+
+                    actions.Add(line);
+                }
+            }
+
+            if (actions.childCount == 0)
+            {
+                actions.Add(Build.Text("Personne à qui donner dans cette région.", "discret"));
             }
 
             return actions;
