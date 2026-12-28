@@ -1,6 +1,6 @@
 {
   "id": "chronique-1",
-  "version": 6,
+  "version": 7,
   "citadelId": "citadelle",
   "startRegionId": "citadelle",
   "rustStart": 0,
@@ -166,7 +166,7 @@
     },
     {
       "regionId": "plateaux",
-      "willpower": 5
+      "willpower": 3
     }
   ],
   "breaches": [

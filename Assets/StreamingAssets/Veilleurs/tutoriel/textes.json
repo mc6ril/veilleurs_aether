@@ -20,7 +20,7 @@
     },
     "tisseur": {
       "name": "Le Tisseur d'Æther",
-      "description": "Attaque aussi depuis une région voisine. Une fois par round, retourne un petit dé, le sien ou celui d'un allié : un 1 devient 6, un 2 devient 5, un 3 devient 4."
+      "description": "Une fois par round, retourne un petit dé, le sien ou celui d'un allié : un 1 devient 6, un 2 devient 5, un 3 devient 4."
     },
     "forgeron": {
       "name": "Le Forgeron-Nain",

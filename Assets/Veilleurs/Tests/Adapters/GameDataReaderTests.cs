@@ -26,6 +26,20 @@ namespace Veilleurs.Adapters.Tests
         }
 
         [Test]
+        public void R5_1_Only_the_Archere_attacks_from_afar()
+        {
+            string[] ranged = _data.Definition.Heroes.Where(hero => hero.Range == HeroRange.Ranged).Select(hero => hero.Id).ToArray();
+
+            Assert.That(ranged, Is.EqualTo(new[] { "archere" }));
+        }
+
+        [Test]
+        public void R13_1_A_well_gives_three_willpower()
+        {
+            Assert.That(_data.Definition.Chronicle.Wells.Select(well => well.Willpower), Is.All.EqualTo(3));
+        }
+
+        [Test]
         public void Every_region_has_two_accesses()
         {
             string[] deadEnds = _data.Definition.Regions.Where(region => region.Neighbors.Count < 2).Select(region => region.Id).ToArray();
