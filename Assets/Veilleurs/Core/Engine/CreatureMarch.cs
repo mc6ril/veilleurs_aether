@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Linq;
 
 namespace Veilleurs.Core
@@ -6,25 +5,21 @@ namespace Veilleurs.Core
     internal sealed class CreatureMarch
     {
         private readonly GameContext _context;
-        private readonly RegionGraph _graph;
+        private readonly MarchPlanner _planner;
         private readonly RustClock _rust;
         private readonly Story _story;
 
-        public CreatureMarch(GameContext context, RegionGraph graph, RustClock rust, Story story)
+        public CreatureMarch(GameContext context, RustClock rust, Story story)
         {
             _context = context;
-            _graph = graph;
+            _planner = new MarchPlanner(context.Definition);
             _rust = rust;
             _story = story;
         }
 
         public void Advance()
         {
-            List<CreatureState> marching = _context.State.Creatures.Where(creature => !creature.Immobile)
-                .OrderBy(creature => _context.DefinitionOf(creature).MoveOrder)
-                .ThenBy(creature => PathOf(creature).Count)
-                .ToList();
-            foreach (CreatureState creature in marching.TakeWhile(_ => !_context.IsOver))
+            foreach (CreatureState creature in _planner.InOrder(_context.State).TakeWhile(_ => !_context.IsOver))
             {
                 Move(creature);
             }
@@ -33,9 +28,8 @@ namespace Veilleurs.Core
         private void Move(CreatureState creature)
         {
             string from = creature.RegionId;
-            string citadel = _context.Chronicle.CitadelId;
-            string target = PathOf(creature).FirstOrDefault(region => region == citadel || !IsOccupied(region)) ?? citadel;
-            if (target == citadel)
+            string target = _planner.NextRegion(_context.State, creature);
+            if (target == _context.Chronicle.CitadelId)
             {
                 _context.State.Creatures.Remove(creature);
                 _context.Emit(new CreatureReachedCitadel(creature.Key));
@@ -46,16 +40,6 @@ namespace Veilleurs.Core
 
             creature.RegionId = target;
             _context.Emit(new CreatureMoved(creature.Key, from, target));
-        }
-
-        private bool IsOccupied(string regionId)
-        {
-            return _context.State.Creatures.Exists(creature => creature.RegionId == regionId);
-        }
-
-        private IReadOnlyList<string> PathOf(CreatureState creature)
-        {
-            return _graph.ShortestPath(creature.RegionId, _context.Chronicle.CitadelId);
         }
     }
 }

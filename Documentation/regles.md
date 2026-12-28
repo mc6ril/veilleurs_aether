@@ -119,6 +119,7 @@ Intention de chaque créature, à respecter si les valeurs changent. Chances de 
 - **R6.5** Une créature qui atteint le Cœur-Citadelle disparaît et la Rouille avance de 1.
 - **R6.6** Une créature qui apparaît pendant la nuit ne bouge pas avant la nuit suivante.
 - **R6.7** Un événement peut faire apparaître plusieurs créatures dans la même région. R6.4 ne concerne que les déplacements.
+- **R6.8** Le trajet des créatures est connu de tous : la carte montre où chacune ira cette nuit, puis la suite de sa route.
 
 ## 7. La nuit
 

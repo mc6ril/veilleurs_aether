@@ -10,21 +10,27 @@ namespace Veilleurs.UI
     internal sealed class MapPanel
     {
         private const float RoadBend = 0.09f;
+        private const float MarchGap = 15;
+        private const int MarchFrame = 50;
 
         private static readonly Color RoadShadow = new Color(0.03f, 0.03f, 0.03f, 0.45f);
         private static readonly Color Road = new Color(0.78f, 0.68f, 0.5f, 0.5f);
         private static readonly Color Route = new Color(0.96f, 0.82f, 0.5f, 0.9f);
+        private static readonly Color MarchTonight = new Color(1f, 0.36f, 0.26f, 0.95f);
+        private static readonly Color MarchLater = new Color(1f, 0.36f, 0.26f, 0.3f);
         private static readonly Color CostlyRoute = new Color(0.93f, 0.45f, 0.32f, 0.9f);
 
         private readonly IGameScreen _screen;
         private readonly Action<MoveView> _preview;
         private readonly VisualElement _roads;
+        private readonly VisualElement _marches = Build.Box("couche");
         private readonly VisualElement _regions = Build.Box("couche");
         private readonly Dictionary<string, Button> _spots = new Dictionary<string, Button>();
         private readonly VisualElement _card = Build.Box("fiche-region");
         private GameView _view;
         private MoveView _route;
         private RegionView _described;
+        private float _marchPhase;
 
         public MapPanel(IGameScreen screen, Action<MoveView> preview)
         {
@@ -32,11 +38,14 @@ namespace Veilleurs.UI
             _preview = preview;
             _roads = Build.Box("couche");
             _roads.generateVisualContent += DrawRoads;
+            _marches.generateVisualContent += DrawMarches;
+            _marches.pickingMode = PickingMode.Ignore;
+            _marches.schedule.Execute(AnimateMarches).Every(MarchFrame);
             _regions.pickingMode = PickingMode.Ignore;
             VisualElement terrain = Build.Box("terrain");
             terrain.AddToClassList("terrain-" + screen.View.ChronicleId);
             terrain.pickingMode = PickingMode.Ignore;
-            Root = Build.Box("carte", terrain, _roads, _regions, _card);
+            Root = Build.Box("carte", terrain, _roads, _marches, _regions, _card);
         }
 
         public VisualElement Root { get; }
@@ -90,17 +99,71 @@ namespace Veilleurs.UI
 
         private void Draw(Painter2D painter, Color color, float width, string fromId, string toId)
         {
-            Vector2 from = PositionOf(fromId);
-            Vector2 to = PositionOf(toId);
-            Vector2 direction = (to - from).normalized;
+            (Vector2 start, Vector2 middle, Vector2 end) = CurveOf(fromId, toId);
             painter.strokeColor = color;
             painter.lineWidth = width;
             painter.BeginPath();
+            painter.MoveTo(start);
+            painter.QuadraticCurveTo(middle, end);
+            painter.Stroke();
+        }
+
+        private (Vector2 Start, Vector2 Middle, Vector2 End) CurveOf(string fromId, string toId)
+        {
+            Vector2 from = PositionOf(fromId);
+            Vector2 to = PositionOf(toId);
+            Vector2 direction = (to - from).normalized;
             Vector2 start = from + direction * RadiusOf(fromId);
             Vector2 end = to - direction * RadiusOf(toId);
-            painter.MoveTo(start);
-            painter.QuadraticCurveTo((start + end) / 2 + BendOf(fromId, toId, end - start), end);
-            painter.Stroke();
+            return (start, (start + end) / 2 + BendOf(fromId, toId, end - start), end);
+        }
+
+        private void AnimateMarches()
+        {
+            if (_view.Marches.Count == 0)
+            {
+                return;
+            }
+
+            _marchPhase = (_marchPhase + 1.2f) % MarchGap;
+            _marches.MarkDirtyRepaint();
+        }
+
+        private void DrawMarches(MeshGenerationContext context)
+        {
+            foreach (MarchView march in _view.Marches)
+            {
+                string from = march.FromId;
+                bool isWatched = _described?.Id == march.FromId;
+                for (int index = 0; index < march.Steps.Count; index++)
+                {
+                    bool isTonight = index < march.StepsTonight;
+                    DrawMarch(context.painter2D, isTonight || isWatched ? MarchTonight : MarchLater, isTonight ? 6 : 4.5f, from, march.Steps[index]);
+                    from = march.Steps[index];
+                }
+            }
+        }
+
+        private void DrawMarch(Painter2D painter, Color color, float size, string fromId, string toId)
+        {
+            (Vector2 start, Vector2 middle, Vector2 end) = CurveOf(fromId, toId);
+            float length = (end - start).magnitude;
+            painter.strokeColor = color;
+            painter.lineWidth = size / 2;
+            painter.lineCap = LineCap.Round;
+            painter.lineJoin = LineJoin.Round;
+            for (float distance = _marchPhase; distance < length; distance += MarchGap)
+            {
+                float t = distance / length;
+                Vector2 point = ((1 - t) * (1 - t) * start) + (2 * t * (1 - t) * middle) + (t * t * end);
+                Vector2 heading = (((1 - t) * (middle - start)) + (t * (end - middle))).normalized * size;
+                Vector2 side = new Vector2(-heading.y, heading.x);
+                painter.BeginPath();
+                painter.MoveTo(point - heading + side);
+                painter.LineTo(point);
+                painter.LineTo(point - heading - side);
+                painter.Stroke();
+            }
         }
 
         private static Vector2 BendOf(string fromId, string toId, Vector2 road)

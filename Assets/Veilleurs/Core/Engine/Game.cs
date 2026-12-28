@@ -37,7 +37,7 @@ namespace Veilleurs.Core
             _trading = new Trading(_context, _purse, story);
             _wells = new WellDrinking(_context, _condition);
             _breaches = new Breaches(_context, _condition, _creatures, story);
-            _night = new Night(_context, _condition, new CreatureMarch(_context, graph, rust, story), rust, _wells, _breaches);
+            _night = new Night(_context, _condition, new CreatureMarch(_context, rust, story), rust, _wells, _breaches);
             _rewards = new RewardSharing(_context, _condition, _purse);
             _fighting = new Fighting(_context, graph, _condition, new FightDamage(_context, _condition), _rewards, story, rust);
         }

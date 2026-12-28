@@ -23,6 +23,7 @@ namespace Veilleurs.Adapters
         FightView Fight,
         IReadOnlyList<RegionView> Regions,
         IReadOnlyList<LinkView> Links,
+        IReadOnlyList<MarchView> Marches,
         IReadOnlyList<HeroView> Heroes,
         IReadOnlyList<CommandView> Commands,
         IReadOnlyList<string> Journal);

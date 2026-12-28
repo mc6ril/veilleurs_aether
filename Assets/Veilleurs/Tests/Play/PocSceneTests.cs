@@ -212,6 +212,22 @@ namespace Veilleurs.Play.Tests
             Assert.That(_root.Q<Button>("or-archere").text, Is.EqualTo("4 or"));
         }
 
+        [UnityTest]
+        public IEnumerator The_road_of_a_creature_is_told_when_hovering_it()
+        {
+            yield return Click("nouvelle-partie-chronique-1");
+            yield return Click("fermer-recit");
+            yield return Go("lame", "quais");
+            yield return Click("quitter");
+            ChangeSave("(\"rampant-quais\".*?\"Immobile\":\\s*)true", "$1false");
+            yield return Click("reprendre-chronique-1");
+            yield return Capture("trajet");
+            yield return Capture("trajet-survol", "region-roseliere");
+
+            yield return Hover("region-roseliere");
+            Assert.That(_root.Q(className: "fiche-region").Q<Label>(className: "texte").text, Does.Contain("Cette nuit"));
+        }
+
         private void ChangeSave(string pattern, string replacement)
         {
             string path = Path.Combine(_folder, "partie-chronique-1.json");
