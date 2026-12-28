@@ -170,6 +170,7 @@ namespace Veilleurs.Adapters
                 _fight.View(_state),
                 _map.Regions(_state, Mover(), _pendingRegionId, commandIds),
                 _map.Links,
+                _map.Marches(_state),
                 _state.Heroes.Select(ToView).ToList(),
                 _commands.Select(command => new CommandView(command.Id, command.Label, command.IsEnabled)).ToList(),
                 _journal.ToList());

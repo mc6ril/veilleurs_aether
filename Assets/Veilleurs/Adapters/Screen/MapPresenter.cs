@@ -12,6 +12,7 @@ namespace Veilleurs.Adapters
         private readonly GameNames _names;
         private readonly SitePresenter _sites;
         private readonly MovePlanner _planner;
+        private readonly MarchPlanner _marches;
 
         public MapPresenter(GameData data, GameNames names)
         {
@@ -19,6 +20,7 @@ namespace Veilleurs.Adapters
             _names = names;
             _sites = new SitePresenter(data.Definition.Chronicle, names);
             _planner = new MovePlanner(new RegionGraph(data.Definition.Regions));
+            _marches = new MarchPlanner(data.Definition);
             Links = data.Definition.Regions
                 .SelectMany(region => region.Neighbors.Where(other => string.CompareOrdinal(region.Id, other) < 0).Select(other => (region.Id, other)))
                 .Select(link => new LinkView(link.Id, link.other))
@@ -47,6 +49,13 @@ namespace Veilleurs.Adapters
                 state.Heroes.Where(hero => hero.RegionId == region.Id).Select(hero => Token(hero.Id, _names.Hero(hero.Id), null)).ToList(),
                 state.Creatures.Where(creature => creature.RegionId == region.Id).Select(creature => Token(creature.DefinitionId, _names.Creature(creature.DefinitionId), Offered(CommandIds.Attack(creature.Key), commandIds))).ToList(),
                 state.Items.Where(item => item.RegionId == region.Id).Select(item => Token(item.ItemId, _names.Item(item.ItemId), item.RegionId == mover?.RegionId ? Offered(CommandIds.Pick(item.ItemId), commandIds) : null)).ToList())).ToList();
+        }
+
+        public IReadOnlyList<MarchView> Marches(GameState state)
+        {
+            return _marches.Forecast(state)
+                .Select(march => new MarchView(march.RegionId, march.Path, march.Path.TakeWhile(step => step != march.NextRegionId).Count() + 1))
+                .ToList();
         }
 
         private IReadOnlyList<string> ObjectiveRegions(GameState state)
@@ -98,9 +107,17 @@ namespace Veilleurs.Adapters
             }
 
             lines.AddRange(_sites.Details(state, regionId));
-            lines.AddRange(state.Creatures.Where(creature => creature.RegionId == regionId).Select(Describe));
+            lines.AddRange(state.Creatures.Where(creature => creature.RegionId == regionId).Select(creature => Describe(state, creature)));
             lines.AddRange(state.Items.Where(item => item.RegionId == regionId).Select(item => _names.Item(item.ItemId)));
             return string.Join("\n", lines);
+        }
+
+        private string MarchOf(GameState state, CreatureState creature)
+        {
+            MarchForecast march = _marches.Forecast(state).Single(forecast => forecast.CreatureKey == creature.Key);
+            return march.NextRegionId == _data.Definition.Chronicle.CitadelId
+                ? "Entre dans le Cœur-Citadelle cette nuit : la Rouille avancera d'un cran."
+                : $"Cette nuit, avance vers : {_names.Region(march.NextRegionId)}. Au Cœur-Citadelle au plus tard dans {FrenchText.Count(march.Path.Count, "nuit")}.";
         }
 
         private static TokenView Token(string id, string name, string commandId)
@@ -108,10 +125,10 @@ namespace Veilleurs.Adapters
             return new TokenView(id, name.Split(' ', '\'').First(word => !Articles.Contains(word)).Substring(0, 1), name, commandId);
         }
 
-        private string Describe(CreatureState creature)
+        private string Describe(GameState state, CreatureState creature)
         {
             CreatureDefinition definition = _data.Definition.Creatures.Single(candidate => candidate.Id == creature.DefinitionId);
-            string movement = creature.Immobile ? "Reste sur place." : "Avance chaque nuit vers le Cœur-Citadelle.";
+            string movement = creature.Immobile ? "Reste sur place." : MarchOf(state, creature);
             return $"{_names.Creature(definition.Id)} : volonté {creature.Willpower} sur {definition.Willpower}, force {CreatureForce.Of(definition, creature)}, "
                 + $"{definition.Dice} dés à {definition.Sides} faces. {movement} Victoire : {definition.Reward} points de récompense.";
         }

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 
@@ -53,6 +54,22 @@ namespace Veilleurs.Core.Tests
             game.EndDays(World.AllHeroes);
 
             Assert.That(RegionOf(game, "1"), Is.EqualTo("b"));
+        }
+
+        [Test]
+        public void R6_8_The_forecast_is_exactly_what_happens_at_night()
+        {
+            GameDefinition definition = Road.Path("citadelle", "x", "y").Creature("1", World.Rampant, "e").Creature("2", World.Rampant, "d", immobile: true)
+                .Creature("3", World.Rampant, "c").Creature("4", World.Rampant, "y").Creature("5", World.Rampant, "x").Definition();
+            Game game = Game.Create(definition, new[] { World.Player }, new ScriptedDice());
+            IReadOnlyList<MarchForecast> forecasts = new MarchPlanner(definition).Forecast(game.Snapshot());
+
+            game.EndDays(World.AllHeroes);
+
+            Assert.That(forecasts.Select(forecast => forecast.CreatureKey), Is.EquivalentTo(new[] { "1", "3", "4", "5" }));
+            Assert.That(
+                forecasts.Where(forecast => forecast.NextRegionId != "citadelle").Select(forecast => (forecast.CreatureKey, forecast.NextRegionId)),
+                Is.EquivalentTo(game.Snapshot().Creatures.Where(creature => !creature.Immobile).Select(creature => (creature.Key, creature.RegionId))));
         }
 
         [Test]
