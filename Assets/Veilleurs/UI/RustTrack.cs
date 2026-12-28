@@ -6,6 +6,10 @@ namespace Veilleurs.UI
 {
     internal sealed class RustTrack
     {
+        private const int Start = 40;
+
+        private int? _shownRust;
+
         public VisualElement Root { get; } = Build.Box("piste-rouille");
 
         public void Show(GameView view)
@@ -24,8 +28,16 @@ namespace Veilleurs.UI
                     cell.Add(Build.Text("!", "cran-annonce"));
                 }
 
+                if (level == view.Rust && _shownRust < view.Rust)
+                {
+                    cell.AddToClassList("cran-bond");
+                    cell.schedule.Execute(() => cell.RemoveFromClassList("cran-bond")).ExecuteLater(Start);
+                }
+
                 Root.Add(cell);
             }
+
+            _shownRust = view.Rust;
         }
     }
 }

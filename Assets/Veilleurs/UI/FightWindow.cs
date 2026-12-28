@@ -9,6 +9,7 @@ namespace Veilleurs.UI
     {
         private const string Thrown = "lance";
         private const int CreatureThrowDelay = 450;
+        private const int BlowDelay = 1000;
 
         private readonly IGameScreen _screen;
         private int _heroesThrownRound;
@@ -96,7 +97,17 @@ namespace Veilleurs.UI
 
             VisualElement lane = Build.Box("combattant", picture, Build.Box("combattant-texte", title, dice, answers));
             lane.AddToClassList("bord-" + fighter.HeroId);
+            if (fighter.Loss > 0 && IsNewResult(fight))
+            {
+                Blow.Strike(lane, "griffes", BlowDelay);
+            }
+
             return lane;
+        }
+
+        private bool IsNewResult(FightView fight)
+        {
+            return fight.CreatureDice.Count > 0 && fight.Round != _creatureThrownRound;
         }
 
         private VisualElement CreateHeroDie(FighterView fighter, int index, FightView fight, Dictionary<string, CommandView> commands)
@@ -149,7 +160,13 @@ namespace Veilleurs.UI
         {
             VisualElement picture = Build.Box("creature-" + fight.CreatureId);
             picture.AddToClassList("adversaire");
-            picture.EnableInClassList("vaincu", fight.CreatureWillpower == 0);
+            bool isNew = IsNewResult(fight);
+            if (fight.CreatureLoss > 0 && isNew)
+            {
+                Blow.Strike(picture, "lame", BlowDelay);
+            }
+
+            picture.schedule.Execute(() => picture.EnableInClassList("vaincu", fight.CreatureWillpower == 0)).ExecuteLater(isNew ? BlowDelay : 0);
 
             VisualElement fill = Build.Box("volonte-pleine");
             fill.style.width = Length.Percent(100f * fight.CreatureWillpower / fight.CreatureMaximumWillpower);

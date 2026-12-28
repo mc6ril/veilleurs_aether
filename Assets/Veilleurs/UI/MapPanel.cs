@@ -12,6 +12,8 @@ namespace Veilleurs.UI
         private const float RoadBend = 0.09f;
         private const float MarchGap = 15;
         private const int MarchFrame = 50;
+        private const int BreachFrame = 40;
+        private const float BreachSpeed = 30;
 
         private static readonly Color RoadShadow = new Color(0.03f, 0.03f, 0.03f, 0.45f);
         private static readonly Color Road = new Color(0.78f, 0.68f, 0.5f, 0.5f);
@@ -26,6 +28,8 @@ namespace Veilleurs.UI
         private readonly VisualElement _marches = Build.Box("couche");
         private readonly VisualElement _regions = Build.Box("couche");
         private readonly Dictionary<string, Button> _spots = new Dictionary<string, Button>();
+        private readonly EffectLayer _effects = new EffectLayer();
+        private readonly PawnSlide _slide = new PawnSlide();
         private readonly VisualElement _card = Build.Box("fiche-region");
         private GameView _view;
         private MoveView _route;
@@ -45,7 +49,7 @@ namespace Veilleurs.UI
             VisualElement terrain = Build.Box("terrain");
             terrain.AddToClassList("terrain-" + screen.View.ChronicleId);
             terrain.pickingMode = PickingMode.Ignore;
-            Root = Build.Box("carte", terrain, _roads, _marches, _regions, _card);
+            Root = Build.Box("carte", terrain, _roads, _marches, _regions, _effects.Root, _card);
         }
 
         public VisualElement Root { get; }
@@ -57,6 +61,11 @@ namespace Veilleurs.UI
             foreach (RegionView region in view.Regions)
             {
                 _regions.Add(CreateRegion(region));
+            }
+
+            foreach (EffectView effect in view.Effects)
+            {
+                _effects.Play(effect, view.Regions.First(region => region.Id == effect.RegionId));
             }
 
             Restore();
@@ -243,6 +252,11 @@ namespace Veilleurs.UI
             sites.pickingMode = PickingMode.Ignore;
             foreach (SiteView site in region.Sites)
             {
+                if (site.Kind.StartsWith("breche"))
+                {
+                    anchor.Insert(0, CreateWhirl(site));
+                }
+
                 if (site.Kind.StartsWith("bouclier"))
                 {
                     anchor.Add(CreateShields(region, site));
@@ -267,6 +281,17 @@ namespace Veilleurs.UI
             }
 
             return sites;
+        }
+
+        private static VisualElement CreateWhirl(SiteView site)
+        {
+            VisualElement whirl = Build.Box("tourbillon", Build.Box("tourbillon-bras"), Build.Box("tourbillon-bras"));
+            whirl.AddToClassList("tourbillon-" + site.Kind);
+            whirl[1].style.rotate = new Rotate(180);
+            whirl.pickingMode = PickingMode.Ignore;
+            whirl.Children().ToList().ForEach(arm => arm.pickingMode = PickingMode.Ignore);
+            whirl.schedule.Execute(() => whirl.style.rotate = new Rotate(-Time.realtimeSinceStartup * BreachSpeed % 360)).Every(BreachFrame);
+            return whirl;
         }
 
         private VisualElement CreateShields(RegionView region, SiteView site)
@@ -303,6 +328,7 @@ namespace Veilleurs.UI
                 pawn.AddToClassList("heros-" + hero.Id);
                 pawn.EnableInClassList("pion-choisi", _view.Heroes.Any(candidate => candidate.IsSelected && candidate.Id == hero.Id));
                 pawn.pickingMode = PickingMode.Ignore;
+                _slide.Follow(pawn, hero.Key, PositionOf(region.Id));
                 tokens.Add(pawn);
             }
 
@@ -311,6 +337,7 @@ namespace Veilleurs.UI
                 VisualElement pawn = CreateToken(creature, region, "Attaquer");
                 pawn.AddToClassList("creature");
                 pawn.AddToClassList("creature-" + creature.Id);
+                _slide.Follow(pawn, creature.Key, PositionOf(region.Id));
                 tokens.Add(pawn);
             }
 
@@ -319,6 +346,7 @@ namespace Veilleurs.UI
                 VisualElement pawn = CreateToken(companion, region, "Emmener");
                 pawn.AddToClassList("compagnon");
                 pawn.AddToClassList("compagnon-" + companion.Id);
+                _slide.Follow(pawn, companion.Key, PositionOf(region.Id));
                 tokens.Add(pawn);
             }
 

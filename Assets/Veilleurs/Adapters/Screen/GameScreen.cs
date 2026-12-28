@@ -19,6 +19,8 @@ namespace Veilleurs.Adapters
         private readonly RewardDraft _draft = new RewardDraft();
         private readonly CommandList _commandList;
         private readonly Queue<StoryView> _stories = new Queue<StoryView>();
+        private readonly EffectPicker _effectPicker;
+        private readonly List<EffectView> _effects = new List<EffectView>();
         private readonly List<string> _journal = new List<string>();
         private List<Command> _commands = new List<Command>();
         private GameState _state;
@@ -35,6 +37,7 @@ namespace Veilleurs.Adapters
             _prompt = new ChoicePrompt(data.Definition.Chronicle.UsesGold);
             _fight = new FightReport(data.Definition, _names);
             _map = new MapPresenter(data, _names);
+            _effectPicker = new EffectPicker(data.Definition.Chronicle.CitadelId);
             _commandList = new CommandList(data.Definition, _names, _draft, transport.Send, Refresh);
             if (isNewGame)
             {
@@ -125,6 +128,11 @@ namespace Veilleurs.Adapters
                 _journal.RemoveRange(0, Math.Max(0, _journal.Count - JournalLength));
             }
 
+            if (_effectPicker.Of(fact) is EffectView effect)
+            {
+                _effects.Add(effect);
+            }
+
             if (fact is EventTriggered triggered && _names.Event(triggered.EventId) is StoryView story)
             {
                 _stories.Enqueue(story);
@@ -172,10 +180,23 @@ namespace Veilleurs.Adapters
                 _map.Regions(_state, Mover(), _pendingRegionId, commandIds),
                 _map.Links,
                 _map.Marches(_state),
+                TakeEffects(),
                 _state.Heroes.Select(ToView).ToList(),
                 _commands.Select(command => new CommandView(command.Id, command.Label, command.IsEnabled)).ToList(),
                 _journal.ToList());
             Changed?.Invoke();
+        }
+
+        private IReadOnlyList<EffectView> TakeEffects()
+        {
+            if (_fight.IsShown || _stories.Count > 0)
+            {
+                return Array.Empty<EffectView>();
+            }
+
+            List<EffectView> effects = _effects.ToList();
+            _effects.Clear();
+            return effects;
         }
 
         private HeroState Mover()
