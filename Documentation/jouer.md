@@ -21,11 +21,13 @@ La nuit tombe quand la journée des quatre héros est terminée.
 | Signe | Sens |
 |---|---|
 | Piste du haut | La journée de chaque héros, de l'aube à la nuit. Les cases rouges coûtent de la volonté |
-| Piste de droite | La Rouille : à « Fin », la partie est perdue |
+| Piste de droite | La Rouille : à « Fin », la partie est perdue. Un « ! » annonce un événement |
 | Trait sur la barre de volonté | En dessous, le héros lance un dé de moins |
 | Numéro sur une région | Son coût pour le héros choisi. Orange : il coûte aussi de la volonté |
 | Pion sur socle | Un héros : épée bleue (Lame), flèche verte (Archère), cristal violet (Tisseur), marteau (Forgeron) |
 | Pion sur fond rouge | Une créature : araignée (Rampant), lance et bouclier (Sentinelle), géant au marteau (Colosse) |
+| Edric, Lise | Des compagnons : un héros peut les emmener. Laissés seuls face à une créature, ils fuient |
+| Flèches rouges | Le trajet d'une créature. Vives : cette nuit. Pâles : la suite |
 | Rond doré | Un objet |
 | ? | Un brouillard : il se dissipe quand un héros s'y arrête |
 | Région brune | Une route abîmée : 2 Cycles pour entrer |

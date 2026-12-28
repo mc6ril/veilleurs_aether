@@ -151,18 +151,19 @@ Intention de chaque créature, à respecter si les valeurs changent. Chances de 
   - un héros entre dans une région, avec un objet précis si la Chronique le demande ;
   - une créature est vaincue, désignée par son type ou précisément ;
   - tous les héros ont quitté un combat contre une créature précise ;
-  - une créature précise atteint le Cœur-Citadelle, avant que la Rouille avance ;
+  - une créature, précise ou non, atteint le Cœur-Citadelle, avant que la Rouille avance ;
   - un objet est ramassé dans une région (le recevoir du brouillard ou d'un héros ne compte pas) ;
   - un brouillard est dévoilé ;
   - une brèche est refermée ;
   - un héros apporte un objet là où s'en trouve un autre (ou un compagnon) ;
   - plusieurs étapes de l'histoire sont accomplies.
+- **R10.12** Les crans de Rouille qui portent un événement sont annoncés à tous, sans dire lequel.
 - **R10.3** Un événement ne se déclenche qu'une fois, sauf indication contraire.
 - **R10.4** Les effets d'un événement s'appliquent dans l'ordre où ils sont écrits.
 - **R10.5** La partie est gagnée dès que la condition de victoire est remplie.
 - **R10.6** La première condition de fin remplie, victoire ou défaite, arrête la partie.
 - **R10.8** Un événement peut demander l'objet qu'un héros apporte : le héros le remet, et l'objet quitte la partie.
-- **R10.9** Un événement peut faire perdre de la force à une créature, pour toute la partie, avec un minimum de 0.
+- **R10.9** Un événement peut faire perdre ou gagner de la force à une créature, pour toute la partie, avec un minimum de 0.
 - **R10.10** Un événement peut donner la victoire. Un combat perdu peut donc terminer une Chronique gagnée, comme dans le tutoriel.
 - **R10.11** Chaque Chronique commence avec les valeurs de R2.2 : la force et l'or gagnés ailleurs ne suivent pas.
 - **R10.7 [Plus tard]** Dans une Chronique à chute définitive (R2.10), la partie est aussi perdue quand tous les héros sont tombés.
@@ -207,7 +208,7 @@ Intention de chaque créature, à respecter si les valeurs changent. Chances de 
 ## Difficulté des Chroniques
 
 - **Tutoriel : 100 % de victoires visé.** Il apprend les règles une par une et pardonne les erreurs. Il dure 5 jours au mieux, 6 à 8 en découvrant le jeu. Voir `chroniques/tutoriel.md`.
-- **Scénario 1 : 50 à 60 % de victoires visé.** Il reprend toutes les règles du tutoriel et ajoute l'or, les puits et les brèches. Voir `chroniques/chronique-1.md`.
+- **Scénario 1 : 50 à 60 % de victoires visé.** Il reprend toutes les règles du tutoriel et ajoute l'or, les puits, les brèches et les compagnons. Voir `chroniques/chronique-1.md`.
 - La Rouille garde les mêmes règles partout : on règle la difficulté par les ennemis, le brouillard, les objectifs et les distances.
 - Chaque Chronique est simulée en entier avant d'être acceptée.
 

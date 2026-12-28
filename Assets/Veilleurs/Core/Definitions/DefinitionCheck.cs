@@ -178,6 +178,10 @@ namespace Veilleurs.Core
                 {
                     CheckCreatureKey(weakened.CreatureKey);
                 }
+                else if (effect is CreatureStrengthens strengthened)
+                {
+                    CheckCreatureKey(strengthened.CreatureKey);
+                }
                 else if (effect is HeroDeliversItem delivered)
                 {
                     CheckItem(delivered.ItemId);

@@ -159,6 +159,28 @@ namespace Veilleurs.Core.Tests
             Assert.That(game.Snapshot().Rust, Is.EqualTo(11));
         }
 
+        [Test]
+        public void R10_2_Any_creature_reaching_the_citadel_can_trigger()
+        {
+            Game game = World.Line("a", "b").Creature("cible", World.Rampant, "b").Event("arrivee", new CitadelReachedTrigger(null), Mark).Start();
+
+            game.EndDays(World.AllHeroes);
+
+            Assert.That(Marks(game), Is.EqualTo(1));
+        }
+
+        [Test]
+        public void R10_9_An_event_can_strengthen_a_creature()
+        {
+            Game game = World.Line("a", "b").Creature("cible", World.Rampant, "b", immobile: true)
+                .Event("faim", new RustReachedTrigger(1), new CreatureStrengthens("cible", 3)).Start();
+            game.EndDays(World.Lame, World.Archere, World.Tisseur);
+
+            ActionResult result = game.Do(new EndDay(World.Player, World.Forgeron));
+
+            Assert.That(result.Single<CreatureForceChanged>(), Is.EqualTo(new CreatureForceChanged("cible", 3, 4)));
+        }
+
         private static int Marks(Game game)
         {
             return game.Snapshot().Items.Count(item => item.ItemId == "marque");

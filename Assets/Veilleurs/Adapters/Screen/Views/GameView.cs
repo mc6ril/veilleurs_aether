@@ -8,6 +8,7 @@ namespace Veilleurs.Adapters
         int Day,
         int Rust,
         int RustLimit,
+        IReadOnlyList<int> RustEvents,
         bool UsesGold,
         int CyclesPerDay,
         int OvertimePerDay,

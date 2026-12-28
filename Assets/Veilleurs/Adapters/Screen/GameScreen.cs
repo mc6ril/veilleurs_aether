@@ -155,6 +155,7 @@ namespace Veilleurs.Adapters
                 _state.Day,
                 _state.Rust,
                 _data.Definition.Chronicle.RustLimit,
+                _data.Definition.Chronicle.Events.Select(item => item.Trigger).OfType<RustReachedTrigger>().Select(trigger => trigger.Rust).Where(rust => rust > _state.Rust).ToList(),
                 _data.Definition.Chronicle.UsesGold,
                 HeroCycles.PerDay,
                 HeroCycles.OvertimePerDay,

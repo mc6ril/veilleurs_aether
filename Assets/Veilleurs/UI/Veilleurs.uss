@@ -158,6 +158,7 @@
 .titre-piste { font-size: 13px; margin: 0 -6px 4px -6px; color: rgb(232, 142, 96); }
 .cran { flex-grow: 1; flex-basis: 0; width: 46px; margin: 2px 0; padding: 0; border-width: 1px; border-color: rgba(255, 255, 255, 0.1); border-radius: 7px; font-size: 14px; -unity-text-align: middle-center; background-color: rgb(24, 30, 39); color: rgb(140, 150, 164); }
 .cran-fatal { border-color: rgb(214, 82, 70); color: rgb(255, 140, 120); -unity-font-style: bold; }
+.cran-annonce { position: absolute; right: -9px; top: 5px; width: 18px; height: 18px; margin: 0; padding: 0; border-radius: 9px; font-size: 12px; -unity-font-style: bold; -unity-text-align: middle-center; background-color: rgb(206, 156, 60); color: rgb(24, 18, 8); }
 .cran-atteint { background-color: rgb(96, 48, 28); color: rgb(222, 170, 140); }
 .cran-actuel { background-color: rgb(205, 98, 54); border-color: rgb(255, 200, 160); border-width: 2px; color: rgb(255, 255, 255); font-size: 19px; -unity-font-style: bold; }
 

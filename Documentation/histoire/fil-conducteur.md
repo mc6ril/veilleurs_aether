@@ -22,6 +22,9 @@ La chaise vide et la lanterne sans nom sont pour lui.
 |---|---|
 | Fin du tutoriel | Il pose la main « tout doucement » sur la Citadelle. Il n'attaque personne. |
 | Chronique 1, Edric | « Elle a senti le Cœur se rallumer, et elle est venue le retrouver. » Il dit « une machine » et baisse les yeux. |
+| Chronique 1, Rouille 2 | Une lanterne de plus que de noms. |
+| Chronique 1, Lise | Le géant a levé le pied pour l'éviter : « Il faisait attention. » |
+| Chronique 1, Edric et Oriane | La chaise vide, le troisième bol de soupe. |
 | Chronique 1, carnet | « Pardonne-moi. » |
 | Chronique 1, fin | L'éclat n'est « pas plus grand qu'une main d'enfant ». |
 
@@ -32,7 +35,7 @@ Chacune se suffit, éclaire un héros, rapporte **un objet contre le Colosse** e
 | Chronique | Histoire | Objet rapporté | Nouveauté | Nouvel ennemi |
 |---|---|---|---|---|
 | Tutoriel, La Première Lueur | Le Cœur repart, le Colosse vient, les terres se déchirent. | Aucun : on perd | Les bases | Rampant, Sentinelle |
-| 1, Ce qui bat sous la terre | Edric retrouvé, la Première gardait la porte. | Éclat du second cœur | Or, puits, brèches | La Première |
+| 1, Ce qui bat sous la terre | Edric retrouvé, la Première gardait la porte. | Éclat du second cœur | Or, puits, brèches, compagnons | La Première |
 | 2, Le navire qu'on croit rentré | Wenn retrouve le navire de sa mère. L'équipage l'a coulé exprès, pour qu'une chose ne débarque pas. | La cloche jumelle, qu'il reconnaît | **Équipement** | Les Noyés, qui emportent les objets laissés au sol |
 | 3, La forge d'Ilvar | Bram reforge le marteau. Il découvre dans les registres une armure prise aux mesures d'un enfant. | Le marteau, qui ouvre l'armure | **Potions et forge** | Les Enclumés, plus forts chaque nuit |
 | 4, La Couronne disparue | Caël retrouve la page arrachée : un nom, Naël. Edric avoue. | Le nom | **Runes** | Les Échos, qui copient le meilleur dé des héros |

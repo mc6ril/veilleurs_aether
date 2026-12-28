@@ -15,6 +15,7 @@ namespace Veilleurs.Adapters.Tests
         private const string Laboratories = "laboratoires";
 
         private const string Edric = "edric";
+        private const string Lise = "lise";
 
         private static readonly string[] Scouts = { "lame", "archere" };
 
@@ -110,9 +111,10 @@ namespace Veilleurs.Adapters.Tests
                 return new GiveGold(player, hero.Id, hero.Gold, banker.Id);
             }
 
-            if (state.Items.Exists(item => item.ItemId == Edric && item.RegionId == hero.RegionId))
+            ItemState companion = state.Items.Find(item => item.RegionId == hero.RegionId && (item.ItemId == Edric || (item.ItemId == Lise && item.RegionId != Chronicle.CitadelId)));
+            if (companion != null)
             {
-                return new PickItem(player, hero.Id, Edric);
+                return new PickItem(player, hero.Id, companion.ItemId);
             }
 
             if (hero.Willpower <= 14 && Chronicle.Wells.Any(well => well.RegionId == hero.RegionId) && !state.DriedWells.Contains(hero.RegionId))
@@ -182,6 +184,11 @@ namespace Veilleurs.Adapters.Tests
                 return ItemPlace.RegionOf(state, Edric) ?? Sanctuary;
             }
 
+            if (hero.Items.Contains(Lise))
+            {
+                return Chronicle.CitadelId;
+            }
+
             if (hero.Items.Contains("cloche") && !IsStriking(state))
             {
                 return Port;
@@ -191,6 +198,12 @@ namespace Veilleurs.Adapters.Tests
             if (isBuyer)
             {
                 return Port;
+            }
+
+            string lise = ItemPlace.RegionOf(state, Lise);
+            if (lise != null && lise != Chronicle.CitadelId && !IsLate(state) && !hero.Items.Contains(Edric) && Distance(hero.RegionId, lise) <= 3)
+            {
+                return lise;
             }
 
             string edric = ItemPlace.RegionOf(state, Edric);

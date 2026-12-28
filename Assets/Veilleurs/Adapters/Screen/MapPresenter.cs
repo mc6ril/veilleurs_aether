@@ -139,8 +139,8 @@ namespace Veilleurs.Adapters
 
         private string Describe(CompanionDefinition companion)
         {
-            string help = companion.BreachDiscount > 0 ? $" Avec lui, refermer une brèche coûte {FrenchText.Count(companion.BreachDiscount, "Cycle")} de moins." : string.Empty;
-            return $"{_names.Item(companion.ItemId)} : un héros peut l'emmener ou le laisser.{help} Ne le laissez pas seul la nuit sur la route d'une créature : il s'enfuirait au Cœur-Citadelle.";
+            string help = companion.BreachDiscount > 0 ? $" À ses côtés, refermer une brèche coûte {FrenchText.Count(companion.BreachDiscount, "Cycle")} de moins." : string.Empty;
+            return $"{_names.Item(companion.ItemId)} : un héros peut l'emmener.{help} Sans héros, fuit au Cœur-Citadelle si une créature arrive la nuit.";
         }
 
         private string Describe(GameState state, CreatureState creature)
