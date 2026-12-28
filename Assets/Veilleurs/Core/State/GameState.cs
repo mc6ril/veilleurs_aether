@@ -13,6 +13,8 @@ namespace Veilleurs.Core
 
         public int Rust { get; set; }
 
+        public int Shields { get; set; }
+
         public string ObjectiveId { get; set; }
 
         public int Day { get; set; }

@@ -38,7 +38,7 @@ namespace Veilleurs.Core
             _trading = new Trading(_context, _purse, _story);
             _wells = new WellDrinking(_context, _condition);
             _breaches = new Breaches(_context, _condition, _creatures, _story);
-            _night = new Night(_context, _condition, new CreatureMarch(_context, rust, _story), rust, _wells, _breaches, new Companions(_context));
+            _night = new Night(_context, _condition, new CreatureMarch(_context, _story), rust, _wells, _breaches, new Companions(_context));
             _rewards = new RewardSharing(_context, _condition, _purse);
             _fighting = new Fighting(_context, graph, _condition, new FightDamage(_context, _condition), _rewards, _story, rust);
         }
@@ -109,6 +109,7 @@ namespace Veilleurs.Core
                 ChronicleId = chronicle.Id,
                 ChronicleVersion = chronicle.Version,
                 Rust = chronicle.RustStart,
+                Shields = CitadelShields.For(definition.Heroes.Count),
                 ObjectiveId = chronicle.ObjectiveId,
                 Day = 1,
                 Players = HeroAssignment.Share(playerIds, definition.Heroes.Select(hero => hero.Id).ToList()),

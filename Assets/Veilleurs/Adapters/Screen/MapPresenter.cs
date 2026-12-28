@@ -13,6 +13,7 @@ namespace Veilleurs.Adapters
         private readonly SitePresenter _sites;
         private readonly MovePlanner _planner;
         private readonly MarchPlanner _marches;
+        private readonly CitadelPresenter _citadel;
 
         public MapPresenter(GameData data, GameNames names)
         {
@@ -21,6 +22,7 @@ namespace Veilleurs.Adapters
             _sites = new SitePresenter(data.Definition.Chronicle, names);
             _planner = new MovePlanner(new RegionGraph(data.Definition.Regions));
             _marches = new MarchPlanner(data.Definition);
+            _citadel = new CitadelPresenter(data.Definition);
             Links = data.Definition.Regions
                 .SelectMany(region => region.Neighbors.Where(other => string.CompareOrdinal(region.Id, other) < 0).Select(other => (region.Id, other)))
                 .Select(link => new LinkView(link.Id, link.other))
@@ -45,7 +47,7 @@ namespace Veilleurs.Adapters
                 state.Fogs.Contains(region.Id),
                 region.Id == pendingRegionId,
                 objectives.Contains(region.Id),
-                _sites.Sites(state, region.Id, mover?.RegionId == region.Id, commandIds),
+                SitesOf(state, region.Id, mover, commandIds),
                 state.Heroes.Where(hero => hero.RegionId == region.Id).Select(hero => Token(hero.Id, _names.Hero(hero.Id), null)).ToList(),
                 state.Creatures.Where(creature => creature.RegionId == region.Id).Select(creature => Token(creature.DefinitionId, _names.Creature(creature.DefinitionId), Offered(CommandIds.Attack(creature.Key), commandIds))).ToList(),
                 state.Items.Where(item => item.RegionId == region.Id && !_names.IsCompanion(item.ItemId)).Select(item => ToToken(item.ItemId, region.Id, mover, commandIds)).ToList(),
@@ -57,6 +59,12 @@ namespace Veilleurs.Adapters
             return _marches.Forecast(state)
                 .Select(march => new MarchView(march.RegionId, march.Path, march.Path.TakeWhile(step => step != march.NextRegionId).Count() + 1))
                 .ToList();
+        }
+
+        private IReadOnlyList<SiteView> SitesOf(GameState state, string regionId, HeroState mover, ISet<string> commandIds)
+        {
+            IReadOnlyList<SiteView> sites = _sites.Sites(state, regionId, mover?.RegionId == regionId, commandIds);
+            return _citadel.IsCitadel(regionId) ? sites.Append(_citadel.Site(state)).ToList() : sites;
         }
 
         private IReadOnlyList<string> ObjectiveRegions(GameState state)
@@ -117,6 +125,11 @@ namespace Veilleurs.Adapters
                 lines.Add("Du brouillard cache quelque chose, en bien ou en mal. Arrêtez-y un héros pour le savoir.");
             }
 
+            if (_citadel.IsCitadel(regionId))
+            {
+                lines.Add(_citadel.Details(state));
+            }
+
             lines.AddRange(_sites.Details(state, regionId));
             lines.AddRange(state.Creatures.Where(creature => creature.RegionId == regionId).Select(creature => Describe(state, creature)));
             lines.AddRange(CompanionsAt(state, regionId).Select(Describe));
@@ -127,9 +140,8 @@ namespace Veilleurs.Adapters
         private string MarchOf(GameState state, CreatureState creature)
         {
             MarchForecast march = _marches.Forecast(state).Single(forecast => forecast.CreatureKey == creature.Key);
-            return march.NextRegionId == _data.Definition.Chronicle.CitadelId
-                ? "Entre dans le Cœur-Citadelle cette nuit : la Rouille avancera d'un cran."
-                : $"Cette nuit, avance vers : {_names.Region(march.NextRegionId)}. Au Cœur-Citadelle au plus tard dans {FrenchText.Count(march.Path.Count, "nuit")}.";
+            return _citadel.Entry(state, creature.Key)
+                ?? $"Cette nuit, avance vers : {_names.Region(march.NextRegionId)}. Au Cœur-Citadelle au plus tard dans {FrenchText.Count(march.Path.Count, "nuit")}.";
         }
 
         private static TokenView Token(string id, string name, string commandId)

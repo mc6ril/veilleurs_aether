@@ -14,13 +14,14 @@ namespace Veilleurs.Core.Tests
         [Test]
         public void R8_2_Events_of_a_step_come_before_the_next_step()
         {
-            Game game = World.Line("citadelle", "b", "c").Creature("1", World.Rampant, "b")
-                .Event("un", new RustReachedTrigger(1), new ObjectiveChanges("nouveau")).Start();
-            game.EndDays(World.Lame, World.Archere, World.Tisseur);
+            Game game = World.Line("a", "b").Creature("cible", World.Rampant, "a")
+                .Event("un", new RustReachedTrigger(1), new ObjectiveChanges("nouveau")).Start(99, 1, 1, 1, 1);
+            game.EndDays(World.Archere, World.Tisseur, World.Forgeron);
 
-            ActionResult result = game.Do(new EndDay(World.Player, World.Forgeron));
+            ActionResult defeat = game.Attack(World.Lame);
+            ActionResult night = game.Do(new EndDay(World.Player, World.Lame));
 
-            Assert.That(result.Facts.Where(fact => fact is RustAdvanced || fact is EventTriggered).Select(fact => fact.GetType()),
+            Assert.That(defeat.Facts.Concat(night.Facts).Where(fact => fact is RustAdvanced || fact is EventTriggered).Select(fact => fact.GetType()),
                 Is.EqualTo(new[] { typeof(RustAdvanced), typeof(EventTriggered), typeof(RustAdvanced) }));
         }
 

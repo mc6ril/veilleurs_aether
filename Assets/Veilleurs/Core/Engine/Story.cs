@@ -95,6 +95,10 @@ namespace Veilleurs.Core
                 case CreatureStrengthens strengthened:
                     _creatures.ChangeForce(strengthened.CreatureKey, strengthened.Force);
                     break;
+                case CitadelGainsShield _:
+                    _context.State.Shields++;
+                    _context.Emit(new ShieldGained(_context.State.Shields));
+                    break;
                 case HeroesWin _:
                     _context.State.Status = GameStatus.Won;
                     _context.Emit(new GameWon());

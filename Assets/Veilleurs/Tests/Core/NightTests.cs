@@ -73,14 +73,38 @@ namespace Veilleurs.Core.Tests
         }
 
         [Test]
-        public void R6_5_A_creature_reaching_the_citadel_disappears_and_rust_advances()
+        public void R6_5_A_creature_reaching_the_citadel_disappears_and_breaks_a_shield()
         {
             Game game = Road.Creature("1", World.Rampant, "b").Start();
+            game.EndDays(World.Lame, World.Archere, World.Tisseur);
 
-            game.EndDays(World.AllHeroes);
+            ActionResult result = game.Do(new EndDay(World.Player, World.Forgeron));
 
+            Assert.That(result.Single<ShieldBroken>().Shields, Is.EqualTo(0));
             Assert.That(game.Snapshot().Creatures, Is.Empty);
-            Assert.That(game.Snapshot().Rust, Is.EqualTo(2));
+            Assert.That((game.Snapshot().Shields, game.Snapshot().Rust, game.Snapshot().Status), Is.EqualTo((0, 1, GameStatus.InProgress)));
+        }
+
+        [Test]
+        public void R6_10_Without_shield_the_next_creature_ends_the_game_at_once()
+        {
+            Game game = Road.Path("citadelle", "x").Creature("1", World.Rampant, "b").Creature("2", World.Rampant, "x").Start();
+            game.EndDays(World.Lame, World.Archere, World.Tisseur);
+
+            ActionResult result = game.Do(new EndDay(World.Player, World.Forgeron));
+
+            Assert.That(game.Snapshot().Status, Is.EqualTo(GameStatus.Lost));
+            Assert.That(result.Facts.Last(), Is.InstanceOf<GameLost>());
+            Assert.That(game.Snapshot().Rust, Is.EqualTo(0));
+        }
+
+        [TestCase(1, 4)]
+        [TestCase(2, 3)]
+        [TestCase(3, 2)]
+        [TestCase(4, 1)]
+        public void R6_9_Fewer_heroes_mean_more_shields(int heroCount, int shields)
+        {
+            Assert.That(CitadelShields.For(heroCount), Is.EqualTo(shields));
         }
 
         [Test]

@@ -7,7 +7,7 @@ namespace Veilleurs.Adapters.Tests
     public sealed class ChronicleOnePlaythroughTests
     {
         private const int MaximumActions = 3000;
-        private const ulong Seed = 2027;
+        private const ulong Seed = 2028;
 
         private readonly GameData _data = new GameDataReader(ProjectFiles.DataFolder).Read("chronique-1");
 

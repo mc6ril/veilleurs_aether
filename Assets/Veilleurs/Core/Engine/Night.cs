@@ -26,6 +26,11 @@ namespace Veilleurs.Core
             GameState state = _context.State;
             _context.Emit(new NightFell(state.Day));
             _march.Advance();
+            if (_context.IsOver)
+            {
+                return;
+            }
+
             _breaches.Erupt();
             _companions.Flee();
             _rust.Advance();

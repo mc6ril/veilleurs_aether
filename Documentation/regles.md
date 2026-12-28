@@ -1,6 +1,6 @@
 # Les Veilleurs d'Æther : règles du jeu
 
-Version 0.10, 27 décembre 2026. Ce document fait foi. En cas d'écart avec le code ou avec `veilleurs-aether.html`, c'est lui qui a raison.
+Version 0.11, 28 décembre 2026. Ce document fait foi. En cas d'écart avec le code ou avec `veilleurs-aether.html`, c'est lui qui a raison.
 
 - Chaque règle a un numéro stable, repris dans le nom de son test. Une règle supprimée ne libère pas son numéro.
 - **[Plus tard]** : hors de la première version jouable.
@@ -14,6 +14,7 @@ Version 0.10, 27 décembre 2026. Ce document fait foi. En cas d'écart avec le c
 | Volonté | Réserve d'un héros ou d'une créature. Elle baisse quand il encaisse. |
 | Force | Bonus fixe ajouté au meilleur dé en combat. |
 | Rouille | Compte à rebours commun. Elle fait aussi avancer l'histoire. |
+| Bouclier | Protection du Cœur-Citadelle. Il se brise quand une créature y entre. |
 | Région | Case de la carte. Les régions voisines sont reliées entre elles. |
 | Chronique | Un scénario : départ, événements, objectif, victoire. |
 
@@ -116,7 +117,10 @@ Intention de chaque créature, à respecter si les valeurs changent. Chances de 
 - **R6.2** Chaque nuit, les autres créatures avancent d'une région vers le Cœur-Citadelle, par le chemin le plus court.
 - **R6.3** Elles avancent une par une, par ordre de déplacement croissant. À égalité, la plus proche du Cœur-Citadelle passe d'abord, puis la plus ancienne.
 - **R6.4** Si la région visée contient déjà une créature, celle qui avance saute à la suivante, et ainsi de suite.
-- **R6.5** Une créature qui atteint le Cœur-Citadelle disparaît et la Rouille avance de 1.
+- **R6.5** Une créature qui atteint le Cœur-Citadelle brise un bouclier et disparaît. La Rouille n'avance pas : laisser passer une créature fait gagner du temps, une fois.
+- **R6.9** Le nombre de boucliers dépend des héros en jeu au départ : 4 pour un héros, 3 pour deux, 2 pour trois, 1 pour quatre. Avec R1.3, il y en a donc 1.
+- **R6.10** Si une créature entre alors qu'il ne reste aucun bouclier, la partie est perdue aussitôt.
+- **R6.11** Un événement peut ajouter un bouclier.
 - **R6.6** Une créature qui apparaît pendant la nuit ne bouge pas avant la nuit suivante.
 - **R6.7** Un événement peut faire apparaître plusieurs créatures dans la même région. R6.4 ne concerne que les déplacements.
 - **R6.8** Le trajet des créatures est connu de tous : la carte montre où chacune ira cette nuit, puis la suite de sa route.
@@ -151,7 +155,7 @@ Intention de chaque créature, à respecter si les valeurs changent. Chances de 
   - un héros entre dans une région, avec un objet précis si la Chronique le demande ;
   - une créature est vaincue, désignée par son type ou précisément ;
   - tous les héros ont quitté un combat contre une créature précise ;
-  - une créature, précise ou non, atteint le Cœur-Citadelle, avant que la Rouille avance ;
+  - une créature, précise ou non, atteint le Cœur-Citadelle, avant que le bouclier se brise ;
   - un objet est ramassé dans une région (le recevoir du brouillard ou d'un héros ne compte pas) ;
   - un brouillard est dévoilé ;
   - une brèche est refermée ;

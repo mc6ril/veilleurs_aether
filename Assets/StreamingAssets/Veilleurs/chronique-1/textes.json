@@ -9,6 +9,7 @@
   "victoryTitle": "Victoire",
   "victory": "La Première ne tombe pas. Elle s'assoit, lentement, le dos contre la porte, comme au bout d'une très longue garde. Sa poitrine s'ouvre d'elle-même. Dedans bat un éclat de lumière violette, pas plus grand qu'une main d'enfant.\n\n« Un morceau du second cœur, dit Edric. Je le lui avais donné pour qu'elle vive. C'est le seul que le Colosse n'ait pas. »\n\nLa porte s'entrouvre. Des marches descendent plus bas que vos lanternes. Tout au fond, quelque chose d'immense respire, et dort. Vous refermez sans un bruit. Pas ce soir. Pas avec un seul éclat.\n\nAu Port Englouti, une cloche s'est mise à sonner. Toute seule. En mer, une autre lui répond.\n\nÀ suivre…",
   "defeat": "Les deux cœurs battent à l'unisson, et la Rouille marche à leur pas. Elle entre par toutes les portes à la fois.\n\nOriane souffle la dernière lanterne elle-même. « Pas comme ça, murmure-t-elle. Recommencez. »",
+  "citadelLost": "La cour est pleine de poussière rousse, et il en entre encore. Il n'y a plus un bouclier debout.\n\nOriane referme la porte du Cœur de l'intérieur. « Recommencez, dit-elle derrière le bois. Moi, je tiens. »",
   "heroes": {
     "lame": {
       "name": "La Lame",
@@ -109,7 +110,7 @@
     "edric": {
       "name": "Edric",
       "description": "Il est assis au bord du bassin, les mains bandées. Il ne se lève pas.\n\n« Il y avait deux cœurs, et à eux deux, ils tenaient les terres en place. Oriane a gardé le premier. Moi, j'ai donné le second à une machine, pour qu'elle porte la Rouille à notre place. Quarante ans qu'elle la porte. Elle a senti le Cœur se rallumer, et elle est venue le retrouver. C'est tout. »\nIl baisse les yeux. « La carte dans le Rampant, c'était moi. Je n'ai pas eu le courage de vous le demander en face. »\n\n« Sa porte a une gardienne : la Première. Ma première sentinelle. Je l'avais postée là pour qu'il ne sorte pas. Maintenant, elle veille à ce que personne n'entre, et la Rouille des brèches la nourrit. »\n\nIl se lève enfin. Dans sa main, un sifflet de bois. « Elle venait, quand je sifflais. Emmenez-moi. »",
-      "lesson": "Un héros peut emmener Edric. Avec lui, refermer une brèche coûte 1 Cycle au lieu de 3. Aux Gouffres, il fera perdre 5 de force à la Première, qui en a 38. Mais il ne se bat pas : si une créature le trouve seul la nuit, il s'enfuit à la Citadelle."
+      "lesson": "Un héros peut emmener Edric. Avec lui, refermer une brèche coûte 1 Cycle au lieu de 3. Aux Gouffres, il fera perdre 5 de force à la Première, qui en a 36. Mais il ne se bat pas : si une créature le trouve seul la nuit, il s'enfuit à la Citadelle."
     },
     "breche-jardins": {
       "name": "Les Jardins se taisent",
@@ -204,12 +205,12 @@
     "lise": {
       "name": "La petite au bastion",
       "description": "Un fanal clignote au Bastion Perdu. Trois brefs, une pause, trois brefs. Ce n'est pas un code. C'est quelqu'un qui tremble.\n\n« Lise, souffle Oriane. La fille de l'allumeur. Elle était dehors, la nuit où tout s'est déchiré. »",
-      "lesson": "Quête facultative : emmenez Lise au Cœur-Citadelle. Le héros qui la ramène y gagnera 1 de force et 2 or. Si une créature la trouve seule la nuit, elle s'enfuira sans vous attendre."
+      "lesson": "Quête facultative : emmenez Lise au Cœur-Citadelle. Elle sait où dort un vieux bouclier : la Citadelle en gagnera un, et le héros qui la ramène recevra 2 or. Si une créature la trouve seule la nuit, elle s'enfuira sans vous attendre."
     },
     "lise-sauvee": {
       "name": "Ce que Lise a vu",
       "description": "Elle a sept ans et n'a pas lâché son fanal. Elle ne pleure pas. Elle raconte.\n\n« Le géant, il est passé juste au-dessus de moi. Il a vu ma lumière. Il a levé le pied très haut, et il l'a posé plus loin. » Elle réfléchit. « Il faisait attention. »\n\nOriane sort de la pièce.",
-      "lesson": "Le héros qui l'a ramenée gagne 1 de force et 2 or."
+      "lesson": "La Citadelle gagne un bouclier. Le héros qui a ramené Lise reçoit 2 or."
     },
     "premiere-se-nourrit": {
       "name": "Elle se redresse",
@@ -228,8 +229,8 @@
     },
     "premiere-intrusion": {
       "name": "La porte nord",
-      "description": "Elle est entrée. Elle n'a blessé personne : elle a traversé la cour, elle s'est couchée contre le Cœur, et elle est tombée en poussière rousse. La poussière, elle, s'est mise à ramper.",
-      "lesson": "Une créature qui atteint la Citadelle disparaît et fait avancer la Rouille d'un cran, sans rien vous rapporter. Les flèches rouges montrent leur route : interceptez-les."
+      "description": "Elle est entrée. Elle n'a blessé personne : elle a traversé la cour, elle s'est couchée contre le Cœur, et elle est tombée en poussière rousse. Le grand bouclier de la porte, lui, s'est fendu de haut en bas.",
+      "lesson": "Chaque créature qui atteint la Citadelle brise un bouclier, puis disparaît. S'il n'en reste plus, la suivante fait perdre la partie. Parfois, en laisser passer une fait gagner du temps : choisissez laquelle."
     },
     "edric-sohane": {
       "name": "La corde",

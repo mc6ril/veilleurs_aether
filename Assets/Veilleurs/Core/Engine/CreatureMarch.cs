@@ -6,14 +6,12 @@ namespace Veilleurs.Core
     {
         private readonly GameContext _context;
         private readonly MarchPlanner _planner;
-        private readonly RustClock _rust;
         private readonly Story _story;
 
-        public CreatureMarch(GameContext context, RustClock rust, Story story)
+        public CreatureMarch(GameContext context, Story story)
         {
             _context = context;
             _planner = new MarchPlanner(context.Definition);
-            _rust = rust;
             _story = story;
         }
 
@@ -34,12 +32,30 @@ namespace Veilleurs.Core
                 _context.State.Creatures.Remove(creature);
                 _context.Emit(new CreatureReachedCitadel(creature.Key));
                 _story.CitadelReached(creature.Key);
-                _rust.Advance();
+                BreakShield();
                 return;
             }
 
             creature.RegionId = target;
             _context.Emit(new CreatureMoved(creature.Key, from, target));
+        }
+
+        private void BreakShield()
+        {
+            if (_context.IsOver)
+            {
+                return;
+            }
+
+            if (_context.State.Shields == 0)
+            {
+                _context.State.Status = GameStatus.Lost;
+                _context.Emit(new GameLost());
+                return;
+            }
+
+            _context.State.Shields--;
+            _context.Emit(new ShieldBroken(_context.State.Shields));
         }
     }
 }

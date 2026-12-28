@@ -49,6 +49,10 @@ namespace Veilleurs.Adapters
                     return $"{_names.CreatureByKey(creature.CreatureKey)} avance : {_names.Region(creature.ToRegionId)}.";
                 case CreatureReachedCitadel reached:
                     return $"{_names.CreatureByKey(reached.CreatureKey)} atteint le Cœur-Citadelle.";
+                case ShieldBroken broken:
+                    return $"Un bouclier de la Citadelle se brise. Il en reste {broken.Shields}.";
+                case ShieldGained gained:
+                    return $"La Citadelle gagne un bouclier. Elle en a {gained.Shields}.";
                 case CreatureDefeated defeated:
                     return $"Victoire contre {FrenchText.Inside(_names.Creature(defeated.CreatureId))} !";
                 case CreatureWillpowerChanged creatureWillpower:

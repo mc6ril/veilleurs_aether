@@ -243,7 +243,12 @@ namespace Veilleurs.Adapters
 
         private string EndText()
         {
-            return _state.Status == GameStatus.Won ? _data.Texts.Victory : _data.Texts.Defeat;
+            if (_state.Status == GameStatus.Won)
+            {
+                return _data.Texts.Victory;
+            }
+
+            return _state.Rust >= _data.Definition.Chronicle.RustLimit ? _data.Texts.Defeat : _data.Texts.CitadelLost;
         }
 
         private HeroView ToView(HeroState hero)
