@@ -155,6 +155,7 @@ Intention de chaque créature, à respecter si les valeurs changent. Chances de 
   - un objet est ramassé dans une région (le recevoir du brouillard ou d'un héros ne compte pas) ;
   - un brouillard est dévoilé ;
   - une brèche est refermée ;
+  - un héros apporte un objet là où s'en trouve un autre (ou un compagnon) ;
   - plusieurs étapes de l'histoire sont accomplies.
 - **R10.3** Un événement ne se déclenche qu'une fois, sauf indication contraire.
 - **R10.4** Les effets d'un événement s'appliquent dans l'ordre où ils sont écrits.
@@ -196,6 +197,12 @@ Intention de chaque créature, à respecter si les valeurs changent. Chances de 
 - **R14.3** Une brèche refermée reste dans le tirage. Si elle est tirée, la nuit est calme.
 - **R14.4** Un héros referme une brèche de sa région en payant son coût en Cycles, supplémentaires compris. Elle se tait aussitôt et ne se rouvre pas.
 - **R14.5** Une créature dans la région empêche de refermer la brèche.
+
+## 15. Compagnons
+
+- **R15.1** Un compagnon a son pion sur la carte. Un héros de sa région peut l'emmener, le confier à un autre ou le laisser, comme un objet (§ 9). Il se déplace alors avec lui.
+- **R15.2** Un compagnon ne se bat pas. La Chronique dit ce qu'il apporte, par exemple des Cycles en moins pour refermer une brèche de sa région (minimum 1).
+- **R15.3** Quand les créatures se sont déplacées la nuit, un compagnon qui se trouve sans héros dans la région de l'une d'elles s'enfuit au Cœur-Citadelle.
 
 ## Difficulté des Chroniques
 

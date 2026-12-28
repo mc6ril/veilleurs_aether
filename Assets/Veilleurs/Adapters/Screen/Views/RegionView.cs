@@ -17,5 +17,6 @@ namespace Veilleurs.Adapters
         IReadOnlyList<SiteView> Sites,
         IReadOnlyList<TokenView> Heroes,
         IReadOnlyList<TokenView> Creatures,
-        IReadOnlyList<TokenView> Items);
+        IReadOnlyList<TokenView> Items,
+        IReadOnlyList<TokenView> Companions);
 }

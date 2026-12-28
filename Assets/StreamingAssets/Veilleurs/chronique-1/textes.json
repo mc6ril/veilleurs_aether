@@ -68,7 +68,7 @@
   "items": {
     "carnet": "Carnet d'Edric",
     "cloche": "Cloche du Phare",
-    "sifflet": "Sifflet d'Edric"
+    "edric": "Edric"
   },
   "offers": {
     "force": "1 de force"
@@ -84,7 +84,7 @@
     },
     "breches": {
       "name": "Celle qui garde la porte",
-      "description": "Refermez les trois brèches : chacune retire 5 de force à la Première. Achetez de la force au Port, portez le sifflet aux Gouffres, et frappez à quatre quand vous serez prêts.",
+      "description": "Refermez les trois brèches : chacune retire 5 de force à la Première. Edric peut vous accompagner et vous aider. Achetez de la force au Port, et frappez à quatre quand vous serez prêts.",
       "regions": [
         "jardins",
         "desert",
@@ -107,8 +107,8 @@
     },
     "edric": {
       "name": "Edric",
-      "description": "Il est assis au bord du bassin, les mains bandées. Il ne se lève pas.\n\n« Il y avait deux cœurs, et à eux deux, ils tenaient les terres en place. Oriane a gardé le premier. Moi, j'ai donné le second à une machine, pour qu'elle porte la Rouille à notre place. Quarante ans qu'elle la porte. Elle a senti le Cœur se rallumer, et elle est venue le retrouver. C'est tout. »\nIl baisse les yeux. « La carte dans le Rampant, c'était moi. Je n'ai pas eu le courage de vous le demander en face. »\n\n« Sa porte a une gardienne : la Première. Ma première sentinelle. Je l'avais postée là pour qu'il ne sorte pas. Maintenant, elle veille à ce que personne n'entre, et la Rouille des brèches la nourrit. » Il vous tend un sifflet de bois. « Elle venait, quand je sifflais. »",
-      "lesson": "La Première a 40 de force. Portez le sifflet jusqu'aux Gouffres : elle en perdra 5. Pour refermer une brèche, il faut un héros sur place, 3 Cycles, et aucune créature dans la région. Ici, le puits rend 3 de volonté à un héros, une fois par jour."
+      "description": "Il est assis au bord du bassin, les mains bandées. Il ne se lève pas.\n\n« Il y avait deux cœurs, et à eux deux, ils tenaient les terres en place. Oriane a gardé le premier. Moi, j'ai donné le second à une machine, pour qu'elle porte la Rouille à notre place. Quarante ans qu'elle la porte. Elle a senti le Cœur se rallumer, et elle est venue le retrouver. C'est tout. »\nIl baisse les yeux. « La carte dans le Rampant, c'était moi. Je n'ai pas eu le courage de vous le demander en face. »\n\n« Sa porte a une gardienne : la Première. Ma première sentinelle. Je l'avais postée là pour qu'il ne sorte pas. Maintenant, elle veille à ce que personne n'entre, et la Rouille des brèches la nourrit. »\n\nIl se lève enfin. Dans sa main, un sifflet de bois. « Elle venait, quand je sifflais. Emmenez-moi. »",
+      "lesson": "Un héros peut emmener Edric. Avec lui, refermer une brèche coûte 1 Cycle au lieu de 3. Aux Gouffres, il fera perdre 5 de force à la Première, qui en a 40. Mais il ne se bat pas : si une créature le trouve seul la nuit, il s'enfuit à la Citadelle."
     },
     "breche-jardins": {
       "name": "Les Jardins se taisent",
@@ -138,7 +138,7 @@
     "carnet": {
       "name": "Le carnet d'Edric",
       "description": "Des plans, des ratures, des pages arrachées. À la dernière, le schéma d'une sentinelle, le numéro 1, et une croix rouge juste sous le bras gauche. À côté : « Pardonne-moi. »",
-      "lesson": "Quête facultative : rapportez le carnet à Edric, au Sanctuaire des Eaux. Il saura vous dire où frapper."
+      "lesson": "Quête facultative : amenez le carnet à Edric, où qu'il soit. Il saura vous dire où frapper."
     },
     "carnet-rendu": {
       "name": "Le point faible",
@@ -185,10 +185,15 @@
       "description": "Oriane a fait monter les enfants au sommet de la tour. Elle est restée en bas, avec une lanterne et une chaise.",
       "lesson": "Il ne reste que trois crans. S'il faut affronter la Première, c'est maintenant."
     },
-    "sifflet-entendu": {
+    "edric-siffle": {
       "name": "Elle se souvient",
-      "description": "Deux notes, maladroites. La lance hésite.\n\nLa Première tourne la tête vers l'ouest, vers les Jardins, comme on cherche quelqu'un dans une foule. Personne ne vient. Mais ses épaules se sont relâchées.",
+      "description": "Edric s'avance le premier. Deux notes, maladroites. La lance hésite.\n\nLa Première tourne la tête vers lui, comme on cherche un visage dans une foule. « C'est moi, dit-il. Je suis en retard. » Elle ne baisse pas sa garde. Mais ses épaules se sont relâchées.",
       "lesson": "La Première perd 5 de force."
+    },
+    "edric-oriane": {
+      "name": "Quarante ans",
+      "description": "Edric s'arrête sur le seuil. Oriane est là, avec sa lanterne. Personne ne dit bonjour.\n\nIl regarde la chaise vide, près de la porte. « Tu l'as gardée. »\n« Quelqu'un devait bien », répond-elle.\n\nElle verse deux bols de soupe. Elle en verse un troisième, par habitude, et le repousse aussitôt.",
+      "lesson": "Le héros qui accompagne Edric gagne 4 de volonté."
     }
   }
 }

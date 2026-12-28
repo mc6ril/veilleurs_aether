@@ -31,7 +31,7 @@ namespace Veilleurs.Adapters
             if (_chronicle.Wells.Any(well => well.RegionId == regionId))
             {
                 bool isDried = state.DriedWells.Contains(regionId);
-                sites.Add(new SiteView(isDried ? "puits-vide" : "puits", "Puits", Offered(CommandIds.Drink), "Boire"));
+                sites.Add(new SiteView(isDried ? "puits-vide" : "puits", isDried ? "À sec" : $"+{WillpowerOf(regionId)}", Offered(CommandIds.Drink), $"Boire +{WillpowerOf(regionId)}"));
             }
 
             if (state.OpenBreaches.Contains(regionId))
@@ -41,6 +41,11 @@ namespace Veilleurs.Adapters
             }
 
             return sites;
+        }
+
+        private int WillpowerOf(string regionId)
+        {
+            return _chronicle.Wells.Single(well => well.RegionId == regionId).Willpower;
         }
 
         public IEnumerable<string> Details(GameState state, string regionId)
@@ -61,7 +66,7 @@ namespace Veilleurs.Adapters
             {
                 string creature = FrenchText.Inside(_names.Creature(breach.CreatureId));
                 yield return (state.RumblingBreach == regionId ? $"La brèche gronde : {creature} en sortira cette nuit. " : "Brèche ouverte, calme pour cette nuit. ")
-                    + $"Un héros la referme pour {FrenchText.Count(breach.ClosingCost, "Cycle")}, si aucune créature ne la garde.";
+                    + $"Un héros la referme pour {FrenchText.Count(BreachCost.Of(_chronicle, state, breach), "Cycle")}, si aucune créature ne la garde.";
             }
         }
     }

@@ -174,6 +174,9 @@ namespace Veilleurs.Play.Tests
             yield return Capture("chronique-puits", "region-jardins");
             yield return Click("boire");
             Assert.That(_root.Q("boire"), Is.Null);
+            yield return Click("ramasser:edric");
+            yield return Capture("chronique-escorte", "objet-edric");
+            Assert.That(_root.Q(className: "compagnon-edric").resolvedStyle.backgroundImage.texture, Is.Not.Null);
 
             yield return Go("forgeron", "jardins");
             yield return Capture("chronique-breche");

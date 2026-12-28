@@ -11,6 +11,7 @@ namespace Veilleurs.Core
         private readonly CreatureRoster _creatures;
         private readonly ItemHandling _items;
         private readonly Movement _movement;
+        private readonly Story _story;
         private readonly Purse _purse;
         private readonly Trading _trading;
         private readonly WellDrinking _wells;
@@ -28,18 +29,18 @@ namespace Veilleurs.Core
             _condition = new HeroCondition(_context);
             _creatures = new CreatureRoster(_context);
             _purse = new Purse(_context);
-            Story story = new Story(_context, _condition, _creatures, _purse);
-            RustClock rust = new RustClock(_context, story);
-            _items = new ItemHandling(_context, story);
+            _story = new Story(_context, _condition, _creatures, _purse);
+            RustClock rust = new RustClock(_context, _story);
+            _items = new ItemHandling(_context, _story);
             _victory = new Victory(_context);
-            _movement = new Movement(_context, graph, _condition, story, new FogReveal(_context, story), _victory);
+            _movement = new Movement(_context, graph, _condition, _story, new FogReveal(_context, _story), _victory);
             _undo = new MoveUndo(_context);
-            _trading = new Trading(_context, _purse, story);
+            _trading = new Trading(_context, _purse, _story);
             _wells = new WellDrinking(_context, _condition);
-            _breaches = new Breaches(_context, _condition, _creatures, story);
-            _night = new Night(_context, _condition, new CreatureMarch(_context, rust, story), rust, _wells, _breaches);
+            _breaches = new Breaches(_context, _condition, _creatures, _story);
+            _night = new Night(_context, _condition, new CreatureMarch(_context, rust, _story), rust, _wells, _breaches, new Companions(_context));
             _rewards = new RewardSharing(_context, _condition, _purse);
-            _fighting = new Fighting(_context, graph, _condition, new FightDamage(_context, _condition), _rewards, story, rust);
+            _fighting = new Fighting(_context, graph, _condition, new FightDamage(_context, _condition), _rewards, _story, rust);
         }
 
         public static Game Create(GameDefinition definition, IReadOnlyList<string> playerIds, IDice dice)
@@ -206,6 +207,7 @@ namespace Veilleurs.Core
 
         private void Settle()
         {
+            _story.ItemsMet();
             _victory.Check();
             if (_context.IsOver || _context.State.Fight != null || _context.State.Reward != null)
             {
