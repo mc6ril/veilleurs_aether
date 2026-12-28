@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Text.RegularExpressions;
 using NUnit.Framework;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -182,6 +183,42 @@ namespace Veilleurs.Play.Tests
             Assert.That(_root.Q(className: "terrain-chronique-1"), Is.Not.Null);
             Assert.That(File.Exists(Path.Combine(_folder, "partie-chronique-1.json")), Is.True);
             Assert.That(File.Exists(Path.Combine(_folder, "partie-poc.json")), Is.False);
+        }
+
+        [UnityTest]
+        public IEnumerator A_reward_is_shared_and_gold_changes_hands_by_clicking()
+        {
+            yield return Click("nouvelle-partie-chronique-1");
+            yield return Click("fermer-recit");
+            yield return Go("lame", "quais");
+            yield return Click("quitter");
+            ChangeSave("(\"rampant-quais\".*?)\"roseliere\"", "$1\"citadelle\"");
+            ChangeSave("(\"Force\":\\s*)2", "${1}30");
+            yield return Click("reprendre-chronique-1");
+            yield return Click("heros-forgeron");
+            yield return Click("attaquer:rampant-quais");
+            yield return Click("participer:archere");
+            yield return Click("refuser:tisseur");
+            yield return Capture("partage");
+            yield return Click("piece:forgeron");
+            yield return Click("tout-en-or");
+            yield return Capture("partage-fini");
+            yield return Click("valider-partage");
+            yield return Click("fermer-combat");
+
+            yield return Click("or-forgeron");
+            yield return Capture("or");
+            yield return Click("donner-or:archere:2");
+            Assert.That(_root.Q<Button>("or-archere").text, Is.EqualTo("4 or"));
+        }
+
+        private void ChangeSave(string pattern, string replacement)
+        {
+            string path = Path.Combine(_folder, "partie-chronique-1.json");
+            string save = File.ReadAllText(path);
+            string changed = new Regex(pattern, RegexOptions.IgnoreCase | RegexOptions.Singleline).Replace(save, replacement);
+            Assert.That(changed, Is.Not.EqualTo(save));
+            File.WriteAllText(path, changed);
         }
 
         private IEnumerator Go(string heroId, string regionId)

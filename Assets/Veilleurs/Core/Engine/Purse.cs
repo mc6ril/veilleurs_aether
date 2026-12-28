@@ -9,20 +9,30 @@ namespace Veilleurs.Core
             _context = context;
         }
 
-        public bool CanPay(int price)
+        public Refusal Give(HeroState hero, int amount, string receiverId)
         {
-            return _context.State.Gold >= price;
-        }
-
-        public void Change(int delta)
-        {
-            if (delta == 0)
+            if (amount < 1 || hero.Gold < amount)
             {
-                return;
+                return Refusal.NotEnoughGold;
             }
 
-            _context.State.Gold += delta;
-            _context.Emit(new GoldChanged(delta, _context.State.Gold));
+            HeroState receiver = _context.State.Heroes.Find(candidate => candidate.Id == receiverId);
+            Refusal refusal = Meeting.Check(hero, receiver);
+            if (refusal != Refusal.None)
+            {
+                return refusal;
+            }
+
+            hero.Gold -= amount;
+            receiver.Gold += amount;
+            _context.Emit(new GoldGiven(hero.Id, receiver.Id, amount));
+            return Refusal.None;
+        }
+
+        public void Change(HeroState hero, int delta)
+        {
+            hero.Gold += delta;
+            _context.Emit(new GoldChanged(hero.Id, delta, hero.Gold));
         }
     }
 }

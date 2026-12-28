@@ -1,4 +1,4 @@
 namespace Veilleurs.Core
 {
-    public sealed record GoldFound(int Amount) : Effect;
+    public sealed record GoldFound(int Amount) : HeroEffect;
 }

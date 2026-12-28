@@ -11,7 +11,7 @@ namespace Veilleurs.Adapters
             _usesGold = usesGold;
         }
 
-        public string For(GameState state)
+        public string For(GameState state, int given)
         {
             if (state.Status != GameStatus.InProgress)
             {
@@ -20,9 +20,11 @@ namespace Veilleurs.Adapters
 
             if (state.Reward != null)
             {
-                return _usesGold
-                    ? $"Partagez la récompense, {state.Reward.Amount} points : en volonté pour les vainqueurs, ou en or pour la bourse commune."
-                    : $"Partagez {state.Reward.Amount} de volonté entre les vainqueurs.";
+                int left = state.Reward.Amount - given;
+                string choice = _usesGold ? "Chaque point devient 1 de volonté ou 1 or pour un vainqueur." : "Chaque point rend 1 de volonté à un vainqueur.";
+                return left == 0
+                    ? "Tout est partagé. Validez pour encaisser."
+                    : $"Récompense : il reste {FrenchText.Count(left, "point")} à donner. {choice}";
             }
 
             switch (state.Fight?.Phase)

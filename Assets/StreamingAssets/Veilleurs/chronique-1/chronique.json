@@ -1,6 +1,6 @@
 {
   "id": "chronique-1",
-  "version": 3,
+  "version": 4,
   "citadelId": "citadelle",
   "startRegionId": "citadelle",
   "rustStart": 0,
@@ -158,16 +158,6 @@
             {
               "type": "HeroGainsForce",
               "amount": 1
-            }
-          ]
-        },
-        {
-          "id": "elixir",
-          "price": 2,
-          "effects": [
-            {
-              "type": "HeroGainsWillpower",
-              "amount": 3
             }
           ]
         }

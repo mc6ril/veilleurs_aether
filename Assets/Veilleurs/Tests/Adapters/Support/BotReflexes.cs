@@ -67,7 +67,7 @@ namespace Veilleurs.Adapters.Tests
             }
 
             string sharer = state.Reward.HeroIds[0];
-            return new ShareReward(PlayerOf(state, sharer), sharer, shares);
+            return new ShareReward(PlayerOf(state, sharer), sharer, shares, new Dictionary<string, int>());
         }
 
         private static GameAction Flip(FightState fight, string player, string heroId)

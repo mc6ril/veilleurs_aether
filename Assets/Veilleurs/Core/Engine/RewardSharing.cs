@@ -28,7 +28,7 @@ namespace Veilleurs.Core
             _context.Emit(new RewardOffered(amount, heroIds.ToList()));
         }
 
-        public Refusal Share(string heroId, IReadOnlyDictionary<string, int> shares, int gold)
+        public Refusal Share(string heroId, IReadOnlyDictionary<string, int> willpower, IReadOnlyDictionary<string, int> gold)
         {
             RewardState reward = _context.State.Reward;
             if (reward == null || !reward.HeroIds.Contains(heroId))
@@ -36,22 +36,27 @@ namespace Veilleurs.Core
                 return Refusal.NotAwaited;
             }
 
-            if (shares.Values.Any(share => share < 0)
-                || gold < 0
-                || (gold > 0 && !_context.Chronicle.UsesGold)
-                || shares.Values.Sum() + gold != reward.Amount
-                || !shares.Keys.All(reward.HeroIds.Contains))
+            List<KeyValuePair<string, int>> parts = willpower.Concat(gold).ToList();
+            if (parts.Any(part => part.Value < 0 || !reward.HeroIds.Contains(part.Key))
+                || parts.Sum(part => part.Value) != reward.Amount
+                || (gold.Values.Sum() > 0 && !_context.Chronicle.UsesGold))
             {
                 return Refusal.InvalidShare;
             }
 
             _context.State.Reward = null;
-            foreach (string winner in reward.HeroIds.Where(id => shares.ContainsKey(id) && shares[id] > 0))
+            foreach (string winner in reward.HeroIds)
             {
-                Give(winner, shares[winner]);
-            }
+                if (willpower.TryGetValue(winner, out int points) && points > 0)
+                {
+                    Give(winner, points);
+                }
 
-            _purse.Change(gold);
+                if (gold.TryGetValue(winner, out int coins) && coins > 0)
+                {
+                    _purse.Change(_context.Hero(winner), coins);
+                }
+            }
 
             return Refusal.None;
         }

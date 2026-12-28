@@ -65,9 +65,13 @@
 .petit-de { width: 15px; height: 15px; margin-left: 5px; border-radius: 4px; border-width: 1px; border-color: rgba(255, 255, 255, 0.55); }
 .sac { flex-direction: row; flex-wrap: wrap; }
 .objet-porte { margin: 4px 4px 0 0; padding: 2px 8px; border-width: 1px; border-color: rgba(214, 178, 106, 0.7); border-radius: 10px; font-size: 12px; background-color: rgb(52, 44, 26); color: rgb(244, 220, 160); }
+.or-porte { margin: 0 0 0 auto; background-color: rgb(92, 70, 26); -unity-font-style: bold; }
+.don { margin-top: 4px; }
+.don .bouton { min-height: 26px; margin: 0 0 0 4px; padding: 2px 8px; font-size: 12px; }
+.receveur { flex-grow: 1; flex-shrink: 1; margin: 0; font-size: 12px; white-space: normal; }
 .objet-porte:hover, .objet-ouvert { background-color: rgb(96, 78, 40); }
 .capacite { margin-top: 6px; white-space: normal; font-size: 13px; color: rgb(176, 186, 200); }
-.actions-objet .bouton { min-height: 30px; margin: 6px 0 0 0; }
+.actions-objet > .bouton { min-height: 30px; margin: 6px 0 0 0; }
 .actions-heros { margin-top: auto; }
 
 .plateau { flex-grow: 1; flex-shrink: 1; background-color: rgb(5, 7, 10); overflow: hidden; }
@@ -133,7 +137,6 @@
 .site-breche-gronde { border-color: rgb(255, 132, 100); background-color: rgba(140, 40, 52, 0.95); }
 .site-actif { border-width: 2px; font-size: 13px; }
 .site-actif:hover { background-color: rgb(233, 197, 122); color: rgb(20, 17, 10); }
-.bourse { position: absolute; right: 14px; top: 14px; margin: 0; padding: 7px 14px; border-width: 1px; border-color: rgba(240, 210, 145, 0.8); border-radius: 14px; font-size: 15px; -unity-font-style: bold; background-color: rgba(52, 40, 16, 0.94); color: rgb(244, 220, 160); }
 .panneau-objectif { position: absolute; left: 14px; top: 14px; width: 250px; padding: 12px 14px; border-width: 1px; border-color: rgba(214, 178, 106, 0.6); border-radius: 10px; background-color: rgba(14, 18, 25, 0.92); font-size: 14px; }
 .journal { position: absolute; right: 0; top: 0; bottom: 0; width: 330px; padding: 14px; background-color: rgba(12, 16, 22, 0.97); border-left-width: 1px; border-left-color: rgba(214, 178, 106, 0.45); }
 .ligne-journal { white-space: normal; font-size: 13px; margin-bottom: 3px; color: rgb(200, 206, 215); }
@@ -166,6 +169,8 @@
 .combattant .bouton, .pied-combat .bouton { min-height: 34px; margin: 0 8px 0 0; padding: 4px 18px; }
 .combattant .bouton { background-color: rgba(30, 37, 48, 0.95); border-color: rgba(214, 178, 106, 0.6); color: rgb(228, 230, 234); }
 .combattant .bouton:hover { background-color: rgb(48, 58, 74); }
+.combattant .part-volonte { border-color: rgb(82, 184, 116); color: rgb(160, 230, 180); }
+.combattant .part-or { border-color: rgb(240, 205, 120); color: rgb(250, 222, 150); }
 .perte { font-size: 20px; -unity-font-style: bold; margin-left: 10px; color: rgb(255, 112, 96); }
 .total { font-size: 20px; -unity-font-style: bold; margin-left: 6px; }
 

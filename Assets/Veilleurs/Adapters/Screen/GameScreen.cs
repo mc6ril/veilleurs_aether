@@ -101,11 +101,7 @@ namespace Veilleurs.Adapters
                 _fight.Close();
             }
 
-            if (_state.Reward != null)
-            {
-                _draft.ProposeEqualShare(_state.Reward);
-            }
-
+            _draft.Reset();
             SelectFreeHero();
             Refresh();
         }
@@ -160,14 +156,13 @@ namespace Veilleurs.Adapters
                 _state.Rust,
                 _data.Definition.Chronicle.RustLimit,
                 _data.Definition.Chronicle.UsesGold,
-                _state.Gold,
                 HeroCycles.PerDay,
                 HeroCycles.OvertimePerDay,
                 HeroCycles.OvertimeWillpowerCost,
                 HeroDiceCount.FullDiceWillpower,
                 _names.Objective(_state.ObjectiveId),
                 _notice,
-                _prompt.For(_state),
+                _prompt.For(_state, _draft.Given),
                 End(),
                 _state.Status == GameStatus.Won ? _data.Texts.VictoryTitle : "Défaite",
                 EndText(),
@@ -259,6 +254,7 @@ namespace Veilleurs.Adapters
                 _names.Region(hero.RegionId),
                 hero.Willpower,
                 hero.Force,
+                hero.Gold,
                 HeroDiceCount.Of(_data.Definition.Heroes.Single(definition => definition.Id == hero.Id), hero.Willpower),
                 hero.Cycles,
                 hero.OvertimeUsed,

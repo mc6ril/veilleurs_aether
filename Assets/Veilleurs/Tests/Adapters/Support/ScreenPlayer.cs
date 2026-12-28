@@ -27,20 +27,8 @@ namespace Veilleurs.Adapters.Tests
         {
             if (action is ShareReward share)
             {
-                Press(CommandIds.ResetShare);
-                foreach (KeyValuePair<string, int> part in share.Shares)
-                {
-                    for (int point = 0; point < part.Value; point++)
-                    {
-                        Press(CommandIds.GivePoint(part.Key));
-                    }
-                }
-
-                for (int point = 0; point < share.Gold; point++)
-                {
-                    Press(CommandIds.GiveGold);
-                }
-
+                Press(share.Willpower, CommandIds.GivePoint);
+                Press(share.Gold, CommandIds.GiveCoin);
                 Press(CommandIds.ConfirmShare);
                 return;
             }
@@ -70,6 +58,14 @@ namespace Veilleurs.Adapters.Tests
             _screen.Press(commandId);
         }
 
+        private void Press(IReadOnlyDictionary<string, int> parts, Func<string, string> idOf)
+        {
+            foreach (string id in parts.SelectMany(part => Enumerable.Repeat(idOf(part.Key), part.Value)))
+            {
+                Press(id);
+            }
+        }
+
         private static bool IsReading(CommandView command)
         {
             return command.Id == CommandIds.CloseStory || command.Id == CommandIds.CloseFight;
@@ -95,6 +91,8 @@ namespace Veilleurs.Adapters.Tests
                     return CommandIds.Leave(leave.HeroId);
                 case FlipDie flip:
                     return CommandIds.Flip(flip.TargetHeroId, flip.DieIndex);
+                case GiveGold gold:
+                    return CommandIds.GiveGold(gold.ReceiverHeroId, gold.Amount);
                 case BuyOffer buy:
                     return CommandIds.Buy(buy.OfferId);
                 case DrinkWell _:

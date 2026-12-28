@@ -113,7 +113,7 @@ namespace Veilleurs.Adapters
             CreatureDefinition definition = _data.Definition.Creatures.Single(candidate => candidate.Id == creature.DefinitionId);
             string movement = creature.Immobile ? "Reste sur place." : "Avance chaque nuit vers le Cœur-Citadelle.";
             return $"{_names.Creature(definition.Id)} : volonté {creature.Willpower} sur {definition.Willpower}, force {CreatureForce.Of(definition, creature)}, "
-                + $"{definition.Dice} dés à {definition.Sides} faces. {movement} Victoire : +{definition.Reward} de volonté.";
+                + $"{definition.Dice} dés à {definition.Sides} faces. {movement} Victoire : {definition.Reward} points de récompense.";
         }
     }
 }

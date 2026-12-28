@@ -31,8 +31,6 @@ namespace Veilleurs.Core
 
         public List<string> Fogs { get; set; } = new List<string>();
 
-        public int Gold { get; set; }
-
         public List<string> DriedWells { get; set; } = new List<string>();
 
         public List<string> OpenBreaches { get; set; } = new List<string>();

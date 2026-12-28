@@ -74,7 +74,8 @@ namespace Veilleurs.UI
                 CommandIds.Decline(fighter.HeroId),
                 CommandIds.Continue(fighter.HeroId),
                 CommandIds.Leave(fighter.HeroId),
-                CommandIds.GivePoint(fighter.HeroId)
+                CommandIds.GivePoint(fighter.HeroId),
+                CommandIds.GiveCoin(fighter.HeroId)
             };
             foreach (string id in ids)
             {
@@ -82,6 +83,8 @@ namespace Veilleurs.UI
                 {
                     Button answer = CreateCommand(command);
                     answer.tooltip = ExplanationOf(id, fighter.HeroId);
+                    answer.EnableInClassList("part-volonte", id == CommandIds.GivePoint(fighter.HeroId));
+                    answer.EnableInClassList("part-or", id == CommandIds.GiveCoin(fighter.HeroId));
                     answers.Add(answer);
                 }
             }
@@ -196,7 +199,7 @@ namespace Veilleurs.UI
         private Button CreateCommand(CommandView command)
         {
             Button button = Build.Button(command.Id, command.Label, () => _screen.Press(command.Id), command.IsEnabled);
-            button.EnableInClassList("bouton-discret", command.Id == CommandIds.ResetShare || command.Id == CommandIds.GiveGold);
+            button.EnableInClassList("bouton-discret", command.Id == CommandIds.ResetShare || command.Id == CommandIds.SpreadWillpower || command.Id == CommandIds.SpreadGold);
             return button;
         }
 
@@ -215,6 +218,11 @@ namespace Veilleurs.UI
             if (commandId == CommandIds.Continue(heroId))
             {
                 return "Un round de plus, contre 1 Cycle. S'il n'en a plus, il lui en coûte 2 de volonté.";
+            }
+
+            if (commandId == CommandIds.GiveCoin(heroId))
+            {
+                return "Donne 1 or à ce héros. L'or se dépense chez le marchand.";
             }
 
             return commandId == CommandIds.Leave(heroId)

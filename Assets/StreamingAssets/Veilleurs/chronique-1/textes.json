@@ -71,8 +71,7 @@
     "sifflet": "Sifflet d'Edric"
   },
   "offers": {
-    "force": "1 de force",
-    "elixir": "3 de volonté"
+    "force": "1 de force"
   },
   "objectives": {
     "edric": {
@@ -104,7 +103,7 @@
     "port": {
       "name": "La Passeuse",
       "description": "Le port a sombré il y a longtemps, mais une barque y tient boutique. À la proue, une femme en manteau huilé fait sauter une pièce.\n\n« Sohane. Je vends ce que la marée me rend. Votre jardinier est passé. Il m'a pris une lampe et de la corde. Beaucoup de corde. »",
-      "lesson": "L'or va dans une bourse commune. Après une victoire, chaque point de récompense se prend en volonté ou en or. Ici, le héros présent achète de la force ou de la volonté."
+      "lesson": "Après une victoire, chaque point de récompense se prend en volonté ou en or. L'or appartient au héros qui le reçoit : lui seul peut le dépenser ici, contre de la force. Deux héros dans la même région peuvent s'en donner."
     },
     "edric": {
       "name": "Edric",
@@ -154,7 +153,7 @@
     "cloche-rendue": {
       "name": "Le prix d'un nom",
       "description": "Sohane passe le pouce sur les lettres gravées. Elle ne marchande pas. Elle vide sa caisse sur le comptoir, se détourne, et la cloche sonne une seule fois.",
-      "lesson": "La bourse gagne 5 or."
+      "lesson": "Le héros qui a rapporté la cloche gagne 5 or."
     },
     "embuscade-tunnel": {
       "name": "Le Tunnel Aveugle",

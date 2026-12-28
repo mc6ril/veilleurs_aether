@@ -29,7 +29,7 @@ La nuit tombe quand la journée des quatre héros est terminée.
 | Rond doré | Un objet |
 | ? | Un brouillard : il se dissipe quand un héros s'y arrête |
 | Région brune | Une route abîmée : 2 Cycles pour entrer |
-| Marchand | Un héros sur place peut acheter, avec la bourse commune |
+| Marchand | Un héros sur place peut acheter, avec son propre or |
 | Puits | Un héros par jour peut y boire. Gris : à sec jusqu'à l'aube |
 | Brèche | Violette : calme ce soir. Rouge : une créature en sort cette nuit |
 

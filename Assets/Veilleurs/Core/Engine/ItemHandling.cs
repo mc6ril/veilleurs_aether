@@ -46,14 +46,10 @@ namespace Veilleurs.Core
                 return Refusal.ItemNotCarried;
             }
 
-            if (receiver == null || receiver == hero || receiver.RegionId != hero.RegionId)
+            Refusal refusal = Meeting.Check(hero, receiver);
+            if (refusal != Refusal.None)
             {
-                return Refusal.HeroNotHere;
-            }
-
-            if (receiver.DayEnded)
-            {
-                return Refusal.DayEnded;
+                return refusal;
             }
 
             hero.Items.Remove(itemId);

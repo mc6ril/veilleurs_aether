@@ -89,7 +89,7 @@ namespace Veilleurs.Core
                     _context.Emit(new ObjectiveChanged(objective.ObjectiveId));
                     break;
                 case GoldFound gold:
-                    _purse.Change(gold.Amount);
+                    _purse.Change(hero, gold.Amount);
                     break;
                 case HeroGainsWillpower willpower:
                     _condition.ChangeWillpower(hero, willpower.Amount);

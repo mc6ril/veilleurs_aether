@@ -44,18 +44,20 @@ namespace Veilleurs.Adapters
         private IEnumerable<Command> ForReward(GameState state)
         {
             RewardState reward = state.Reward;
+            bool isOpen = _draft.Given < reward.Amount;
             foreach (string heroId in reward.HeroIds)
             {
-                yield return new Command(
-                    CommandIds.GivePoint(heroId),
-                    $"+1 à {_names.Hero(heroId)} ({_draft.ShareOf(heroId)})",
-                    () => Change(() => _draft.GivePoint(heroId)),
-                    _draft.Given < reward.Amount);
+                yield return new Command(CommandIds.GivePoint(heroId), $"+1 volonté ({_draft.WillpowerOf(heroId)})", () => Change(() => _draft.GiveWillpower(heroId)), isOpen);
+                if (_chronicle.UsesGold)
+                {
+                    yield return new Command(CommandIds.GiveCoin(heroId), $"+1 or ({_draft.GoldOf(heroId)})", () => Change(() => _draft.GiveGold(heroId)), isOpen);
+                }
             }
 
+            yield return new Command(CommandIds.SpreadWillpower, _chronicle.UsesGold ? "Le reste en volonté" : "Partager également", () => Change(() => _draft.SpreadWillpower(reward)), isOpen);
             if (_chronicle.UsesGold)
             {
-                yield return new Command(CommandIds.GiveGold, $"+1 or ({_draft.Gold})", () => Change(_draft.GiveGold), _draft.Given < reward.Amount);
+                yield return new Command(CommandIds.SpreadGold, "Le reste en or", () => Change(() => _draft.SpreadGold(reward)), isOpen);
             }
 
             yield return new Command(CommandIds.ResetShare, "Refaire le partage", () => Change(_draft.Reset), _draft.Given > 0);
@@ -153,6 +155,14 @@ namespace Veilleurs.Adapters
                 }
 
                 Add(CommandIds.Drop(itemId), "Déposer", new DropItem(player, hero.Id, itemId));
+            }
+
+            foreach (int amount in new[] { 1, hero.Gold }.Where(amount => amount > 0).Distinct())
+            {
+                foreach (HeroState other in state.Heroes)
+                {
+                    Add(CommandIds.GiveGold(other.Id, amount), $"Donner {amount} or {FrenchText.To(_names.Hero(other.Id))}", new GiveGold(player, hero.Id, amount, other.Id));
+                }
             }
 
             if (state.UndoableMoves.Count > 0)

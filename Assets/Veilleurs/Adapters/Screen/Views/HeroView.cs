@@ -10,6 +10,7 @@ namespace Veilleurs.Adapters
         string RegionName,
         int Willpower,
         int Force,
+        int Gold,
         int Dice,
         int Cycles,
         int OvertimeUsed,
