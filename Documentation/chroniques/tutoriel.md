@@ -1,6 +1,6 @@
 # Tutoriel : La Première Lueur
 
-Version 0.5, 27 décembre 2026. Les règles citées sont dans `../regles.md`.
+Version 0.6, 29 décembre 2026. Les règles citées sont dans `../regles.md`.
 
 **But :** apprendre les règles de base, une à la fois, au moment où elles servent. Tout ce qui est appris ici resservira dans le scénario 1.
 
@@ -35,7 +35,7 @@ Quête facultative, « La forge ensablée » : le marteau du Désert des Échos,
 
 Les quêtes s'enchaînent dans l'ordre même si le joueur explore en avance : une étape déjà faite est reconnue dès que la précédente s'achève.
 
-La Rouille laisse 14 jours au lieu de 12, moins un par créature vaincue, pour laisser le temps d'explorer.
+La Rouille laisse 12 jours, moins un par créature vaincue. C'est la piste la plus courte qui garde 100 % de victoires en jouant normalement ; à 11 jours, explorer serait puni.
 
 ## Brouillard
 
@@ -67,18 +67,18 @@ Contenus fixes, pour que chaque leçon arrive au bon moment. Les sept premiers s
 | Prudent, à trois | 0 % | 100.0 % | 5.0 (5-5) | 7.0 | 2.5 |
 | Acharné, à deux | 0 % | 100.0 % | 6.0 (6-6) | 8.0 | 4.0 |
 | Curieux, à deux | 0 % | 100.0 % | 5.9 (5-7) | 8.9 | 2.6 |
-| Prudent, à deux | 10 % | 100.0 % | 6.3 (5-11) | 8.3 | 2.8 |
-| Prudent, à trois | 10 % | 100.0 % | 5.8 (5-11) | 7.8 | 2.3 |
-| Acharné, à deux | 10 % | 100.0 % | 6.3 (5-11) | 8.3 | 3.5 |
-| Curieux, à deux | 10 % | 100.0 % | 7.0 (5-11) | 10.0 | 2.5 |
-| Prudent, à deux | 20 % | 99.8 % | 6.9 (5-12) | 8.9 | 2.4 |
-| Prudent, à trois | 20 % | 99.9 % | 6.8 (5-13) | 8.8 | 1.7 |
-| Acharné, à deux | 20 % | 99.9 % | 6.9 (5-12) | 8.9 | 3.0 |
-| Curieux, à deux | 20 % | 99.0 % | 7.8 (5-11) | 10.8 | 2.2 |
-| Prudent, à deux | 30 % | 98.0 % | 7.9 (5-13) | 9.9 | 2.0 |
-| Prudent, à trois | 30 % | 97.4 % | 8.1 (5-13) | 10.1 | 1.0 |
-| Acharné, à deux | 30 % | 98.6 % | 7.8 (5-13) | 9.8 | 2.4 |
-| Curieux, à deux | 30 % | 91.9 % | 8.7 (5-12) | 11.7 | 1.7 |
+| Prudent, à deux | 10 % | 100.0 % | 6.3 (5-10) | 8.3 | 2.8 |
+| Prudent, à trois | 10 % | 100.0 % | 5.8 (5-10) | 7.8 | 2.3 |
+| Acharné, à deux | 10 % | 100.0 % | 6.3 (5-10) | 8.3 | 3.5 |
+| Curieux, à deux | 10 % | 99.1 % | 7.0 (5-9) | 10.0 | 2.5 |
+| Prudent, à deux | 20 % | 98.8 % | 6.9 (5-11) | 8.9 | 2.4 |
+| Prudent, à trois | 20 % | 98.7 % | 6.8 (5-11) | 8.8 | 1.7 |
+| Acharné, à deux | 20 % | 99.0 % | 6.9 (5-10) | 8.9 | 2.9 |
+| Curieux, à deux | 20 % | 91.7 % | 7.7 (5-10) | 10.7 | 2.0 |
+| Prudent, à deux | 30 % | 91.8 % | 7.8 (5-11) | 9.9 | 1.9 |
+| Prudent, à trois | 30 % | 88.6 % | 8.0 (5-11) | 10.0 | 1.0 |
+| Acharné, à deux | 30 % | 93.2 % | 7.7 (5-11) | 9.7 | 2.3 |
+| Curieux, à deux | 30 % | 70.9 % | 8.3 (5-11) | 11.5 | 1.3 |
 
 « Curieux » : s'arrête à chaque brouillard voisin de son chemin.
 

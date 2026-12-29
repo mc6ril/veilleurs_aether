@@ -91,6 +91,14 @@ namespace Veilleurs.Adapters.Tests
             Assert.That(game.Snapshot().Status, Is.EqualTo(GameStatus.Won));
         }
 
+        [Test]
+        public void R8_1_The_last_warning_of_the_tutorial_comes_three_steps_before_the_end()
+        {
+            EventDefinition warning = _definition.Chronicle.Events.Single(item => item.Id == "rouille-menace");
+
+            Assert.That(((RustReachedTrigger)warning.Trigger).Rust, Is.EqualTo(_definition.Chronicle.RustLimit - 3));
+        }
+
         private TutorialBot CreateBot(BotStyle style = null)
         {
             return new TutorialBot(_definition, style ?? new BotStyle("prudent", 0, 3, false, 2), 1);
