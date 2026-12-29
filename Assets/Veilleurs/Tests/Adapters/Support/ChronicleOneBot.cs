@@ -48,7 +48,7 @@ namespace Veilleurs.Adapters.Tests
                 return Share(state);
             }
 
-            return state.Fight != null ? _reflexes.AnswerFight(state) : Act(state);
+            return state.Fight != null ? _reflexes.AnswerFight(state) : Act(BotReflexes.Seen(state));
         }
 
         private GameAction Share(GameState state)

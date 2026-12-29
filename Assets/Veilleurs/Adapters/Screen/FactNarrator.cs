@@ -43,10 +43,12 @@ namespace Veilleurs.Adapters
                     return $"La nuit tombe sur le jour {night.Day}.";
                 case DayStarted day:
                     return $"L'aube se lève : jour {day.Day}.";
+                case CreatureAppeared hidden when _names.IsHidden(hidden.RegionId):
+                    return $"{_names.Creature(hidden.CreatureId)} apparaît quelque part dans la brume.";
                 case CreatureAppeared appeared:
                     return $"{_names.Creature(appeared.CreatureId)} apparaît : {_names.Region(appeared.RegionId)}.";
                 case CreatureMoved creature:
-                    return $"{_names.CreatureByKey(creature.CreatureKey)} avance : {_names.Region(creature.ToRegionId)}.";
+                    return March(creature);
                 case CreatureReachedCitadel reached:
                     return $"{_names.CreatureByKey(reached.CreatureKey)} atteint le Cœur-Citadelle.";
                 case ShieldBroken broken:
@@ -107,6 +109,17 @@ namespace Veilleurs.Adapters
                 default:
                     return null;
             }
+        }
+
+        private string March(CreatureMoved moved)
+        {
+            string name = _names.CreatureByKey(moved.CreatureKey);
+            if (_names.IsHidden(moved.ToRegionId))
+            {
+                return _names.IsHidden(moved.FromRegionId) ? null : $"{name} disparaît dans la brume.";
+            }
+
+            return $"{name} {(_names.IsHidden(moved.FromRegionId) ? "sort de la brume" : "avance")} : {_names.Region(moved.ToRegionId)}.";
         }
 
         private static string Signed(int value)

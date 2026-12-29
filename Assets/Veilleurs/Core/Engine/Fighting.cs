@@ -43,7 +43,7 @@ namespace Veilleurs.Core
         public Refusal Start(HeroState hero, string creatureKey)
         {
             CreatureState creature = _context.FindCreature(creatureKey);
-            if (creature == null)
+            if (creature == null || !CreatureSight.IsSeen(_context.State, creature))
             {
                 return Refusal.UnknownCreature;
             }

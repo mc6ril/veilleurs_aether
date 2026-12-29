@@ -110,9 +110,12 @@ namespace Veilleurs.Play.Tests
             yield return Click("region-jardins");
             yield return Capture("recit");
             yield return Click("fermer-recit");
+            Assert.That(_root.Q(className: "creature-rampant"), Is.Null);
             yield return Capture("region", "region-foret");
-            Assert.That(_root.Q(className: "creature-rampant").resolvedStyle.backgroundImage.texture, Is.Not.Null);
             yield return Click("region-foret");
+            yield return Capture("debusque");
+            yield return Click("fermer-recit");
+            Assert.That(_root.Q(className: "creature-rampant").resolvedStyle.backgroundImage.texture, Is.Not.Null);
             yield return Capture("attaque");
             yield return Click("attaquer:rampant-foret");
             yield return Capture("combat");
@@ -137,6 +140,7 @@ namespace Veilleurs.Play.Tests
             foreach (string hero in new[] { "archere", "tisseur", "forgeron", "lame" })
             {
                 yield return Go(hero, "foret");
+                yield return CloseStories();
             }
 
             yield return Click("attaquer:rampant-foret");

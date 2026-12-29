@@ -50,14 +50,14 @@ namespace Veilleurs.Adapters
                 objectives.Contains(region.Id),
                 SitesOf(state, region.Id, mover, commandIds),
                 state.Heroes.Where(hero => hero.RegionId == region.Id).Select(hero => Token(hero.Id, hero.Id, _names.Hero(hero.Id), null)).ToList(),
-                state.Creatures.Where(creature => creature.RegionId == region.Id).Select(creature => Token(creature.Key, creature.DefinitionId, _names.Creature(creature.DefinitionId), Offered(CommandIds.Attack(creature.Key), commandIds))).ToList(),
+                SeenAt(state, region.Id).Select(creature => Token(creature.Key, creature.DefinitionId, _names.Creature(creature.DefinitionId), Offered(CommandIds.Attack(creature.Key), commandIds))).ToList(),
                 state.Items.Where(item => item.RegionId == region.Id && !_names.IsCompanion(item.ItemId)).Select(item => ToToken(item.ItemId, region.Id, mover, commandIds)).ToList(),
                 CompanionsAt(state, region.Id).Select(companion => ToToken(companion.ItemId, region.Id, mover, commandIds)).ToList())).ToList();
         }
 
         public IReadOnlyList<MarchView> Marches(GameState state)
         {
-            return _marches.Forecast(state)
+            return _marches.Forecast(state).Where(march => !state.Fogs.Contains(march.RegionId))
                 .Select(march => new MarchView(march.RegionId, march.Path, march.Path.TakeWhile(step => step != march.NextRegionId).Count() + 1))
                 .ToList();
         }
@@ -84,6 +84,11 @@ namespace Veilleurs.Adapters
                 && entered.RegionId == regionId
                 && entered.ItemId == null
                 && !state.TriggeredEvents.Contains(item.Id));
+        }
+
+        private static IEnumerable<CreatureState> SeenAt(GameState state, string regionId)
+        {
+            return state.Creatures.Where(creature => creature.RegionId == regionId && CreatureSight.IsSeen(state, creature));
         }
 
         private IEnumerable<CompanionDefinition> CompanionsAt(GameState state, string regionId)
@@ -132,7 +137,7 @@ namespace Veilleurs.Adapters
             }
 
             lines.AddRange(_sites.Details(state, regionId));
-            lines.AddRange(state.Creatures.Where(creature => creature.RegionId == regionId).Select(creature => Describe(state, creature)));
+            lines.AddRange(SeenAt(state, regionId).Select(creature => Describe(state, creature)));
             lines.AddRange(CompanionsAt(state, regionId).Select(Describe));
             lines.AddRange(state.Items.Where(item => item.RegionId == regionId && !_names.IsCompanion(item.ItemId)).Select(item => _names.Item(item.ItemId)));
             return string.Join("\n", lines);

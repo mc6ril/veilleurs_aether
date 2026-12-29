@@ -18,15 +18,15 @@ Restent ouverts pour la suite : qui a caché la carte, pourquoi le nom d'Edric e
 
 ## Déroulé
 
-Les quatre héros partent du Cœur-Citadelle. Un « ! » montre le lieu de la quête, puis la Citadelle quand il faut rentrer. Chaque récit est séparé de sa leçon, dans un encadré « À savoir ».
+Les quatre héros partent du Cœur-Citadelle. Un losange doré montre le lieu de la quête, puis la Citadelle quand il faut rentrer. Chaque récit est séparé de sa leçon, dans un encadré « À savoir ».
 
 | Quête | Le joueur fait | Il apprend |
 |---|---|---|
 | 1. Rallumer les lanternes | Va à l'Allée des Lanternes, à un pas | Se déplacer, les Cycles, le brouillard, la volonté |
 | 2. Retrouver le jardinier | Va aux Jardins Oubliés et trouve la Fiole | Les objets, finir la journée |
-| 3. La bête de la Forêt | Bat à plusieurs un Rampant immobile | Se regrouper, combattre, la récompense |
+| 3. La bête dans la brume | Cherche un Rampant immobile dans trois régions du nord, puis le bat à plusieurs | La brume cache des créatures, se regrouper, combattre, la récompense |
 | 4. Ce que cachait la bête | Ramasse la carte et la rapporte avec la Fiole | Ramasser et livrer, le prix d'une mise à mort |
-| 5. Les deux Sceaux | Se sépare en deux groupes ; un Rampant marche sur la Citadelle | Se répartir, les routes abîmées, la nuit, choisir ses combats |
+| 5. Les deux Sceaux | Se sépare en deux groupes ; un Rampant marche sur la Citadelle, caché la première nuit | Se répartir, les routes abîmées, la nuit, choisir ses combats |
 | 6. La gardienne endormie | Bat la Sentinelle à deux ou plus | La mêlée protège, se retirer |
 | 7. Rendre son souffle au Cœur | Rapporte la Relique | Donner un objet |
 | 8. Ce qui vient de l'Allée | Affronte le Colosse, ou le laisse passer | On ne gagne pas tout par le courage |
@@ -39,12 +39,13 @@ La Rouille perd la partie à 14 au lieu de 12, pour laisser le temps d'explorer.
 
 ## Brouillard
 
-Contenus fixes, pour que chaque leçon arrive au bon moment. Les six premiers sont sur le trajet de l'histoire ou presque ; les autres récompensent la curiosité, sauf un, qui apprend à s'en méfier.
+Contenus fixes, pour que chaque leçon arrive au bon moment. Les sept premiers sont sur le trajet de l'histoire ou presque ; les autres récompensent la curiosité, sauf un, qui apprend à s'en méfier.
 
 | Région | Contenu |
 |---|---|
 | Allée des Lanternes, vers les Jardins | 3 de volonté |
 | Jardins Oubliés | Fiole d'Æther |
+| Forêt de Verre | Rien, sinon le Rampant s'il est déjà éveillé. Il reste immobile : il porte la carte, il ne doit pas l'emporter dans la Citadelle |
 | Couronne Brisée | Premier sceau |
 | Hauts-Plateaux | Second sceau |
 | Galerie Basse, vers les Laboratoires | 3 de volonté |
@@ -62,25 +63,25 @@ Contenus fixes, pour que chaque leçon arrive au bon moment. Les six premiers so
 
 | Façon de jouer | Temps perdu | Victoires | Jours | Rouille finale | Chutes de héros |
 |---|---|---|---|---|---|
-| Prudent, à deux | 0 % | 100.0 % | 5.0 (5-5) | 7.0 | 3.8 |
-| Prudent, à trois | 0 % | 100.0 % | 5.0 (5-5) | 7.0 | 3.8 |
-| Acharné, à deux | 0 % | 100.0 % | 5.0 (5-5) | 7.0 | 4.0 |
-| Curieux, à deux | 0 % | 100.0 % | 6.0 (6-7) | 8.1 | 3.7 |
-| Prudent, à deux | 10 % | 100.0 % | 5.7 (4-11) | 7.7 | 3.3 |
-| Prudent, à trois | 10 % | 100.0 % | 5.8 (5-11) | 7.8 | 3.0 |
-| Acharné, à deux | 10 % | 100.0 % | 5.7 (4-11) | 7.7 | 3.6 |
-| Curieux, à deux | 10 % | 99.9 % | 6.5 (5-10) | 8.9 | 3.1 |
-| Prudent, à deux | 20 % | 99.8 % | 6.6 (4-12) | 8.6 | 2.8 |
-| Prudent, à trois | 20 % | 99.7 % | 6.8 (5-12) | 8.8 | 2.0 |
-| Acharné, à deux | 20 % | 99.9 % | 6.5 (4-12) | 8.4 | 3.1 |
-| Curieux, à deux | 20 % | 98.5 % | 7.3 (5-11) | 9.9 | 2.6 |
-| Prudent, à deux | 30 % | 96.7 % | 7.6 (4-13) | 9.6 | 2.2 |
-| Prudent, à trois | 30 % | 95.0 % | 8.0 (5-13) | 10.0 | 1.2 |
-| Acharné, à deux | 30 % | 97.8 % | 7.5 (4-13) | 9.5 | 2.6 |
-| Curieux, à deux | 30 % | 89.9 % | 8.2 (5-13) | 11.0 | 2.0 |
+| Prudent, à deux | 0 % | 100.0 % | 6.0 (6-6) | 7.0 | 3.2 |
+| Prudent, à trois | 0 % | 100.0 % | 5.0 (5-5) | 6.0 | 2.5 |
+| Acharné, à deux | 0 % | 100.0 % | 6.0 (6-6) | 7.0 | 4.0 |
+| Curieux, à deux | 0 % | 100.0 % | 5.9 (5-7) | 7.9 | 2.6 |
+| Prudent, à deux | 10 % | 100.0 % | 6.3 (5-11) | 7.3 | 2.8 |
+| Prudent, à trois | 10 % | 100.0 % | 5.8 (5-11) | 6.8 | 2.3 |
+| Acharné, à deux | 10 % | 100.0 % | 6.3 (5-11) | 7.3 | 3.5 |
+| Curieux, à deux | 10 % | 100.0 % | 7.0 (5-11) | 9.0 | 2.5 |
+| Prudent, à deux | 20 % | 99.8 % | 6.9 (5-12) | 7.9 | 2.4 |
+| Prudent, à trois | 20 % | 99.9 % | 6.8 (5-13) | 7.8 | 1.7 |
+| Acharné, à deux | 20 % | 99.9 % | 6.9 (5-12) | 7.9 | 3.0 |
+| Curieux, à deux | 20 % | 99.0 % | 7.8 (5-11) | 9.8 | 2.2 |
+| Prudent, à deux | 30 % | 98.0 % | 7.9 (5-13) | 8.9 | 2.0 |
+| Prudent, à trois | 30 % | 97.4 % | 8.1 (5-13) | 9.1 | 1.0 |
+| Acharné, à deux | 30 % | 98.6 % | 7.8 (5-13) | 8.8 | 2.4 |
+| Curieux, à deux | 30 % | 91.9 % | 8.7 (5-12) | 10.7 | 1.7 |
 
 « Curieux » : s'arrête à chaque brouillard voisin de son chemin.
 
 Les chutes viennent toutes du dernier combat, ou presque : elles sont voulues.
 
-Limites : les autres joueurs automatiques ignorent les brouillards facultatifs. Aucun n'intercepte le second Rampant ni n'attaque seul. Tous connaissent le but à chaque instant. Un débutant sera plus lent.
+Limites : les autres joueurs automatiques ignorent les brouillards facultatifs. Aucun n'intercepte le second Rampant ni n'attaque seul. Ils cherchent le premier Rampant dans le pire ordre, mais connaissent sinon le but à chaque instant. Un débutant sera plus lent.

@@ -15,15 +15,15 @@ namespace Veilleurs.Adapters.Tests
             IGameScreen screen = launcher.NewGame();
             ScreenPlayer player = new ScreenPlayer(screen);
             player.ReadEverything();
-            Assert.That(Allee(screen).Sites.Single().Kind, Is.EqualTo("breche-gronde"));
+            Assert.That(Sentier(screen).Sites.Single().Kind, Is.EqualTo("breche-gronde"));
 
             foreach (string hero in screen.View.Heroes.Select(hero => hero.Id).ToList())
             {
                 player.Play(new EndDay("joueur-1", hero));
             }
 
-            Assert.That(Allee(screen).Creatures.Single().Id, Is.EqualTo("rampant"));
-            Assert.That(launcher.Resume().View.Regions.Single(region => region.Id == "allee").Creatures.Single().Id, Is.EqualTo("rampant"));
+            Assert.That(Sentier(screen).Creatures.Single().Id, Is.EqualTo("rampant"));
+            Assert.That(launcher.Resume().View.Regions.Single(region => region.Id == "sentier").Creatures.Single().Id, Is.EqualTo("rampant"));
         }
 
         [Test]
@@ -32,23 +32,23 @@ namespace Veilleurs.Adapters.Tests
             IGameScreen screen = new GameLauncher(_data, new MemorySaveStore(), () => 1).NewGame();
             ScreenPlayer player = new ScreenPlayer(screen);
             player.ReadEverything();
-            player.Play(new MoveHero("joueur-1", "lame", "allee"));
+            player.Play(new MoveHero("joueur-1", "lame", "sentier"));
             player.ReadEverything();
             screen.SelectHero("lame");
 
             player.Press(CommandIds.CloseBreach);
 
-            Assert.That(Allee(screen).Sites, Is.Empty);
+            Assert.That(Sentier(screen).Sites, Is.Empty);
         }
 
-        private static RegionView Allee(IGameScreen screen)
+        private static RegionView Sentier(IGameScreen screen)
         {
-            return screen.View.Regions.Single(region => region.Id == "allee");
+            return screen.View.Regions.Single(region => region.Id == "sentier");
         }
 
         private static GameData WithBreach(GameData data)
         {
-            ChronicleDefinition chronicle = data.Definition.Chronicle with { Breaches = new[] { new BreachDefinition("allee", "rampant", 3) } };
+            ChronicleDefinition chronicle = data.Definition.Chronicle with { Breaches = new[] { new BreachDefinition("sentier", "rampant", 3) } };
             return data with { Definition = data.Definition with { Chronicle = chronicle } };
         }
     }

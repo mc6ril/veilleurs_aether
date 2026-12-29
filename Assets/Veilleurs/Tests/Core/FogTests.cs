@@ -59,5 +59,16 @@ namespace Veilleurs.Core.Tests
             Assert.That(game.Snapshot().Creatures.Count, Is.EqualTo(2));
             Assert.That(game.Snapshot().Fight, Is.Null);
         }
+
+        [Test]
+        public void R11_8_A_creature_hidden_by_the_fog_cannot_be_attacked_from_afar()
+        {
+            Game game = World.Line("a", "b", "c").Fog("b").Creature("cache", World.Rampant, "b").Start(2, 2, 2, 1, 1);
+
+            game.AssertRefused(new StartFight(World.Player, World.Archere, "cache"), Refusal.UnknownCreature);
+            game.Move(World.Archere, "b");
+
+            Assert.That(game.Do(new StartFight(World.Player, World.Archere, "cache")).Refusal, Is.EqualTo(Refusal.None));
+        }
     }
 }

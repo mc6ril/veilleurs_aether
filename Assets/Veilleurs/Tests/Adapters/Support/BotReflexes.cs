@@ -23,6 +23,13 @@ namespace Veilleurs.Adapters.Tests
             return state.Players.First(player => player.HeroIds.Contains(heroId)).Id;
         }
 
+        public static GameState Seen(GameState state)
+        {
+            GameState seen = state.Copy();
+            seen.Creatures.RemoveAll(creature => !CreatureSight.IsSeen(state, creature));
+            return seen;
+        }
+
         public bool IsIdle(string heroId)
         {
             return _idleHeroes.Contains(heroId);

@@ -31,6 +31,11 @@ namespace Veilleurs.Adapters
             _hiddenRegions = new HashSet<string>(regionIds);
         }
 
+        public bool IsHidden(string regionId)
+        {
+            return _hiddenRegions.Contains(regionId);
+        }
+
         public string Hero(string id)
         {
             return _texts.Heroes.TryGetValue(id, out NamedText text) ? text.Name : id;
@@ -58,7 +63,7 @@ namespace Veilleurs.Adapters
 
         public string Region(string id)
         {
-            return _hiddenRegions.Contains(id) ? UnknownRegion : Find(_texts.Regions, id);
+            return IsHidden(id) ? UnknownRegion : Find(_texts.Regions, id);
         }
 
         public string Item(string id)

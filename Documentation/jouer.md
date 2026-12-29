@@ -30,7 +30,7 @@ La nuit tombe quand la journée des quatre héros est terminée.
 | Edric, Lise | Des compagnons : un héros peut les emmener. Laissés seuls face à une créature, ils fuient |
 | Flèches rouges | Le trajet d'une créature. Vives : cette nuit. Pâles : la suite |
 | Rond doré | Un objet |
-| Brume | Un brouillard : nom et contenu restent cachés jusqu'à ce qu'un héros s'y arrête |
+| Brume | Un brouillard : nom, contenu et créatures restent cachés jusqu'à ce qu'un héros s'y arrête |
 | Fissure sous une lanterne | Une route abîmée : 2 Cycles pour entrer |
 | Marchand | Un héros sur place peut acheter, avec son propre or |
 | Puits | Un héros par jour peut y boire. Gris : à sec jusqu'à l'aube |
