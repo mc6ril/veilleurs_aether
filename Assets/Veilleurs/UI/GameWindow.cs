@@ -189,7 +189,7 @@ namespace Veilleurs.UI
                     "fenetre",
                     Build.Text(view.EndTitle, "titre"),
                     Build.Text(view.EndText, "texte"),
-                    Build.Text($"Jour {view.Day}, Rouille {view.Rust} sur {view.RustLimit}.", "discret"),
+                    Build.Text($"Jour {view.Day}, Rouille {(view.Rust < view.RustLimit ? $"{view.Rust} sur {view.RustLimit - 1}" : "à la fin")}.", "discret"),
                     Build.Button("retour-menu", "Retour au menu", Leave));
             }
 

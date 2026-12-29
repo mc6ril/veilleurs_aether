@@ -212,7 +212,7 @@
     "rouille-monte": {
       "name": "La Rouille monte",
       "description": "Au matin, une ligne rousse barre la porte nord. Hier, elle n'y était pas.",
-      "lesson": "La Rouille avance d'un cran chaque nuit et à chaque créature vaincue. À 14, tout est perdu."
+      "lesson": "La Rouille avance d'un cran chaque nuit et à chaque créature vaincue. Quand elle atteint « Fin », tout est perdu."
     },
     "rouille-menace": {
       "name": "Les murs rougissent",

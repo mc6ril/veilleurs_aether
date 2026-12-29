@@ -137,7 +137,7 @@ Intention de chaque créature, à respecter si les valeurs changent. Chances de 
 
 ## 8. Rouille
 
-- **R8.1** La Rouille va de 0 à 12. Une Chronique peut changer le départ et la limite.
+- **R8.1** La Rouille part de 1, comme les jours, et finit à 13, la case « Fin ». Une Chronique peut changer la limite.
 - **R8.2** Elle avance toujours d'un cran à la fois. Les événements d'un cran se déclenchent avant le cran suivant.
 - **R8.3** Dès qu'elle atteint sa limite, la partie est perdue, de jour comme de nuit.
 
