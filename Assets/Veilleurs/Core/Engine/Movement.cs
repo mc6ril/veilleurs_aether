@@ -62,6 +62,11 @@ namespace Veilleurs.Core
             string from = hero.RegionId;
             _condition.Pay(hero, _graph.EntryCost(regionId));
             hero.RegionId = regionId;
+            if (!hero.VisitedRegions.Contains(regionId))
+            {
+                hero.VisitedRegions.Add(regionId);
+            }
+
             _context.Emit(new HeroMoved(hero.Id, from, regionId));
             bool interrupted = _story.HeroEntered(hero);
             _victory.Check();

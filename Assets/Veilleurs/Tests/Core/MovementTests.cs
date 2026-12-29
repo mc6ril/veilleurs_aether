@@ -67,5 +67,15 @@ namespace Veilleurs.Core.Tests
             game.AssertRefused(new MoveHero(World.Player, World.Lame, "inconnue"), Refusal.UnknownRegion);
             game.AssertRefused(new MoveHero(World.Player, World.Lame, "a"), Refusal.AlreadyThere);
         }
+
+        [Test]
+        public void R4_8_A_hero_remembers_every_region_he_goes_through_once()
+        {
+            Game game = World.Line("a", "b", "c").Start();
+            game.Move(World.Lame, "c");
+            game.Move(World.Lame, "b");
+
+            Assert.That(game.Hero(World.Lame).VisitedRegions, Is.EqualTo(new[] { "b", "c" }));
+        }
     }
 }

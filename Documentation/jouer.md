@@ -7,11 +7,11 @@
 Tu contrôles les quatre héros. La partie s'enregistre après chaque action : « Menu », puis « Reprendre la partie ».
 
 ## Un tour
-1. Choisir un héros à gauche. Les régions à sa portée s'éclairent. En survoler une montre son coût en Cycles.
+1. Choisir un héros à gauche. Survoler une région montre le trajet et son coût en Cycles, en rouge s'il coûte de la volonté.
 2. Toucher une région : il y va. Toucher « Attaquer » ou « Ramasser » : il le fait.
 3. « Annuler le déplacement » le ramène, tant que le trajet n'a rien révélé et qu'aucune autre action n'a suivi.
 
-Une confirmation n'est demandée que si le trajet coûte de la volonté ou s'arrête en chemin. Survoler une région montre son contenu et le trajet. Toucher un objet porté permet de le donner ou de le déposer.
+Une confirmation n'est demandée que si le trajet coûte de la volonté ou s'arrête en chemin. Survoler une région montre aussi son contenu. Toucher un objet porté permet de le donner ou de le déposer.
 
 Un combat s'ouvre sur son propre écran : chaque héros répond dans sa rangée. Le dé retenu reste vif, les autres sont estompés. Un dé bordé d'or peut être retourné par le Tisseur : le toucher.
 
@@ -23,7 +23,7 @@ La nuit tombe quand la journée des quatre héros est terminée.
 | Piste du haut | La journée de chaque héros, de l'aube à la nuit. Les cases rouges coûtent de la volonté |
 | Piste de droite | La Rouille : à « Fin », la partie est perdue. Un « ! » annonce un événement |
 | Trait sur la barre de volonté | En dessous, le héros lance un dé de moins |
-| Lanterne allumée | Le héros choisi peut y aller aujourd'hui. Rouge : il y perdra de la volonté. Éteinte : trop loin |
+| Lanterne allumée | Un héros est déjà passé par là. Elle le reste toute la partie |
 | Pastilles dans la fiche | Une par Cycle. Rouge : un Cycle en plus de sa journée |
 | Pion sur socle | Un héros : épée bleue (Lame), flèche verte (Archère), cristal violet (Tisseur), marteau (Forgeron) |
 | Pion sur fond rouge | Une créature : araignée (Rampant), lance et bouclier (Sentinelle), géant au marteau (Colosse) |

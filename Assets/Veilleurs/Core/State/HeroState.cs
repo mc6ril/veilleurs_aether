@@ -22,10 +22,13 @@ namespace Veilleurs.Core
 
         public List<string> Items { get; set; } = new List<string>();
 
+        public List<string> VisitedRegions { get; set; } = new List<string>();
+
         public HeroState Copy()
         {
             HeroState copy = (HeroState)MemberwiseClone();
             copy.Items = new List<string>(Items);
+            copy.VisitedRegions = new List<string>(VisitedRegions);
             return copy;
         }
     }

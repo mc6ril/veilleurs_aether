@@ -65,6 +65,18 @@ namespace Veilleurs.Core.Tests
             Assert.That(restored.Hero(World.Lame).RegionId, Is.EqualTo("a"));
         }
 
+        [Test]
+        public void R4_8_An_undone_move_forgets_the_lanterns_it_lit()
+        {
+            Game game = World.Line("a", "b", "c").Start();
+            game.Move(World.Lame, "b");
+            game.Move(World.Lame, "c");
+
+            game.Do(Undo(World.Lame));
+
+            Assert.That(game.Hero(World.Lame).VisitedRegions, Is.EqualTo(new[] { "b" }));
+        }
+
         private static UndoMove Undo(string heroId)
         {
             return new UndoMove(World.Player, heroId);

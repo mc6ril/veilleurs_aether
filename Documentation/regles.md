@@ -65,6 +65,7 @@ Version 0.11, 28 décembre 2026. Ce document fait foi. En cas d'écart avec le c
 - **R4.5** Plusieurs héros peuvent occuper la même région.
 - **R4.6** Une créature ne bloque pas le passage et ne déclenche pas de combat.
 - **R4.7** Un joueur peut annuler ses derniers déplacements, du plus récent au plus ancien. Un déplacement devient définitif dès qu'une autre action est faite, ou s'il a révélé quelque chose (brouillard, événement, nuit).
+- **R4.8** Les lanternes des régions où un héros est passé, même sans s'y arrêter, s'allument et le restent toute la partie. Annuler le déplacement les éteint.
 
 ## 5. Combat
 

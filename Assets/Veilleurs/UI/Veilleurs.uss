@@ -226,12 +226,9 @@
 
 .lanterne { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-image: url("../Art/Map/lanterne-eteinte.png"); }
 .lanterne-allumee { background-image: url("../Art/Map/lanterne-allumee.png"); }
-.lanterne-chere { background-image: url("../Art/Map/lanterne-chere.png"); }
 .fissure { position: absolute; left: 4px; right: 4px; bottom: -6px; height: 14px; background-image: url("../Art/Map/fissure.png"); }
 .lueur { position: absolute; left: 48px; top: 48px; width: 64px; height: 64px; background-image: url("../Art/Map/lueur.png"); -unity-background-image-tint-color: rgb(255, 186, 76); opacity: 0; transition-property: opacity; transition-duration: 0.2s; }
-.lueur-lieu { left: 10px; top: 35px; width: 140px; height: 90px; }
 .lueur-visible { opacity: 0.6; }
-.lueur-chere { -unity-background-image-tint-color: rgb(236, 92, 52); opacity: 0.4; }
 .lueur-objectif { left: -5px; top: 15px; width: 170px; height: 130px; opacity: 1; -unity-background-image-tint-color: rgb(255, 186, 76); }
 .repere { position: absolute; left: 67px; top: 58px; width: 26px; height: 39px; background-image: url("../Art/Map/repere.png"); }
 .repere-decale { left: 14px; top: 34px; }
