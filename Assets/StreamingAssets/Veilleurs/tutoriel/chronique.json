@@ -1,10 +1,10 @@
 {
   "id": "tutoriel",
-  "version": 8,
+  "version": 9,
   "citadelId": "citadelle",
   "startRegionId": "citadelle",
   "rustStart": 1,
-  "rustLimit": 15,
+  "rustLimit": 13,
   "objectiveId": "lanternes",
   "creatures": [],
   "items": [],
@@ -452,7 +452,7 @@
       "id": "rouille-menace",
       "trigger": {
         "type": "RustReached",
-        "rust": 12
+        "rust": 10
       },
       "effects": []
     }
