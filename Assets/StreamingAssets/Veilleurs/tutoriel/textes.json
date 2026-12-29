@@ -90,6 +90,15 @@
       ]
     },
     "rampant": {
+      "name": "La bête dans la brume",
+      "description": "Des griffures partent vers le nord. Fouillez la brume de ce côté pour débusquer le Rampant.",
+      "regions": [
+        "lisiere",
+        "foret",
+        "corniche"
+      ]
+    },
+    "rampant-debusque": {
       "name": "La bête de la Forêt",
       "description": "Réunissez au moins deux héros à la Forêt de Verre, puis attaquez le Rampant.",
       "regions": [
@@ -138,12 +147,17 @@
     "lanternes": {
       "name": "La première lanterne",
       "description": "La flamme hésite, puis prend. Dans sa lumière, des empreintes toutes fraîches filent vers les Jardins Oubliés.\n\n« Edric, notre jardinier, souffle Oriane. Il veillait sur la dernière Fiole d'Æther. Il aurait dû rentrer hier. »",
-      "lesson": "Un « ? » se dévoile quand un héros s'y arrête. Celui-ci vous a rendu 3 de volonté. La volonté est votre vie, et votre ardeur : sous 7, un héros lance un dé de moins."
+      "lesson": "La brume se dissipe quand un héros s'y arrête. Celle-ci vous a rendu 3 de volonté. La volonté est votre vie, et votre ardeur : sous 7, un héros lance un dé de moins."
     },
     "jardinier": {
       "name": "Les gants d'Edric",
-      "description": "Edric n'est plus là. Il ne reste que ses gants, soigneusement pliés, et dessous, la Fiole qui luit encore. Un mot est griffonné sur l'étiquette : « Ne la sortez pas à la lumière. »\n\nTrop tard. Dans la Forêt de Verre, quelque chose vient de lever la tête.",
-      "lesson": "Ce Rampant ne bouge pas : regroupez-vous avant de frapper. Plus assez de Cycles ? Terminez la journée. L'aube rend 6 Cycles à chacun, mais chaque nuit fait avancer la Rouille."
+      "description": "Edric n'est plus là. Il ne reste que ses gants, soigneusement pliés, et dessous, la Fiole qui luit encore. Un mot est griffonné sur l'étiquette : « Ne la sortez pas à la lumière. »\n\nTrop tard. Quelque chose l'a sentie. Des griffures fraîches partent des massifs et se perdent vers le nord, dans la brume.",
+      "lesson": "Une créature sous la brume reste invisible. Arrêtez un héros dans une région pour savoir ce qu'elle cache. Plus assez de Cycles ? Terminez la journée. L'aube rend 6 Cycles à chacun, mais chaque nuit fait avancer la Rouille."
+    },
+    "rampant-debusque": {
+      "name": "Deux yeux entre les arbres",
+      "description": "Le verre tinte sans qu'il y ait de vent. Entre deux troncs, une forme s'aplatit, et deux yeux s'ouvrent.\n\nLe Rampant ne fuit pas. Il est couché sur quelque chose, et il gronde.",
+      "lesson": "Ce Rampant ne bouge pas : regroupez-vous avant de frapper."
     },
     "rampant-vaincu": {
       "name": "Une carte dans la carcasse",
@@ -152,8 +166,8 @@
     },
     "deux-sceaux": {
       "name": "Les deux Sceaux",
-      "description": "Oriane verse la Fiole au pied du Cœur et déplie la carte. Un battement. Deux points s'allument sur le parchemin : le Sceau de l'Aube, à la Couronne Brisée, et le Sceau de la Nuit, aux Hauts-Plateaux.\n\n« Ensemble, ils mènent à la Relique. Séparez-vous, le temps manque. » Puis elle se fige, l'oreille contre la pierre. « Quelque chose vient de quitter les Terres Oxydées. »",
-      "lesson": "Ce second Rampant avance d'une région chaque nuit. La Citadelle a un bouclier : une seule créature peut y entrer sans dommage. Une seconde ferait perdre la partie. L'arrêter ou l'oublier, à vous de choisir. Les régions brunes sont abîmées : y entrer coûte 2 Cycles."
+      "description": "Oriane verse la Fiole au pied du Cœur et déplie la carte. Un battement. Deux points s'allument sur le parchemin : le Sceau de l'Aube, à la Couronne Brisée, et le Sceau de la Nuit, aux Hauts-Plateaux.\n\n« Ensemble, ils mènent à la Relique. Séparez-vous, le temps manque. » Puis elle se fige, l'oreille contre la pierre. « Quelque chose s'est mis en marche, là-bas. Je l'entends. Je ne le vois pas. »",
+      "lesson": "Un second Rampant avance d'une région chaque nuit. S'il est sous la brume, vous ne le verrez qu'à sa sortie. La Citadelle a un bouclier : une seule créature peut y entrer sans dommage. Une seconde ferait perdre la partie. L'arrêter ou l'oublier, à vous de choisir. Une fissure sous une lanterne signale une route abîmée : y entrer coûte 2 Cycles."
     },
     "sceau-aube-rapporte": {
       "name": "Le Sceau de l'Aube",
@@ -193,7 +207,7 @@
     "embuscade": {
       "name": "Une embuscade",
       "description": "Le brouillard se déchire et deux yeux s'ouvrent. Un Rampant ! Il vous flaire, vous dédaigne, et prend la route de la Citadelle.",
-      "lesson": "Tous les « ? » ne sont pas des cadeaux. Une créature n'attaque jamais la première, mais celle-ci avancera chaque nuit."
+      "lesson": "La brume ne cache pas que des cadeaux. Une créature n'attaque jamais la première, mais celle-ci avancera chaque nuit."
     },
     "rouille-monte": {
       "name": "La Rouille monte",

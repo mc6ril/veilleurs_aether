@@ -1,6 +1,6 @@
 {
   "id": "tutoriel",
-  "version": 6,
+  "version": 7,
   "citadelId": "citadelle",
   "startRegionId": "citadelle",
   "rustStart": 0,
@@ -26,6 +26,10 @@
           "itemId": "fiole"
         }
       ]
+    },
+    {
+      "regionId": "foret",
+      "effects": []
     },
     {
       "regionId": "couronne",
@@ -167,6 +171,30 @@
         {
           "type": "ObjectiveChanges",
           "objectiveId": "rampant"
+        }
+      ]
+    },
+    {
+      "id": "foret-decouverte",
+      "trigger": {
+        "type": "FogRevealed",
+        "regionId": "foret"
+      },
+      "effects": []
+    },
+    {
+      "id": "rampant-debusque",
+      "trigger": {
+        "type": "EventsCompleted",
+        "eventIds": [
+          "jardinier",
+          "foret-decouverte"
+        ]
+      },
+      "effects": [
+        {
+          "type": "ObjectiveChanges",
+          "objectiveId": "rampant-debusque"
         }
       ]
     },

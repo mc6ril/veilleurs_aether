@@ -5,9 +5,11 @@ namespace Veilleurs.Adapters
     internal sealed class EffectPicker
     {
         private readonly string _citadelId;
+        private readonly GameNames _names;
 
-        public EffectPicker(string citadelId)
+        public EffectPicker(string citadelId, GameNames names)
         {
+            _names = names;
             _citadelId = citadelId;
         }
 
@@ -16,7 +18,9 @@ namespace Veilleurs.Adapters
             switch (fact)
             {
                 case CreatureAppeared appeared:
-                    return new EffectView("apparition", appeared.RegionId);
+                    return Appearance(appeared.RegionId);
+                case CreatureMoved moved when _names.IsHidden(moved.FromRegionId):
+                    return Appearance(moved.ToRegionId);
                 case CreatureDefeated defeated:
                     return new EffectView("victoire", defeated.RegionId);
                 case BreachClosed closed:
@@ -30,6 +34,11 @@ namespace Veilleurs.Adapters
                 default:
                     return null;
             }
+        }
+
+        private EffectView Appearance(string regionId)
+        {
+            return _names.IsHidden(regionId) ? null : new EffectView("apparition", regionId);
         }
     }
 }

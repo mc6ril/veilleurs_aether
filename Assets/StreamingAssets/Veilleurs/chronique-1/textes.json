@@ -174,12 +174,12 @@
     },
     "patrouille": {
       "name": "Une sentinelle en marche",
-      "description": "Une Sentinelle descend des Hauts-Plateaux. Elle ne garde plus rien. Elle avance, droit vers la Citadelle, au rythme du second cœur.",
-      "lesson": "Elle rapporte 7 points de récompense, mais il faut être trois pour l'arrêter. La laisser passer coûte un cran de Rouille, la vaincre aussi."
+      "description": "Une Sentinelle a quitté son poste. Elle ne garde plus rien. Elle avance, droit vers la Citadelle, au rythme du second cœur.",
+      "lesson": "Elle rapporte 7 points de récompense, mais il faut être trois pour l'arrêter. La laisser passer brise un bouclier, la vaincre fait avancer la Rouille d'un cran."
     },
     "meute": {
       "name": "La meute",
-      "description": "Deux Rampants à la fois : l'un sort des Laboratoires, l'autre des Terres Oxydées. Ils se répondent d'une rive à l'autre de la Faille.",
+      "description": "Deux cris dans la nuit, qui se répondent d'une rive à l'autre de la Faille. Deux Rampants se sont mis en marche.",
       "lesson": "Ne les poursuivez pas tous. Chaque combat gagné rapporte, mais il prend des Cycles."
     },
     "rouille-menace": {

@@ -67,7 +67,7 @@ namespace Veilleurs.Adapters.Tests
         {
             _player.ReadEverything();
             _screen.SelectHero("lame");
-            _screen.SelectRegion("foret");
+            _screen.SelectRegion("clairiere");
             _screen.SelectHero("archere");
 
             _player.Press(CommandIds.UndoMove);

@@ -6,6 +6,7 @@ namespace Veilleurs.Adapters.Tests
 {
     public sealed class TutorialBot
     {
+        private static readonly string[] ScratchMarks = { "corniche", "lisiere", "foret" };
         private static readonly string[] CouronneTeam = { "lame", "archere" };
 
         private readonly GameDefinition _definition;
@@ -31,7 +32,7 @@ namespace Veilleurs.Adapters.Tests
                 return BotReflexes.ShareInWillpower(state);
             }
 
-            return state.Fight != null ? _reflexes.AnswerFight(state) : Act(state);
+            return state.Fight != null ? _reflexes.AnswerFight(state) : Act(BotReflexes.Seen(state));
         }
 
         private GameAction Act(GameState state)
@@ -122,6 +123,11 @@ namespace Veilleurs.Adapters.Tests
             if (guardian != null)
             {
                 return guardian.RegionId;
+            }
+
+            if (state.ObjectiveId == "rampant")
+            {
+                return ScratchMarks.First(state.Fogs.Contains);
             }
 
             if (state.ObjectiveId == "lanternes" && hero.Id == "lame")

@@ -37,7 +37,7 @@ namespace Veilleurs.Adapters
             _prompt = new ChoicePrompt(data.Definition.Chronicle.UsesGold);
             _fight = new FightReport(data.Definition, _names);
             _map = new MapPresenter(data, _names);
-            _effectPicker = new EffectPicker(data.Definition.Chronicle.CitadelId);
+            _effectPicker = new EffectPicker(data.Definition.Chronicle.CitadelId, _names);
             _commandList = new CommandList(data.Definition, _names, _draft, transport.Send, Refresh);
             if (isNewGame)
             {

@@ -124,7 +124,7 @@ Intention de chaque créature, à respecter si les valeurs changent. Chances de 
 - **R6.11** Un événement peut ajouter un bouclier.
 - **R6.6** Une créature qui apparaît pendant la nuit ne bouge pas avant la nuit suivante.
 - **R6.7** Un événement peut faire apparaître plusieurs créatures dans la même région. R6.4 ne concerne que les déplacements.
-- **R6.8** Le trajet des créatures est connu de tous : la carte montre où chacune ira cette nuit, puis la suite de sa route.
+- **R6.8** Le trajet des créatures visibles (R11.8) est connu de tous : la carte montre où chacune ira cette nuit, puis la suite de sa route.
 
 ## 7. La nuit
 
@@ -182,6 +182,7 @@ Intention de chaque créature, à respecter si les valeurs changent. Chances de 
 - **R11.5** La Chronique fixe la place de chaque contenu. **[Plus tard]** Elle pourra les mélanger au début de la partie.
 - **R11.6** Une créature dans la région n'empêche pas de dévoiler le brouillard. Une créature cachée apparaît sans déclencher de combat.
 - **R11.7** Le nom d'une région reste caché tant que son brouillard n'est pas dissipé. La quête, elle, peut la nommer.
+- **R11.8** Une créature sous le brouillard est cachée : ni pion, ni trajet, ni attaque possible. On apprend seulement qu'elle est apparue quelque part. Elle se montre quand elle en sort ou quand un héros dissipe le brouillard. C'est un écart voulu avec Andor, pour que la chercher soit un enjeu.
 
 ## 12. Or et marchand
 
