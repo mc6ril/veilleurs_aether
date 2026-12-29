@@ -45,6 +45,7 @@ namespace Veilleurs.Adapters
                 Details(state, region.Id),
                 ToView(mover, region.Id),
                 state.Fogs.Contains(region.Id),
+                state.Heroes.Any(hero => hero.VisitedRegions.Contains(region.Id)),
                 region.Id == pendingRegionId,
                 objectives.Contains(region.Id),
                 SitesOf(state, region.Id, mover, commandIds),

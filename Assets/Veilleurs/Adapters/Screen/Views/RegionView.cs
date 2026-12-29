@@ -12,6 +12,7 @@ namespace Veilleurs.Adapters
         string Details,
         MoveView Move,
         bool HasFog,
+        bool IsVisited,
         bool IsAwaitingConfirmation,
         bool IsObjective,
         IReadOnlyList<SiteView> Sites,

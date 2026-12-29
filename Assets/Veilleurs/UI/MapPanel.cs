@@ -277,10 +277,7 @@ namespace Veilleurs.UI
         private static VisualElement CreateGlow(RegionView region)
         {
             VisualElement glow = Build.Box("lueur");
-            glow.EnableInClassList("lueur-lieu", region.IsPlace);
-            bool isReached = region.Move != null && region.Move.Arrives;
-            glow.EnableInClassList("lueur-visible", isReached);
-            glow.EnableInClassList("lueur-chere", isReached && region.Move.NeedsConfirmation);
+            glow.EnableInClassList("lueur-visible", region.IsVisited && !region.IsPlace && !region.HasFog);
             glow.EnableInClassList("lueur-objectif", region.IsObjective);
             glow.pickingMode = PickingMode.Ignore;
             return glow;
@@ -289,9 +286,7 @@ namespace Veilleurs.UI
         private static VisualElement CreateLantern(RegionView region)
         {
             VisualElement lantern = Build.Box("lanterne");
-            bool isReached = region.Move != null && region.Move.Arrives;
-            lantern.EnableInClassList("lanterne-allumee", isReached && !region.Move.NeedsConfirmation);
-            lantern.EnableInClassList("lanterne-chere", isReached && region.Move.NeedsConfirmation);
+            lantern.EnableInClassList("lanterne-allumee", region.IsVisited);
             lantern.pickingMode = PickingMode.Ignore;
             if (region.EntryCost > 1)
             {
