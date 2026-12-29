@@ -6,10 +6,13 @@ namespace Veilleurs.Adapters
 {
     internal sealed class GameNames
     {
+        private const string UnknownRegion = "Région inconnue";
+
         private readonly GameTexts _texts;
         private readonly Dictionary<string, string> _creatureIds;
         private readonly IReadOnlyList<BreachDefinition> _breaches;
         private readonly HashSet<string> _companions;
+        private HashSet<string> _hiddenRegions = new HashSet<string>();
 
         public GameNames(GameData data)
         {
@@ -21,6 +24,11 @@ namespace Veilleurs.Adapters
                 .Concat(chronicle.Events.SelectMany(item => item.Effects).Concat(chronicle.Fogs.SelectMany(fog => fog.Effects))
                     .OfType<CreatureAppears>().Select(effect => effect.Placement))
                 .ToDictionary(placement => placement.Key, placement => placement.CreatureId);
+        }
+
+        public void HideRegions(IEnumerable<string> regionIds)
+        {
+            _hiddenRegions = new HashSet<string>(regionIds);
         }
 
         public string Hero(string id)
@@ -50,7 +58,7 @@ namespace Veilleurs.Adapters
 
         public string Region(string id)
         {
-            return Find(_texts.Regions, id);
+            return _hiddenRegions.Contains(id) ? UnknownRegion : Find(_texts.Regions, id);
         }
 
         public string Item(string id)

@@ -10,13 +10,15 @@ namespace Veilleurs.UI
     internal sealed class MapPanel
     {
         private const float RoadBend = 0.09f;
+        private const float RoadGap = 10;
+        private const float RoadDot = 1.7f;
         private const float MarchGap = 15;
         private const int MarchFrame = 50;
         private const int BreachFrame = 40;
         private const float BreachSpeed = 30;
 
         private static readonly Color RoadShadow = new Color(0.03f, 0.03f, 0.03f, 0.45f);
-        private static readonly Color Road = new Color(0.78f, 0.68f, 0.5f, 0.5f);
+        private static readonly Color Road = new Color(0.88f, 0.78f, 0.56f, 0.9f);
         private static readonly Color Route = new Color(0.96f, 0.82f, 0.5f, 0.9f);
         private static readonly Color MarchTonight = new Color(1f, 0.36f, 0.26f, 0.95f);
         private static readonly Color MarchLater = new Color(1f, 0.36f, 0.26f, 0.3f);
@@ -25,6 +27,8 @@ namespace Veilleurs.UI
         private readonly IGameScreen _screen;
         private readonly Action<MoveView> _preview;
         private readonly VisualElement _roads;
+        private readonly MistLayer _mist = new MistLayer();
+        private readonly VisualElement _trace = Build.Box("couche");
         private readonly VisualElement _marches = Build.Box("couche");
         private readonly VisualElement _regions = Build.Box("couche");
         private readonly Dictionary<string, Button> _spots = new Dictionary<string, Button>();
@@ -42,6 +46,8 @@ namespace Veilleurs.UI
             _preview = preview;
             _roads = Build.Box("couche");
             _roads.generateVisualContent += DrawRoads;
+            _trace.generateVisualContent += DrawTrace;
+            _trace.pickingMode = PickingMode.Ignore;
             _marches.generateVisualContent += DrawMarches;
             _marches.pickingMode = PickingMode.Ignore;
             _marches.schedule.Execute(AnimateMarches).Every(MarchFrame);
@@ -49,7 +55,7 @@ namespace Veilleurs.UI
             VisualElement terrain = Build.Box("terrain");
             terrain.AddToClassList("terrain-" + screen.View.ChronicleId);
             terrain.pickingMode = PickingMode.Ignore;
-            Root = Build.Box("carte", terrain, _roads, _marches, _regions, _effects.Root, _card);
+            Root = Build.Box("carte", terrain, _roads, _mist.Root, _trace, _marches, _regions, _effects.Root, _card);
         }
 
         public VisualElement Root { get; }
@@ -57,6 +63,7 @@ namespace Veilleurs.UI
         public void Show(GameView view)
         {
             _view = view;
+            _mist.Show(view);
             _regions.Clear();
             foreach (RegionView region in view.Regions)
             {
@@ -89,21 +96,56 @@ namespace Veilleurs.UI
             painter.lineCap = LineCap.Round;
             foreach (LinkView link in _view.Links)
             {
-                Draw(painter, RoadShadow, 8, link.FromId, link.ToId);
+                Draw(painter, RoadShadow, 6, link.FromId, link.ToId);
+                DrawDots(painter, link);
+            }
+        }
+
+        private void DrawDots(Painter2D painter, LinkView link)
+        {
+            (Vector2 start, Vector2 middle, Vector2 end) = CurveOf(link.FromId, link.ToId);
+            float length = (end - start).magnitude;
+            painter.fillColor = Road;
+            for (float distance = 0; distance <= length; distance += RoadGap)
+            {
+                painter.BeginPath();
+                painter.Arc(PointOn(start, middle, end, distance / length), RoadDot, 0, 360);
+                painter.Fill();
+            }
+        }
+
+        private void DrawTrace(MeshGenerationContext context)
+        {
+            if (_route == null)
+            {
+                return;
             }
 
-            foreach (LinkView link in _view.Links)
+            Painter2D painter = context.painter2D;
+            painter.lineCap = LineCap.Round;
+            Color color = _route.NeedsConfirmation ? CostlyRoute : Route;
+            foreach ((Color ink, float width) in new[] { (new Color(color.r, color.g, color.b, 0.35f), 13f), (color, 4f) })
             {
-                Draw(painter, Road, 2.5f, link.FromId, link.ToId);
+                string from = _view.Heroes.First(candidate => candidate.IsSelected).RegionId;
+                foreach (string step in _route.Steps)
+                {
+                    Draw(painter, ink, width, from, step);
+                    from = step;
+                }
             }
 
-            HeroView hero = _view.Heroes.First(candidate => candidate.IsSelected);
-            string from = hero.RegionId;
-            foreach (string step in _route?.Steps ?? Array.Empty<string>())
+            painter.fillColor = color;
+            foreach (string step in _route.Steps)
             {
-                Draw(painter, _route.NeedsConfirmation ? CostlyRoute : Route, 4, from, step);
-                from = step;
+                painter.BeginPath();
+                painter.Arc(PositionOf(step), 5, 0, 360);
+                painter.Fill();
             }
+        }
+
+        private static Vector2 PointOn(Vector2 start, Vector2 middle, Vector2 end, float t)
+        {
+            return ((1 - t) * (1 - t) * start) + (2 * t * (1 - t) * middle) + (t * t * end);
         }
 
         private void Draw(Painter2D painter, Color color, float width, string fromId, string toId)
@@ -164,7 +206,7 @@ namespace Veilleurs.UI
             for (float distance = _marchPhase; distance < length; distance += MarchGap)
             {
                 float t = distance / length;
-                Vector2 point = ((1 - t) * (1 - t) * start) + (2 * t * (1 - t) * middle) + (t * t * end);
+                Vector2 point = PointOn(start, middle, end, t);
                 Vector2 heading = (((1 - t) * (middle - start)) + (t * (end - middle))).normalized * size;
                 Vector2 side = new Vector2(-heading.y, heading.x);
                 painter.BeginPath();
@@ -200,49 +242,76 @@ namespace Veilleurs.UI
             _spots[region.Id] = spot;
             spot.AddToClassList("region");
             spot.EnableInClassList("lieu", region.IsPlace);
-            spot.AddToClassList("lieu-" + region.Id);
-            spot.EnableInClassList("abimee", region.EntryCost > 1);
-            spot.EnableInClassList("a-portee", region.Move != null && !region.Move.NeedsConfirmation);
-            spot.EnableInClassList("a-portee-chere", region.Move != null && region.Move.Arrives && region.Move.NeedsConfirmation);
-            spot.EnableInClassList("region-objectif", region.IsObjective);
+            spot.EnableInClassList("a-portee", region.Move != null && region.Move.Arrives);
             WatchPointer(spot, region);
-            if (region.HasFog)
+            if (!region.IsPlace && !region.HasFog && region.Heroes.Count == 0)
             {
-                spot.Add(Build.Text("?", "brouillard"));
+                spot.Add(CreateLantern(region));
             }
 
-            Label caption = Build.Text(region.Name, "nom-region");
-            caption.EnableInClassList("nom-lieu", region.IsPlace);
-            caption.EnableInClassList("nom-citadelle", region.Id == "citadelle");
-            caption.pickingMode = PickingMode.Ignore;
-            VisualElement anchor = Build.Box("ancre", spot, caption, CreateTokens(region));
+            VisualElement anchor = Build.Box("ancre", CreateGlow(region), spot);
             anchor.pickingMode = PickingMode.Ignore;
             anchor.style.left = Length.Percent(region.X);
             anchor.style.top = Length.Percent(region.Y);
+            if (region.IsPlace && !region.HasFog)
+            {
+                Label caption = Build.Text(region.Name, "nom-lieu");
+                caption.EnableInClassList("nom-citadelle", region.Id == "citadelle");
+                caption.pickingMode = PickingMode.Ignore;
+                anchor.Add(caption);
+            }
+
+            anchor.Add(CreateTokens(region));
             if (region.IsObjective)
             {
-                Label mark = Build.Text("!", "repere");
-                mark.EnableInClassList("repere-lieu", region.IsPlace);
+                VisualElement mark = Build.Box("repere");
+                mark.EnableInClassList("repere-decale", region.Heroes.Count + region.Creatures.Count + region.Companions.Count > 0);
                 mark.pickingMode = PickingMode.Ignore;
                 anchor.Add(mark);
             }
 
             anchor.Add(CreateSites(region, anchor));
-            if (region.Move != null && region.Move.Arrives)
-            {
-                anchor.Add(CreateCost(region));
-            }
-
             return anchor;
         }
 
-        private static Label CreateCost(RegionView region)
+        private static VisualElement CreateGlow(RegionView region)
         {
-            Label cost = Build.Text((region.Move.Cycles + region.Move.Overtime).ToString(), "cout");
-            cost.EnableInClassList("cout-lieu", region.IsPlace);
-            cost.EnableInClassList("cout-cher", region.Move.NeedsConfirmation);
-            cost.pickingMode = PickingMode.Ignore;
-            return cost;
+            VisualElement glow = Build.Box("lueur");
+            glow.EnableInClassList("lueur-lieu", region.IsPlace);
+            bool isReached = region.Move != null && region.Move.Arrives;
+            glow.EnableInClassList("lueur-visible", isReached);
+            glow.EnableInClassList("lueur-chere", isReached && region.Move.NeedsConfirmation);
+            glow.EnableInClassList("lueur-objectif", region.IsObjective);
+            glow.pickingMode = PickingMode.Ignore;
+            return glow;
+        }
+
+        private static VisualElement CreateLantern(RegionView region)
+        {
+            VisualElement lantern = Build.Box("lanterne");
+            bool isReached = region.Move != null && region.Move.Arrives;
+            lantern.EnableInClassList("lanterne-allumee", isReached && !region.Move.NeedsConfirmation);
+            lantern.EnableInClassList("lanterne-chere", isReached && region.Move.NeedsConfirmation);
+            lantern.pickingMode = PickingMode.Ignore;
+            if (region.EntryCost > 1)
+            {
+                lantern.Add(Build.Box("fissure"));
+            }
+
+            return lantern;
+        }
+
+        private static VisualElement CreatePips(MoveView move)
+        {
+            VisualElement pips = Build.Box("pastilles");
+            for (int count = 0; count < move.Cycles + move.Overtime; count++)
+            {
+                VisualElement pip = Build.Box("pastille");
+                pip.EnableInClassList("pastille-chere", count >= move.Cycles);
+                pips.Add(pip);
+            }
+
+            return pips;
         }
 
         private VisualElement CreateSites(RegionView region, VisualElement anchor)
@@ -408,7 +477,7 @@ namespace Veilleurs.UI
         private void Trace(MoveView route)
         {
             _route = route;
-            _roads.MarkDirtyRepaint();
+            _trace.MarkDirtyRepaint();
             _preview(route);
         }
 
@@ -430,6 +499,7 @@ namespace Veilleurs.UI
 
             if (region.Move != null)
             {
+                _card.Add(CreatePips(region.Move));
                 Label cost = Build.Text(CostOf(region.Move), "cout-fiche");
                 cost.EnableInClassList("cout-fiche-cher", region.Move.NeedsConfirmation);
                 _card.Add(cost);
