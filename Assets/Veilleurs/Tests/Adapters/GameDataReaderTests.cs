@@ -34,6 +34,12 @@ namespace Veilleurs.Adapters.Tests
         }
 
         [Test]
+        public void R8_1_The_Rust_starts_at_one_so_that_it_matches_the_day()
+        {
+            Assert.That(_data.Definition.Chronicle.RustStart, Is.EqualTo(1));
+        }
+
+        [Test]
         public void R13_1_A_well_gives_three_willpower()
         {
             Assert.That(_data.Definition.Chronicle.Wells.Select(well => well.Willpower), Is.All.EqualTo(3));

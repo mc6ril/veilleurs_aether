@@ -31,18 +31,18 @@ Quêtes facultatives : le Carnet d'Edric (Laboratoires, à lui apporter où qu'i
 
 ## Ce que la Rouille raconte
 
-L'histoire avance même pour qui n'explore pas. La piste de Rouille annonce ces crans par un « ! ». La partie est perdue à 17.
+L'histoire avance même pour qui n'explore pas. La piste de Rouille annonce ces crans par un « ! ». La Rouille laisse 17 jours, moins un par créature vaincue.
 
 | Rouille | Événement | Effet |
 |---|---|---|
-| 2 | Une lanterne de trop | Aucun, un indice |
-| 3 | Une sentinelle en marche | Une Sentinelle aux Hauts-Plateaux |
-| 4 | La petite au bastion | Quête facultative : ramener Lise donne un bouclier et 2 or |
-| 6 | La meute | Deux Rampants |
-| 8 | Elle se redresse | La Première gagne 3 de force |
-| 10 | Ce qui sort de l'eau | Un Rampant au Port, tout près de la Citadelle |
-| 12 | Le Cœur bégaie | Aucun, un indice |
-| 14 | La dernière porte | Dernier avertissement |
+| 3 | Une lanterne de trop | Aucun, un indice |
+| 4 | Une sentinelle en marche | Une Sentinelle aux Hauts-Plateaux |
+| 5 | La petite au bastion | Quête facultative : ramener Lise donne un bouclier et 2 or |
+| 7 | La meute | Deux Rampants |
+| 9 | Elle se redresse | La Première gagne 3 de force |
+| 11 | Ce qui sort de l'eau | Un Rampant au Port, tout près de la Citadelle |
+| 13 | Le Cœur bégaie | Aucun, un indice |
+| 15 | La dernière porte | Dernier avertissement |
 
 ## Résultats de simulation
 
@@ -52,22 +52,22 @@ Le joueur automatique laisse entrer la créature la plus forte et arrête les au
 
 | Façon de jouer | Temps perdu | Victoires | Jours | Rouille finale | Chutes de héros | Achats |
 |---|---|---|---|---|---|---|
-| 0 brèches refermées | 0 % | 0.0 % | 7.7 (4-12) | 12.5 | 18.9 | 1.2 |
-| 1 brèches refermées | 0 % | 0.1 % | 7.4 (5-13) | 11.9 | 12.4 | 2.5 |
-| 2 brèches refermées | 0 % | 28.7 % | 8.0 (3-13) | 12.3 | 7.2 | 4.9 |
-| 3 brèches refermées | 0 % | 92.5 % | 7.9 (6-11) | 13.8 | 0.2 | 11.1 |
-| 0 brèches refermées | 10 % | 0.1 % | 7.4 (4-12) | 11.3 | 9.3 | 1.2 |
-| 1 brèches refermées | 10 % | 1.9 % | 7.7 (5-12) | 11.6 | 7.3 | 3.0 |
-| 2 brèches refermées | 10 % | 27.6 % | 8.6 (3-13) | 13.4 | 4.0 | 5.9 |
-| 3 brèches refermées | 10 % | 67.1 % | 8.7 (5-12) | 15.0 | 0.8 | 10.5 |
-| 0 brèches refermées | 20 % | 0.2 % | 6.9 (4-12) | 9.6 | 4.6 | 1.3 |
-| 1 brèches refermées | 20 % | 1.4 % | 7.8 (5-13) | 11.0 | 3.9 | 3.3 |
-| 2 brèches refermées | 20 % | 15.9 % | 8.8 (3-14) | 13.7 | 2.3 | 6.3 |
-| 3 brèches refermées | 20 % | 34.9 % | 9.1 (4-13) | 15.4 | 1.3 | 9.5 |
-| 0 brèches refermées | 30 % | 0.1 % | 6.5 (4-12) | 8.3 | 2.0 | 1.2 |
-| 1 brèches refermées | 30 % | 0.4 % | 7.7 (5-13) | 10.2 | 1.8 | 3.2 |
-| 2 brèches refermées | 30 % | 5.4 % | 8.6 (3-14) | 13.1 | 1.4 | 6.0 |
-| 3 brèches refermées | 30 % | 11.5 % | 8.9 (4-12) | 14.8 | 1.4 | 8.1 |
+| 0 brèches refermées | 0 % | 0.0 % | 7.7 (4-12) | 13.5 | 18.9 | 1.2 |
+| 1 brèches refermées | 0 % | 0.1 % | 7.4 (5-13) | 12.9 | 12.4 | 2.5 |
+| 2 brèches refermées | 0 % | 28.7 % | 8.0 (3-13) | 13.3 | 7.2 | 4.9 |
+| 3 brèches refermées | 0 % | 92.5 % | 7.9 (6-11) | 14.8 | 0.2 | 11.1 |
+| 0 brèches refermées | 10 % | 0.1 % | 7.4 (4-12) | 12.3 | 9.3 | 1.2 |
+| 1 brèches refermées | 10 % | 1.9 % | 7.7 (5-12) | 12.6 | 7.3 | 3.0 |
+| 2 brèches refermées | 10 % | 27.6 % | 8.6 (3-13) | 14.4 | 4.0 | 5.9 |
+| 3 brèches refermées | 10 % | 67.1 % | 8.7 (5-12) | 16.0 | 0.8 | 10.5 |
+| 0 brèches refermées | 20 % | 0.2 % | 6.9 (4-12) | 10.6 | 4.6 | 1.3 |
+| 1 brèches refermées | 20 % | 1.4 % | 7.8 (5-13) | 12.0 | 3.9 | 3.3 |
+| 2 brèches refermées | 20 % | 15.9 % | 8.8 (3-14) | 14.7 | 2.3 | 6.3 |
+| 3 brèches refermées | 20 % | 34.9 % | 9.1 (4-13) | 16.4 | 1.3 | 9.5 |
+| 0 brèches refermées | 30 % | 0.1 % | 6.5 (4-12) | 9.3 | 2.0 | 1.2 |
+| 1 brèches refermées | 30 % | 0.4 % | 7.7 (5-13) | 11.2 | 1.8 | 3.2 |
+| 2 brèches refermées | 30 % | 5.4 % | 8.6 (3-14) | 14.1 | 1.4 | 6.0 |
+| 3 brèches refermées | 30 % | 11.5 % | 8.9 (4-12) | 15.8 | 1.4 | 8.1 |
 
 Le repère est la ligne « 3 brèches refermées » entre 10 et 20 % de temps perdu : 67 % et 35 %, soit 51 % en moyenne. C'est le bas de la cible de 50 à 60 %, exprès : la première version a été jugée trop facile en jouant.
 

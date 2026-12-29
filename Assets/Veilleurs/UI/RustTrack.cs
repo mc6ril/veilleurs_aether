@@ -15,9 +15,9 @@ namespace Veilleurs.UI
         public void Show(GameView view)
         {
             Root.Clear();
-            Root.tooltip = $"La Rouille gagne une case chaque nuit et à chaque créature vaincue. À {view.RustLimit}, la partie est perdue. Un « ! » annonce un événement de l'histoire.";
+            Root.tooltip = $"La Rouille gagne une case chaque nuit et à chaque créature vaincue. À « Fin », la partie est perdue. Un « ! » annonce un événement de l'histoire.";
             Root.Add(Build.Text("Rouille", "titre-piste"));
-            for (int level = view.RustLimit; level >= 0; level--)
+            for (int level = view.RustLimit; level > 0; level--)
             {
                 VisualElement cell = Build.Text(level == view.RustLimit ? "Fin" : level.ToString(), "cran");
                 cell.EnableInClassList("cran-fatal", level == view.RustLimit);
