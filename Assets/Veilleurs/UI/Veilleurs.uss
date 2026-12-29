@@ -81,22 +81,10 @@
 .terrain-chronique-1 { background-image: url("../Art/terrain-chronique-1.png"); }
 .couche { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .ancre { position: absolute; width: 160px; height: 160px; margin-left: -80px; margin-top: -80px; align-items: center; justify-content: center; }
-.region { width: 32px; height: 32px; margin: 0; padding: 0; border-width: 2px; border-radius: 18px; border-color: rgba(200, 176, 130, 0.45); background-color: rgba(16, 18, 20, 0.6); transition-property: scale, border-color; transition-duration: 0.12s; }
-.region:hover { scale: 1.1; }
-.lieu { width: 88px; height: 88px; border-radius: 44px; border-color: rgba(200, 176, 130, 0.28); background-color: rgba(8, 11, 16, 0.08); }
-.lieu-citadelle { background-color: rgba(8, 11, 16, 0.55); width: 108px; height: 108px; border-radius: 54px; }
-.abimee { background-color: rgba(104, 54, 32, 0.7); }
-.a-portee { border-color: rgba(150, 212, 220, 0.75); }
-.a-portee-chere { border-color: rgba(226, 116, 78, 0.8); }
-.region-objectif { border-width: 3px; border-color: rgb(244, 206, 120); }
-.brouillard { position: absolute; left: 0; top: 0; right: 0; bottom: 0; margin: 0; padding: 0; border-radius: 44px; font-size: 24px; -unity-font-style: bold; -unity-text-align: middle-center; background-color: rgba(96, 106, 126, 0.42); color: rgb(236, 240, 246); }
-.cout { position: absolute; left: 88px; top: 50px; width: 21px; height: 21px; margin: 0; padding: 0; border-radius: 11px; border-width: 1px; border-color: rgb(120, 205, 222); font-size: 12px; -unity-font-style: bold; -unity-text-align: middle-center; background-color: rgb(16, 34, 42); color: rgb(196, 238, 246); }
-.cout-lieu { left: 106px; top: 40px; }
-.cout-cher { border-color: rgb(226, 116, 78); background-color: rgb(58, 24, 16); color: rgb(255, 200, 176); }
-.repere { position: absolute; left: 47px; top: 46px; width: 26px; height: 26px; margin: 0; padding: 0; border-radius: 13px; border-width: 2px; border-color: rgb(255, 240, 200); font-size: 17px; -unity-font-style: bold; -unity-text-align: middle-center; background-color: rgb(206, 156, 60); color: rgb(24, 18, 8); }
-.repere-lieu { left: 28px; top: 36px; }
-.nom-region { position: absolute; top: 99px; padding: 1px 6px; border-radius: 6px; font-size: 12px; -unity-text-align: upper-center; color: rgb(206, 212, 220); background-color: rgba(8, 11, 16, 0.62); }
-.nom-lieu { top: 118px; font-size: 14px; color: rgb(240, 222, 178); background-color: rgba(8, 11, 16, 0.82); }
+.region { width: 48px; height: 48px; margin: 0; padding: 0; border-width: 0; border-radius: 24px; background-color: rgba(0, 0, 0, 0); transition-property: scale; transition-duration: 0.12s; }
+.a-portee:hover { scale: 1.15; }
+.lieu { width: 100px; height: 84px; border-radius: 42px; }
+.nom-lieu { position: absolute; top: 112px; padding: 7px 22px; font-size: 15px; -unity-text-align: upper-center; color: rgb(247, 232, 194); text-shadow: 0 1px 4px rgb(0, 0, 0); background-image: url("../Art/Map/lueur.png"); -unity-background-image-tint-color: rgba(4, 6, 10, 0.95); }
 .nom-citadelle { top: 130px; }
 .jetons { position: absolute; bottom: 64px; flex-direction: row; justify-content: center; align-items: flex-end; }
 .jetons-lieu { bottom: 48px; }
@@ -215,7 +203,6 @@
 .en-marche { transition-property: translate; transition-duration: 0.6s; transition-timing-function: ease-in-out; }
 .effet { position: absolute; width: 200px; height: 200px; margin-left: -100px; margin-top: -100px; scale: 0.4; opacity: 1; -unity-background-scale-mode: scale-to-fit; transition-property: scale, opacity, rotate; transition-duration: 1s; transition-timing-function: ease-out; }
 .effet-fini { scale: 1.5; opacity: 0; rotate: 50deg; }
-.effet-brume { background-image: url("../Art/Effects/brume.png"); -unity-background-image-tint-color: rgb(206, 216, 232); }
 .effet-apparition { background-image: url("../Art/Effects/tourbillon.png"); -unity-background-image-tint-color: rgb(226, 74, 60); }
 .effet-victoire { background-image: url("../Art/Effects/etincelles.png"); -unity-background-image-tint-color: rgb(255, 206, 110); }
 .effet-fermeture { background-image: url("../Art/Effects/anneau.png"); -unity-background-image-tint-color: rgb(190, 136, 255); }
@@ -236,3 +223,23 @@
 .coup-griffes { background-image: url("../Art/Effects/griffes.png"); -unity-background-image-tint-color: rgb(255, 84, 66); }
 .adversaire, .combattant { transition-property: translate, opacity; transition-duration: 0.06s, 0.6s; }
 .secousse { translate: 12px 0; }
+
+.lanterne { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-image: url("../Art/Map/lanterne-eteinte.png"); }
+.lanterne-allumee { background-image: url("../Art/Map/lanterne-allumee.png"); }
+.lanterne-chere { background-image: url("../Art/Map/lanterne-chere.png"); }
+.fissure { position: absolute; left: 4px; right: 4px; bottom: -6px; height: 14px; background-image: url("../Art/Map/fissure.png"); }
+.lueur { position: absolute; left: 48px; top: 48px; width: 64px; height: 64px; background-image: url("../Art/Map/lueur.png"); -unity-background-image-tint-color: rgb(255, 186, 76); opacity: 0; transition-property: opacity; transition-duration: 0.2s; }
+.lueur-lieu { left: 10px; top: 35px; width: 140px; height: 90px; }
+.lueur-visible { opacity: 0.6; }
+.lueur-chere { -unity-background-image-tint-color: rgb(236, 92, 52); opacity: 0.4; }
+.lueur-objectif { left: -5px; top: 15px; width: 170px; height: 130px; opacity: 1; -unity-background-image-tint-color: rgb(255, 186, 76); }
+.repere { position: absolute; left: 67px; top: 58px; width: 26px; height: 39px; background-image: url("../Art/Map/repere.png"); }
+.repere-decale { left: 14px; top: 34px; }
+.brume { position: absolute; width: 0; height: 0; }
+.brume-nuage { position: absolute; opacity: 0.74; }
+.brume-1 { background-image: url("../Art/Map/brume-1.png"); }
+.brume-2 { background-image: url("../Art/Map/brume-2.png"); }
+.brume-3 { background-image: url("../Art/Map/brume-3.png"); }
+.pastilles { flex-direction: row; margin: 6px 0 2px 0; }
+.pastille { width: 11px; height: 11px; margin-right: 5px; border-radius: 6px; background-color: rgb(255, 193, 77); }
+.pastille-chere { background-color: rgb(236, 92, 52); }

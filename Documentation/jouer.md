@@ -7,7 +7,7 @@
 Tu contrôles les quatre héros. La partie s'enregistre après chaque action : « Menu », puis « Reprendre la partie ».
 
 ## Un tour
-1. Choisir un héros à gauche. Les régions à sa portée s'éclairent, avec leur coût en Cycles.
+1. Choisir un héros à gauche. Les régions à sa portée s'éclairent. En survoler une montre son coût en Cycles.
 2. Toucher une région : il y va. Toucher « Attaquer » ou « Ramasser » : il le fait.
 3. « Annuler le déplacement » le ramène, tant que le trajet n'a rien révélé et qu'aucune autre action n'a suivi.
 
@@ -23,14 +23,15 @@ La nuit tombe quand la journée des quatre héros est terminée.
 | Piste du haut | La journée de chaque héros, de l'aube à la nuit. Les cases rouges coûtent de la volonté |
 | Piste de droite | La Rouille : à « Fin », la partie est perdue. Un « ! » annonce un événement |
 | Trait sur la barre de volonté | En dessous, le héros lance un dé de moins |
-| Numéro sur une région | Son coût pour le héros choisi. Orange : il coûte aussi de la volonté |
+| Lanterne allumée | Le héros choisi peut y aller aujourd'hui. Rouge : il y perdra de la volonté. Éteinte : trop loin |
+| Pastilles dans la fiche | Une par Cycle. Rouge : un Cycle en plus de sa journée |
 | Pion sur socle | Un héros : épée bleue (Lame), flèche verte (Archère), cristal violet (Tisseur), marteau (Forgeron) |
 | Pion sur fond rouge | Une créature : araignée (Rampant), lance et bouclier (Sentinelle), géant au marteau (Colosse) |
 | Edric, Lise | Des compagnons : un héros peut les emmener. Laissés seuls face à une créature, ils fuient |
 | Flèches rouges | Le trajet d'une créature. Vives : cette nuit. Pâles : la suite |
 | Rond doré | Un objet |
-| ? | Un brouillard : il se dissipe quand un héros s'y arrête |
-| Région brune | Une route abîmée : 2 Cycles pour entrer |
+| Brume | Un brouillard : nom et contenu restent cachés jusqu'à ce qu'un héros s'y arrête |
+| Fissure sous une lanterne | Une route abîmée : 2 Cycles pour entrer |
 | Marchand | Un héros sur place peut acheter, avec son propre or |
 | Puits | Un héros par jour peut y boire. Gris : à sec jusqu'à l'aube |
 | Bouclier | Combien de créatures peuvent encore entrer dans la Citadelle. Rouge : la partie sera perdue cette nuit |

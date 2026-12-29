@@ -22,7 +22,7 @@ namespace Veilleurs.Adapters.Tests
             Assert.That(screen.View.Effects, Is.Empty);
 
             screen.Press(CommandIds.CloseStory);
-            Assert.That(screen.View.Effects, Is.EqualTo(new[] { new EffectView("brume", "tunnel"), new EffectView("apparition", "tunnel") }));
+            Assert.That(screen.View.Effects, Is.EqualTo(new[] { new EffectView("apparition", "tunnel") }));
 
             screen.SelectHero(state.Heroes[1].Id);
             Assert.That(screen.View.Effects, Is.Empty);

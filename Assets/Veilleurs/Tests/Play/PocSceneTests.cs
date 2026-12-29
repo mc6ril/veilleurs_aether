@@ -254,6 +254,29 @@ namespace Veilleurs.Play.Tests
             Assert.That(_root.Q(className: "effet"), Is.Null);
         }
 
+        [UnityTest]
+        public IEnumerator R11_3_The_mist_parts_when_a_hero_reveals_it()
+        {
+            yield return Click("nouvelle-partie-tutoriel");
+            yield return Click("fermer-recit");
+            Assert.That(_root.Q("brume-allee"), Is.Not.Null);
+            yield return Go("lame", "allee");
+            yield return CloseStories();
+            yield return Capture("brume-dissipee", wait: 0.6f);
+            yield return new WaitForSecondsRealtime(2.2f);
+
+            Assert.That(_root.Q("brume-allee"), Is.Null);
+            Assert.That(_root.Q(className: "brume"), Is.Not.Null);
+        }
+
+        private IEnumerator CloseStories()
+        {
+            while (_root.Q("fermer-recit") != null)
+            {
+                yield return Click("fermer-recit");
+            }
+        }
+
         private void ChangeSave(string pattern, string replacement)
         {
             string path = Path.Combine(_folder, "partie-chronique-1.json");

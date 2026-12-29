@@ -91,6 +91,7 @@ namespace Veilleurs.Adapters
             }
 
             _state = update.State;
+            _names.HideRegions(_state.Fogs);
             _pendingRegionId = null;
             _notice = NoticeOf(update);
             _fight.Follow(update);

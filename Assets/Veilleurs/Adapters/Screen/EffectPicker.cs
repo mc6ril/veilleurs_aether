@@ -15,8 +15,6 @@ namespace Veilleurs.Adapters
         {
             switch (fact)
             {
-                case FogRevealed fog:
-                    return new EffectView("brume", fog.RegionId);
                 case CreatureAppeared appeared:
                     return new EffectView("apparition", appeared.RegionId);
                 case CreatureDefeated defeated:

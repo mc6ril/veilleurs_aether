@@ -180,6 +180,7 @@ Intention de chaque créature, à respecter si les valeurs changent. Chances de 
 - **R11.4** Un brouillard peut cacher de la volonté, un point de force, un objet, une créature ou un événement.
 - **R11.5** La Chronique fixe la place de chaque contenu. **[Plus tard]** Elle pourra les mélanger au début de la partie.
 - **R11.6** Une créature dans la région n'empêche pas de dévoiler le brouillard. Une créature cachée apparaît sans déclencher de combat.
+- **R11.7** Le nom d'une région reste caché tant que son brouillard n'est pas dissipé. La quête, elle, peut la nommer.
 
 ## 12. Or et marchand
 
